@@ -1,0 +1,346 @@
+/* Korean revision: spaced-repetition flashcards.
+ * Lessons come from content/korean/lessons/*.yaml (injected as window.KOREAN_LESSONS).
+ * Progress lives in this browser's localStorage. */
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'korean-srs-v1';
+  var DAY = 86400000;
+  var root = document.getElementById('korean-app');
+  var lessons = window.KOREAN_LESSONS || [];
+
+  // ---------- Hangul data ----------
+  var HANGUL = [
+    ['Consonants', [['ㄱ', 'g / k'], ['ㄴ', 'n'], ['ㄷ', 'd / t'], ['ㄹ', 'r / l'], ['ㅁ', 'm'], ['ㅂ', 'b / p'], ['ㅅ', 's'],
+      ['ㅇ', 'silent / ng', 'silent at the start of a syllable, "ng" at the end'], ['ㅈ', 'j'], ['ㅊ', 'ch'], ['ㅋ', 'k'], ['ㅌ', 't'], ['ㅍ', 'p'], ['ㅎ', 'h']]],
+    ['Vowels', [['ㅏ', 'a'], ['ㅑ', 'ya'], ['ㅓ', 'eo'], ['ㅕ', 'yeo'], ['ㅗ', 'o'], ['ㅛ', 'yo'], ['ㅜ', 'u'], ['ㅠ', 'yu'], ['ㅡ', 'eu'], ['ㅣ', 'i']]],
+    ['Double consonants', [['ㄲ', 'kk'], ['ㄸ', 'tt'], ['ㅃ', 'pp'], ['ㅆ', 'ss'], ['ㅉ', 'jj']]],
+    ['Compound vowels', [['ㅐ', 'ae'], ['ㅒ', 'yae'], ['ㅔ', 'e'], ['ㅖ', 'ye'], ['ㅘ', 'wa'], ['ㅙ', 'wae'], ['ㅚ', 'oe'], ['ㅝ', 'wo'], ['ㅞ', 'we'], ['ㅟ', 'wi'], ['ㅢ', 'ui']]]
+  ];
+  // Unicode syllable block = 0xAC00 + (initial * 21 + vowel) * 28 + final
+  var ROM_INITIAL = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
+  var ROM_VOWEL = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+  var SIMPLE_FINALS = [[1, 'k'], [4, 'n'], [8, 'l'], [16, 'm'], [17, 'p'], [21, 'ng']];
+  var BASIC_INITIALS = [0, 2, 3, 5, 6, 7, 9, 11, 12, 14, 15, 16, 17, 18];
+  var BASIC_VOWELS = [0, 2, 4, 6, 8, 12, 13, 17, 18, 20];
+
+  // ---------- State ----------
+  var state = load();
+  function load() {
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { /* start fresh */ }
+    s.cards = s.cards || {};
+    s.settings = Object.assign({ newPerDay: 10, hangul: true, hangulPerDay: 5 }, s.settings);
+    s.newLog = s.newLog || {};
+    return s;
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+  }
+  function today() {
+    var d = new Date(); d.setHours(0, 0, 0, 0); return d;
+  }
+  function dayKey() {
+    var d = today(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function newLog() {
+    if (state.newLog.day !== dayKey()) state.newLog = { day: dayKey(), lesson: 0, hangul: 0 };
+    return state.newLog;
+  }
+
+  // ---------- Cards ----------
+  function buildCards() {
+    var cards = [];
+    lessons.forEach(function (L) {
+      var base = { deck: 'lesson', lessonId: L.id, lessonTitle: L.title || L.id };
+      var vocab = L.vocab || [], grammar = L.grammar || [];
+      function add(c) { cards.push(Object.assign({}, base, c)); }
+      vocab.forEach(function (v) {
+        add({ id: L.id + '|v|' + v.ko + '|r', tag: 'Vocab', front: v.ko, frontKo: true, back: v.en, note: v.note, say: v.ko });
+      });
+      grammar.forEach(function (g) {
+        add({ id: L.id + '|g|' + g.pattern, tag: 'Grammar', front: g.meaning, prompt: 'Which pattern?', back: g.pattern, backKo: true, note: g.note, examples: g.examples });
+        (g.examples || []).forEach(function (ex) {
+          add({ id: L.id + '|e|' + ex.ko, tag: 'Sentence', front: ex.ko, frontKo: true, back: ex.en, note: g.pattern, say: ex.ko });
+        });
+      });
+      vocab.forEach(function (v) {
+        add({ id: L.id + '|v|' + v.ko + '|p', tag: 'Vocab', front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: v.note, say: v.ko });
+      });
+    });
+    if (state.settings.hangul) {
+      HANGUL.forEach(function (group) {
+        group[1].forEach(function (j) {
+          cards.push({ id: 'hangul|' + j[0], deck: 'hangul', tag: 'Hangul', front: j[0], frontKo: true, glyph: true, back: j[1], note: j[2], say: j[0] });
+        });
+      });
+    }
+    return cards;
+  }
+
+  function isDue(c) { var s = state.cards[c.id]; return s && s.due <= Date.now(); }
+  function isNew(c) { return !state.cards[c.id]; }
+
+  function reviewQueue() {
+    var cards = buildCards(), log = newLog();
+    var due = cards.filter(isDue).sort(function (a, b) { return state.cards[a.id].due - state.cards[b.id].due; });
+    var fresh = cards.filter(isNew);
+    var newLesson = fresh.filter(function (c) { return c.deck === 'lesson'; })
+      .slice(0, Math.max(0, state.settings.newPerDay - log.lesson));
+    var newHangul = fresh.filter(function (c) { return c.deck === 'hangul'; })
+      .slice(0, Math.max(0, state.settings.hangulPerDay - log.hangul));
+    return { due: due, fresh: newLesson.concat(newHangul), total: cards.length, unseen: fresh.length };
+  }
+
+  // Simplified SM-2. Grades: 0 again, 1 hard, 2 good, 3 easy. Returns next interval in days.
+  function nextInterval(s, grade) {
+    if (!s || !s.interval) return [0, 1, 1, 4][grade];
+    if (grade === 0) return 0;
+    if (grade === 1) return Math.max(1, Math.round(s.interval * 1.2));
+    if (grade === 2) return Math.max(s.interval + 1, Math.round(s.interval * s.ease));
+    return Math.max(s.interval + 2, Math.round(s.interval * s.ease * 1.3));
+  }
+  function grade(card, g) {
+    var s = state.cards[card.id];
+    if (!s) {
+      s = state.cards[card.id] = { ease: 2.5, interval: 0, reps: 0, lapses: 0 };
+      newLog()[card.deck]++;
+    }
+    var interval = nextInterval(s, g);
+    if (g === 0) { s.lapses++; s.ease = Math.max(1.3, s.ease - 0.2); }
+    if (g === 1) s.ease = Math.max(1.3, s.ease - 0.15);
+    if (g === 3) s.ease += 0.15;
+    s.interval = interval;
+    s.reps++;
+    if (interval === 0) s.due = Date.now();
+    else { var d = today(); d.setDate(d.getDate() + interval); s.due = d.getTime(); }
+    save();
+  }
+  function fmtInterval(days) {
+    if (days === 0) return 'again soon';
+    if (days < 30) return days + 'd';
+    if (days < 365) return Math.round(days / 30) + 'mo';
+    return (days / 365).toFixed(1) + 'y';
+  }
+
+  // ---------- DOM helpers ----------
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    for (var k in attrs || {}) {
+      var v = attrs[k];
+      if (v === false || v == null) continue;
+      if (k === 'class') el.className = v;
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    return el;
+  }
+  function append(el, child) {
+    if (child == null || child === false) return;
+    if (Array.isArray(child)) child.forEach(function (c) { append(el, c); });
+    else el.appendChild(child.nodeType ? child : document.createTextNode(String(child)));
+  }
+  function ko(tag, cls, text) { return h(tag, { class: cls, lang: 'ko' }, text); }
+
+  var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function speak(text) {
+    if (!canSpeak) return;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR'; u.rate = 0.85;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function speakBtn(text, cls) {
+    if (!canSpeak || !text) return null;
+    return h('button', { class: cls || 'k-speak', title: 'Listen', 'aria-label': 'Listen',
+      onclick: function (e) { e.stopPropagation(); speak(text); } }, '🔊');
+  }
+
+  // ---------- App shell ----------
+  var view = 'review';
+  var session = null; // { queue, done, total, label }
+  var drill = { finals: false, syllable: null, revealed: false };
+
+  function render() {
+    root.textContent = '';
+    if (session) return append(root, renderSession());
+    var tabs = [['review', 'Review'], ['lessons', 'Lessons'], ['hangul', 'Hangul']];
+    append(root, h('div', { class: 'k-tabs', role: 'tablist' }, tabs.map(function (t) {
+      return h('button', { class: 'k-tab', role: 'tab', 'aria-selected': String(view === t[0]),
+        onclick: function () { view = t[0]; render(); } }, t[1]);
+    })));
+    append(root, view === 'review' ? renderHome() : view === 'lessons' ? renderLessons() : renderHangul());
+  }
+
+  function startSession(cards, label) {
+    if (!cards.length) return;
+    session = { queue: cards.slice(), done: 0, total: cards.length, label: label, flipped: false };
+    render();
+  }
+
+  // ---------- Review home ----------
+  function renderHome() {
+    var q = reviewQueue();
+    var learned = Object.keys(state.cards).length;
+    var count = q.due.length + q.fresh.length;
+    var msg;
+    if (count) msg = null;
+    else if (q.unseen) msg = 'All done for today. More new cards unlock tomorrow.';
+    else if (!q.total) msg = 'No cards yet. Add a lesson file to get started.';
+    else msg = 'All caught up. Come back tomorrow.';
+    return h('div', null,
+      h('div', { class: 'k-stats' },
+        h('div', { class: 'k-stat' }, h('b', null, q.due.length), h('span', null, 'due')),
+        h('div', { class: 'k-stat' }, h('b', null, q.fresh.length), h('span', null, 'new today')),
+        h('div', { class: 'k-stat' }, h('b', null, learned), h('span', null, 'of ' + q.total + ' started'))),
+      count
+        ? h('button', { class: 'k-btn primary', onclick: function () { startSession(q.due.concat(q.fresh), 'Review'); } },
+          'Start review (' + count + ')')
+        : h('p', { class: 'k-muted' }, msg),
+      renderSettings());
+  }
+
+  function renderSettings() {
+    function num(key, label) {
+      return h('label', null, label + ' ', h('input', { type: 'number', min: '0', max: '100', value: state.settings[key],
+        onchange: function (e) { state.settings[key] = Math.max(0, parseInt(e.target.value, 10) || 0); save(); render(); } }));
+    }
+    var file = h('input', { type: 'file', accept: 'application/json', hidden: true, onchange: function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        try {
+          var data = JSON.parse(r.result);
+          if (!data || typeof data.cards !== 'object') throw new Error('bad file');
+          localStorage.setItem(STORE_KEY, JSON.stringify(data)); state = load(); render();
+        } catch (err) { alert('That file is not a Korean progress backup.'); }
+      };
+      r.readAsText(f);
+    } });
+    return h('details', { class: 'k-section k-settings' },
+      h('summary', { class: 'k-muted' }, 'Settings & backup'),
+      num('newPerDay', 'New lesson cards per day'),
+      h('label', null, h('input', { type: 'checkbox', checked: state.settings.hangul,
+        onchange: function (e) { state.settings.hangul = e.target.checked; save(); render(); } }), ' Include Hangul letters in review'),
+      state.settings.hangul ? num('hangulPerDay', 'New Hangul letters per day') : null,
+      h('p', { class: 'k-muted' }, 'Progress is saved in this browser only. Export a backup to move it to another device.'),
+      h('div', { class: 'k-row' },
+        h('button', { class: 'k-btn small', onclick: function () {
+          var a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' })),
+            download: 'korean-progress-' + dayKey() + '.json' });
+          document.body.appendChild(a); a.click(); a.remove();
+        } }, 'Export progress'),
+        h('button', { class: 'k-btn small', onclick: function () { file.click(); } }, 'Import progress'), file,
+        h('button', { class: 'k-btn small', onclick: function () {
+          if (confirm('Erase all review progress on this device?')) { localStorage.removeItem(STORE_KEY); state = load(); render(); }
+        } }, 'Reset')));
+  }
+
+  // ---------- Session ----------
+  function renderSession() {
+    var s = session, card = s.queue[0];
+    var top = h('div', { class: 'k-session-top' },
+      h('span', { class: 'k-muted' }, s.label + ' · ' + s.queue.length + ' left'),
+      h('button', { class: 'k-btn small', onclick: endSession }, 'End'));
+    if (!card) {
+      return h('div', null, top, h('div', { class: 'k-card', onclick: endSession },
+        h('div', { class: 'k-front' }, '잘했어요! 🎉'), h('div', { class: 'k-hint' }, 'Session complete. Tap to finish.')));
+    }
+    var st = state.cards[card.id];
+    var box = h('div', { class: 'k-card', onclick: flip },
+      h('span', { class: 'k-card-tag' }, card.tag + (st ? '' : ' · new')),
+      speakBtn(card.say && (card.frontKo || s.flipped) ? card.say : null),
+      h('div', { class: 'k-front' + (card.glyph ? ' glyph' : ''), lang: card.frontKo ? 'ko' : null }, card.front),
+      !s.flipped ? h('div', { class: 'k-hint' }, (card.prompt ? card.prompt + ' ' : '') + 'Tap to reveal') : null,
+      s.flipped ? h('div', { class: 'k-back' },
+        h('div', { class: 'k-answer', lang: card.backKo ? 'ko' : null }, card.back),
+        card.note ? h('div', { class: 'k-note' }, card.note) : null,
+        card.examples && card.examples.length ? h('div', { class: 'k-examples' }, card.examples.map(function (ex) {
+          return [ko('div', null, ex.ko), h('small', null, ex.en)];
+        })) : null) : null);
+    var names = ['Again', 'Hard', 'Good', 'Easy'], cls = ['again', 'hard', 'good', 'easy'];
+    var grades = s.flipped ? h('div', { class: 'k-grades' }, names.map(function (n, g) {
+      return h('button', { class: 'k-grade ' + cls[g], onclick: function () { answer(g); } },
+        n, h('small', null, fmtInterval(nextInterval(st, g))));
+    })) : null;
+    return h('div', null, top,
+      h('div', { class: 'k-progress' }, h('div', { style: 'width:' + Math.round(100 * s.done / s.total) + '%' })),
+      box, grades,
+      h('p', { class: 'k-muted', style: 'margin-top:12px' }, 'Keys: space to flip, 1–4 to grade.'));
+  }
+  function flip() { if (session && session.queue[0] && !session.flipped) { session.flipped = true; render(); } }
+  function answer(g) {
+    var s = session, card = s.queue.shift();
+    grade(card, g);
+    if (g === 0) s.queue.splice(Math.min(3, s.queue.length), 0, card); // see it again shortly
+    else s.done++;
+    s.flipped = false;
+    render();
+  }
+  function endSession() { session = null; render(); }
+  document.addEventListener('keydown', function (e) {
+    if (!session || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); session.queue[0] ? flip() : endSession(); }
+    else if (session.flipped && e.key >= '1' && e.key <= '4') answer(+e.key - 1);
+  });
+
+  // ---------- Lessons ----------
+  function renderLessons() {
+    if (!lessons.length) return h('p', { class: 'k-muted' }, 'No lessons yet. Add a YAML file to content/korean/lessons/.');
+    var all = buildCards();
+    return h('div', null, lessons.slice().reverse().map(function (L, i) {
+      var cards = all.filter(function (c) { return c.lessonId === L.id; });
+      var seen = cards.filter(function (c) { return !isNew(c); }).length;
+      var date = L.date ? String(L.date).slice(0, 10) : '';
+      return h('details', { class: 'k-lesson', open: i === 0 },
+        h('summary', null, L.title || L.id, h('small', null, [date, seen + '/' + cards.length + ' started'].filter(Boolean).join(' · '))),
+        h('div', { class: 'k-lesson-body' },
+          h('button', { class: 'k-btn small primary', onclick: function () { startSession(cards, L.title || L.id); } },
+            'Practise all ' + cards.length + ' cards'),
+          (L.vocab || []).length ? [h('h3', null, 'Vocabulary'), h('table', { class: 'k-table' }, L.vocab.map(function (v) {
+            return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null),
+              h('td', null, speakBtn(v.ko, 'k-btn small')));
+          }))] : null,
+          (L.grammar || []).length ? [h('h3', null, 'Grammar'), L.grammar.map(function (g) {
+            return h('div', { class: 'k-grammar' }, ko('b', null, g.pattern), ' — ', g.meaning,
+              g.note ? h('div', { class: 'k-muted' }, g.note) : null,
+              h('div', { class: 'k-examples' }, (g.examples || []).map(function (ex) {
+                return [ko('div', null, ex.ko), h('small', null, ex.en)];
+              })));
+          })] : null));
+    }));
+  }
+
+  // ---------- Hangul ----------
+  function newSyllable() {
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    var i = pick(BASIC_INITIALS), v = pick(BASIC_VOWELS), f = drill.finals && Math.random() < 0.7 ? pick(SIMPLE_FINALS) : [0, ''];
+    drill.syllable = { text: String.fromCharCode(0xAC00 + (i * 21 + v) * 28 + f[0]), rom: ROM_INITIAL[i] + ROM_VOWEL[v] + f[1] };
+    drill.revealed = false;
+  }
+  function renderHangul() {
+    if (!drill.syllable) newSyllable();
+    var d = drill;
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Syllable drill'),
+        h('p', { class: 'k-muted' }, 'Read the block aloud, then tap to check. Not graded.'),
+        h('div', { class: 'k-card', onclick: function () { if (d.revealed) newSyllable(); else d.revealed = true; render(); } },
+          speakBtn(d.syllable.text),
+          ko('div', 'k-front glyph', d.syllable.text),
+          d.revealed ? h('div', { class: 'k-back' }, h('div', { class: 'k-answer' }, d.syllable.rom))
+            : h('div', { class: 'k-hint' }, 'Tap to reveal')),
+        h('label', { class: 'k-muted', style: 'display:block;margin-top:10px' }, h('input', { type: 'checkbox', checked: d.finals,
+          onchange: function (e) { d.finals = e.target.checked; newSyllable(); render(); } }), ' Include final consonants (받침)')),
+      HANGUL.map(function (group) {
+        return h('div', { class: 'k-section' }, h('h2', null, group[0]),
+          h('div', { class: 'k-chart' }, group[1].map(function (j) {
+            return h('div', { class: 'k-jamo', title: j[2] || null, onclick: function () { speak(j[0]); } },
+              ko('b', null, j[0]), h('span', null, j[1]));
+          })));
+      }),
+      h('p', { class: 'k-muted' }, canSpeak ? 'Tap a letter to hear it (uses your device\'s Korean voice, if installed).' : ''));
+  }
+
+  render();
+})();
