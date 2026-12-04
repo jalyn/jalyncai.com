@@ -1,0 +1,27 @@
+{{- define "head" }}
+{{- $css := resources.Get "korean/app.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+{{- end }}
+
+{{- define "main" }}
+{{- /* Every YAML file in content/korean/lessons/ is one lesson, in filename order. */}}
+{{- $lessons := slice }}
+{{- range sort (.Resources.Match "lessons/*.yaml") "Name" }}
+  {{- $data := . | transform.Unmarshal }}
+  {{- $id := path.BaseName .Name }}
+  {{- $lessons = $lessons | append (merge $data (dict "id" $id)) }}
+{{- end }}
+
+<article class="post-single korean">
+  <header class="post-header">
+    <h1 class="post-title">한국어 <span class="korean-title-en">Korean revision</span></h1>
+  </header>
+  <div id="korean-app">
+    <noscript>This page needs JavaScript.</noscript>
+  </div>
+</article>
+
+<script>window.KOREAN_LESSONS = {{ $lessons | jsonify | safeJS }};</script>
+{{- $js := resources.Get "korean/app.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end }}
