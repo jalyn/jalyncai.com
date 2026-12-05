@@ -45,7 +45,8 @@ grammar:
 ```
 
 Upcoming units are visible in the Lessons and Grammar tabs but their cards are not
-introduced in review. When Jalyn says a unit has started, remove `upcoming: true` or set
+introduced in review. Jalyn can unlock one early with "Start this unit now" in the Lessons
+tab, which is saved on that device only. When Jalyn says a unit has started, remove `upcoming: true` or set
 `date` to the first class.
 
 Rules:

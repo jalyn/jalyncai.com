@@ -53,8 +53,12 @@
     var d = today();
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
-  function isActive(L) {
+  function isScheduled(L) {
     return !L.upcoming && (!L.date || String(L.date).slice(0, 10) <= isoToday());
+  }
+  // "Start this unit now" on an upcoming unit unlocks it on this device.
+  function isActive(L) {
+    return isScheduled(L) || !!(state.settings.unlocked || {})[L.id];
   }
 
   // ---------- Cards ----------
@@ -117,11 +121,12 @@
     var due = cards.filter(isDue).sort(function (a, b) { return state.cards[a.id].due - state.cards[b.id].due; });
     var fresh = cards.filter(isNew);
     var started = cards.length - fresh.length;
-    var newLesson = fresh.filter(function (c) { return c.deck === 'lesson' && c.active; })
-      .slice(0, Math.max(0, state.settings.newPerDay - log.lesson));
+    var waiting = fresh.filter(function (c) { return c.deck === 'lesson' && c.active; });
+    var newLesson = waiting.slice(0, Math.max(0, state.settings.newPerDay + (log.extra || 0) - log.lesson));
     var newHangul = fresh.filter(function (c) { return c.deck === 'hangul'; })
       .slice(0, Math.max(0, state.settings.hangulPerDay - log.hangul));
-    return { due: due, fresh: newLesson.concat(newHangul), total: cards.length, unseen: fresh.length, started: started };
+    return { due: due, fresh: newLesson.concat(newHangul), total: cards.length, unseen: fresh.length, started: started,
+      more: waiting.length - newLesson.length };
   }
 
   // Simplified SM-2. Grades: 0 again, 1 hard, 2 good, 3 easy. Returns next interval in days.
@@ -228,6 +233,10 @@
         ? h('button', { class: 'k-btn primary', onclick: function () { startSession(q.due.concat(q.fresh), 'Review'); } },
           'Start review (' + count + ')')
         : h('p', { class: 'k-muted' }, msg),
+      q.more ? h('p', null, h('button', { class: 'k-btn small', onclick: function () {
+        var log = newLog(); log.extra = (log.extra || 0) + 10; save(); render();
+      } }, 'Add ' + Math.min(10, q.more) + ' more new cards today'),
+        h('span', { class: 'k-muted' }, '  ' + q.more + ' waiting')) : null,
       renderSettings());
   }
 
@@ -338,6 +347,11 @@
       h('div', { class: 'k-lesson-body' },
         h('button', { class: 'k-btn small primary', disabled: !cards.length,
           onclick: function () { startSession(cards, L.title || L.id); } }, 'Practise all ' + cards.length + ' cards'),
+        ' ', isScheduled(L) ? null : h('button', { class: 'k-btn small', onclick: function () {
+          var u = state.settings.unlocked = state.settings.unlocked || {};
+          if (u[L.id]) delete u[L.id]; else u[L.id] = true;
+          save(); render();
+        } }, isActive(L) ? 'Hold back again' : 'Start this unit now'),
         ' ', vocabCards.length && vocabCards.length < cards.length ? h('button', { class: 'k-btn small',
           onclick: function () { startSession(vocabCards, 'Vocab · ' + (L.title || L.id)); } }, 'Vocab only (' + vocabCards.length + ')') : null,
         (L.vocab || []).length ? [h('h3', null, 'Vocabulary'), h('table', { class: 'k-table' }, L.vocab.map(function (v) {
