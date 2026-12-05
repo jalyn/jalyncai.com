@@ -1,0 +1,87 @@
+# Source: Active Korean 1 Grammar Reference pp.146-147. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
+title: "Unit 6: Time 시간"
+upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
+
+vocab:
+  - { ko: 시, en: "o'clock" }
+  - { ko: 분, en: "minute(s)" }
+  - { ko: 요일, en: "day of the week" }
+  - { ko: 주말, en: "weekend" }
+  - { ko: 오전, en: "morning / a.m." }
+  - { ko: 오후, en: "afternoon / p.m." }
+  - { ko: 언제, en: "when" }
+  - { ko: 무슨, en: "what kind of" }
+  - { ko: 쯤, en: "about / around" }
+  - { ko: 나, en: "I (plain)" }
+  - { ko: 일어나다, en: "to get up" }
+  - { ko: 자다, en: "to sleep" }
+  - { ko: 일하다, en: "to work" }
+  - { ko: 샤워하다, en: "to take a shower" }
+  - { ko: 비싸다, en: "expensive" }
+  - { ko: 백화점, en: "department store" }
+  - { ko: 월요일, en: Monday }
+  - { ko: 화요일, en: Tuesday }
+  - { ko: 수요일, en: Wednesday }
+  - { ko: 목요일, en: Thursday }
+  - { ko: 금요일, en: Friday }
+  - { ko: 토요일, en: Saturday }
+  - { ko: 일요일, en: Sunday }
+  - { ko: 반, en: half (past the hour), note: same as 삼십 분 }
+
+grammar:
+  - pattern: __시 __분
+    meaning: telling the time (hour, minute)
+    note: Hours use native numbers (한, 두, 세, 네…); minutes use Sino-Korean numbers (오, 십, 십오…). 반 can replace 삼십 분.
+    forms_prompt: say the time
+    forms:
+      - { from: "1:20", to: 한 시 이십 분 }
+      - { from: "6:30", to: 여섯 시 반 }
+    examples:
+      - ko: 몇 시예요?
+        en: What time is it?
+      - ko: 한 시 이십 분이에요.
+        en: It's one twenty.
+      - ko: 지금 몇 시예요?
+        en: What time is it now?
+      - ko: 여섯 시 반이에요.
+        en: It's six thirty.
+
+  - pattern: 요일
+    meaning: days of the week
+    examples:
+      - ko: 오늘은 월요일이에요.
+        en: Today is Monday.
+      - ko: 내일은 무슨 요일이에요?
+        en: What day is it tomorrow?
+      - ko: 화요일이에요.
+        en: It's Tuesday.
+
+  - pattern: N에
+    meaning: at / on (time particle)
+    note: Follows time nouns (토요일에, 열 시에, 주말에, 오전에, 오후에). Not used after 어제, 오늘, 내일.
+    examples:
+      - ko: 몇 시에 밥을 먹어요?
+        en: What time do you eat your meal?
+        blank: 에
+      - ko: 8시에 먹어요.
+        en: I eat at 8 o'clock.
+      - ko: 무슨 요일에 애니 씨를 만나요?
+        en: On what day are you going to meet Annie?
+      - ko: 토요일에 만나요.
+        en: I'm going to meet her on Saturday.
+        blank: 에
+      - ko: 언제 학교에 가요?
+        en: When do you go to school?
+      - ko: 월요일하고 목요일에 가요.
+        en: I go to school on Mondays and Thursdays.
+
+  - pattern: S-지만 S'
+    meaning: S but S' (contrast)
+    note: Add -지만 to the verb or adjective stem of the first sentence. A repeated part in the second sentence is usually dropped.
+    examples:
+      - ko: 나는 학교에 가지만 친구는 안 가요.
+        en: I go to school but my friend does not.
+        blank: 지만
+      - ko: 불고기는 맛있지만 비싸요.
+        en: Bulgogi is tasty but expensive.
+        blank: 지만

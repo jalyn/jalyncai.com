@@ -1,0 +1,114 @@
+# Source: Active Korean 1 Grammar Reference pp.142-143. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
+title: "Unit 3: Restaurant 식당"
+
+vocab:
+  - { ko: 메뉴, en: "menu" }
+  - { ko: 물, en: "water" }
+  - { ko: 커피, en: "coffee" }
+  - { ko: 녹차, en: "green tea" }
+  - { ko: 홍차, en: "black tea" }
+  - { ko: 주스, en: "juice" }
+  - { ko: 우유, en: "milk" }
+  - { ko: 콜라, en: "cola" }
+  - { ko: 맥주, en: "beer" }
+  - { ko: 김밥, en: "gimbap" }
+  - { ko: 김치, en: "kimchi" }
+  - { ko: 냉면, en: "naengmyeon" }
+  - { ko: 라면, en: "ramen" }
+  - { ko: 불고기, en: "bulgogi" }
+  - { ko: 비빔밥, en: "bibimbap" }
+  - { ko: 햄버거, en: "hamburger" }
+  - { ko: 빵, en: "bread" }
+  - { ko: 사과, en: "apple" }
+  - { ko: 오렌지, en: "orange" }
+  - { ko: 주다, en: "to give" }
+  - { ko: 가다, en: "to go" }
+  - { ko: 오다, en: "to come" }
+  - { ko: 앉다, en: "to sit down" }
+  - { ko: 기다리다, en: "to wait" }
+  - { ko: 쉬다, en: "to rest" }
+  - { ko: 읽다, en: "to read" }
+  - { ko: 쓰다, en: "to write" }
+  - { ko: 더, en: "more" }
+  - { ko: 좀, en: "please (softens a request)" }
+  - { ko: 하나, en: 1 · native Korean }
+  - { ko: 둘, en: 2 · native Korean }
+  - { ko: 셋, en: 3 · native Korean }
+  - { ko: 넷, en: 4 · native Korean }
+  - { ko: 다섯, en: 5 · native Korean }
+  - { ko: 여섯, en: 6 · native Korean }
+  - { ko: 일곱, en: 7 · native Korean }
+  - { ko: 여덟, en: 8 · native Korean }
+  - { ko: 아홉, en: 9 · native Korean }
+  - { ko: 열, en: 10 · native Korean }
+  - { ko: 개, en: counter for general items }
+  - { ko: 병, en: counter for bottles }
+  - { ko: 잔, en: counter for cups and glasses }
+  - { ko: 몇, en: how many }
+
+grammar:
+  - pattern: V-(으)세요
+    meaning: polite request, suggestion or command ("please do V")
+    note: Stem ends in a vowel + 세요; stem ends in a consonant + 으세요.
+    forms:
+      - { from: 주다, to: 주세요 }
+      - { from: 쓰다, to: 쓰세요 }
+      - { from: 읽다, to: 읽으세요 }
+
+  - pattern: N 주세요
+    meaning: please give me N
+    examples:
+      - ko: 김밥 주세요.
+        en: Give me gimbap, please.
+      - ko: 사과 주세요.
+        en: Give me some apples, please.
+
+  - pattern: 하나, 둘, 셋, 넷…
+    meaning: native Korean numbers, for counting people and things
+    note: The number comes after the noun it counts (사과 하나, not 하나 사과).
+    examples:
+      - ko: 사과 하나 주세요.
+        en: Please give me one apple.
+      - ko: 오렌지 둘 주세요.
+        en: Please give me two oranges.
+      - ko: 커피 셋 주세요.
+        en: Please give me three cups of coffee.
+
+  - pattern: 병, 개, 잔
+    meaning: counting units (counters)
+    note: >-
+      Order is item + number + counter. Before a counter, 하나/둘/셋/넷 shorten to 한/두/세/네
+      (also 열하나 → 열한, 열둘 → 열두). 몇 + counter asks "how many".
+    forms_prompt: before a counter
+    forms:
+      - { from: 하나, to: 한 }
+      - { from: 둘, to: 두 }
+      - { from: 셋, to: 세 }
+      - { from: 넷, to: 네 }
+      - { from: 열하나, to: 열한 }
+      - { from: 열둘, to: 열두 }
+    examples:
+      - ko: 사과 한 개 주세요.
+        en: Please give me an apple.
+        blank: 개
+      - ko: 콜라 두 병 주세요.
+        en: Please give me two bottles of cola.
+        blank: 병
+      - ko: 커피 세 잔 주세요.
+        en: Please give me three cups of coffee.
+        blank: 잔
+      - ko: 몇 개예요?
+        en: How many are there?
+      - ko: 네 개예요.
+        en: Four.
+
+  - pattern: N하고 N'
+    meaning: N and N' (joins two nouns)
+    examples:
+      - ko: 커피하고 녹차 주세요.
+        en: Please give me coffee and green tea.
+        blank: 하고
+      - ko: 빵하고 우유 주세요.
+        en: Please give me some bread and milk.
+      - ko: 냉면 둘하고 콜라 한 병 주세요.
+        en: Please give me two bowls of naengmyeon and a bottle of cola.

@@ -9,47 +9,69 @@ Hugo site (PaperModX theme as a git submodule), built and deployed to GitHub Pag
 An unlisted flashcard page at jalyncai.com/korean for revising Korean class material.
 
 - `content/korean/index.md` — the page (noindex, hidden from lists, RSS and sitemap).
-- `content/korean/lessons/*.yaml` — one file per class; this is the only thing that
-  changes week to week.
+- `content/korean/lessons/*.yaml` — one file per textbook unit; this is the only thing
+  that changes week to week.
 - `layouts/korean/single.html` — reads every lesson file and hands it to the app as JSON.
 - `assets/korean/app.js`, `app.css` — the app: spaced repetition (simplified SM-2),
-  progress in the browser's localStorage, built-in Hangul deck and syllable drill.
+  progress in the browser's localStorage, a searchable Grammar tab, built-in Hangul deck
+  and syllable drill.
 
-### Adding a lesson from class notes
+### Lesson files
 
-When Jalyn pastes or photographs class notes, create
-`content/korean/lessons/NN-short-name.yaml` (next number in sequence) in this format:
+The course is SNU *Active Korean 1* (9 units; Unit 1 is Hangeul, covered by the built-in
+deck). There is one file per unit, `NN-short-name.yaml`, with `NN` the unit number. The
+grammar in units 2–9 was transcribed from the book's Grammar Reference (pp. 142–151);
+vocabulary is added from Jalyn's class notes and photos as each unit is taught.
 
 ```yaml
-title: "Lesson 3: Ordering food"
-date: 2026-12-11          # the class date
+title: "Unit 3: Restaurant 식당"
+date: 2026-12-11          # optional: first class; a future date keeps the unit "upcoming"
+upcoming: true            # optional: same effect with no date; delete when the unit starts
 vocab:
   - ko: 물
     en: water
     note: optional hint    # optional
 grammar:
-  - pattern: N + 주세요
+  - pattern: N 주세요
     meaning: please give me N
-    note: optional usage rule   # optional
-    examples:
+    note: optional usage rule            # optional, shown on card backs
+    forms_prompt: before a counter       # optional, replaces the pattern on form cards
+    forms:                               # optional: conjugation / attachment drills
+      - { from: 주다, to: 주세요 }
+    examples:                            # optional
       - ko: 물 주세요.
         en: Water, please.
+        blank: 주세요       # optional: makes a fill-in-the-blank card
 ```
+
+Upcoming units are visible in the Lessons and Grammar tabs but their cards are not
+introduced in review. When Jalyn says a unit has started, remove `upcoming: true` or set
+`date` to the first class.
 
 Rules:
 
-- Use only what is in the notes. Do not add extra vocabulary or grammar that the class
-  hasn't covered; if something in the notes looks misspelled or wrong, ask rather than
-  silently correcting it.
+- Use only what is in the book pages or notes Jalyn provides. Do not add vocabulary or
+  grammar the class hasn't covered; if something looks misspelled, wrong or is too blurry
+  to read, ask rather than guessing or silently correcting it.
+- The repository is public. Write `note` and `meaning` in your own words rather than
+  copying the textbook's explanations, and don't commit photos of the book.
 - `ko` is Hangul only (no romanisation); put the dictionary form for verbs and
-  adjectives if the notes give it. Keep `en` short, since it is a flashcard face.
-- Quote YAML values that would otherwise be parsed as booleans or contain a colon
-  (`"yes"`, `"no"`, `"to be: is / am / are"`).
-- Card progress is keyed on the lesson filename plus `ko` (or `pattern`). Never rename
-  an existing lesson file or change those fields without saying that it resets progress
-  for those cards. Editing `en`, `note` or `title` is safe.
-- If a word already appears in an earlier lesson, don't repeat it.
-- Delete `00-example.yaml` when the first real lesson is added.
+  adjectives if the notes give it. Keep `en` short, since it is a flashcard face. Two
+  words in one unit must not share the same `en` (e.g. `1 · native Korean` vs
+  `1 · Sino-Korean`), or the English-to-Korean cards are ambiguous.
+- Quote YAML values that would be parsed as booleans or numbers, contain a colon, or
+  sit inside `{ }` and contain `?` or `,` (`"yes"`, `"100"`, `"갈까요?"`).
+- `blank` must be an exact substring of that example's `ko`; its first occurrence is
+  hidden. Blank the part the grammar point is about (the particle or ending), only where
+  the sentence makes the choice unambiguous.
+- Card progress is keyed on the lesson filename plus `ko`, `pattern` or `from`. Never
+  rename a lesson file or change those fields without saying that it resets progress for
+  those cards. Editing `en`, `note`, `meaning` or `title`, and adding items, is safe.
+- If a word already appears in an earlier unit, don't repeat it. Each unit's vocabulary
+  came from the book's Glossary (pp. 158–162), filed under the unit number printed there.
+- Inside `{ }`, quote any value containing a comma, or YAML splits it into extra keys.
+- Two words with the same `ko` in one unit are allowed (이 "this" / 이 "2"); the second
+  one's card id also includes its `en`, so don't reorder such a pair or edit that `en`.
 
 Check the build before committing (the theme submodule must be checked out):
 `git submodule update --init && hugo -d /tmp/korean-check --noBuildLock`.
