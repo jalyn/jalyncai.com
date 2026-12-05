@@ -37,11 +37,14 @@ grammar:
     examples:
       - ko: 저는 학생이에요.
         en: I am a student.
+        blank: 는
   - pattern: N + 이에요/예요
     meaning: "to be: is / am / are (polite)"
     note: 이에요 after a consonant, 예요 after a vowel
     examples:
       - ko: 이것은 책이에요.
         en: This is a book.
+        blank: 이에요
       - ko: 제 이름은 민수예요.
         en: My name is Minsu.
+        blank: 예요

@@ -64,6 +64,14 @@
           add({ id: L.id + '|e|' + ex.ko, tag: 'Sentence', front: ex.ko, frontKo: true, back: ex.en, note: g.pattern, say: ex.ko });
         });
       });
+      // Fill-in-the-blank: an example with `blank: 는` hides that part of the sentence.
+      grammar.forEach(function (g) {
+        (g.examples || []).forEach(function (ex) {
+          if (!ex.blank || ex.ko.indexOf(ex.blank) < 0) return;
+          add({ id: L.id + '|c|' + ex.ko, tag: 'Fill in', front: ex.ko.replace(ex.blank, '＿＿'), frontKo: true, sub: ex.en,
+            back: ex.ko, backKo: true, note: g.pattern + (g.note ? ' — ' + g.note : ''), say: ex.ko, sayAfter: true });
+        });
+      });
       vocab.forEach(function (v) {
         add({ id: L.id + '|v|' + v.ko + '|p', tag: 'Vocab', front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: v.note, say: v.ko });
       });
@@ -249,8 +257,9 @@
     var st = state.cards[card.id];
     var box = h('div', { class: 'k-card', onclick: flip },
       h('span', { class: 'k-card-tag' }, card.tag + (st ? '' : ' · new')),
-      speakBtn(card.say && (card.frontKo || s.flipped) ? card.say : null),
+      speakBtn(card.say && ((card.frontKo && !card.sayAfter) || s.flipped) ? card.say : null),
       h('div', { class: 'k-front' + (card.glyph ? ' glyph' : ''), lang: card.frontKo ? 'ko' : null }, card.front),
+      card.sub ? h('div', { class: 'k-note' }, card.sub) : null,
       !s.flipped ? h('div', { class: 'k-hint' }, (card.prompt ? card.prompt + ' ' : '') + 'Tap to reveal') : null,
       s.flipped ? h('div', { class: 'k-back' },
         h('div', { class: 'k-answer', lang: card.backKo ? 'ko' : null }, card.back),

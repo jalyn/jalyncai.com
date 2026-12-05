@@ -34,6 +34,7 @@ grammar:
     examples:
       - ko: 물 주세요.
         en: Water, please.
+        blank: 주세요       # optional: makes a fill-in-the-blank card
 ```
 
 Rules:
@@ -48,6 +49,9 @@ Rules:
 - Card progress is keyed on the lesson filename plus `ko` (or `pattern`). Never rename
   an existing lesson file or change those fields without saying that it resets progress
   for those cards. Editing `en`, `note` or `title` is safe.
+- `blank` must be an exact substring of that example's `ko`; its first occurrence is
+  hidden. Blank the part the grammar point is about (the particle or ending), and add it
+  wherever the sentence makes the choice unambiguous.
 - If a word already appears in an earlier lesson, don't repeat it.
 - Delete `00-example.yaml` when the first real lesson is added.
 
