@@ -1,7 +1,36 @@
-# Source: Active Korean 1 Grammar Reference p.142. Rules are paraphrased; add class vocab under `vocab`.
+# Source: Active Korean 1 Grammar Reference p.142. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
 title: "Unit 2: Greetings & Introductions 인사와 소개"
 
 vocab:
+  - { ko: 저, en: "I (humble)" }
+  - { ko: 이름, en: "name" }
+  - { ko: 사람, en: "person" }
+  - { ko: 씨, en: "Mr. / Ms. (after a name)" }
+  - { ko: 이분, en: "this person (honorific)" }
+  - { ko: 여기, en: "here" }
+  - { ko: 한국, en: "Korea" }
+  - { ko: 중국, en: "China" }
+  - { ko: 일본, en: "Japan" }
+  - { ko: 미국, en: "the United States of America" }
+  - { ko: 영국, en: "the United Kingdom" }
+  - { ko: 캐나다, en: "Canada" }
+  - { ko: 호주, en: "Australia" }
+  - { ko: 프랑스, en: "France" }
+  - { ko: 독일, en: "Germany" }
+  - { ko: 러시아, en: "Russia" }
+  - { ko: 인도, en: "India" }
+  - { ko: 국적, en: "nationality" }
+  - { ko: 직업, en: "job / occupation" }
+  - { ko: 학생, en: "student" }
+  - { ko: 선생님, en: "teacher" }
+  - { ko: 의사, en: "doctor" }
+  - { ko: 회사원, en: "company employee" }
+  - { ko: 은행원, en: "bank clerk" }
+  - { ko: 요리사, en: "chef" }
+  - { ko: 기자, en: "reporter" }
+  - { ko: 연구원, en: "researcher" }
+  - { ko: 주소, en: "address" }
+  - { ko: 전화, en: "telephone" }
   - ko: 네
     en: "yes"
   - ko: 아니요

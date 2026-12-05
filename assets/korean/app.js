@@ -64,8 +64,14 @@
       var base = { deck: 'lesson', lessonId: L.id, lessonTitle: L.title || L.id, active: isActive(L) };
       var vocab = L.vocab || [], grammar = L.grammar || [];
       function add(c) { cards.push(Object.assign({}, base, c)); }
+      // Two words spelled the same in one unit (이 "this" / 이 "2") need distinct card ids.
+      var firstEn = {};
+      function vid(v) {
+        if (!(v.ko in firstEn)) firstEn[v.ko] = v.en;
+        return L.id + '|v|' + v.ko + (firstEn[v.ko] === v.en ? '' : '#' + v.en);
+      }
       vocab.forEach(function (v) {
-        add({ id: L.id + '|v|' + v.ko + '|r', tag: 'Vocab', front: v.ko, frontKo: true, back: v.en, note: v.note, say: v.ko });
+        add({ id: vid(v) + '|r', tag: 'Vocab', front: v.ko, frontKo: true, back: v.en, note: v.note, say: v.ko });
       });
       grammar.forEach(function (g) {
         add({ id: L.id + '|g|' + g.pattern, tag: 'Grammar', front: g.meaning, prompt: 'Which pattern?', back: g.pattern, backKo: true, note: g.note, examples: g.examples });
@@ -89,7 +95,7 @@
         });
       });
       vocab.forEach(function (v) {
-        add({ id: L.id + '|v|' + v.ko + '|p', tag: 'Vocab', front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: v.note, say: v.ko });
+        add({ id: vid(v) + '|p', tag: 'Vocab', front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: v.note, say: v.ko });
       });
     });
     if (state.settings.hangul) {
@@ -324,6 +330,7 @@
   function renderLesson(L, all, open) {
     var cards = all.filter(function (c) { return c.lessonId === L.id; });
     var seen = cards.filter(function (c) { return !isNew(c); }).length;
+    var vocabCards = cards.filter(function (c) { return c.tag === 'Vocab'; });
     var meta = isActive(L) ? seen + '/' + cards.length + ' started'
       : 'upcoming' + (L.date ? ' · starts ' + String(L.date).slice(0, 10) : '');
     return h('details', { class: 'k-lesson', open: open },
@@ -331,6 +338,8 @@
       h('div', { class: 'k-lesson-body' },
         h('button', { class: 'k-btn small primary', disabled: !cards.length,
           onclick: function () { startSession(cards, L.title || L.id); } }, 'Practise all ' + cards.length + ' cards'),
+        ' ', vocabCards.length && vocabCards.length < cards.length ? h('button', { class: 'k-btn small',
+          onclick: function () { startSession(vocabCards, 'Vocab · ' + (L.title || L.id)); } }, 'Vocab only (' + vocabCards.length + ')') : null,
         (L.vocab || []).length ? [h('h3', null, 'Vocabulary'), h('table', { class: 'k-table' }, L.vocab.map(function (v) {
           return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null),
             h('td', null, speakBtn(v.ko, 'k-btn small')));

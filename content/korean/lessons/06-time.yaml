@@ -1,8 +1,24 @@
-# Source: Active Korean 1 Grammar Reference pp.146-147. Rules are paraphrased; add class vocab under `vocab`.
+# Source: Active Korean 1 Grammar Reference pp.146-147. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
 title: "Unit 6: Time 시간"
 upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
 
 vocab:
+  - { ko: 시, en: "o'clock" }
+  - { ko: 분, en: "minute(s)" }
+  - { ko: 요일, en: "day of the week" }
+  - { ko: 주말, en: "weekend" }
+  - { ko: 오전, en: "morning / a.m." }
+  - { ko: 오후, en: "afternoon / p.m." }
+  - { ko: 언제, en: "when" }
+  - { ko: 무슨, en: "what kind of" }
+  - { ko: 쯤, en: "about / around" }
+  - { ko: 나, en: "I (plain)" }
+  - { ko: 일어나다, en: "to get up" }
+  - { ko: 자다, en: "to sleep" }
+  - { ko: 일하다, en: "to work" }
+  - { ko: 샤워하다, en: "to take a shower" }
+  - { ko: 비싸다, en: "expensive" }
+  - { ko: 백화점, en: "department store" }
   - { ko: 월요일, en: Monday }
   - { ko: 화요일, en: Tuesday }
   - { ko: 수요일, en: Wednesday }

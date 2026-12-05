@@ -1,6 +1,62 @@
-# Source: Active Korean 1 Grammar Reference pp.145-146. Rules are paraphrased; add class vocab under `vocab`.
+# Source: Active Korean 1 Grammar Reference pp.145-146. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
 title: "Unit 5: Daily Life 일상생활"
 date: 2026-12-07   # first class; new cards are held back until this day
+
+vocab:
+  - { ko: 하다, en: "to do" }
+  - { ko: 먹다, en: "to eat" }
+  - { ko: 마시다, en: "to drink" }
+  - { ko: 사다, en: "to buy" }
+  - { ko: 보다, en: "to see / to watch" }
+  - { ko: 만나다, en: "to meet" }
+  - { ko: 배우다, en: "to learn" }
+  - { ko: 가르치다, en: "to teach" }
+  - { ko: 공부하다, en: "to study" }
+  - { ko: 운동하다, en: "to exercise / to work out" }
+  - { ko: 청소하다, en: "to clean" }
+  - { ko: 빨래하다, en: "to do laundry" }
+  - { ko: 입다, en: "to wear / to put on" }
+  - { ko: 좋아하다, en: "to like" }
+  - { ko: 좋다, en: "good" }
+  - { ko: 싸다, en: "cheap" }
+  - { ko: 맛있다, en: "tasty / delicious" }
+  - { ko: 재미있다, en: "interesting" }
+  - { ko: 따뜻하다, en: "warm" }
+  - { ko: 복잡하다, en: "crowded / jammed" }
+  - { ko: 어디, en: "where" }
+  - { ko: 뭘, en: "what (object form of 뭐)" }
+  - { ko: 안, en: "not" }
+  - { ko: 아주, en: "very" }
+  - { ko: 그리고, en: "and (linking sentences)" }
+  - { ko: 오늘, en: "today" }
+  - { ko: 내일, en: "tomorrow" }
+  - { ko: 지금, en: "now" }
+  - { ko: 요즘, en: "these days / nowadays" }
+  - { ko: 우리, en: "we / our" }
+  - { ko: 친구, en: "friend" }
+  - { ko: 집, en: "house" }
+  - { ko: 학교, en: "school" }
+  - { ko: 식당, en: "restaurant" }
+  - { ko: 병원, en: "hospital" }
+  - { ko: 공원, en: "park" }
+  - { ko: 시장, en: "market" }
+  - { ko: 산, en: "mountain" }
+  - { ko: 길, en: "road / way" }
+  - { ko: 밥, en: "steamed rice" }
+  - { ko: 고기, en: "meat" }
+  - { ko: 바나나, en: "banana" }
+  - { ko: 포도, en: "grape(s)" }
+  - { ko: 피자, en: "pizza" }
+  - { ko: 스파게티, en: "spaghetti" }
+  - { ko: 옷, en: "clothes" }
+  - { ko: 영화, en: "movie" }
+  - { ko: 텔레비전, en: "television" }
+  - { ko: 태권도, en: "taekwondo" }
+  - { ko: 영어, en: "English (language)" }
+  - { ko: 공부, en: "study / learning" }
+  - { ko: 운동, en: "exercise / workout" }
+  - { ko: 날씨, en: "weather" }
+  - { ko: 질문, en: "question" }
 
 grammar:
   - pattern: A/V-아요/어요

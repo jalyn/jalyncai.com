@@ -67,7 +67,11 @@ Rules:
 - Card progress is keyed on the lesson filename plus `ko`, `pattern` or `from`. Never
   rename a lesson file or change those fields without saying that it resets progress for
   those cards. Editing `en`, `note`, `meaning` or `title`, and adding items, is safe.
-- If a word already appears in an earlier unit, don't repeat it.
+- If a word already appears in an earlier unit, don't repeat it. Each unit's vocabulary
+  came from the book's Glossary (pp. 158–162), filed under the unit number printed there.
+- Inside `{ }`, quote any value containing a comma, or YAML splits it into extra keys.
+- Two words with the same `ko` in one unit are allowed (이 "this" / 이 "2"); the second
+  one's card id also includes its `en`, so don't reorder such a pair or edit that `en`.
 
 Check the build before committing (the theme submodule must be checked out):
 `git submodule update --init && hugo -d /tmp/korean-check --noBuildLock`.

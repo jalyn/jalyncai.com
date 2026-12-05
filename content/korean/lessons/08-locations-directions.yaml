@@ -1,18 +1,43 @@
-# Source: Active Korean 1 Grammar Reference pp.149-150. Rules are paraphrased; add class vocab under `vocab`.
+# Source: Active Korean 1 Grammar Reference pp.149-150. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
 title: "Unit 8: Locations & Directions 위치와 방향"
 upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
 
 vocab:
+  - { ko: 걸리다, en: "to take (time)" }
+  - { ko: 층, en: "floor (of a building)" }
+  - { ko: 방, en: "room" }
+  - { ko: 교실, en: "classroom" }
+  - { ko: 화장실, en: "rest room" }
+  - { ko: 은행, en: "bank" }
+  - { ko: 우체국, en: "post office" }
+  - { ko: 약국, en: "pharmacy" }
+  - { ko: 세탁소, en: "dry cleaner's" }
+  - { ko: 가게, en: "store / shop" }
+  - { ko: 호텔, en: "hotel" }
+  - { ko: 지하철역, en: "subway station" }
+  - { ko: 서울대학교, en: "Seoul National University" }
+  - { ko: 버스, en: "bus" }
+  - { ko: 의자, en: "chair" }
+  - { ko: 책상, en: "desk" }
+  - { ko: 침대, en: "bed" }
+  - { ko: 소파, en: "sofa" }
+  - { ko: 옷장, en: "wardrobe / closet" }
+  - { ko: 냉장고, en: "refrigerator" }
+  - { ko: 컴퓨터, en: "computer" }
+  - { ko: 코트, en: "coat" }
+  - { ko: 과일, en: "fruit" }
+  - { ko: 야채, en: "vegetable" }
+  - { ko: 생선, en: "fish" }
+  - { ko: 아이스크림, en: "ice cream" }
+  - { ko: 술, en: "liquor" }
   - { ko: 위, en: on / above }
   - { ko: 아래, en: under / below }
-  - { ko: 앞, en: in front }
   - { ko: 뒤, en: behind }
   - { ko: 옆, en: beside }
   - { ko: 안, en: inside }
   - { ko: 왼쪽, en: left side }
   - { ko: 오른쪽, en: right side }
-  - { ko: 분, en: minute(s), note: with Sino-Korean numbers (오 분, 십 분) }
-  - { ko: 시간, en: hour(s) of duration, note: with native numbers (한 시간, 두 시간) }
+  - { ko: 시간, en: hour(s) of duration, note: "with native numbers (한 시간, 두 시간)" }
 
 grammar:
   - pattern: N이/가 N'에 있다/없다

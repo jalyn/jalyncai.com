@@ -1,6 +1,29 @@
-# Source: Active Korean 1 Grammar Reference pp.150-151. Rules are paraphrased; add class vocab under `vocab`.
+# Source: Active Korean 1 Grammar Reference pp.150-151. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
 title: "Unit 9: Phone Call 전화"
 upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
+
+vocab:
+  - { ko: 전화하다, en: "to call" }
+  - { ko: 바꾸다, en: "to change" }
+  - { ko: 받다, en: "to receive / to take / to get" }
+  - { ko: 열다, en: "to open" }
+  - { ko: 닫다, en: "to close" }
+  - { ko: 만들다, en: "to make" }
+  - { ko: 준비하다, en: "to prepare" }
+  - { ko: 노래하다, en: "to sing" }
+  - { ko: 춤추다, en: "to dance" }
+  - { ko: 그리다, en: "to draw / to paint" }
+  - { ko: 회의하다, en: "to hold a meeting" }
+  - { ko: 그림, en: "picture / drawing" }
+  - { ko: 문, en: "door" }
+  - { ko: 창문, en: "window" }
+  - { ko: 부엌, en: "kitchen" }
+  - { ko: 음식, en: "food" }
+  - { ko: 케이크, en: "cake" }
+  - { ko: 저녁, en: "evening" }
+  - { ko: 빨리, en: "quickly" }
+  - { ko: 아직, en: "(not) yet / still" }
+  - { ko: 가위바위보, en: "rock, paper, scissors" }
 
 grammar:
   - pattern: N-(이)지요?

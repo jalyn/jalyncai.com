@@ -1,10 +1,37 @@
-# Source: Active Korean 1 Grammar Reference pp.144-145. Rules are paraphrased; add class vocab under `vocab`.
+# Source: Active Korean 1 Grammar Reference pp.144-145. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
 title: "Unit 4: Shopping 쇼핑"
 
 vocab:
-  - { ko: 이거, en: this (thing), note: near the speaker; colloquial for 이것 }
-  - { ko: 그거, en: that (thing, near you), note: near the listener; colloquial for 그것 }
-  - { ko: 저거, en: that (thing, over there), note: away from both; colloquial for 저것 }
+  - { ko: 이, en: "this (before a noun)" }
+  - { ko: 그, en: "that (near you, before a noun)" }
+  - { ko: 저, en: "that over there (before a noun)" }
+  - { ko: 뭐, en: "what" }
+  - { ko: 제, en: "my" }
+  - { ko: 있다, en: "to have" }
+  - { ko: 없다, en: "not to have" }
+  - { ko: 돈, en: "money" }
+  - { ko: 그럼, en: "then / in that case" }
+  - { ko: 가방, en: "bag" }
+  - { ko: 우산, en: "umbrella" }
+  - { ko: 시계, en: "watch / clock" }
+  - { ko: 모자, en: "hat / cap" }
+  - { ko: 바지, en: "trousers / pants" }
+  - { ko: 치마, en: "skirt" }
+  - { ko: 구두, en: "dress shoes" }
+  - { ko: 책, en: "book" }
+  - { ko: 공책, en: "notebook" }
+  - { ko: 사전, en: "dictionary" }
+  - { ko: 신문, en: "newspaper" }
+  - { ko: 볼펜, en: "ball-point pen" }
+  - { ko: 연필, en: "pencil" }
+  - { ko: 카메라, en: "camera" }
+  - { ko: 휴대 전화, en: "mobile phone" }
+  - { ko: 담배, en: "cigarette" }
+  - { ko: 한국어, en: "Korean (language)" }
+  - { ko: 십만, en: "100,000" }
+  - { ko: 이거, en: this one (thing), note: near the speaker; colloquial for 이것 }
+  - { ko: 그거, en: that one (thing near you), note: near the listener; colloquial for 그것 }
+  - { ko: 저거, en: that one (thing over there), note: away from both; colloquial for 저것 }
   - { ko: 일, en: 1 · Sino-Korean }
   - { ko: 이, en: 2 · Sino-Korean }
   - { ko: 삼, en: 3 · Sino-Korean }

@@ -1,8 +1,24 @@
-# Source: Active Korean 1 Grammar Reference pp.147-149. Rules are paraphrased; add class vocab under `vocab`.
+# Source: Active Korean 1 Grammar Reference pp.147-149. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
 title: "Unit 7: Appointment 약속"
 upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
 
 vocab:
+  - { ko: 월, en: "month" }
+  - { ko: 일, en: "day (of the month)" }
+  - { ko: 생일, en: "birthday" }
+  - { ko: 추석, en: "Chuseok (Korean Thanksgiving)" }
+  - { ko: 시험, en: "test" }
+  - { ko: 파티, en: "party" }
+  - { ko: 점심, en: "lunch" }
+  - { ko: 숙제하다, en: "to do homework" }
+  - { ko: 수영하다, en: "to swim" }
+  - { ko: 일본어, en: "Japanese (language)" }
+  - { ko: 도서관, en: "library" }
+  - { ko: 극장, en: "movie theater" }
+  - { ko: 커피숍, en: "coffee shop" }
+  - { ko: 책방, en: "bookstore" }
+  - { ko: 시청, en: "city hall" }
+  - { ko: 앞, en: "front" }
   - { ko: 일월, en: January }
   - { ko: 이월, en: February }
   - { ko: 삼월, en: March }
