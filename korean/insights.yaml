@@ -1,0 +1,236 @@
+# Cross-unit grammar synthesis for the Grammar tab ("Big ideas"). Written for Jalyn, not
+# copied from the textbook: each entry explains WHY a group of rules behaves the same way.
+# `units` = textbook units the idea draws on. `checks` become "Rule" flashcards, each
+# introduced once its `unit` is active. See CLAUDE.md before editing.
+
+- id: batchim-vowel
+  title: After a batchim comes a vowel
+  summary: Endings with two versions always pair batchim with the vowel-first version, and no batchim with the consonant-first one.
+  units: [2, 3, 4, 5, 7, 8, 9]
+  why:
+    - Korean likes its sounds to alternate consonant, vowel, consonant, vowel. When a batchim meets a vowel, the batchim slides forward and is spoken as the first sound of the next syllable, so 우산이 sounds like 우사니, 밥을 like 바블 and 읽으세요 like 일그세요. That is easy to say.
+    - A batchim running into another consonant, or a vowel running into another vowel, is clumsier. So these endings come in two versions and you pick the one that keeps the alternation going. You never need to memorise which is which. Ask "does it end in a batchim?" and, if yes, take the version that starts with a vowel (written with the silent ㅇ).
+    - Most of the vowel-first versions are just the plain version plus a helper vowel. 으 is the helper for 으세요, 으로 and 을까요. 이 is the helper for 이에요 and 이지요. Only 은/는, 이/가 and 을/를 are true pairs, and they follow the same logic.
+  table:
+    head: ["Ending", "After a vowel", "After a batchim"]
+    rows:
+      - ["topic", "저는", "학생은"]
+      - ["subject", "시계가", "우산이"]
+      - ["object", "친구를", "밥을"]
+      - ["is / am / are", "의사예요", "학생이에요"]
+      - ["please do", "주세요", "읽으세요"]
+      - ["toward", "학교로", "앞으로"]
+      - ["shall we?", "갈까요?", "먹을까요?"]
+      - ["…, right?", "의사지요?", "목요일이지요?"]
+  watch:
+    - ㄹ behaves like a vowel before 로, so it is 교실로 and 호텔로, never 교실으로.
+    - In 갈까요? the ㄹ tucks into the empty batchim slot of 가. A vowel-ending stem has room underneath; a batchim stem (먹) does not, so it needs the helper 으.
+    - For particles, look at the last letter of the noun. For verb endings, look at the last letter of the stem (the dictionary form minus 다).
+    - Endings with only one version (하고, 에, 에서, 까지, 지만, 고 있다) attach to anything unchanged.
+  checks:
+    - { unit: 2, q: "선생님 + 은/는", a: "선생님은", why: "Ends in a batchim (ㅁ) so take the vowel-first 은." }
+    - { unit: 2, q: "의사 + 이에요/예요", a: "의사예요", why: "Ends in a vowel so no helper 이 is needed." }
+    - { unit: 3, q: "앉다 + (으)세요", a: "앉으세요", why: "The stem 앉 ends in a batchim so the helper 으 goes in." }
+    - { unit: 4, q: "돈 + 이/가", a: "돈이", why: "Ends in a batchim (ㄴ) so take the vowel-first 이." }
+    - { unit: 5, q: "커피 + 을/를", a: "커피를", why: "Ends in a vowel so take the consonant-first 를." }
+    - { unit: 7, q: "읽다 + (으)ㄹ까요?", a: "읽을까요?", why: "Batchim stem so the helper 으 carries the ㄹ." }
+    - { unit: 8, q: "호텔 + (으)로", a: "호텔로", why: "ㄹ counts like a vowel before 로." }
+
+- id: three-attachments
+  title: Verb endings attach in only three ways
+  summary: Every verb ending in this book is one of three types. Know the type and you know how to attach it to any verb.
+  units: [3, 5, 6, 7, 9]
+  why:
+    - Take the dictionary form, drop 다, and you have the stem. Every ending then asks one of three questions of that stem.
+    - "Type 1 asks nothing and just sticks on: -지만, -고 있다, -지요?. Type 2 asks whether the stem ends in a batchim and adds the helper 으 if so: -(으)세요, -(으)ㄹ까요?. Type 3 asks what the stem's last vowel is and picks 아 or 어: -아요/어요, -았어요/었어요, -아/어 주세요."
+    - When you meet a new ending, the first thing to work out is which of the three types it is. The way the book writes it tells you. Brackets around 으 mean type 2, a slash between 아 and 어 means type 3, and neither means type 1.
+  table:
+    head: ["Type", "Ending", "가다", "읽다"]
+    rows:
+      - ["1 stick on", "-지만", "가지만", "읽지만"]
+      - ["1 stick on", "-고 있어요", "가고 있어요", "읽고 있어요"]
+      - ["1 stick on", "-지요?", "가지요?", "읽지요?"]
+      - ["2 batchim?", "-(으)세요", "가세요", "읽으세요"]
+      - ["2 batchim?", "-(으)ㄹ까요?", "갈까요?", "읽을까요?"]
+      - ["3 아 or 어?", "-아요/어요", "가요", "읽어요"]
+      - ["3 아 or 어?", "-았어요/었어요", "갔어요", "읽었어요"]
+      - ["3 아 or 어?", "-아/어 주세요", "가 주세요", "읽어 주세요"]
+  checks:
+    - { unit: 6, q: "읽다 + -지만", a: "읽지만", why: "Type 1. It sticks straight onto the stem with no change." }
+    - { unit: 9, q: "먹다 + -고 있어요", a: "먹고 있어요", why: "Type 1. It sticks straight onto the stem." }
+    - { unit: 7, q: "Which type is -(으)ㄹ까요? and what does it check?", a: "Type 2", why: "The brackets around 으 mean it only checks for a batchim." }
+
+- id: a-eo-engine
+  title: One 아/어 decision gives you three endings
+  summary: Work out a verb's 요 form once, and the past tense and the "please do it for me" form come free.
+  units: [5, 7, 9]
+  why:
+    - Look at the last vowel of the stem. If it is ㅏ or ㅗ, the ending starts with 아. For anything else it starts with 어. 하다 is special and always becomes 해. This is vowel harmony, where bright vowels (ㅏ, ㅗ) attract 아 and the rest attract 어.
+    - If the stem ends in a vowel, the two vowels then squeeze into one syllable. 가 + 아 is just 가, ㅗ + ㅏ becomes ㅘ (오 → 와), ㅣ + ㅓ becomes ㅕ (마시 → 마셔) and ㅜ + ㅓ becomes ㅝ (배우 → 배워). If the stem ends in a batchim, nothing can squeeze, so the 아 or 어 stays whole (먹어요, 좋아요).
+    - "The payoff is that the present 요 form is the base for the other two. For the past, take off 요 and add ㅆ어요 (가요 → 갔어요, 마셔요 → 마셨어요, 해요 → 했어요). For a request, take off 요 and add 주세요 (와요 → 와 주세요, 해요 → 해 주세요)."
+  table:
+    head: ["Stem", "What happens", "Present", "Past", "Request"]
+    rows:
+      - ["가다", "ㅏ + 아 merge", "가요", "갔어요", "가 주세요"]
+      - ["오다", "ㅗ + ㅏ = ㅘ", "와요", "왔어요", "와 주세요"]
+      - ["닫다", "ㅏ with batchim so + 아", "닫아요", "닫았어요", "닫아 주세요"]
+      - ["전화하다", "하다 → 해", "전화해요", "전화했어요", "전화해 주세요"]
+      - ["마시다", "ㅣ + ㅓ = ㅕ", "마셔요", "마셨어요", "마셔 주세요"]
+      - ["바꾸다", "ㅜ + ㅓ = ㅝ", "바꿔요", "바꿨어요", "바꿔 주세요"]
+      - ["읽다", "other vowel with batchim so + 어", "읽어요", "읽었어요", "읽어 주세요"]
+  watch:
+    - It is the last vowel of the stem that decides, not the first. 좋아하다 ends in 하다, so it is 좋아해요.
+    - 있다 and 없다 have ㅣ and ㅓ, so they take 어 (있어요, 없어요, 맛있어요, 재미있어요).
+    - Stems ending in ㅡ, such as 쓰다, do not follow this table. The book has not covered them yet, so check with your teacher when one comes up.
+  checks:
+    - { unit: 5, q: "배우다 → 요 form, and why?", a: "배워요", why: "Last vowel ㅜ takes 어 and ㅜ + ㅓ squeeze into ㅝ." }
+    - { unit: 5, q: "좋다 → 요 form, and why?", a: "좋아요", why: "Last vowel ㅗ takes 아. The batchim stops any squeezing." }
+    - { unit: 5, q: "보다 → 요 form, and why?", a: "봐요", why: "Last vowel ㅗ takes 아 and ㅗ + ㅏ squeeze into ㅘ." }
+    - { unit: 7, q: "마셔요 → past", a: "마셨어요", why: "Take off 요 and add ㅆ어요." }
+    - { unit: 7, q: "해요 → past", a: "했어요", why: "Take off 요 and add ㅆ어요." }
+    - { unit: 9, q: "바꿔요 → please do it for me", a: "바꿔 주세요", why: "Take off 요 and add 주세요." }
+
+- id: hada-verbs
+  title: 하다 verbs are a noun plus "do"
+  summary: 공부하다 is 공부 + 하다, which explains where 안 goes and why they all conjugate alike.
+  units: [5, 7, 9]
+  why:
+    - Many verbs are a noun with 하다 (to do) attached. 공부하다 is "do study", 운동하다 "do exercise", 전화하다 "do a phone call". Only the 하다 part ever changes, and it always changes the same way (해요, 했어요, 해 주세요). Learn 하다 once and you can conjugate every one of them.
+    - Because the noun and 하다 are separable, 안 slips in between them. It negates the doing, not the noun, so it is 공부 안 해요, not 안 공부해요.
+  table:
+    head: ["Verb", "Present", "Negative", "Past"]
+    rows:
+      - ["공부하다", "공부해요", "공부 안 해요", "공부했어요"]
+      - ["운동하다", "운동해요", "운동 안 해요", "운동했어요"]
+      - ["일하다", "일해요", "일 안 해요", "일했어요"]
+  watch:
+    - 좋아하다, 따뜻하다 and 복잡하다 end in 하다 and conjugate the same way (좋아해요, 따뜻해요), but they are not a noun plus "do", so 안 goes in front of the whole word.
+  checks:
+    - { unit: 5, q: "운동해요 → negative", a: "운동 안 해요", why: "안 goes between the noun and 하다." }
+    - { unit: 5, q: "먹어요 → negative", a: "안 먹어요", why: "Not a 하다 verb so 안 goes right in front." }
+    - { unit: 7, q: "숙제하다 → past", a: "숙제했어요", why: "Every 하다 verb turns 하 into 했 in the past." }
+
+- id: yo-form-jobs
+  title: One 요 form, four jobs
+  summary: The same 요 sentence can be a statement, a question, a suggestion or a reply. Intonation and context do the work.
+  units: [2, 4, 5, 7]
+  why:
+    - Korean does not reorder words or add a helper like "do" to ask a question. You say the same sentence with rising intonation. 가요 falling is "I'm going" and 가요 rising is "Are you going?". The same holds for 이에요/예요 and 있어요/없어요.
+    - Question words also stay where the answer would go. 어디에 가요? is answered 식당에 가요, with 식당 in the slot where 어디 was. So you can build an answer by swapping one word.
+    - After a "shall we?" question, the plain 요 form means "let's" (뭘 먹을까요? 비빔밥을 먹어요).
+    - Subjects are left out whenever they are obvious, which is why 가요 alone can mean I, you or we.
+  table:
+    head: ["Question word", "Asks", "Example"]
+    rows:
+      - ["뭐 / 뭘", "what", "뭘 읽어요?"]
+      - ["어디", "where", "어디에 가요?"]
+      - ["언제", "when", "언제 학교에 가요?"]
+      - ["몇", "how many / what number", "몇 시예요?"]
+      - ["얼마", "how much", "이 가방은 얼마예요?"]
+      - ["무슨", "what kind of / which", "무슨 요일이에요?"]
+      - ["며칠", "what date", "추석이 며칠이에요?"]
+  checks:
+    - { unit: 5, q: "How do you turn 학교에 가요 into a question?", a: "학교에 가요?", why: "Nothing changes except rising intonation." }
+    - { unit: 5, q: "Answer 어디에 가요? with 식당", a: "식당에 가요.", why: "The answer goes in the slot where the question word was." }
+    - { unit: 7, q: "After 뭘 먹을까요?, what does 비빔밥을 먹어요 mean?", a: "Let's eat bibimbap.", why: "The 요 form answers a suggestion as \"let's\"." }
+
+- id: role-particles
+  title: Particles label each noun's job
+  summary: 은/는, 이/가 and 을/를 tell you what each noun is doing, which is why the verb can wait until the end.
+  units: [2, 4, 5, 6, 8]
+  why:
+    - English shows who did what by word order. Korean sticks a label on each noun instead and puts the verb last (저는 사과를 먹어요). Once the labels are on, the listener can tell the roles apart before the verb arrives.
+    - 은/는 sets the topic, like "as for…". Use it to say what you are talking about (저는 애니예요) and to contrast two things (나는 학교에 가지만 친구는 안 가요).
+    - 이/가 points at the subject. It is the natural choice with 있어요/없어요 (우산이 있어요) and with describing words (김치가 맛있어요), where you are picking out which thing has or is something.
+    - 을/를 marks what the verb acts on (밥을 먹어요).
+  table:
+    head: ["Particle", "Job", "Example"]
+    rows:
+      - ["은/는", "topic: as for…, or contrast", "저는 학생이에요."]
+      - ["이/가", "subject: which one has it or is it", "가방이 싸요."]
+      - ["을/를", "object: what the verb acts on", "친구를 만나요."]
+  watch:
+    - A useful habit from Unit 8 is to use 이/가 the first time and 은/는 when you move on to the next item (은행이 어디에 있어요? then 화장실은 어디에 있어요?).
+    - 이/가 and 을/를 are often dropped in speech (책 읽어요, 돈 없어요). If you are unsure which to use when speaking, leaving it out is usually fine.
+    - 뭐 + 를 shrinks to 뭘.
+  checks:
+    - { unit: 4, q: "우산__ 있어요. (은/는 or 이/가, neutral statement)", a: "우산이 있어요.", why: "있어요 picks out what exists so the subject marker fits." }
+    - { unit: 5, q: "저는 사과__ 먹어요.", a: "저는 사과를 먹어요.", why: "The apple is what gets eaten so it takes the object marker." }
+    - { unit: 6, q: "나는 학교에 가지만 친구__ 안 가요.", a: "친구는", why: "Two people are being contrasted so both take 은/는." }
+
+- id: place-particles
+  title: "에 is a point, 에서 is where the action is"
+  summary: Choose the place particle by asking whether the verb is about being or arriving somewhere, or about doing something there.
+  units: [5, 6, 7, 8]
+  why:
+    - 에 marks a point. It can be a point you end up at (학교에 가요), a point where something simply is (방에 있어요), or a point in time (토요일에 만나요). Nothing is happening at the point; it is just a location on a map or a calendar.
+    - 에서 marks the place as a scene where an activity happens (식당에서 먹어요, 공원에서 운동했어요). The same particle marks a starting point, the scene you leave from (집에서 학교까지).
+    - (으)로 is about direction rather than arrival, so it is the only choice with words that are directions and not places (앞으로, 왼쪽으로).
+  table:
+    head: ["Particle", "Use", "Example"]
+    rows:
+      - ["에", "going or coming to", "학교에 가요."]
+      - ["에", "where something is", "컴퓨터가 방에 있어요."]
+      - ["에", "at a time", "토요일에 만나요."]
+      - ["에서", "where you do something", "식당에서 먹어요."]
+      - ["에서 … 까지", "from … to", "집에서 학교까지 한 시간 걸려요."]
+      - ["(으)로", "in the direction of", "앞으로 오세요."]
+  watch:
+    - The quick test is the verb. 가다, 오다, 있다 and 없다 take 에. Verbs of doing (먹다, 공부하다, 운동하다, 만나다) take 에서.
+    - No 에 after 어제, 오늘 or 내일 (오늘 친구를 만나요).
+    - With a real place, 집에 가요 and 집으로 가요 are both fine. With a bare direction, only (으)로 works.
+  checks:
+    - { unit: 7, q: "집__ 공부해요. (에 or 에서)", a: "집에서 공부해요.", why: "Studying is an activity so the place is a scene." }
+    - { unit: 8, q: "화장실이 2층__ 있어요. (에 or 에서)", a: "2층에 있어요.", why: "있어요 only says where something is so the place is a point." }
+    - { unit: 5, q: "식당__ 가요. (에 or 에서)", a: "식당에 가요.", why: "가다 names a destination so the place is a point." }
+    - { unit: 6, q: "내일__ 친구를 만나요. (에 or nothing)", a: "내일 친구를 만나요.", why: "어제, 오늘 and 내일 never take 에." }
+    - { unit: 8, q: "왼쪽__ 가세요. (에 or 으로)", a: "왼쪽으로 가세요.", why: "왼쪽 is a direction, not a destination." }
+
+- id: two-number-systems
+  title: Count with native numbers, read off with Sino numbers
+  summary: 하나, 둘, 셋 are for counting how many. 일, 이, 삼 are for reading a number off a price tag, a calendar or a clock's minute hand.
+  units: [3, 4, 6, 7, 8]
+  why:
+    - Native numbers (하나, 둘, 셋) are for counting things off one by one, such as apples, bottles, cups, and hours. Sino-Korean numbers (일, 이, 삼) are for numbers you read from somewhere, such as prices, dates, minutes and floor numbers.
+    - The clock uses both, which makes it a good anchor. In 세 시 삼십 분 the hours are counted (native) and the minutes are read off (Sino).
+    - In front of a counter, 하나, 둘, 셋 and 넷 lose their last sound and become 한, 두, 세 and 네 so they flow into the next word. The same happens inside 열한 and 열두. 다섯 to 열 do not change.
+  table:
+    head: ["What", "System", "Example"]
+    rows:
+      - ["things with a counter (개 병 잔)", "native (short form)", "커피 세 잔"]
+      - ["things with no counter", "native", "사과 하나"]
+      - ["hour on the clock (시)", "native (short form)", "세 시"]
+      - ["hours of duration (시간)", "native (short form)", "두 시간"]
+      - ["minutes (분)", "Sino", "삼십 분"]
+      - ["money (원)", "Sino", "오천 원"]
+      - ["month and day (월 일)", "Sino", "삼월 십일 일"]
+      - ["floor (층)", "Sino", "2층"]
+  watch:
+    - The order is thing, number, counter (콜라 두 병), the reverse of English.
+    - June is 유월 and October is 시월, not 육월 and 십월.
+    - 시 (o'clock) and 시간 (hours long) both take native numbers. 분 takes Sino numbers in both uses.
+  checks:
+    - { unit: 3, q: "Two bottles of cola", a: "콜라 두 병", why: "Counting things takes native numbers and 둘 shortens to 두 before a counter." }
+    - { unit: 4, q: "5,000 won", a: "오천 원", why: "A price is read off so it takes Sino numbers." }
+    - { unit: 6, q: "3:10 on the clock", a: "세 시 십 분", why: "Hours are native and minutes are Sino." }
+    - { unit: 7, q: "March 5", a: "삼월 오 일", why: "Dates are read off a calendar so they take Sino numbers." }
+    - { unit: 8, q: "Two hours (how long)", a: "두 시간", why: "Hours are counted so they take native numbers." }
+
+- id: i-geu-jeo
+  title: 이, 그, 저 divide space three ways
+  summary: English has "this" and "that". Korean splits "that" by whether the thing is near the listener or far from both of you.
+  units: [2, 4]
+  why:
+    - 이 is near me, 그 is near you, and 저 is over there, away from us both. The split is about the two people in the conversation, not just distance.
+    - These three never stand alone. They need a noun after them (이 가방), and the "thing" versions are simply 이, 그, 저 plus 거 (thing). 이분 is built the same way, 이 plus 분 (a respectful word for person).
+  table:
+    head: ["Where", "Before a noun", "Thing"]
+    rows:
+      - ["near me", "이 가방", "이거"]
+      - ["near you", "그 가방", "그거"]
+      - ["away from both", "저 가방", "저거"]
+  watch:
+    - 저 is also the humble word for "I", and 이 is also the number 2. The following word tells you which is meant (저는 = I, 저 사람 = that person).
+  checks:
+    - { unit: 4, q: "You point at a bag the shop assistant is holding. This bag or that bag?", a: "그 가방", why: "It is near the listener so it takes 그." }
+    - { unit: 4, q: "You point at a hat on the far wall.", a: "저 모자", why: "It is away from both of you so it takes 저." }
