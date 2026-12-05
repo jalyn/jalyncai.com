@@ -8,6 +8,7 @@
   var DAY = 86400000;
   var root = document.getElementById('korean-app');
   var lessons = window.KOREAN_LESSONS || [];
+  var insights = window.KOREAN_INSIGHTS || [];
 
   // ---------- Hangul data ----------
   var HANGUL = [
@@ -61,6 +62,11 @@
     return isScheduled(L) || !!(state.settings.unlocked || {})[L.id];
   }
 
+  function unitActive(n) {
+    var prefix = ('0' + n).slice(-2) + '-';
+    return lessons.some(function (L) { return L.id.indexOf(prefix) === 0 && isActive(L); });
+  }
+
   // ---------- Cards ----------
   function buildCards() {
     var cards = [];
@@ -100,6 +106,13 @@
       });
       vocab.forEach(function (v) {
         add({ id: vid(v) + '|p', tag: 'Vocab', front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: v.note, say: v.ko });
+      });
+    });
+    // "Rule" cards from the Big ideas: apply a cross-unit rule and say why.
+    insights.forEach(function (I) {
+      (I.checks || []).forEach(function (c) {
+        cards.push({ id: 'idea|' + I.id + '|' + c.q, deck: 'lesson', tag: 'Rule', ideaId: I.id, active: unitActive(c.unit),
+          front: c.q, back: c.a, backKo: true, note: c.why + ' (' + I.title + ')' });
       });
     });
     if (state.settings.hangul) {
@@ -371,30 +384,58 @@
         upcoming.map(function (L) { return renderLesson(L, all, false); })] : null);
   }
 
-  // ---------- Grammar reference ----------
-  var grammarQuery = '';
+  // ---------- Grammar: big ideas + per-unit reference ----------
+  var grammarQuery = '', grammarView = 'ideas';
+  function matches(obj, q) { return !q || JSON.stringify(obj).toLowerCase().indexOf(q) >= 0; }
+  function renderInsight(I, all) {
+    var cards = all.filter(function (c) { return c.ideaId === I.id; });
+    var ready = cards.filter(function (c) { return c.active; });
+    return h('details', { class: 'k-lesson k-idea' },
+      h('summary', null, I.title, h('div', { class: 'k-idea-sum' }, I.summary)),
+      h('div', { class: 'k-lesson-body' },
+        (I.why || []).map(function (p) { return h('p', null, p); }),
+        I.table ? h('div', { class: 'k-scroll' }, h('table', { class: 'k-itable' },
+          h('tr', null, I.table.head.map(function (c) { return h('th', null, c); })),
+          I.table.rows.map(function (r) { return h('tr', null, r.map(function (c) { return h('td', null, c); })); }))) : null,
+        (I.watch || []).length ? [h('h3', null, 'Watch out'), h('ul', null, I.watch.map(function (w) { return h('li', null, w); }))] : null,
+        h('div', { class: 'k-row', style: 'margin-top:14px' },
+          ready.length ? h('button', { class: 'k-btn small primary',
+            onclick: function () { startSession(ready, I.title); } }, 'Test this idea (' + ready.length + ')') : null,
+          h('span', { class: 'k-muted' }, 'Units ' + (I.units || []).join(', ') +
+            (ready.length < cards.length ? ' · ' + (cards.length - ready.length) + ' more cards unlock with later units' : '')))));
+  }
   function renderGrammarTab() {
-    var list = h('div');
+    var list = h('div'), all = buildCards();
     function fill() {
       list.textContent = '';
       var q = grammarQuery.trim().toLowerCase(), any = false;
-      lessons.forEach(function (L) {
-        var hits = (L.grammar || []).filter(function (g) {
-          return !q || JSON.stringify(g).toLowerCase().indexOf(q) >= 0;
+      if (grammarView === 'ideas') {
+        insights.forEach(function (I) { if (matches(I, q)) { any = true; append(list, renderInsight(I, all)); } });
+      } else {
+        lessons.forEach(function (L) {
+          var hits = (L.grammar || []).filter(function (g) { return matches(g, q); });
+          if (!hits.length) return;
+          any = true;
+          append(list, h('div', { class: 'k-section' },
+            h('h2', null, L.title || L.id, isActive(L) ? null : h('small', { class: 'k-muted' }, ' · upcoming')),
+            hits.map(renderGrammar)));
         });
-        if (!hits.length) return;
-        any = true;
-        append(list, h('div', { class: 'k-section' },
-          h('h2', null, L.title || L.id, isActive(L) ? null : h('small', { class: 'k-muted' }, ' · upcoming')),
-          hits.map(renderGrammar)));
-      });
-      if (!any) append(list, h('p', { class: 'k-muted' }, 'No grammar points match.'));
+      }
+      if (!any) append(list, h('p', { class: 'k-muted' }, 'Nothing matches.'));
     }
     fill();
+    function pill(id, label) {
+      return h('button', { class: 'k-btn small' + (grammarView === id ? ' primary' : ''),
+        onclick: function () { grammarView = id; render(); } }, label);
+    }
     return h('div', null,
-      h('input', { class: 'k-search', type: 'search', placeholder: 'Search grammar (Korean or English)', value: grammarQuery,
+      h('div', { class: 'k-row', style: 'margin-bottom:10px' }, pill('ideas', 'Big ideas'), pill('units', 'By unit')),
+      h('p', { class: 'k-muted', style: 'margin-bottom:10px' }, grammarView === 'ideas'
+        ? 'The patterns behind the rules, across units. Tap one to see why it works.'
+        : 'Each unit\'s grammar points as the textbook lists them.'),
+      h('input', { class: 'k-search', type: 'search', placeholder: 'Search (Korean or English)', value: grammarQuery,
         'aria-label': 'Search grammar', oninput: function (e) { grammarQuery = e.target.value; fill(); } }),
-      list);
+      h('div', { style: 'margin-top:14px' }, list));
   }
 
   // ---------- Hangul ----------

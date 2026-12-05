@@ -67,3 +67,12 @@
 .k-forms b { color: var(--primary); font-weight: 500; }
 .k-search { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid var(--tertiary-bg); border-radius: var(--radius); background: var(--entry); color: var(--primary); }
 .k-lesson-body h3 + .k-grammar, .k-section .k-grammar { padding: 12px 0; }
+.k-idea-sum { font-weight: 400; font-size: 15px; color: var(--secondary); margin-top: 4px; line-height: 1.45; }
+.k-idea .k-lesson-body p { margin: 0 0 12px; line-height: 1.6; font-size: 16px; color: var(--content); }
+.k-idea .k-lesson-body ul { margin: 0 0 0 20px; line-height: 1.6; font-size: 16px; }
+.k-idea .k-lesson-body li { margin-bottom: 6px; }
+.k-scroll { overflow-x: auto; margin: 4px 0 8px; }
+.k-itable { display: table; width: 100%; border-collapse: collapse; font-size: 16px; }
+.k-itable th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--secondary); font-weight: 600; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--tertiary-bg); }
+.k-itable td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--primary); }
+.k-itable td:first-child { color: var(--secondary); font-size: 14px; }

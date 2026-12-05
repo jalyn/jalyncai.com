@@ -16,6 +16,22 @@ An unlisted flashcard page at jalyncai.com/korean for revising Korean class mate
   progress in the browser's localStorage, a searchable Grammar tab, built-in Hangul deck
   and syllable drill.
 
+### Big ideas (`content/korean/insights.yaml`)
+
+Jalyn does not want the textbook repeated back. The Grammar tab opens on "Big ideas":
+cross-unit explanations of *why* groups of rules behave alike (batchim then vowel, the
+아/어 decision, which number system when). Each entry has `why` paragraphs, a comparison
+`table`, `watch` notes and `checks`, which become "Rule" cards introduced once the
+check's `unit` is active.
+
+- This file is Claude's own synthesis, so accuracy matters more than coverage. Only
+  generalise over grammar the book's units 2–9 contain, use the book's own example words,
+  and flag anything outside the book as such instead of teaching it.
+- When Jalyn brings a confusion or a pattern from class, add or extend an idea here
+  rather than adding another per-unit note.
+- Changing an idea's `id` or a check's `q` resets progress on those cards.
+- Quote every string inside `[ ]` and `{ }`.
+
 ### Lesson files
 
 The course is SNU *Active Korean 1* (9 units; Unit 1 is Hangeul, covered by the built-in
