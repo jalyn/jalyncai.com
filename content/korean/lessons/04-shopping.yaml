@@ -1,0 +1,83 @@
+# Source: Active Korean 1 Grammar Reference pp.144-145. Rules are paraphrased; add class vocab under `vocab`.
+title: "Unit 4: Shopping 쇼핑"
+
+vocab:
+  - { ko: 이거, en: this (thing), note: near the speaker; colloquial for 이것 }
+  - { ko: 그거, en: that (thing, near you), note: near the listener; colloquial for 그것 }
+  - { ko: 저거, en: that (thing, over there), note: away from both; colloquial for 저것 }
+  - { ko: 일, en: 1 · Sino-Korean }
+  - { ko: 이, en: 2 · Sino-Korean }
+  - { ko: 삼, en: 3 · Sino-Korean }
+  - { ko: 사, en: 4 · Sino-Korean }
+  - { ko: 오, en: 5 · Sino-Korean }
+  - { ko: 육, en: 6 · Sino-Korean }
+  - { ko: 칠, en: 7 · Sino-Korean }
+  - { ko: 팔, en: 8 · Sino-Korean }
+  - { ko: 구, en: 9 · Sino-Korean }
+  - { ko: 십, en: 10 · Sino-Korean }
+  - { ko: 백, en: "100" }
+  - { ko: 천, en: "1,000" }
+  - { ko: 만, en: "10,000" }
+  - { ko: 원, en: won (Korean money) }
+  - { ko: 얼마, en: how much }
+
+grammar:
+  - pattern: N이/가 있어요/없어요
+    meaning: have N / don't have N
+    note: 가 after a vowel, 이 after a consonant. 이/가 can be dropped in speech. Rising intonation makes it a question.
+    forms:
+      - { from: 시계, to: 시계가 }
+      - { from: 우산, to: 우산이 }
+    examples:
+      - ko: 시계가 있어요.
+        en: I have a watch.
+        blank: 가
+      - ko: 우산이 없어요.
+        en: I don't have an umbrella.
+        blank: 이
+      - ko: 우산이 있어요?
+        en: Do you have an umbrella?
+      - ko: 네, 있어요.
+        en: Yes, I do.
+
+  - pattern: 이거, 그거, 저거
+    meaning: this / that / that over there (pointing at things)
+    note: 이거 is near the speaker, 그거 near the listener, 저거 away from both.
+    examples:
+      - ko: 이거는 우유예요.
+        en: This is milk.
+      - ko: 그거는 사전이에요.
+        en: That is a dictionary.
+      - ko: 저거는 책이에요?
+        en: Is that a book?
+
+  - pattern: 이 N, 그 N, 저 N
+    meaning: this N / that N / that N over there
+    note: 이, 그, 저 are always followed by a noun. 이 is near the speaker, 그 near the listener, 저 away from both.
+    examples:
+      - ko: 이 시계는 제 시계예요.
+        en: This watch is my watch.
+      - ko: 그 책은 한국어 책이에요.
+        en: That book is a Korean book.
+      - ko: 저 사람은 재민 씨예요.
+        en: That person is Jaemin.
+
+  - pattern: 일, 이, 삼, 사…
+    meaning: Sino-Korean numbers, used for money
+    note: Prices take 원. Tens are number + 십 (이십, 삼십…); 십일 is 11.
+    forms_prompt: in Sino-Korean
+    forms:
+      - { from: "11", to: 십일 }
+      - { from: "12", to: 십이 }
+      - { from: "20", to: 이십 }
+      - { from: "50", to: 오십 }
+      - { from: 500원, to: 오백 원 }
+      - { from: "5,000원", to: 오천 원 }
+      - { from: "10,000원", to: 만 원 }
+    examples:
+      - ko: 이 볼펜은 천팔백 원이에요.
+        en: This ball-point pen is 1,800 won.
+      - ko: 이 가방은 얼마예요?
+        en: How much is this bag?
+      - ko: 삼만 오천 원이에요.
+        en: It's 35,000 won.

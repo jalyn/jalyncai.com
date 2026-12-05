@@ -4,7 +4,7 @@
 .korean [lang="ko"] { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
 
 .k-tabs { display: flex; gap: 4px; margin: 16px 0 24px; border-bottom: 1px solid var(--tertiary-bg); }
-.k-tab { padding: 8px 14px; color: var(--secondary); border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: 16px; }
+.k-tab { padding: 8px 10px; color: var(--secondary); border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: 16px; }
 .k-tab[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--k-accent); font-weight: 600; }
 
 .k-btn { display: inline-block; padding: 10px 18px; border-radius: var(--radius); background: var(--entry); color: var(--primary); border: 1px solid var(--tertiary-bg); font-size: 16px; cursor: pointer; }
@@ -63,3 +63,7 @@
 .k-settings label { display: block; margin: 8px 0; }
 .k-settings input[type="number"] { width: 64px; padding: 4px 6px; border: 1px solid var(--tertiary-bg); border-radius: 4px; background: var(--entry); color: var(--primary); }
 @media (max-width: 500px) { .k-card { min-height: 240px; } .k-front.glyph { font-size: 72px; } }
+.k-forms { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 16px; color: var(--secondary); }
+.k-forms b { color: var(--primary); font-weight: 500; }
+.k-search { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid var(--tertiary-bg); border-radius: var(--radius); background: var(--entry); color: var(--primary); }
+.k-lesson-body h3 + .k-grammar, .k-section .k-grammar { padding: 12px 0; }

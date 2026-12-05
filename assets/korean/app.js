@@ -48,11 +48,20 @@
     return state.newLog;
   }
 
+  // A lesson is upcoming (kept out of new cards) if flagged, or if its date is in the future.
+  function isoToday() {
+    var d = today();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function isActive(L) {
+    return !L.upcoming && (!L.date || String(L.date).slice(0, 10) <= isoToday());
+  }
+
   // ---------- Cards ----------
   function buildCards() {
     var cards = [];
     lessons.forEach(function (L) {
-      var base = { deck: 'lesson', lessonId: L.id, lessonTitle: L.title || L.id };
+      var base = { deck: 'lesson', lessonId: L.id, lessonTitle: L.title || L.id, active: isActive(L) };
       var vocab = L.vocab || [], grammar = L.grammar || [];
       function add(c) { cards.push(Object.assign({}, base, c)); }
       vocab.forEach(function (v) {
@@ -62,6 +71,13 @@
         add({ id: L.id + '|g|' + g.pattern, tag: 'Grammar', front: g.meaning, prompt: 'Which pattern?', back: g.pattern, backKo: true, note: g.note, examples: g.examples });
         (g.examples || []).forEach(function (ex) {
           add({ id: L.id + '|e|' + ex.ko, tag: 'Sentence', front: ex.ko, frontKo: true, back: ex.en, note: g.pattern, say: ex.ko });
+        });
+      });
+      // Conjugation / attachment drills: `forms: [{ from: 가다, to: 가요 }]`.
+      grammar.forEach(function (g) {
+        (g.forms || []).forEach(function (f) {
+          add({ id: L.id + '|f|' + g.pattern + '|' + f.from, tag: 'Form', front: f.from, frontKo: true, sayAfter: true,
+            sub: '→ ' + (g.forms_prompt || g.pattern), back: f.to, backKo: true, note: g.note, say: f.to });
         });
       });
       // Fill-in-the-blank: an example with `blank: 는` hides that part of the sentence.
@@ -91,13 +107,15 @@
 
   function reviewQueue() {
     var cards = buildCards(), log = newLog();
+    cards = cards.filter(function (c) { return c.deck !== 'lesson' || c.active || !isNew(c); });
     var due = cards.filter(isDue).sort(function (a, b) { return state.cards[a.id].due - state.cards[b.id].due; });
     var fresh = cards.filter(isNew);
-    var newLesson = fresh.filter(function (c) { return c.deck === 'lesson'; })
+    var started = cards.length - fresh.length;
+    var newLesson = fresh.filter(function (c) { return c.deck === 'lesson' && c.active; })
       .slice(0, Math.max(0, state.settings.newPerDay - log.lesson));
     var newHangul = fresh.filter(function (c) { return c.deck === 'hangul'; })
       .slice(0, Math.max(0, state.settings.hangulPerDay - log.hangul));
-    return { due: due, fresh: newLesson.concat(newHangul), total: cards.length, unseen: fresh.length };
+    return { due: due, fresh: newLesson.concat(newHangul), total: cards.length, unseen: fresh.length, started: started };
   }
 
   // Simplified SM-2. Grades: 0 again, 1 hard, 2 good, 3 easy. Returns next interval in days.
@@ -172,12 +190,12 @@
   function render() {
     root.textContent = '';
     if (session) return append(root, renderSession());
-    var tabs = [['review', 'Review'], ['lessons', 'Lessons'], ['hangul', 'Hangul']];
+    var tabs = [['review', 'Review'], ['lessons', 'Lessons'], ['grammar', 'Grammar'], ['hangul', 'Hangul']];
     append(root, h('div', { class: 'k-tabs', role: 'tablist' }, tabs.map(function (t) {
       return h('button', { class: 'k-tab', role: 'tab', 'aria-selected': String(view === t[0]),
         onclick: function () { view = t[0]; render(); } }, t[1]);
     })));
-    append(root, view === 'review' ? renderHome() : view === 'lessons' ? renderLessons() : renderHangul());
+    append(root, { review: renderHome, lessons: renderLessons, grammar: renderGrammarTab, hangul: renderHangul }[view]());
   }
 
   function startSession(cards, label) {
@@ -189,7 +207,6 @@
   // ---------- Review home ----------
   function renderHome() {
     var q = reviewQueue();
-    var learned = Object.keys(state.cards).length;
     var count = q.due.length + q.fresh.length;
     var msg;
     if (count) msg = null;
@@ -200,7 +217,7 @@
       h('div', { class: 'k-stats' },
         h('div', { class: 'k-stat' }, h('b', null, q.due.length), h('span', null, 'due')),
         h('div', { class: 'k-stat' }, h('b', null, q.fresh.length), h('span', null, 'new today')),
-        h('div', { class: 'k-stat' }, h('b', null, learned), h('span', null, 'of ' + q.total + ' started'))),
+        h('div', { class: 'k-stat' }, h('b', null, q.started), h('span', null, 'of ' + q.total + ' started'))),
       count
         ? h('button', { class: 'k-btn primary', onclick: function () { startSession(q.due.concat(q.fresh), 'Review'); } },
           'Start review (' + count + ')')
@@ -294,30 +311,67 @@
   });
 
   // ---------- Lessons ----------
+  function renderGrammar(g) {
+    return h('div', { class: 'k-grammar' }, ko('b', null, g.pattern), ' — ', g.meaning,
+      g.note ? h('div', { class: 'k-muted' }, g.note) : null,
+      (g.forms || []).length ? h('div', { class: 'k-forms', lang: 'ko' }, g.forms.map(function (f) {
+        return h('span', null, f.from + ' → ', h('b', null, f.to));
+      })) : null,
+      (g.examples || []).length ? h('div', { class: 'k-examples' }, g.examples.map(function (ex) {
+        return [ko('div', null, ex.ko), h('small', null, ex.en)];
+      })) : null);
+  }
+  function renderLesson(L, all, open) {
+    var cards = all.filter(function (c) { return c.lessonId === L.id; });
+    var seen = cards.filter(function (c) { return !isNew(c); }).length;
+    var meta = isActive(L) ? seen + '/' + cards.length + ' started'
+      : 'upcoming' + (L.date ? ' · starts ' + String(L.date).slice(0, 10) : '');
+    return h('details', { class: 'k-lesson', open: open },
+      h('summary', null, L.title || L.id, h('small', null, meta)),
+      h('div', { class: 'k-lesson-body' },
+        h('button', { class: 'k-btn small primary', disabled: !cards.length,
+          onclick: function () { startSession(cards, L.title || L.id); } }, 'Practise all ' + cards.length + ' cards'),
+        (L.vocab || []).length ? [h('h3', null, 'Vocabulary'), h('table', { class: 'k-table' }, L.vocab.map(function (v) {
+          return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null),
+            h('td', null, speakBtn(v.ko, 'k-btn small')));
+        }))] : null,
+        (L.grammar || []).length ? [h('h3', null, 'Grammar'), L.grammar.map(renderGrammar)] : null));
+  }
   function renderLessons() {
     if (!lessons.length) return h('p', { class: 'k-muted' }, 'No lessons yet. Add a YAML file to content/korean/lessons/.');
     var all = buildCards();
-    return h('div', null, lessons.slice().reverse().map(function (L, i) {
-      var cards = all.filter(function (c) { return c.lessonId === L.id; });
-      var seen = cards.filter(function (c) { return !isNew(c); }).length;
-      var date = L.date ? String(L.date).slice(0, 10) : '';
-      return h('details', { class: 'k-lesson', open: i === 0 },
-        h('summary', null, L.title || L.id, h('small', null, [date, seen + '/' + cards.length + ' started'].filter(Boolean).join(' · '))),
-        h('div', { class: 'k-lesson-body' },
-          h('button', { class: 'k-btn small primary', onclick: function () { startSession(cards, L.title || L.id); } },
-            'Practise all ' + cards.length + ' cards'),
-          (L.vocab || []).length ? [h('h3', null, 'Vocabulary'), h('table', { class: 'k-table' }, L.vocab.map(function (v) {
-            return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null),
-              h('td', null, speakBtn(v.ko, 'k-btn small')));
-          }))] : null,
-          (L.grammar || []).length ? [h('h3', null, 'Grammar'), L.grammar.map(function (g) {
-            return h('div', { class: 'k-grammar' }, ko('b', null, g.pattern), ' — ', g.meaning,
-              g.note ? h('div', { class: 'k-muted' }, g.note) : null,
-              h('div', { class: 'k-examples' }, (g.examples || []).map(function (ex) {
-                return [ko('div', null, ex.ko), h('small', null, ex.en)];
-              })));
-          })] : null));
-    }));
+    var active = lessons.filter(isActive).reverse(), upcoming = lessons.filter(function (L) { return !isActive(L); });
+    return h('div', null,
+      active.map(function (L, i) { return renderLesson(L, all, i === 0); }),
+      upcoming.length ? [h('p', { class: 'k-muted', style: 'margin:20px 0 8px' },
+        'Upcoming units. Their cards stay out of review until the unit starts.'),
+        upcoming.map(function (L) { return renderLesson(L, all, false); })] : null);
+  }
+
+  // ---------- Grammar reference ----------
+  var grammarQuery = '';
+  function renderGrammarTab() {
+    var list = h('div');
+    function fill() {
+      list.textContent = '';
+      var q = grammarQuery.trim().toLowerCase(), any = false;
+      lessons.forEach(function (L) {
+        var hits = (L.grammar || []).filter(function (g) {
+          return !q || JSON.stringify(g).toLowerCase().indexOf(q) >= 0;
+        });
+        if (!hits.length) return;
+        any = true;
+        append(list, h('div', { class: 'k-section' },
+          h('h2', null, L.title || L.id, isActive(L) ? null : h('small', { class: 'k-muted' }, ' · upcoming')),
+          hits.map(renderGrammar)));
+      });
+      if (!any) append(list, h('p', { class: 'k-muted' }, 'No grammar points match.'));
+    }
+    fill();
+    return h('div', null,
+      h('input', { class: 'k-search', type: 'search', placeholder: 'Search grammar (Korean or English)', value: grammarQuery,
+        'aria-label': 'Search grammar', oninput: function (e) { grammarQuery = e.target.value; fill(); } }),
+      list);
   }
 
   // ---------- Hangul ----------

@@ -1,0 +1,87 @@
+# Source: Active Korean 1 Grammar Reference pp.147-149. Rules are paraphrased; add class vocab under `vocab`.
+title: "Unit 7: Appointment 약속"
+upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
+
+vocab:
+  - { ko: 일월, en: January }
+  - { ko: 이월, en: February }
+  - { ko: 삼월, en: March }
+  - { ko: 사월, en: April }
+  - { ko: 오월, en: May }
+  - { ko: 유월, en: June, note: not 육월 }
+  - { ko: 칠월, en: July }
+  - { ko: 팔월, en: August }
+  - { ko: 구월, en: September }
+  - { ko: 시월, en: October, note: not 십월 }
+  - { ko: 십일월, en: November }
+  - { ko: 십이월, en: December }
+  - { ko: 며칠, en: what date, note: only for asking the date; 언제 (when) also works }
+
+grammar:
+  - pattern: V-(으)ㄹ까요?
+    meaning: shall we V? (suggestion)
+    note: Stem ends in a vowel + ㄹ까요?; stem ends in a consonant + 을까요?. Answering with V-아요/어요 means "Let's…".
+    forms:
+      - { from: 가다, to: "갈까요?" }
+      - { from: 먹다, to: "먹을까요?" }
+    examples:
+      - ko: 뭘 먹을까요?
+        en: What shall we eat?
+      - ko: 비빔밥을 먹어요.
+        en: Let's eat bibimbap.
+      - ko: 어디에 갈까요?
+        en: Where shall we go?
+      - ko: 산에 가요.
+        en: Let's go to the mountain.
+
+  - pattern: __월 __일
+    meaning: dates (month, then day)
+    note: Both use Sino-Korean numbers. 6월 is 유월 and 10월 is 시월. Ask with 며칠 or 언제.
+    examples:
+      - ko: 오늘은 구월 이십육 일이에요.
+        en: Today is September 26.
+      - ko: 제 생일은 삼월 십일 일이에요.
+        en: My birthday is March 11.
+
+  - pattern: A/V-았어요/었어요
+    meaning: past tense
+    note: Last stem vowel ㅏ or ㅗ + 았어요; 하다 becomes 했어요; everything else + 었어요.
+    forms:
+      - { from: 가다, to: 갔어요 }
+      - { from: 보다, to: 봤어요 }
+      - { from: 만나다, to: 만났어요 }
+      - { from: 오다, to: 왔어요 }
+      - { from: 좋다, to: 좋았어요 }
+      - { from: 공부하다, to: 공부했어요 }
+      - { from: 숙제하다, to: 숙제했어요 }
+      - { from: 수영하다, to: 수영했어요 }
+      - { from: 운동하다, to: 운동했어요 }
+      - { from: 사랑하다, to: 사랑했어요 }
+      - { from: 가르치다, to: 가르쳤어요 }
+      - { from: 배우다, to: 배웠어요 }
+      - { from: 먹다, to: 먹었어요 }
+      - { from: 읽다, to: 읽었어요 }
+      - { from: 마시다, to: 마셨어요 }
+    examples:
+      - ko: 어제 뭘 했어요?
+        en: What did you do yesterday?
+      - ko: 저는 어제 친구를 만났어요.
+        en: I met a friend yesterday.
+      - ko: 마이클 씨는 중국어를 공부했어요.
+        en: Michael studied Chinese.
+      - ko: 재민 씨는 산에 갔어요.
+        en: Jaemin went hiking.
+
+  - pattern: N에서
+    meaning: at / in N (place where an action happens)
+    examples:
+      - ko: 어디에서 점심을 먹어요?
+        en: Where do you eat lunch?
+      - ko: 식당에서 먹어요.
+        en: I eat at the restaurant.
+        blank: 에서
+      - ko: 어디에서 운동했어요?
+        en: Where did you exercise?
+      - ko: 공원에서 운동했어요.
+        en: I exercised at the park.
+        blank: 에서

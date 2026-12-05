@@ -1,0 +1,42 @@
+# Source: Active Korean 1 Grammar Reference p.142. Rules are paraphrased; add class vocab under `vocab`.
+title: "Unit 2: Greetings & Introductions 인사와 소개"
+
+vocab:
+  - ko: 네
+    en: "yes"
+  - ko: 아니요
+    en: "no"
+
+grammar:
+  - pattern: N은/는
+    meaning: topic marker (what the sentence is about)
+    note: 는 after a vowel, 은 after a consonant. The topic is often, but not always, the subject.
+    forms:
+      - { from: 저, to: 저는 }
+      - { from: 이분, to: 이분은 }
+      - { from: 토니, to: 토니는 }
+      - { from: 마이클, to: 마이클은 }
+
+  - pattern: N-이에요/예요
+    meaning: "N is / am / are (identifying)"
+    note: 예요 after a vowel, 이에요 after a consonant. Same word order with rising intonation makes it a question.
+    forms:
+      - { from: 애니, to: 애니예요 }
+      - { from: 학생, to: 학생이에요 }
+    examples:
+      - ko: 저는 애니예요.
+        en: I am Annie.
+        blank: 예요
+      - ko: 크리스 씨는 선생님이에요.
+        en: Chris is a teacher.
+        blank: 이에요
+      - ko: 한국 사람이에요?
+        en: Are you Korean?
+
+  - pattern: 네, 아니요
+    meaning: answering yes or no to an N-이에요/예요? question
+    examples:
+      - ko: 네, 한국 사람이에요.
+        en: Yes, I'm Korean.
+      - ko: 아니요, 중국 사람이에요.
+        en: No, I'm Chinese.

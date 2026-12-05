@@ -1,0 +1,109 @@
+# Source: Active Korean 1 Grammar Reference pp.145-146. Rules are paraphrased; add class vocab under `vocab`.
+title: "Unit 5: Daily Life 일상생활"
+date: 2026-12-07   # first class; new cards are held back until this day
+
+grammar:
+  - pattern: A/V-아요/어요
+    meaning: informal polite present-tense ending
+    note: Last stem vowel ㅏ or ㅗ + 아요; 하다 becomes 해요; everything else + 어요. Rising intonation makes it a question.
+    forms:
+      - { from: 사다, to: 사요 }
+      - { from: 가다, to: 가요 }
+      - { from: 만나다, to: 만나요 }
+      - { from: 보다, to: 봐요 }
+      - { from: 오다, to: 와요 }
+      - { from: 좋다, to: 좋아요 }
+      - { from: 싸다, to: 싸요 }
+      - { from: 하다, to: 해요 }
+      - { from: 좋아하다, to: 좋아해요 }
+      - { from: 공부하다, to: 공부해요 }
+      - { from: 일하다, to: 일해요 }
+      - { from: 운동하다, to: 운동해요 }
+      - { from: 따뜻하다, to: 따뜻해요 }
+      - { from: 복잡하다, to: 복잡해요 }
+      - { from: 먹다, to: 먹어요 }
+      - { from: 읽다, to: 읽어요 }
+      - { from: 마시다, to: 마셔요 }
+      - { from: 가르치다, to: 가르쳐요 }
+      - { from: 배우다, to: 배워요 }
+      - { from: 맛있다, to: 맛있어요 }
+      - { from: 재미있다, to: 재미있어요 }
+
+  - pattern: N을/를
+    meaning: object marker (the thing the verb acts on)
+    note: 를 after a vowel, 을 after a consonant. Word order is subject-object-verb. 뭐 + 를 shortens to 뭘. Often dropped in speech.
+    forms:
+      - { from: 친구, to: 친구를 }
+      - { from: 밥, to: 밥을 }
+    examples:
+      - ko: 애니 씨는 사과를 사요.
+        en: Annie buys apples.
+        blank: 를
+      - ko: 재민 씨는 밥을 먹어요.
+        en: Jaemin eats his meal.
+        blank: 을
+      - ko: 뭘 읽어요?
+        en: What are you reading?
+      - ko: 책 읽어요.
+        en: I'm reading a book.
+
+  - pattern: N에 가다/오다
+    meaning: go / come to N (destination)
+    note: 가다 is moving away from where the conversation is; 오다 is moving toward it.
+    examples:
+      - ko: 저는 학교에 가요.
+        en: I go to school.
+        blank: 에
+      - ko: 우리 집에 오세요.
+        en: Come to my house, please.
+      - ko: 어디에 가요?
+        en: Where are you going?
+      - ko: 식당에 가요.
+        en: I'm going to a restaurant.
+
+  - pattern: 안 A/V
+    meaning: not (negation)
+    note: 안 goes right before the verb or adjective. With N + 하다 verbs it goes before 하다 (공부 안 해요, not 안 공부해요).
+    forms_prompt: negate with 안
+    forms:
+      - { from: 사요, to: 안 사요 }
+      - { from: 먹어요, to: 안 먹어요 }
+      - { from: 공부해요, to: 공부 안 해요 }
+    examples:
+      - ko: 저는 학교에 안 가요.
+        en: I don't go to school.
+      - ko: 애니 씨는 고기를 안 먹어요.
+        en: Annie doesn't eat meat.
+      - ko: 재민 씨, 오늘 운동해요?
+        en: Jaemin, are you going to work out today?
+      - ko: 아니요, 운동 안 해요.
+        en: No, I'm not.
+
+  - pattern: N이/가 A
+    meaning: subject marker (N is A)
+    note: 가 after a vowel, 이 after a consonant.
+    forms:
+      - { from: 김치, to: 김치가 }
+      - { from: 가방, to: 가방이 }
+    examples:
+      - ko: 김치가 맛있어요.
+        en: The kimchi is delicious.
+        blank: 가
+      - ko: 길이 복잡해요.
+        en: The road is crowded.
+        blank: 이
+      - ko: 가방이 싸요?
+        en: Is the bag cheap?
+      - ko: 네, 싸요.
+        en: Yes, it is cheap.
+
+  - pattern: 그리고
+    meaning: and (links two sentences)
+    examples:
+      - ko: 오늘 뭐 해요?
+        en: What are you doing today?
+      - ko: 한국어를 공부해요. 그리고 친구를 만나요.
+        en: I'm studying Korean. And I'm meeting a friend.
+        blank: 그리고
+      - ko: 김치가 싸요. 그리고 맛있어요.
+        en: Kimchi is cheap. And it's tasty.
