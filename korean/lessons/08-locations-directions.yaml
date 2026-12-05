@@ -1,0 +1,130 @@
+# Source: Active Korean 1 Grammar Reference pp.149-150. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
+title: "Unit 8: Locations & Directions 위치와 방향"
+upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
+
+vocab:
+  - { ko: 걸리다, en: "to take (time)" }
+  - { ko: 층, en: "floor (of a building)" }
+  - { ko: 방, en: "room" }
+  - { ko: 교실, en: "classroom" }
+  - { ko: 화장실, en: "rest room" }
+  - { ko: 은행, en: "bank" }
+  - { ko: 우체국, en: "post office" }
+  - { ko: 약국, en: "pharmacy" }
+  - { ko: 세탁소, en: "dry cleaner's" }
+  - { ko: 가게, en: "store / shop" }
+  - { ko: 호텔, en: "hotel" }
+  - { ko: 지하철역, en: "subway station" }
+  - { ko: 서울대학교, en: "Seoul National University" }
+  - { ko: 버스, en: "bus" }
+  - { ko: 의자, en: "chair" }
+  - { ko: 책상, en: "desk" }
+  - { ko: 침대, en: "bed" }
+  - { ko: 소파, en: "sofa" }
+  - { ko: 옷장, en: "wardrobe / closet" }
+  - { ko: 냉장고, en: "refrigerator" }
+  - { ko: 컴퓨터, en: "computer" }
+  - { ko: 코트, en: "coat" }
+  - { ko: 과일, en: "fruit" }
+  - { ko: 야채, en: "vegetable" }
+  - { ko: 생선, en: "fish" }
+  - { ko: 아이스크림, en: "ice cream" }
+  - { ko: 술, en: "liquor" }
+  - { ko: 위, en: on / above }
+  - { ko: 아래, en: under / below }
+  - { ko: 뒤, en: behind }
+  - { ko: 옆, en: beside }
+  - { ko: 안, en: inside }
+  - { ko: 왼쪽, en: left side }
+  - { ko: 오른쪽, en: right side }
+  - { ko: 시간, en: hour(s) of duration, note: "with native numbers (한 시간, 두 시간)" }
+
+grammar:
+  - pattern: N이/가 N'에 있다/없다
+    meaning: N is / is not at N' (location, existence)
+    note: The two parts can swap order with no change in meaning. 이/가 can become 은/는, which sounds more natural from the second mention on.
+    examples:
+      - ko: 컴퓨터가 방에 있어요.
+        en: The computer is in the room.
+        blank: 에
+      - ko: 옷장이 방에 없어요.
+        en: The closet is not in the room.
+      - ko: 은행이 어디에 있어요?
+        en: Where is the bank?
+      - ko: 1층에 있어요.
+        en: It is on the first floor.
+      - ko: 화장실은 어디에 있어요?
+        en: Where is the rest room?
+      - ko: 2층에 있어요.
+        en: It is on the second floor.
+
+  - pattern: N 위/아래/앞/뒤/옆/안에
+    meaning: on / under / in front of / behind / beside / inside N
+    note: The position word comes after the noun (의자 위, not 위 의자).
+    examples:
+      - ko: 우산이 의자 위에 있어요.
+        en: The umbrella is on the chair.
+        blank: 위
+      - ko: 우산이 의자 아래에 있어요.
+        en: The umbrella is under the chair.
+        blank: 아래
+      - ko: 우산이 의자 앞에 있어요.
+        en: The umbrella is in front of the chair.
+        blank: 앞
+      - ko: 우산이 의자 뒤에 있어요.
+        en: The umbrella is behind the chair.
+        blank: 뒤
+      - ko: 우산이 의자 옆에 있어요.
+        en: The umbrella is beside the chair.
+        blank: 옆
+      - ko: 우산이 가방 안에 있어요.
+        en: The umbrella is inside the bag.
+        blank: 안
+
+  - pattern: N(으)로 가다/오다
+    meaning: go / come toward N (direction)
+    note: >-
+      로 after a vowel or ㄹ, 으로 after any other consonant. With specific places (집, 교실) it means much the same as N에;
+      with general directions (앞, 뒤, 옆, 왼쪽, 오른쪽) only (으)로 works.
+    forms:
+      - { from: 서울대학교, to: 서울대학교로 }
+      - { from: 앞, to: 앞으로 }
+      - { from: 교실, to: 교실로 }
+      - { from: 호텔, to: 호텔로 }
+    examples:
+      - ko: 이 버스는 서울대학교로 가요.
+        en: This bus goes to Seoul National University.
+      - ko: 다섯 시에 집으로 왔어요.
+        en: I came home at 5 o'clock.
+        blank: 으로
+      - ko: 교실로 갈까요?
+        en: Shall we go to the classroom?
+        blank: 로
+      - ko: 앞으로 오세요.
+        en: Please come to the front.
+
+  - pattern: N까지
+    meaning: to / as far as N
+    note: Usually paired with 에서 for the starting point (집에서 학교까지).
+    examples:
+      - ko: 지하철역까지 십 분 걸려요.
+        en: It takes 10 minutes to the subway station.
+        blank: 까지
+      - ko: 제주도까지 얼마나 걸려요?
+        en: How long does it take to Jeju Island?
+      - ko: 집에서 학교까지 한 시간 걸려요.
+        en: It takes one hour from home to school.
+
+  - pattern: 분, 시간
+    meaning: how long something takes (minutes, hours)
+    note: 분 takes Sino-Korean numbers; 시간 takes native numbers.
+    forms_prompt: say the duration
+    forms:
+      - { from: 5 minutes, to: 오 분 }
+      - { from: 10 minutes, to: 십 분 }
+      - { from: 30 minutes, to: 삼십 분 }
+      - { from: one hour, to: 한 시간 }
+      - { from: two hours, to: 두 시간 }
+    examples:
+      - ko: 여기에서 학교까지 한 시간 삼십 분 걸려요.
+        en: It takes one and a half hours from here to school.

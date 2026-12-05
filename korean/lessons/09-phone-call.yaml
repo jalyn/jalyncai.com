@@ -1,0 +1,85 @@
+# Source: Active Korean 1 Grammar Reference pp.150-151. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
+title: "Unit 9: Phone Call 전화"
+upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
+
+vocab:
+  - { ko: 전화하다, en: "to call" }
+  - { ko: 바꾸다, en: "to change" }
+  - { ko: 받다, en: "to receive / to take / to get" }
+  - { ko: 열다, en: "to open" }
+  - { ko: 닫다, en: "to close" }
+  - { ko: 만들다, en: "to make" }
+  - { ko: 준비하다, en: "to prepare" }
+  - { ko: 노래하다, en: "to sing" }
+  - { ko: 춤추다, en: "to dance" }
+  - { ko: 그리다, en: "to draw / to paint" }
+  - { ko: 회의하다, en: "to hold a meeting" }
+  - { ko: 그림, en: "picture / drawing" }
+  - { ko: 문, en: "door" }
+  - { ko: 창문, en: "window" }
+  - { ko: 부엌, en: "kitchen" }
+  - { ko: 음식, en: "food" }
+  - { ko: 케이크, en: "cake" }
+  - { ko: 저녁, en: "evening" }
+  - { ko: 빨리, en: "quickly" }
+  - { ko: 아직, en: "(not) yet / still" }
+  - { ko: 가위바위보, en: "rock, paper, scissors" }
+
+grammar:
+  - pattern: N-(이)지요?
+    meaning: "N, right? / isn't it? (confirming)"
+    note: >-
+      지요? after a vowel, 이지요? after a consonant; 지요 can shorten to 죠. Used when you are sure, or both people already know.
+      Answer with N-이에요/예요. Verbs and adjectives take stem + 지요?.
+    forms:
+      - { from: 의사, to: "의사지요?" }
+      - { from: 목요일, to: "목요일이지요?" }
+      - { from: "시계지요?", to: "시계죠?" }
+      - { from: "집이지요?", to: "집이죠?" }
+    examples:
+      - ko: 다니엘 씨는 의사지요?
+        en: Daniel is a doctor, isn't he?
+      - ko: 네, 의사예요.
+        en: Yes, he is a doctor.
+      - ko: 오늘이 목요일이지요?
+        en: Today is Thursday, isn't it?
+      - ko: 네, 목요일이에요.
+        en: Yes, it is Thursday.
+      - ko: 요즘 꽃이 비싸지요?
+        en: Flowers are expensive these days, aren't they?
+      - ko: 커피를 좋아하지요?
+        en: You like coffee, don't you?
+
+  - pattern: V-아/어 주세요
+    meaning: please do V for me (polite request for help)
+    note: Last stem vowel ㅏ or ㅗ + 아 주세요; 하다 becomes 해 주세요; everything else + 어 주세요.
+    forms:
+      - { from: 오다, to: 와 주세요 }
+      - { from: 사다, to: 사 주세요 }
+      - { from: 닫다, to: 닫아 주세요 }
+      - { from: 전화하다, to: 전화해 주세요 }
+      - { from: 노래하다, to: 노래해 주세요 }
+      - { from: 준비하다, to: 준비해 주세요 }
+      - { from: 바꾸다, to: 바꿔 주세요 }
+      - { from: 만들다, to: 만들어 주세요 }
+      - { from: 열다, to: 열어 주세요 }
+    examples:
+      - ko: 오늘 저녁에 전화해 주세요.
+        en: Please give me a call tonight.
+      - ko: 마이클 씨 좀 바꿔 주세요.
+        en: Can I talk to Michael, please?
+
+  - pattern: V-고 있다
+    meaning: is doing V (action in progress)
+    note: Add -고 있다 to the verb stem. To negate, put 안 in front (안 자고 있어요).
+    forms:
+      - { from: 자다, to: 자고 있어요 }
+    examples:
+      - ko: 크리스 씨는 공부하고 있어요.
+        en: Chris is studying.
+        blank: 고 있어요
+      - ko: 지금 뭐 하고 있어요?
+        en: What are you doing now?
+      - ko: 책을 읽고 있어요.
+        en: I'm reading a book.
+        blank: 고 있어요
