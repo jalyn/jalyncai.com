@@ -31,7 +31,7 @@
     var s = {};
     try { s = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { /* start fresh */ }
     s.cards = s.cards || {};
-    s.settings = Object.assign({ newPerDay: 10, hangul: true, hangulPerDay: 5 }, s.settings);
+    s.settings = Object.assign({ newPerDay: 10, hangul: true, hangulPerDay: 5, shuffle: true }, s.settings);
     s.newLog = s.newLog || {};
     return s;
   }
@@ -105,7 +105,7 @@
         });
       });
       vocab.forEach(function (v) {
-        add({ id: vid(v) + '|p', tag: 'Vocab', front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: v.note, say: v.ko });
+        add({ id: vid(v) + '|p', tag: 'Vocab', kind: 'recall', pairId: vid(v) + '|r', front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: v.note, say: v.ko });
       });
     });
     // "Rule" cards from the Big ideas: apply a cross-unit rule and say why.
@@ -128,13 +128,37 @@
   function isDue(c) { var s = state.cards[c.id]; return s && s.due <= Date.now(); }
   function isNew(c) { return !state.cards[c.id]; }
 
+  // New cards are dealt one kind at a time (vocab, grammar, sentence, form, fill-in, recall,
+  // rule) so a day's batch is a mix. Within a kind, earlier units still come first.
+  function mixKinds(cards) {
+    var groups = {}, order = [], out = [];
+    cards.forEach(function (c) {
+      var k = c.kind || c.tag;
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(c);
+    });
+    for (var i = 0; out.length < cards.length; i++) {
+      order.forEach(function (k) { if (groups[k][i]) out.push(groups[k][i]); });
+    }
+    return out;
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
   function reviewQueue() {
     var cards = buildCards(), log = newLog();
     cards = cards.filter(function (c) { return c.deck !== 'lesson' || c.active || !isNew(c); });
     var due = cards.filter(isDue).sort(function (a, b) { return state.cards[a.id].due - state.cards[b.id].due; });
     var fresh = cards.filter(isNew);
     var started = cards.length - fresh.length;
-    var waiting = fresh.filter(function (c) { return c.deck === 'lesson' && c.active; });
+    // A word's English-to-Korean card waits until its Korean-to-English card has been seen.
+    var waiting = mixKinds(fresh.filter(function (c) {
+      return c.deck === 'lesson' && c.active && (!c.pairId || state.cards[c.pairId]);
+    }));
     var newLesson = waiting.slice(0, Math.max(0, state.settings.newPerDay + (log.extra || 0) - log.lesson));
     var newHangul = fresh.filter(function (c) { return c.deck === 'hangul'; })
       .slice(0, Math.max(0, state.settings.hangulPerDay - log.hangul));
@@ -224,7 +248,8 @@
 
   function startSession(cards, label) {
     if (!cards.length) return;
-    session = { queue: cards.slice(), done: 0, total: cards.length, label: label, flipped: false };
+    var queue = state.settings.shuffle ? shuffle(cards.slice()) : cards.slice();
+    session = { queue: queue, done: 0, total: cards.length, label: label, flipped: false };
     render();
   }
 
@@ -273,6 +298,8 @@
     return h('details', { class: 'k-section k-settings' },
       h('summary', { class: 'k-muted' }, 'Settings & backup'),
       num('newPerDay', 'New lesson cards per day'),
+      h('label', null, h('input', { type: 'checkbox', checked: state.settings.shuffle,
+        onchange: function (e) { state.settings.shuffle = e.target.checked; save(); } }), ' Shuffle cards in each session'),
       h('label', null, h('input', { type: 'checkbox', checked: state.settings.hangul,
         onchange: function (e) { state.settings.hangul = e.target.checked; save(); render(); } }), ' Include Hangul letters in review'),
       state.settings.hangul ? num('hangulPerDay', 'New Hangul letters per day') : null,
