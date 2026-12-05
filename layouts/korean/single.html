@@ -21,7 +21,10 @@
   </div>
 </article>
 
-<script>window.KOREAN_LESSONS = {{ $lessons | jsonify | safeJS }};</script>
+{{- /* Cross-unit grammar synthesis shown under Grammar > Big ideas. */}}
+{{- $insights := slice }}
+{{- with .Resources.GetMatch "insights.yaml" }}{{ $insights = . | transform.Unmarshal }}{{ end }}
+<script>window.KOREAN_LESSONS = {{ $lessons | jsonify | safeJS }};window.KOREAN_INSIGHTS = {{ $insights | jsonify | safeJS }};</script>
 {{- $js := resources.Get "korean/app.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
 {{- end }}
