@@ -59,13 +59,36 @@ grammar:
       - ko: 시계가 있어요.
         en: I have a watch.
         blank: 가
+        lit: "watch-[described] exists."
+        parts:
+          - { w: "시계", role: "noun", gloss: "watch" }
+          - { w: "가", role: "subject", gloss: "described" }
+          - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
       - ko: 우산이 없어요.
         en: I don't have an umbrella.
         blank: 이
+        lit: "umbrella-[described] not-exists."
+        parts:
+          - { w: "우산", role: "noun", gloss: "umbrella" }
+          - { w: "이", role: "subject", gloss: "described" }
+          - { w: "없", role: "stem", gloss: "not exist (없다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
       - ko: 우산이 있어요?
         en: Do you have an umbrella?
+        lit: "umbrella-[described] exists?"
+        parts:
+          - { w: "우산", role: "noun", gloss: "umbrella" }
+          - { w: "이", role: "subject", gloss: "described" }
+          - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
       - ko: 네, 있어요.
         en: Yes, I do.
+        lit: "yes, exists."
+        parts:
+          - { w: "네", role: "other", gloss: "yes" }
+          - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
 
   - pattern: 이거, 그거, 저거
     meaning: this / that / that over there (pointing at things)
@@ -73,10 +96,28 @@ grammar:
     examples:
       - ko: 이거는 우유예요.
         en: This is milk.
+        lit: "this thing-[topic] milk-is."
+        parts:
+          - { w: "이거", role: "noun", gloss: "this thing" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "우유", role: "noun", gloss: "milk" }
+          - { w: "예요", role: "ending", gloss: "is / am / are" }
       - ko: 그거는 사전이에요.
         en: That is a dictionary.
+        lit: "that thing-[topic] dictionary-is."
+        parts:
+          - { w: "그거", role: "noun", gloss: "that thing (near you)" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "사전", role: "noun", gloss: "dictionary" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }
       - ko: 저거는 책이에요?
         en: Is that a book?
+        lit: "that thing-[topic] book-is?"
+        parts:
+          - { w: "저거", role: "noun", gloss: "that thing (over there)" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "책", role: "noun", gloss: "book" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }
 
   - pattern: 이 N, 그 N, 저 N
     meaning: this N / that N / that N over there
@@ -84,10 +125,34 @@ grammar:
     examples:
       - ko: 이 시계는 제 시계예요.
         en: This watch is my watch.
+        lit: "this watch-[topic] my watch-is."
+        parts:
+          - { w: "이", role: "other", gloss: "this" }
+          - { w: "시계", role: "noun", gloss: "watch" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "제", role: "other", gloss: "my" }
+          - { w: "시계", role: "noun", gloss: "watch" }
+          - { w: "예요", role: "ending", gloss: "is / am / are" }
       - ko: 그 책은 한국어 책이에요.
         en: That book is a Korean book.
+        lit: "that book-[topic] Korean language book-is."
+        parts:
+          - { w: "그", role: "other", gloss: "that" }
+          - { w: "책", role: "noun", gloss: "book" }
+          - { w: "은", role: "topic", gloss: "topic" }
+          - { w: "한국어", role: "noun", gloss: "Korean language" }
+          - { w: "책", role: "noun", gloss: "book" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }
       - ko: 저 사람은 재민 씨예요.
         en: That person is Jaemin.
+        lit: "that person-[topic] Jaemin-is."
+        parts:
+          - { w: "저", role: "other", gloss: "that (over there)" }
+          - { w: "사람", role: "noun", gloss: "person" }
+          - { w: "은", role: "topic", gloss: "topic" }
+          - { w: "재민", role: "noun", gloss: "Jaemin" }
+          - { w: "씨", role: "other", gloss: "polite name tag" }
+          - { w: "예요", role: "ending", gloss: "is / am / are" }
 
   - pattern: 일, 이, 삼, 사…
     meaning: Sino-Korean numbers, used for money
@@ -104,7 +169,28 @@ grammar:
     examples:
       - ko: 이 볼펜은 천팔백 원이에요.
         en: This ball-point pen is 1,800 won.
+        lit: "this ball-point pen-[topic] 1,800 won-is."
+        parts:
+          - { w: "이", role: "other", gloss: "this" }
+          - { w: "볼펜", role: "noun", gloss: "ball-point pen" }
+          - { w: "은", role: "topic", gloss: "topic" }
+          - { w: "천팔백", role: "other", gloss: "1,800" }
+          - { w: "원", role: "noun", gloss: "won" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }
       - ko: 이 가방은 얼마예요?
         en: How much is this bag?
+        lit: "this bag-[topic] how much-is?"
+        parts:
+          - { w: "이", role: "other", gloss: "this" }
+          - { w: "가방", role: "noun", gloss: "bag" }
+          - { w: "은", role: "topic", gloss: "topic" }
+          - { w: "얼마", role: "question", gloss: "how much" }
+          - { w: "예요", role: "ending", gloss: "is / am / are" }
       - ko: 삼만 오천 원이에요.
         en: It's 35,000 won.
+        lit: "30,000 5,000 won-is."
+        parts:
+          - { w: "삼만", role: "other", gloss: "30,000" }
+          - { w: "오천", role: "other", gloss: "5,000" }
+          - { w: "원", role: "noun", gloss: "won" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }
