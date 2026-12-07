@@ -12,6 +12,7 @@
 .k-btn.primary { background: var(--k-accent); border-color: var(--k-accent); color: #fff; font-weight: 600; }
 .k-btn.small { padding: 5px 10px; font-size: 14px; }
 .k-btn:disabled { opacity: .5; cursor: default; }
+.k-lesson-body > .k-btn { margin: 0 4px 6px 0; }
 .k-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .k-muted { color: var(--secondary); font-size: 14px; }
 .k-section { margin: 28px 0; }
