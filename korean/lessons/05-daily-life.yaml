@@ -3,7 +3,7 @@ title: "Unit 5: Daily Life 일상생활"
 date: 2026-12-07   # first class; new cards are held back until this day
 
 vocab:
-  - { ko: 같이, en: "together", note: "class note: sounds like 가치 (같이 가요 = let's go together)" }
+  - { ko: 같이, en: "together", sound: "가치", note: "class note: 같이 가요 = let's go together" }
   - { ko: 못, en: "can't", note: "class note" }
   - { ko: 하다, en: "to do" }
   - { ko: 먹다, en: "to eat" }
@@ -577,30 +577,32 @@ grammar:
     meaning_cards: true   # each form also becomes a card: 먹어요 -> to eat (먹다)
     meaning: informal polite present-tense ending
     note: Last stem vowel ㅏ or ㅗ + 아요; 하다 becomes 해요; everything else + 어요. Rising intonation makes it a question.
+    # `sound` / `from_sound`: how the form is actually said when the batchim changes it,
+    # respelled in Hangul. These follow the standard pronunciation rules, not a page of the book.
     forms:
       - { from: 사다, to: 사요 }
       - { from: 가다, to: 가요 }
       - { from: 만나다, to: 만나요 }
       - { from: 보다, to: 봐요 }
       - { from: 오다, to: 와요 }
-      - { from: 좋다, to: 좋아요 }
+      - { from: 좋다, to: 좋아요, sound: "조아요", from_sound: "조타" }
       - { from: 싸다, to: 싸요 }
       - { from: 하다, to: 해요 }
-      - { from: 좋아하다, to: 좋아해요 }
+      - { from: 좋아하다, to: 좋아해요, sound: "조아해요", from_sound: "조아하다" }
       - { from: 공부하다, to: 공부해요 }
       - { from: 일하다, to: 일해요 }
       - { from: 운동하다, to: 운동해요 }
-      - { from: 따뜻하다, to: 따뜻해요 }
-      - { from: 복잡하다, to: 복잡해요 }
-      - { from: 먹다, to: 먹어요 }
-      - { from: 읽다, to: 읽어요 }
+      - { from: 따뜻하다, to: 따뜻해요, sound: "따뜨태요", from_sound: "따뜨타다" }
+      - { from: 복잡하다, to: 복잡해요, sound: "복짜패요", from_sound: "복짜파다" }
+      - { from: 먹다, to: 먹어요, sound: "머거요", from_sound: "먹따" }
+      - { from: 읽다, to: 읽어요, sound: "일거요", from_sound: "익따" }
       - { from: 마시다, to: 마셔요 }
       - { from: 가르치다, to: 가르쳐요 }
       - { from: 배우다, to: 배워요 }
-      - { from: 맛있다, to: 맛있어요 }
-      - { from: 재미있다, to: 재미있어요 }
+      - { from: 맛있다, to: 맛있어요, sound: "마시써요", from_sound: "마싣따" }
+      - { from: 재미있다, to: 재미있어요, sound: "재미이써요", from_sound: "재미읻따" }
       # Unit 5 glossary verbs missing from the book's list, conjugated by the same rule:
-      - { from: 입다, to: 입어요 }
+      - { from: 입다, to: 입어요, sound: "이버요", from_sound: "입따" }
       - { from: 청소하다, to: 청소해요 }
       - { from: 빨래하다, to: 빨래해요 }
 
