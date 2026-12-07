@@ -60,8 +60,18 @@ grammar:
     examples:
       - ko: 김밥 주세요.
         en: Give me gimbap, please.
+        lit: "gimbap give-please."
+        parts:
+          - { w: "김밥", role: "noun", gloss: "gimbap" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }
       - ko: 사과 주세요.
         en: Give me some apples, please.
+        lit: "apple give-please."
+        parts:
+          - { w: "사과", role: "noun", gloss: "apple" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }
 
   - pattern: 하나, 둘, 셋, 넷…
     meaning: native Korean numbers, for counting people and things
@@ -69,10 +79,28 @@ grammar:
     examples:
       - ko: 사과 하나 주세요.
         en: Please give me one apple.
+        lit: "apple one give-please."
+        parts:
+          - { w: "사과", role: "noun", gloss: "apple" }
+          - { w: "하나", role: "other", gloss: "one" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }
       - ko: 오렌지 둘 주세요.
         en: Please give me two oranges.
+        lit: "orange two give-please."
+        parts:
+          - { w: "오렌지", role: "noun", gloss: "orange" }
+          - { w: "둘", role: "other", gloss: "two" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }
       - ko: 커피 셋 주세요.
         en: Please give me three cups of coffee.
+        lit: "coffee three give-please."
+        parts:
+          - { w: "커피", role: "noun", gloss: "coffee" }
+          - { w: "셋", role: "other", gloss: "three" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }
 
   - pattern: 병, 개, 잔
     meaning: counting units (counters)
@@ -91,16 +119,47 @@ grammar:
       - ko: 사과 한 개 주세요.
         en: Please give me an apple.
         blank: 개
+        lit: "apple one (things) give-please."
+        parts:
+          - { w: "사과", role: "noun", gloss: "apple" }
+          - { w: "한", role: "other", gloss: "one (하나 before a counter)" }
+          - { w: "개", role: "noun", gloss: "counter for things" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }
       - ko: 콜라 두 병 주세요.
         en: Please give me two bottles of cola.
         blank: 병
+        lit: "cola two (bottles) give-please."
+        parts:
+          - { w: "콜라", role: "noun", gloss: "cola" }
+          - { w: "두", role: "other", gloss: "two (둘 before a counter)" }
+          - { w: "병", role: "noun", gloss: "counter for bottles" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }
       - ko: 커피 세 잔 주세요.
         en: Please give me three cups of coffee.
         blank: 잔
+        lit: "coffee three (cups) give-please."
+        parts:
+          - { w: "커피", role: "noun", gloss: "coffee" }
+          - { w: "세", role: "other", gloss: "three (셋 before a counter)" }
+          - { w: "잔", role: "noun", gloss: "counter for cups" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }
       - ko: 몇 개예요?
         en: How many are there?
+        lit: "how many (things)-is?"
+        parts:
+          - { w: "몇", role: "question", gloss: "how many" }
+          - { w: "개", role: "noun", gloss: "counter for things" }
+          - { w: "예요", role: "ending", gloss: "is / am / are" }
       - ko: 네 개예요.
         en: Four.
+        lit: "four (things)-is."
+        parts:
+          - { w: "네", role: "other", gloss: "four (넷 before a counter)" }
+          - { w: "개", role: "noun", gloss: "counter for things" }
+          - { w: "예요", role: "ending", gloss: "is / am / are" }
 
   - pattern: N하고 N'
     meaning: N and N' (joins two nouns)
@@ -108,7 +167,31 @@ grammar:
       - ko: 커피하고 녹차 주세요.
         en: Please give me coffee and green tea.
         blank: 하고
+        lit: "coffee-and green tea give-please."
+        parts:
+          - { w: "커피", role: "noun", gloss: "coffee" }
+          - { w: "하고", role: "linker", gloss: "and (joins nouns)" }
+          - { w: "녹차", role: "noun", gloss: "green tea" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }
       - ko: 빵하고 우유 주세요.
         en: Please give me some bread and milk.
+        lit: "bread-and milk give-please."
+        parts:
+          - { w: "빵", role: "noun", gloss: "bread" }
+          - { w: "하고", role: "linker", gloss: "and (joins nouns)" }
+          - { w: "우유", role: "noun", gloss: "milk" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }
       - ko: 냉면 둘하고 콜라 한 병 주세요.
         en: Please give me two bowls of naengmyeon and a bottle of cola.
+        lit: "naengmyeon two-and cola one (bottles) give-please."
+        parts:
+          - { w: "냉면", role: "noun", gloss: "naengmyeon" }
+          - { w: "둘", role: "other", gloss: "two" }
+          - { w: "하고", role: "linker", gloss: "and (joins nouns)" }
+          - { w: "콜라", role: "noun", gloss: "cola" }
+          - { w: "한", role: "other", gloss: "one (하나 before a counter)" }
+          - { w: "병", role: "noun", gloss: "counter for bottles" }
+          - { w: "주", role: "stem", gloss: "give (주다)" }
+          - { w: "세요", role: "ending", gloss: "polite request" }

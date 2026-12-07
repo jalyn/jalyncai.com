@@ -3,6 +3,45 @@
 # `units` = textbook units the idea draws on. `checks` become "Rule" flashcards, each
 # introduced once its `unit` is active. See CLAUDE.md before editing.
 
+- id: read-a-sentence
+  title: How to read a sentence
+  summary: Start from the verb at the end, then let each particle tell you what its noun is doing. Whatever has no particle is a time word or belongs to the verb.
+  units: [2, 4, 5]
+  why:
+    - "The verb always comes last. Chinese and English put it in the middle (我吃饭, I eat rice), but Korean says 밥을 먹어요, meal first and eat last. So the end of the sentence is where the action is, and everything before it is a noun wearing a label."
+    - "Step 1: start at the end and find the verb. Strip the polite ending to get back to the dictionary form, because that is the word you learned. 먹어요 is 먹 + 어요, so 먹다. When the stem ends in a vowel the two halves have merged, so undo the merge too: 마셔요 is 마시 + 어요 (마시다), 가요 is 가 + 아요 (가다), and 해요 is 하다."
+    - "Step 2: read the particle on each noun to get its role. 은/는 marks the topic, who or what the sentence is about. 이/가 marks the thing being described (and, with 있어요/없어요, the thing that is or is not there). 을/를 marks the thing acted on. 에 with 가다/오다 marks the destination."
+    - "Step 3: anything left without a particle is either a time word (오늘, 지금, 내일, 요즘) or a word that leans on the verb and sits just before it (안, 아주, 같이)."
+    - "Describing words are verbs too. 싸다 does not mean cheap; it means to be cheap. That is why 가방이 싸요 has no separate word for is: 싸요 already contains it. The same goes for 좋다, 복잡하다 and 따뜻하다."
+    - "맛있다 is really two pieces, 맛 (taste) + 있다 (to exist), so 김치가 맛있어요 is literally the kimchi, taste exists. 재미있다 is built the same way with 재미 (fun) in front. 맛 and 재미 are not in the book's word lists on their own; they are here only to show where these two words come from."
+    - "안 goes directly in front of the verb: 안 먹어요, 안 가요. A verb made of a noun + 하다 is really noun + do, so 안 slips in between, right before the doing: 운동 안 해요. The book also writes that kind of verb with the noun marked as the thing acted on, 운동을 해요. 좋아하다 is not a noun + 하다 (좋아 is not a noun), so it stays in one piece: 안 좋아해요."
+  table:
+    head: ["Job", "Part", "How you know"]
+    rows:
+      - ["who it is about", "미사코 씨", "a name with the polite tag 씨"]
+      - ["topic particle", "는", "labels 미사코 씨 as the topic"]
+      - ["noun", "옷", "clothes"]
+      - ["object particle", "을", "labels 옷 as the thing acted on"]
+      - ["verb", "사요", "사다 + 아요, merged. The first sentence ends here."]
+      - ["linker", "그리고", "and: it starts a second sentence"]
+      - ["noun", "집", "home"]
+      - ["place particle", "에", "labels 집 as the destination"]
+      - ["verb", "가요", "가다 + 아요, merged. Nobody new is named, so it is still 미사코 씨."]
+  watch:
+    - "The table splits 미사코 씨는 옷을 사요. 그리고 집에 가요. Read it bottom-up once: 가요 (go), 집에 (to home); then 사요 (buy), 옷을 (clothes, acted on), 미사코 씨는 (as for Misako)."
+    - "A sentence does not need every slot. 네, 싸요 is just yes plus a verb; who or what is left out when it is obvious."
+    - "In speech the particle is sometimes dropped (책 읽어요). The noun's job is then read from the verb: reading needs something to be read."
+    - "In the breakdowns under each sentence, a merged verb such as 가요 or 마셔요 is shown as one block, with the dictionary form and the ending it swallowed written underneath."
+  checks:
+    - { unit: 5, q: "마셔요: what is the dictionary form?", a: "마시다", why: "Strip the polite ending and undo the merge: 마시 + 어요 was squeezed into 마셔요." }
+    - { unit: 5, q: "밥을 먹어요: which word is the thing acted on?", a: "밥", why: "을 is the label for the thing the verb acts on." }
+    - { unit: 5, q: "오늘 학교에 가요: which word has no particle?", a: "오늘", why: "It is a time word, and time words like 오늘 and 지금 stand without a particle." }
+    - { unit: 5, q: "가방이 싸요: which word carries the meaning “is”?", a: "싸요", why: "싸다 means to be cheap, so the describing word is the verb and no separate is exists." }
+    - { unit: 5, q: "재민 씨는 / 먹어요 / 밥을: put them in order", a: "재민 씨는 밥을 먹어요.", why: "Topic first, the thing acted on next, and the verb always last." }
+    - { unit: 5, q: "운동해요 + 안", a: "운동 안 해요", why: "운동하다 is the noun 운동 + 하다, and 안 goes right before the doing." }
+    - { unit: 5, q: "좋아해요 + 안", a: "안 좋아해요", why: "좋아하다 is one word, not noun + 하다, so 안 goes in front of the whole verb." }
+    - { unit: 5, q: "맛있다 = ? + 있다", a: "맛", why: "Literally taste exists; 재미있다 is built the same way." }
+
 - id: batchim-vowel
   title: After a batchim comes a vowel
   summary: Endings with two versions always pair batchim with the vowel-first version, and no batchim with the consonant-first one.

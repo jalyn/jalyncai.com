@@ -79,3 +79,31 @@
 .k-itable td:first-child { color: var(--secondary); font-size: 14px; }
 
 .k-gloss { font-size: 1.15rem; margin: 2px 0 10px; }
+
+/* Sentence breakdowns ("How it's built"): one chip per segment, coloured by role. */
+.k-built { margin-top: 14px; text-align: center; }
+.k-built summary { display: inline-block; cursor: pointer; font-size: 14px; color: var(--secondary); padding: 5px 12px; border: 1px solid var(--tertiary-bg); border-radius: 999px; list-style: none; }
+.k-built summary::-webkit-details-marker { display: none; }
+.k-built summary::before { content: "+ "; }
+.k-built[open] summary::before { content: "\2212  "; }
+.k-built-label { margin-top: 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--secondary); }
+.k-built-one { margin: 8px 0 4px; }
+.k-parts { display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; max-width: 100%; }
+.k-examples .k-parts { justify-content: flex-start; }
+.k-examples .k-built-one { margin: 2px 0 14px; }
+.k-parts-brk { flex-basis: 100%; height: 0; }
+.k-word { display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 100%; }
+.k-chip { --c: 120, 120, 120; display: inline-flex; flex-direction: column; align-items: center; min-width: 2.2em; max-width: 9.5em; padding: 4px 7px 5px; border-radius: 8px; border: 1px solid rgba(var(--c), .45); background: rgba(var(--c), .14); text-align: center; }
+.k-chip b { font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--primary); white-space: nowrap; }
+.k-chip small { display: block; margin: 0; font-size: 11.5px; line-height: 1.25; color: var(--secondary); overflow-wrap: anywhere; }
+.k-examples .k-chip small { margin: 0; }
+.k-chip.r-noun, .k-chip.r-other { background: transparent; border-color: var(--tertiary-bg); }
+.k-chip.r-topic { --c: 79, 70, 229; } .k-chip.r-subject { --c: 37, 99, 235; }
+.k-chip.r-object { --c: 2, 132, 199; } .k-chip.r-place { --c: 13, 148, 136; }
+.k-chip.r-stem { --c: 234, 88, 12; } .k-chip.r-ending { --c: 245, 158, 11; }
+.k-chip.r-negation { --c: 220, 38, 38; }
+.k-chip.r-time, .k-chip.r-adverb { --c: 147, 51, 234; }
+.k-chip.r-linker, .k-chip.r-question { border-style: dashed; }
+.dark .k-chip { background: rgba(var(--c), .22); border-color: rgba(var(--c), .6); }
+.dark .k-chip.r-noun, .dark .k-chip.r-other { background: transparent; border-color: var(--tertiary-bg); }
+.k-lit { margin-top: 8px; font-size: 14px; color: var(--secondary); font-style: italic; overflow-wrap: anywhere; }
