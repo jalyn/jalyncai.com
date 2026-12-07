@@ -136,27 +136,43 @@
 
 - id: role-particles
   title: Particles label each noun's job
-  summary: 은/는, 이/가 and 을/를 tell you what each noun is doing, which is why the verb can wait until the end.
+  summary: 은/는, 이/가 and 을/를 tell you what each noun is doing. At this level, five sentence frames cover almost every case.
   units: [2, 4, 5, 6, 8]
   why:
     - English shows who did what by word order. Korean sticks a label on each noun instead and puts the verb last (저는 사과를 먹어요). Once the labels are on, the listener can tell the roles apart before the verb arrives.
-    - 은/는 sets the topic, like "as for…". Use it to say what you are talking about (저는 애니예요) and to contrast two things (나는 학교에 가지만 친구는 안 가요).
-    - 이/가 points at the subject. It is the natural choice with 있어요/없어요 (우산이 있어요) and with describing words (김치가 맛있어요), where you are picking out which thing has or is something.
-    - 을/를 marks what the verb acts on (밥을 먹어요).
+    - Start with 을/를, because it is the easy one. If the noun is what the action lands on (the thing eaten, bought, read, met, studied), it takes 을/를. Ask the verb "what?" or "who?" and the answer is the 을/를 noun. Verbs like 가다 and 있다, and describing words like 싸다, have nothing to land on, so they never take 을/를.
+    - Whatever is left is the doer or the thing being described, and it takes 은/는 or 이/가. 은/는 means "as for…". It announces who or what the sentence is about, usually a person or something already in the conversation (저는, 애니 씨는, 이거는). It also contrasts two things (나는 … 친구는 …).
+    - 이/가 points at the thing that exists or has a quality. Use it with 있어요/없어요 (우산이 있어요) and with describing words (김치가 맛있어요). The listener learns something new about that particular thing.
+    - A sentence can hold both. In 저는 시계가 있어요, 저는 sets the scene (as for me) and 시계가 says what exists.
+    - Choosing between 은/는 and 이/가 is the hardest call for every learner of Korean, and often both are grammatical with a small shift in emphasis. Until it feels natural, lean on the frames in the table.
   table:
-    head: ["Particle", "Job", "Example"]
+    head: ["Frame", "Markers", "Example"]
     rows:
-      - ["은/는", "topic: as for…, or contrast", "저는 학생이에요."]
-      - ["이/가", "subject: which one has it or is it", "가방이 싸요."]
-      - ["을/를", "object: what the verb acts on", "친구를 만나요."]
+      - ["X is Y", "X은/는", "저는 학생이에요."]
+      - ["someone does something to a thing", "person은/는 + thing을/를", "애니 씨는 사과를 사요."]
+      - ["someone goes somewhere", "person은/는 + place에", "저는 학교에 가요."]
+      - ["a thing exists or is missing", "thing이/가", "우산이 없어요."]
+      - ["a thing has a quality", "thing이/가", "김치가 맛있어요."]
+      - ["contrasting two", "both 은/는", "나는 학교에 가지만 친구는 안 가요."]
   watch:
     - A useful habit from Unit 8 is to use 이/가 the first time and 은/는 when you move on to the next item (은행이 어디에 있어요? then 화장실은 어디에 있어요?).
     - 이/가 and 을/를 are often dropped in speech (책 읽어요, 돈 없어요). If you are unsure which to use when speaking, leaving it out is usually fine.
+    - 좋아하다 (to like) is an action in Korean, so the thing you like takes 을/를 (커피를 좋아해요). 좋다 (good) is a describing word, so its noun takes 이/가.
     - 뭐 + 를 shrinks to 뭘.
   checks:
     - { unit: 4, q: "우산__ 있어요. (은/는 or 이/가, neutral statement)", a: "우산이 있어요.", why: "있어요 picks out what exists so the subject marker fits." }
     - { unit: 5, q: "저는 사과__ 먹어요.", a: "저는 사과를 먹어요.", why: "The apple is what gets eaten so it takes the object marker." }
     - { unit: 6, q: "나는 학교에 가지만 친구__ 안 가요.", a: "친구는", why: "Two people are being contrasted so both take 은/는." }
+    - { unit: 2, q: "저__ 애니예요. (introducing yourself)", a: "저는 애니예요.", why: "X is Y frame. 는 announces who the sentence is about." }
+    - { unit: 4, q: "돈__ 없어요.", a: "돈이 없어요.", why: "Something is missing so the thing takes 이/가." }
+    - { unit: 4, q: "이거__ 우유예요.", a: "이거는 우유예요.", why: "X is Y frame so the X takes 은/는." }
+    - { unit: 5, q: "재민 씨__ 밥__ 먹어요.", a: "재민 씨는 밥을 먹어요.", why: "The person is the topic (는). The rice is what gets eaten (을)." }
+    - { unit: 5, q: "길__ 복잡해요.", a: "길이 복잡해요.", why: "A thing has a quality so it takes 이/가." }
+    - { unit: 5, q: "김치__ 맛있어요.", a: "김치가 맛있어요.", why: "A thing has a quality so it takes 이/가." }
+    - { unit: 5, q: "애니 씨는 고기__ 안 먹어요.", a: "애니 씨는 고기를 안 먹어요.", why: "Meat is what the eating would land on so it takes 을/를 even when negated." }
+    - { unit: 5, q: "한국어__ 공부해요.", a: "한국어를 공부해요.", why: "Korean is what gets studied so it takes 을/를." }
+    - { unit: 5, q: "저는 학교__ 가요. (을/를 or 에)", a: "저는 학교에 가요.", why: "가다 has nothing to land on. The school is a destination so it takes 에." }
+    - { unit: 5, q: "커피__ 좋아해요.", a: "커피를 좋아해요.", why: "좋아하다 is an action so the thing liked takes 을/를." }
 
 - id: place-particles
   title: "에 is a point, 에서 is where the action is"
