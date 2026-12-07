@@ -77,3 +77,5 @@
 .k-itable th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--secondary); font-weight: 600; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--tertiary-bg); }
 .k-itable td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--primary); }
 .k-itable td:first-child { color: var(--secondary); font-size: 14px; }
+
+.k-gloss { font-size: 1.15rem; margin: 2px 0 10px; }

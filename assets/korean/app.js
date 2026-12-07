@@ -126,7 +126,7 @@
       grammar.forEach(function (g) {
         (g.forms || []).forEach(function (f) {
           add({ id: L.id + '|f|' + g.pattern + '|' + f.from, tag: 'Form', verb: !!g.meaning_cards, front: f.from, frontKo: true, sayAfter: true,
-            sub: '→ ' + (g.forms_prompt || g.pattern), back: f.to, backKo: true, note: g.note, say: f.to });
+            sub: '→ ' + (g.forms_prompt || g.pattern), back: f.to, backKo: true, gloss: meaningOf[f.from], note: g.note, say: f.to });
         });
       });
       // Fill-in-the-blank: an example with `blank: 는` hides that part of the sentence.
@@ -368,6 +368,7 @@
       !s.flipped ? h('div', { class: 'k-hint' }, (card.prompt ? card.prompt + ' ' : '') + 'Tap to reveal') : null,
       s.flipped ? h('div', { class: 'k-back' },
         h('div', { class: 'k-answer', lang: card.backKo ? 'ko' : null }, card.back),
+        card.gloss ? h('div', { class: 'k-gloss' }, card.gloss) : null,
         card.note ? h('div', { class: 'k-note' }, card.note) : null,
         card.examples && card.examples.length ? h('div', { class: 'k-examples' }, card.examples.map(function (ex) {
           return [ko('div', null, ex.ko), h('small', null, ex.en)];
