@@ -66,6 +66,9 @@
     - In 갈까요? the ㄹ tucks into the empty batchim slot of 가. A vowel-ending stem has room underneath; a batchim stem (먹) does not, so it needs the helper 으.
     - For particles, look at the last letter of the noun. For verb endings, look at the last letter of the stem (the dictionary form minus 다).
     - Endings with only one version (하고, 에, 에서, 까지, 지만, 고 있다) attach to anything unchanged.
+    - "Saying the Unit 5 verbs: the spelling keeps the stem visible, but the batchim slides onto the 아/어 that follows. 먹어요 is said 머거요, 입어요 is 이버요, 맛있어요 is 마시써요. With two letters underneath, only the second one slides: 읽어요 is 일거요."
+    - "ㅎ is the odd one. As a batchim before a vowel it goes silent (좋아요 is said 조아요). Meeting ㄱ, ㄷ or ㅂ it blends into the puffed version ㅋ, ㅌ, ㅍ (좋다 is 조타, 복잡해요 is 복짜패요, 따뜻해요 is 따뜨태요)."
+    - "In the dictionary form the batchim has no vowel to slide onto, so it stops short and the 다 hardens to 따: 먹다 is 먹따, 입다 is 입따, 읽다 is 익따, 맛있다 is 마싣따. These three notes are standard pronunciation rules added for you, not something from the book's grammar pages."
   checks:
     - { unit: 2, q: "선생님 + 은/는", a: "선생님은", why: "Ends in a batchim (ㅁ) so take the vowel-first 은." }
     - { unit: 2, q: "의사 + 이에요/예요", a: "의사예요", why: "Ends in a vowel so no helper 이 is needed." }

@@ -80,6 +80,20 @@
     });
     return map;
   }
+  // How a word is said when its batchim changes the sound: 먹어요 -> 머거요.
+  var soundOf = {};
+  lessons.forEach(function (L) {
+    (L.vocab || []).forEach(function (v) { if (v.sound) soundOf[v.ko] = v.sound; });
+    (L.grammar || []).forEach(function (g) {
+      (g.forms || []).forEach(function (f) {
+        if (f.sound) soundOf[f.to] = f.sound;
+        if (f.from_sound) soundOf[f.from] = f.from_sound;
+      });
+    });
+  });
+  function soundLine(text) {
+    return soundOf[text] ? h('div', { class: 'k-sound' }, 'sounds like ', ko('b', null, soundOf[text])) : null;
+  }
   function isVerbWord(ko) { return ko.length > 1 && ko.slice(-1) === '다'; }
   function buildCards() {
     var cards = [], yo = yoForms(), meaningOf = {};
@@ -87,7 +101,7 @@
       (L.vocab || []).forEach(function (v) { if (!(v.ko in meaningOf)) meaningOf[v.ko] = v.en; });
     });
     function vnote(v) {
-      return [v.note, yo[v.ko] ? '요 form: ' + yo[v.ko] : null].filter(Boolean).join(' · ') || undefined;
+      return [v.note, yo[v.ko] ? '요 form: ' + yo[v.ko] + (soundOf[yo[v.ko]] ? ' (sounds like ' + soundOf[yo[v.ko]] + ')' : '') : null].filter(Boolean).join(' · ') || undefined;
     }
     lessons.forEach(function (L) {
       var base = { deck: 'lesson', lessonId: L.id, lessonTitle: L.title || L.id, active: isActive(L) };
@@ -416,10 +430,12 @@
       h('span', { class: 'k-card-tag' }, card.tag + (st ? '' : ' · new')),
       speakBtn(s.flipped && card.sayBack ? card.sayBack : card.say && ((card.frontKo && !card.sayAfter) || s.flipped) ? card.say : null),
       h('div', { class: 'k-front' + (card.glyph ? ' glyph' : ''), lang: card.frontKo ? 'ko' : null }, card.front),
+      card.frontKo ? soundLine(card.front) : null,
       card.sub ? h('div', { class: 'k-note' }, card.sub) : null,
       !s.flipped ? h('div', { class: 'k-hint' }, (card.prompt ? card.prompt + ' ' : '') + 'Tap to reveal') : null,
       s.flipped ? h('div', { class: 'k-back' },
         h('div', { class: 'k-answer', lang: card.backKo ? 'ko' : null }, card.back),
+        card.backKo ? soundLine(card.back) : null,
         card.gloss ? h('div', { class: 'k-gloss' }, card.gloss) : null,
         card.note ? h('div', { class: 'k-note' }, card.note) : null,
         builtToggle(card.built),
@@ -490,7 +506,7 @@
           onclick: function () { startSession(replyCards, 'Conversations · ' + (L.title || L.id)); } }, 'Conversations (' + replyCards.length + ')') : null,
         (L.vocab || []).length ? [h('h3', null, 'Vocabulary'), h('table', { class: 'k-table' }, L.vocab.map(function (v) {
           return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null,
-              yo[v.ko] ? h('div', { class: 'k-muted', lang: 'ko' }, '→ ' + yo[v.ko]) : null),
+              yo[v.ko] ? h('div', { class: 'k-muted', lang: 'ko' }, '→ ' + yo[v.ko] + (soundOf[yo[v.ko]] ? ' [' + soundOf[yo[v.ko]] + ']' : '')) : null),
             h('td', null, speakBtn(v.ko, 'k-btn small')));
         }))] : null,
         (L.grammar || []).length ? [h('h3', null, 'Grammar'), L.grammar.map(renderGrammar)] : null,
