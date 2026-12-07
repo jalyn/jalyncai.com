@@ -102,6 +102,11 @@
       vocab.forEach(function (v) {
         add({ id: vid(v) + '|r', tag: 'Vocab', verb: isVerbWord(v.ko), front: v.ko, frontKo: true, back: v.en, note: vnote(v), say: v.ko });
       });
+      // Conversations: see or hear the line, answer aloud, then check against the model reply.
+      (L.dialogues || []).forEach(function (d) {
+        add({ id: L.id + '|d|' + d.q + '|' + d.cue, tag: 'Reply', front: d.q, frontKo: true, sub: 'Answer: ' + d.cue,
+          prompt: 'Say it aloud.', back: d.a, backKo: true, note: d.en, say: d.q, sayBack: d.a });
+      });
       // Conjugated form -> meaning, so verbs are recognised the way they are heard.
       grammar.forEach(function (g) {
         if (!g.meaning_cards) return;
@@ -121,7 +126,7 @@
       grammar.forEach(function (g) {
         (g.forms || []).forEach(function (f) {
           add({ id: L.id + '|f|' + g.pattern + '|' + f.from, tag: 'Form', verb: !!g.meaning_cards, front: f.from, frontKo: true, sayAfter: true,
-            sub: '→ ' + (g.forms_prompt || g.pattern), back: f.to, backKo: true, note: g.note, say: f.to });
+            sub: '→ ' + (g.forms_prompt || g.pattern), back: f.to, backKo: true, gloss: meaningOf[f.from], note: g.note, say: f.to });
         });
       });
       // Fill-in-the-blank: an example with `blank: 는` hides that part of the sentence.
@@ -139,7 +144,7 @@
     // "Rule" cards from the Big ideas: apply a cross-unit rule and say why.
     insights.forEach(function (I) {
       (I.checks || []).forEach(function (c) {
-        cards.push({ id: 'idea|' + I.id + '|' + c.q, deck: 'lesson', tag: 'Rule', ideaId: I.id, active: unitActive(c.unit),
+        cards.push({ id: 'idea|' + I.id + '|' + c.q, deck: 'lesson', tag: 'Rule', ideaId: I.id, active: unitActive(c.unit), paused: !!I.paused,
           front: c.q, back: c.a, backKo: true, note: c.why + ' (' + I.title + ')' });
       });
     });
@@ -185,7 +190,7 @@
     var started = cards.length - fresh.length;
     // A word's English-to-Korean card waits until its Korean-to-English card has been seen.
     var waiting = mixKinds(fresh.filter(function (c) {
-      return c.deck === 'lesson' && c.active && (!c.pairId || state.cards[c.pairId]);
+      return c.deck === 'lesson' && c.active && !c.paused && (!c.pairId || state.cards[c.pairId]);
     }));
     var newLesson = waiting.slice(0, Math.max(0, state.settings.newPerDay + (log.extra || 0) - log.lesson));
     var newHangul = fresh.filter(function (c) { return c.deck === 'hangul'; })
@@ -357,12 +362,13 @@
     var st = state.cards[card.id];
     var box = h('div', { class: 'k-card', onclick: flip },
       h('span', { class: 'k-card-tag' }, card.tag + (st ? '' : ' · new')),
-      speakBtn(card.say && ((card.frontKo && !card.sayAfter) || s.flipped) ? card.say : null),
+      speakBtn(s.flipped && card.sayBack ? card.sayBack : card.say && ((card.frontKo && !card.sayAfter) || s.flipped) ? card.say : null),
       h('div', { class: 'k-front' + (card.glyph ? ' glyph' : ''), lang: card.frontKo ? 'ko' : null }, card.front),
       card.sub ? h('div', { class: 'k-note' }, card.sub) : null,
       !s.flipped ? h('div', { class: 'k-hint' }, (card.prompt ? card.prompt + ' ' : '') + 'Tap to reveal') : null,
       s.flipped ? h('div', { class: 'k-back' },
         h('div', { class: 'k-answer', lang: card.backKo ? 'ko' : null }, card.back),
+        card.gloss ? h('div', { class: 'k-gloss' }, card.gloss) : null,
         card.note ? h('div', { class: 'k-note' }, card.note) : null,
         card.examples && card.examples.length ? h('div', { class: 'k-examples' }, card.examples.map(function (ex) {
           return [ko('div', null, ex.ko), h('small', null, ex.en)];
@@ -410,6 +416,7 @@
     var vocabCards = cards.filter(function (c) { return c.tag === 'Vocab'; });
     var verbCards = cards.filter(function (c) { return c.verb; });
     var yo = yoForms();
+    var replyCards = cards.filter(function (c) { return c.tag === 'Reply'; });
     var meta = isActive(L) ? seen + '/' + cards.length + ' started'
       : 'upcoming' + (L.date ? ' · starts ' + String(L.date).slice(0, 10) : '');
     return h('details', { class: 'k-lesson', open: open },
@@ -426,12 +433,17 @@
           onclick: function () { startSession(vocabCards, 'Vocab · ' + (L.title || L.id)); } }, 'Vocab only (' + vocabCards.length + ')') : null,
         ' ', verbCards.length >= 6 ? h('button', { class: 'k-btn small',
           onclick: function () { startSession(verbCards, 'Verbs · ' + (L.title || L.id)); } }, 'Verbs only (' + verbCards.length + ')') : null,
+        ' ', replyCards.length ? h('button', { class: 'k-btn small',
+          onclick: function () { startSession(replyCards, 'Conversations · ' + (L.title || L.id)); } }, 'Conversations (' + replyCards.length + ')') : null,
         (L.vocab || []).length ? [h('h3', null, 'Vocabulary'), h('table', { class: 'k-table' }, L.vocab.map(function (v) {
           return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null,
               yo[v.ko] ? h('div', { class: 'k-muted', lang: 'ko' }, '→ ' + yo[v.ko]) : null),
             h('td', null, speakBtn(v.ko, 'k-btn small')));
         }))] : null,
-        (L.grammar || []).length ? [h('h3', null, 'Grammar'), L.grammar.map(renderGrammar)] : null));
+        (L.grammar || []).length ? [h('h3', null, 'Grammar'), L.grammar.map(renderGrammar)] : null,
+        (L.dialogues || []).length ? [h('h3', null, 'Conversations'), h('div', { class: 'k-examples' }, L.dialogues.map(function (d) {
+          return [ko('div', null, d.q + ' → ' + d.a), h('small', null, d.en)];
+        }))] : null));
   }
   function renderLessons() {
     if (!lessons.length) return h('p', { class: 'k-muted' }, 'No lessons yet. Add a YAML file to content/korean/lessons/.');
@@ -462,6 +474,7 @@
           ready.length ? h('button', { class: 'k-btn small primary',
             onclick: function () { startSession(ready, I.title); } }, 'Test this idea (' + ready.length + ')') : null,
           h('span', { class: 'k-muted' }, 'Units ' + (I.units || []).join(', ') +
+            (I.paused ? ' · on hold: not in daily review yet' : '') +
             (ready.length < cards.length ? ' · ' + (cards.length - ready.length) + ' more cards unlock with later units' : '')))));
   }
   function renderGrammarTab() {

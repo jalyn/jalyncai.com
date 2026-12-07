@@ -3,6 +3,8 @@ title: "Unit 5: Daily Life 일상생활"
 date: 2026-12-07   # first class; new cards are held back until this day
 
 vocab:
+  - { ko: 같이, en: "together", note: "class note: sounds like 가치 (같이 가요 = let's go together)" }
+  - { ko: 못, en: "can't", note: "class note" }
   - { ko: 하다, en: "to do" }
   - { ko: 먹다, en: "to eat" }
   - { ko: 마시다, en: "to drink" }
@@ -57,6 +59,43 @@ vocab:
   - { ko: 운동, en: "exercise / workout" }
   - { ko: 날씨, en: "weather" }
   - { ko: 질문, en: "question" }
+
+# Conversations from the unit's Key Dialogues and Conversation Drills (pp.76-82), with the
+# book's own substitution items. Each becomes a "Reply" card: read or hear `q`, answer aloud.
+dialogues:
+  - { q: "지금 뭐 해요?", cue: "eating a meal", a: "밥을 먹어요.", en: "What are you doing now? / I'm eating my meal." }
+  - { q: "오늘 뭐 해요?", cue: "meeting a friend", a: "친구를 만나요.", en: "What are you doing today? / I'm seeing a friend." }
+  - { q: "오늘 뭐 해요?", cue: "studying Korean, and meeting a friend", a: "한국어를 공부해요. 그리고 친구를 만나요.", en: "What are you doing today? / I'm studying Korean. And I'm meeting a friend." }
+  - { q: "어디에 가요?", cue: "a park", a: "공원에 가요.", en: "Where are you going? / I'm going to a park." }
+  - { q: "어디에 가요?", cue: "the mountain", a: "산에 가요.", en: "Where are you going? / I'm going to the mountain." }
+  - { q: "어디에 가요?", cue: "a restaurant", a: "식당에 가요.", en: "Where are you going? / I'm going to a restaurant." }
+  - { q: "어디에 가요?", cue: "the market", a: "시장에 가요.", en: "Where are you going? / I'm going to the market." }
+  - { q: "어디에 가요?", cue: "school", a: "학교에 가요.", en: "Where are you going? / I'm going to school." }
+  - { q: "어디에 가요?", cue: "home", a: "집에 가요.", en: "Where are you going? / I'm going to home." }
+  - { q: "고기를 먹어요?", cue: "no", a: "아니요, 안 먹어요.", en: "Do you eat meat? / No, I don't." }
+  - { q: "커피를 마셔요?", cue: "no", a: "아니요, 안 마셔요.", en: "Do you drink coffee? / No, I don't." }
+  - { q: "내일 친구를 만나요?", cue: "no", a: "아니요, 안 만나요.", en: "Are you meeting a friend tomorrow? / No, I'm not." }
+  - { q: "요즘 운동해요?", cue: "no", a: "아니요, 운동 안 해요.", en: "Do you exercise these days? / No, I don't." }
+  - { q: "김치가 맛있어요?", cue: "yes", a: "네, 맛있어요.", en: "Is the kimchi delicious? / Yes, it is delicious." }
+  - { q: "가방이 싸요?", cue: "yes", a: "네, 싸요.", en: "Is the bag cheap? / Yes, it is cheap." }
+  - { q: "오늘 학교에 가요?", cue: "no", a: "아니요, 안 가요.", en: "Are you going to school today? / No, I'm not." }
+  - { q: "오늘 산에 가요?", cue: "no", a: "아니요, 안 가요.", en: "Are you going to the mountain today? / No, I'm not." }
+  - { q: "오늘 병원에 가요?", cue: "no", a: "아니요, 안 가요.", en: "Are you going to the hospital today? / No, I'm not." }
+  - { q: "그럼 뭐 해요?", cue: "exercising, and watching a movie", a: "운동해요. 그리고 영화를 봐요.", en: "Then what are you doing? / Exercising. And watching a movie." }
+  - { q: "그럼 뭐 해요?", cue: "cleaning, and doing laundry", a: "청소해요. 그리고 빨래해요.", en: "Then what are you doing? / Cleaning. And doing laundry." }
+  - { q: "그럼 뭐 해요?", cue: "learning Korean, and meeting a friend", a: "한국어를 배워요. 그리고 친구를 만나요.", en: "Then what are you doing? / Learning Korean. And meeting a friend." }
+  - { q: "주스를 좋아해요?", cue: "no", a: "아니요, 안 좋아해요.", en: "Do you like juice? / No, I don't." }
+  - { q: "우유를 좋아해요?", cue: "no", a: "아니요, 안 좋아해요.", en: "Do you like milk? / No, I don't." }
+  - { q: "콜라를 좋아해요?", cue: "no", a: "아니요, 안 좋아해요.", en: "Do you like cola? / No, I don't." }
+  - { q: "커피를 좋아해요?", cue: "yes, and say it is tasty", a: "네, 좋아해요. 커피가 맛있어요.", en: "Do you like coffee? / Yes, I do. Coffee is tasty." }
+  - { q: "불고기를 좋아해요?", cue: "yes, and say it is tasty", a: "네, 좋아해요. 불고기가 맛있어요.", en: "Do you like bulgogi? / Yes, I do. Bulgogi is tasty." }
+  - { q: "비빔밥을 좋아해요?", cue: "yes, and say it is tasty", a: "네, 좋아해요. 비빔밥이 맛있어요.", en: "Do you like bibimbap? / Yes, I do. Bibimbap is tasty." }
+  - { q: "바나나를 좋아해요?", cue: "yes, and say it is tasty", a: "네, 좋아해요. 바나나가 맛있어요.", en: "Do you like bananas? / Yes, I do. Bananas are tasty." }
+  - { q: "피자를 좋아해요?", cue: "yes, and say it is tasty", a: "네, 좋아해요. 피자가 맛있어요.", en: "Do you like pizza? / Yes, I do. Pizza is tasty." }
+  - { q: "미사코 씨: 옷을 사다 + 집에 가다", cue: "say both as sentences, linked with 그리고", a: "미사코 씨는 옷을 사요. 그리고 집에 가요.", en: "Misako buys clothes. And she goes home." }
+  - { q: "크리스 씨: 한국어를 배우다 + 친구를 만나다", cue: "say both as sentences, linked with 그리고", a: "크리스 씨는 한국어를 배워요. 그리고 친구를 만나요.", en: "Chris learns Korean. And he meets a friend." }
+  - { q: "애니 씨: 밥을 먹다 + 녹차를 마시다", cue: "say both as sentences, linked with 그리고", a: "애니 씨는 밥을 먹어요. 그리고 녹차를 마셔요.", en: "Annie eats a meal. And she drinks green tea." }
+  - { q: "쿠마르 씨: 텔레비전을 보다 + 운동을 하다", cue: "say both as sentences, linked with 그리고", a: "쿠마르 씨는 텔레비전을 봐요. 그리고 운동을 해요.", en: "Kumar watches television. And he exercises." }
 
 grammar:
   - pattern: A/V-아요/어요

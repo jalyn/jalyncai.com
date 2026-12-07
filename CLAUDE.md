@@ -65,6 +65,16 @@ form into a "Verb" card (먹어요 → to eat), shows the 요 form on that word'
 and in the Lessons table, and feeds the unit's "Verbs only" practice. The meaning is looked
 up from any unit's `vocab`, so a form whose `from` is not a vocabulary word gets no card.
 
+A unit can also have `dialogues`, taken from its Key Dialogues and Conversation Drills
+pages. Each `{ q, cue, a, en }` becomes a "Reply" card: `q` is the line Jalyn reads or
+hears, `cue` says in English what to answer, `a` is the model reply and `en` translates
+both. Use the book's own substitution items for variations. The card id is the lesson
+plus `q` and `cue`, so that pair must be unique in a unit.
+
+An idea in `insights.yaml` with `paused: true` keeps its Rule cards out of daily review
+(they still run from "Test this idea"). The particle idea is paused at Jalyn's request
+until the Unit 5 verbs are solid; remove the flag when Jalyn says so.
+
 Upcoming units are visible in the Lessons and Grammar tabs but their cards are not
 introduced in review. Jalyn can unlock one early with "Start this unit now" in the Lessons
 tab, which is saved on that device only. When Jalyn says a unit has started, remove `upcoming: true` or set
