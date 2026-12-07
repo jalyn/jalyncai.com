@@ -60,6 +60,7 @@ vocab:
 
 grammar:
   - pattern: A/V-아요/어요
+    meaning_cards: true   # each form also becomes a card: 먹어요 -> to eat (먹다)
     meaning: informal polite present-tense ending
     note: Last stem vowel ㅏ or ㅗ + 아요; 하다 becomes 해요; everything else + 어요. Rising intonation makes it a question.
     forms:
@@ -84,6 +85,10 @@ grammar:
       - { from: 배우다, to: 배워요 }
       - { from: 맛있다, to: 맛있어요 }
       - { from: 재미있다, to: 재미있어요 }
+      # Unit 5 glossary verbs missing from the book's list, conjugated by the same rule:
+      - { from: 입다, to: 입어요 }
+      - { from: 청소하다, to: 청소해요 }
+      - { from: 빨래하다, to: 빨래해요 }
 
   - pattern: N을/를
     meaning: object marker (the thing the verb acts on)
