@@ -68,8 +68,27 @@
   }
 
   // ---------- Cards ----------
+  // Verbs are met in class as 먹어요, not 먹다. A grammar point flagged `meaning_cards`
+  // lends its forms to the vocabulary: dictionary form -> 요 form, once that unit is active.
+  function yoForms() {
+    var map = {};
+    lessons.forEach(function (L) {
+      if (!isActive(L)) return;
+      (L.grammar || []).forEach(function (g) {
+        if (g.meaning_cards) (g.forms || []).forEach(function (f) { map[f.from] = f.to; });
+      });
+    });
+    return map;
+  }
+  function isVerbWord(ko) { return ko.length > 1 && ko.slice(-1) === '다'; }
   function buildCards() {
-    var cards = [];
+    var cards = [], yo = yoForms(), meaningOf = {};
+    lessons.forEach(function (L) {
+      (L.vocab || []).forEach(function (v) { if (!(v.ko in meaningOf)) meaningOf[v.ko] = v.en; });
+    });
+    function vnote(v) {
+      return [v.note, yo[v.ko] ? '요 form: ' + yo[v.ko] : null].filter(Boolean).join(' · ') || undefined;
+    }
     lessons.forEach(function (L) {
       var base = { deck: 'lesson', lessonId: L.id, lessonTitle: L.title || L.id, active: isActive(L) };
       var vocab = L.vocab || [], grammar = L.grammar || [];
@@ -81,7 +100,16 @@
         return L.id + '|v|' + v.ko + (firstEn[v.ko] === v.en ? '' : '#' + v.en);
       }
       vocab.forEach(function (v) {
-        add({ id: vid(v) + '|r', tag: 'Vocab', front: v.ko, frontKo: true, back: v.en, note: v.note, say: v.ko });
+        add({ id: vid(v) + '|r', tag: 'Vocab', verb: isVerbWord(v.ko), front: v.ko, frontKo: true, back: v.en, note: vnote(v), say: v.ko });
+      });
+      // Conjugated form -> meaning, so verbs are recognised the way they are heard.
+      grammar.forEach(function (g) {
+        if (!g.meaning_cards) return;
+        (g.forms || []).forEach(function (f) {
+          if (!meaningOf[f.from]) return;
+          add({ id: L.id + '|y|' + f.from, tag: 'Verb', verb: true, front: f.to, frontKo: true, back: meaningOf[f.from],
+            note: 'dictionary form: ' + f.from, say: f.to });
+        });
       });
       grammar.forEach(function (g) {
         add({ id: L.id + '|g|' + g.pattern, tag: 'Grammar', front: g.meaning, prompt: 'Which pattern?', back: g.pattern, backKo: true, note: g.note, examples: g.examples });
@@ -92,7 +120,7 @@
       // Conjugation / attachment drills: `forms: [{ from: 가다, to: 가요 }]`.
       grammar.forEach(function (g) {
         (g.forms || []).forEach(function (f) {
-          add({ id: L.id + '|f|' + g.pattern + '|' + f.from, tag: 'Form', front: f.from, frontKo: true, sayAfter: true,
+          add({ id: L.id + '|f|' + g.pattern + '|' + f.from, tag: 'Form', verb: !!g.meaning_cards, front: f.from, frontKo: true, sayAfter: true,
             sub: '→ ' + (g.forms_prompt || g.pattern), back: f.to, backKo: true, note: g.note, say: f.to });
         });
       });
@@ -105,7 +133,7 @@
         });
       });
       vocab.forEach(function (v) {
-        add({ id: vid(v) + '|p', tag: 'Vocab', kind: 'recall', pairId: vid(v) + '|r', front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: v.note, say: v.ko });
+        add({ id: vid(v) + '|p', tag: 'Vocab', kind: 'recall', pairId: vid(v) + '|r', verb: isVerbWord(v.ko), front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: vnote(v), say: v.ko });
       });
     });
     // "Rule" cards from the Big ideas: apply a cross-unit rule and say why.
@@ -380,6 +408,8 @@
     var cards = all.filter(function (c) { return c.lessonId === L.id; });
     var seen = cards.filter(function (c) { return !isNew(c); }).length;
     var vocabCards = cards.filter(function (c) { return c.tag === 'Vocab'; });
+    var verbCards = cards.filter(function (c) { return c.verb; });
+    var yo = yoForms();
     var meta = isActive(L) ? seen + '/' + cards.length + ' started'
       : 'upcoming' + (L.date ? ' · starts ' + String(L.date).slice(0, 10) : '');
     return h('details', { class: 'k-lesson', open: open },
@@ -394,8 +424,11 @@
         } }, isActive(L) ? 'Hold back again' : 'Start this unit now'),
         ' ', vocabCards.length && vocabCards.length < cards.length ? h('button', { class: 'k-btn small',
           onclick: function () { startSession(vocabCards, 'Vocab · ' + (L.title || L.id)); } }, 'Vocab only (' + vocabCards.length + ')') : null,
+        ' ', verbCards.length >= 6 ? h('button', { class: 'k-btn small',
+          onclick: function () { startSession(verbCards, 'Verbs · ' + (L.title || L.id)); } }, 'Verbs only (' + verbCards.length + ')') : null,
         (L.vocab || []).length ? [h('h3', null, 'Vocabulary'), h('table', { class: 'k-table' }, L.vocab.map(function (v) {
-          return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null),
+          return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null,
+              yo[v.ko] ? h('div', { class: 'k-muted', lang: 'ko' }, '→ ' + yo[v.ko]) : null),
             h('td', null, speakBtn(v.ko, 'k-btn small')));
         }))] : null,
         (L.grammar || []).length ? [h('h3', null, 'Grammar'), L.grammar.map(renderGrammar)] : null));

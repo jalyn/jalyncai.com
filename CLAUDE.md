@@ -60,6 +60,11 @@ grammar:
         blank: 주세요       # optional: makes a fill-in-the-blank card
 ```
 
+A grammar point with `meaning_cards: true` (the 아요/어요 point in Unit 5) also turns each
+form into a "Verb" card (먹어요 → to eat), shows the 요 form on that word's vocabulary cards
+and in the Lessons table, and feeds the unit's "Verbs only" practice. The meaning is looked
+up from any unit's `vocab`, so a form whose `from` is not a vocabulary word gets no card.
+
 Upcoming units are visible in the Lessons and Grammar tabs but their cards are not
 introduced in review. Jalyn can unlock one early with "Start this unit now" in the Lessons
 tab, which is saved on that device only. When Jalyn says a unit has started, remove `upcoming: true` or set
