@@ -56,16 +56,46 @@ grammar:
       - ko: 저는 애니예요.
         en: I am Annie.
         blank: 예요
+        lit: "I-[topic] Annie-is."
+        parts:
+          - { w: "저", role: "noun", gloss: "I" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "애니", role: "noun", gloss: "Annie" }
+          - { w: "예요", role: "ending", gloss: "is / am / are" }
       - ko: 크리스 씨는 선생님이에요.
         en: Chris is a teacher.
         blank: 이에요
+        lit: "Chris-[topic] teacher-is."
+        parts:
+          - { w: "크리스", role: "noun", gloss: "Chris" }
+          - { w: "씨", role: "other", gloss: "polite name tag" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "선생님", role: "noun", gloss: "teacher" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }
       - ko: 한국 사람이에요?
         en: Are you Korean?
+        lit: "Korea person-is?"
+        parts:
+          - { w: "한국", role: "noun", gloss: "Korea" }
+          - { w: "사람", role: "noun", gloss: "person" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }
 
   - pattern: 네, 아니요
     meaning: answering yes or no to an N-이에요/예요? question
     examples:
       - ko: 네, 한국 사람이에요.
         en: Yes, I'm Korean.
+        lit: "yes, Korea person-is."
+        parts:
+          - { w: "네", role: "other", gloss: "yes" }
+          - { w: "한국", role: "noun", gloss: "Korea" }
+          - { w: "사람", role: "noun", gloss: "person" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }
       - ko: 아니요, 중국 사람이에요.
         en: No, I'm Chinese.
+        lit: "no, China person-is."
+        parts:
+          - { w: "아니요", role: "other", gloss: "no" }
+          - { w: "중국", role: "noun", gloss: "China" }
+          - { w: "사람", role: "noun", gloss: "person" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }

@@ -71,6 +71,33 @@ hears, `cue` says in English what to answer, `a` is the model reply and `en` tra
 both. Use the book's own substitution items for variations. The card id is the lesson
 plus `q` and `cue`, so that pair must be unique in a unit.
 
+### Sentence breakdowns (`parts`, `lit`)
+
+A grammar example can carry `parts` and `lit`; a dialogue can carry `q_parts`/`q_lit` and
+`a_parts`/`a_lit`. They draw the "How it's built" chips (collapsed on Reply, Sentence and
+Fill-in cards, open under examples in the Lessons and Grammar tabs).
+
+```yaml
+lit: "meal-[acted on] eat."            # word-for-word English
+parts:
+  - { w: "밥", role: "noun", gloss: "meal" }
+  - { w: "을", role: "object", gloss: "acted on" }
+  - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+```
+
+- Roles: noun, topic, subject, object, place, stem, ending, negation, time, adverb,
+  linker, question, other. The role picks the chip colour.
+- The `w` values joined together must spell the sentence once spaces and punctuation are
+  dropped; the app warns in the browser console when they don't. Chips are grouped into
+  words by matching them against the sentence, so `parts` never needs spaces.
+- Split only where the written syllables split. A verb whose stem and ending have merged
+  (가요, 마셔요, 해요) is one `stem` segment glossed with its dictionary form and ending,
+  e.g. `go (가다 + 아요)`. Noun + 하다 verbs split as noun + 해요; 좋아해요 and 복잡해요
+  stay whole.
+- Adding or editing these fields never touches card ids. If a split is uncertain, ask
+  Jalyn rather than guessing.
+
 An idea in `insights.yaml` with `paused: true` keeps its Rule cards out of daily review
 (they still run from "Test this idea"). The particle idea is paused at Jalyn's request
 until the Unit 5 verbs are solid; remove the flag when Jalyn says so.

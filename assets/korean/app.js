@@ -105,7 +105,8 @@
       // Conversations: see or hear the line, answer aloud, then check against the model reply.
       (L.dialogues || []).forEach(function (d) {
         add({ id: L.id + '|d|' + d.q + '|' + d.cue, tag: 'Reply', front: d.q, frontKo: true, sub: 'Answer: ' + d.cue,
-          prompt: 'Say it aloud.', back: d.a, backKo: true, note: d.en, say: d.q, sayBack: d.a });
+          prompt: 'Say it aloud.', back: d.a, backKo: true, note: d.en, say: d.q, sayBack: d.a,
+          built: [{ label: 'Question', ko: d.q, parts: d.q_parts, lit: d.q_lit }, { label: 'Answer', ko: d.a, parts: d.a_parts, lit: d.a_lit }] });
       });
       // Conjugated form -> meaning, so verbs are recognised the way they are heard.
       grammar.forEach(function (g) {
@@ -119,7 +120,7 @@
       grammar.forEach(function (g) {
         add({ id: L.id + '|g|' + g.pattern, tag: 'Grammar', front: g.meaning, prompt: 'Which pattern?', back: g.pattern, backKo: true, note: g.note, examples: g.examples });
         (g.examples || []).forEach(function (ex) {
-          add({ id: L.id + '|e|' + ex.ko, tag: 'Sentence', front: ex.ko, frontKo: true, back: ex.en, note: g.pattern, say: ex.ko });
+          add({ id: L.id + '|e|' + ex.ko, tag: 'Sentence', front: ex.ko, frontKo: true, back: ex.en, note: g.pattern, say: ex.ko, built: [ex] });
         });
       });
       // Conjugation / attachment drills: `forms: [{ from: 가다, to: 가요 }]`.
@@ -134,7 +135,7 @@
         (g.examples || []).forEach(function (ex) {
           if (!ex.blank || ex.ko.indexOf(ex.blank) < 0) return;
           add({ id: L.id + '|c|' + ex.ko, tag: 'Fill in', front: ex.ko.replace(ex.blank, '＿＿'), frontKo: true, sub: ex.en,
-            back: ex.ko, backKo: true, note: g.pattern + (g.note ? ' — ' + g.note : ''), say: ex.ko, sayAfter: true });
+            back: ex.ko, backKo: true, note: g.pattern + (g.note ? ' — ' + g.note : ''), say: ex.ko, sayAfter: true, built: [ex] });
         });
       });
       vocab.forEach(function (v) {
@@ -249,6 +250,57 @@
     else el.appendChild(child.nodeType ? child : document.createTextNode(String(child)));
   }
   function ko(tag, cls, text) { return h(tag, { class: cls, lang: 'ko' }, text); }
+
+  // ---------- Sentence breakdowns ----------
+  // `parts` splits a sentence into segments ({ w, role, gloss }); the roles pick the chip colour.
+  var ROLES = ['noun', 'topic', 'subject', 'object', 'place', 'stem', 'ending', 'negation', 'time', 'adverb', 'linker', 'question', 'other'];
+  function lettersOnly(t) { return String(t == null ? '' : t).replace(/[^\p{L}\p{N}]/gu, ''); }
+  function isLetter(ch) { return /[\p{L}\p{N}]/u.test(ch); }
+  function partsFit(sentence, parts) {
+    return lettersOnly(sentence) === lettersOnly((parts || []).map(function (p) { return p.w; }).join(''));
+  }
+  // Chips for one sentence. Segments of the same written word sit together; a new line starts
+  // after each full stop or question mark. All text goes in as text nodes.
+  function breakdown(sentence, parts, lit) {
+    if (!parts || !parts.length) return null;
+    var box = h('div', { class: 'k-parts' }), word = null, pos = 0, text = String(sentence || ''), aligned = partsFit(text, parts);
+    parts.forEach(function (p) {
+      var gap = !word, stop = false;
+      if (aligned) {
+        while (pos < text.length && !isLetter(text[pos])) { gap = true; if (/[.?!]/.test(text[pos])) stop = true; pos++; }
+        pos += lettersOnly(p.w).length;
+      } else gap = true;
+      if (stop && word) box.appendChild(h('span', { class: 'k-parts-brk' }));
+      if (gap) { word = h('span', { class: 'k-word' }); box.appendChild(word); }
+      var role = ROLES.indexOf(p.role) >= 0 ? p.role : 'other';
+      word.appendChild(h('span', { class: 'k-chip r-' + role, title: role },
+        ko('b', null, p.w), h('small', null, p.gloss || '\u00a0')));
+    });
+    return h('div', { class: 'k-built-one' }, box, lit ? h('div', { class: 'k-lit' }, lit) : null);
+  }
+  function builtToggle(list) {
+    var items = (list || []).filter(function (b) { return b.parts && b.parts.length; });
+    if (!items.length) return null;
+    return h('details', { class: 'k-built', onclick: function (e) { e.stopPropagation(); } },
+      h('summary', null, 'How it\'s built'),
+      items.map(function (b) {
+        return [b.label && items.length > 1 ? h('div', { class: 'k-built-label' }, b.label) : null, breakdown(b.ko, b.parts, b.lit)];
+      }));
+  }
+  // Warn (in the console) about breakdowns that no longer spell out their sentence.
+  (function checkParts() {
+    function check(where, sentence, parts) {
+      if (!parts) return;
+      if (!partsFit(sentence, parts)) console.warn('[korean] parts do not match the sentence in ' + where + ': "' + sentence + '"');
+      parts.forEach(function (p) {
+        if (ROLES.indexOf(p.role) < 0) console.warn('[korean] unknown role "' + p.role + '" in ' + where + ': "' + sentence + '"');
+      });
+    }
+    lessons.forEach(function (L) {
+      (L.dialogues || []).forEach(function (d) { check(L.id, d.q, d.q_parts); check(L.id, d.a, d.a_parts); });
+      (L.grammar || []).forEach(function (g) { (g.examples || []).forEach(function (ex) { check(L.id, ex.ko, ex.parts); }); });
+    });
+  })();
 
   var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   function speak(text) {
@@ -370,6 +422,7 @@
         h('div', { class: 'k-answer', lang: card.backKo ? 'ko' : null }, card.back),
         card.gloss ? h('div', { class: 'k-gloss' }, card.gloss) : null,
         card.note ? h('div', { class: 'k-note' }, card.note) : null,
+        builtToggle(card.built),
         card.examples && card.examples.length ? h('div', { class: 'k-examples' }, card.examples.map(function (ex) {
           return [ko('div', null, ex.ko), h('small', null, ex.en)];
         })) : null) : null);
@@ -407,7 +460,7 @@
         return h('span', null, f.from + ' → ', h('b', null, f.to));
       })) : null,
       (g.examples || []).length ? h('div', { class: 'k-examples' }, g.examples.map(function (ex) {
-        return [ko('div', null, ex.ko), h('small', null, ex.en)];
+        return [ko('div', null, ex.ko), h('small', null, ex.en), breakdown(ex.ko, ex.parts, ex.lit)];
       })) : null);
   }
   function renderLesson(L, all, open) {
