@@ -65,6 +65,11 @@ form into a "Verb" card (먹어요 → to eat), shows the 요 form on that word'
 and in the Lessons table, and feeds the unit's "Verbs only" practice. The meaning is looked
 up from any unit's `vocab`, so a form whose `from` is not a vocabulary word gets no card.
 
+A form can carry `sound` (how `to` is said) and `from_sound` (how `from` is said), and a
+vocabulary word can carry `sound`, each a Hangul respelling such as `sound: "머거요"`. The
+cards show it as "sounds like …" wherever that word appears. Add one only where the
+batchim makes the sound differ from the spelling, following the standard pronunciation.
+
 A unit can also have `dialogues`, taken from its Key Dialogues and Conversation Drills
 pages. Each `{ q, cue, a, en }` becomes a "Reply" card: `q` is the line Jalyn reads or
 hears, `cue` says in English what to answer, `a` is the model reply and `en` translates

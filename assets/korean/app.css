@@ -107,3 +107,6 @@
 .dark .k-chip { background: rgba(var(--c), .22); border-color: rgba(var(--c), .6); }
 .dark .k-chip.r-noun, .dark .k-chip.r-other { background: transparent; border-color: var(--tertiary-bg); }
 .k-lit { margin-top: 8px; font-size: 14px; color: var(--secondary); font-style: italic; overflow-wrap: anywhere; }
+
+.k-sound { margin-top: 2px; font-size: 15px; color: var(--secondary); }
+.k-sound b { font-size: 19px; font-weight: 500; color: var(--primary); }
