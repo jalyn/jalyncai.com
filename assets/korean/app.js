@@ -651,6 +651,15 @@
         ko: NATIVE_SHORT[hr] + ' 시' + (m ? ' ' + sino(m) + ' 분' : ''), note: m === 30 ? 'or ' + NATIVE_SHORT[hr] + ' 시 반' : null };
     }]
   };
+  // Days of the week come from the lesson vocabulary (every word ending in 요일 with an English day name).
+  var DAYS = [];
+  lessons.forEach(function (L) {
+    (L.vocab || []).forEach(function (v) { if (/.요일$/.test(v.ko)) DAYS.push({ ko: v.ko, en: String(v.en), lessonId: L.id }); });
+  });
+  NUM_MODES.days = ['Days', function () {
+    var v = DAYS[rand(0, DAYS.length - 1)];
+    return { show: v.en, label: 'day of the week', ko: v.ko, note: soundOf[v.ko] ? 'sounds like ' + soundOf[v.ko] : null };
+  }];
   var numDrill = { mode: 'mixed', reverse: false, q: null, revealed: false, right: 0, total: 0 };
   function newNumber() {
     var prev = numDrill.q && numDrill.q.ko, q, tries = 0;
@@ -660,14 +669,15 @@
   function renderNumbers() {
     var d = numDrill;
     var clockOn = lessons.some(function (L) { return /^06/.test(L.id) && isActive(L); });
-    var modes = ['mixed', 'native', 'sino', 'count', 'price'].concat(clockOn ? ['time'] : []);
+    var daysOn = DAYS.length > 1 && lessons.some(function (L) { return L.id === DAYS[0].lessonId && isActive(L); });
+    var modes = ['mixed', 'native', 'sino', 'count', 'price'].concat(clockOn ? ['time'] : [], daysOn ? ['days'] : []);
     if (modes.indexOf(d.mode) < 0) d.mode = 'mixed';
     if (!d.q) newNumber();
     var q = d.q;
     function score(ok) { d.total++; if (ok) d.right++; newNumber(); render(); }
     return h('div', null,
       h('div', { class: 'k-section' },
-        h('h2', null, 'Number drill'),
+        h('h2', null, daysOn ? 'Numbers and days drill' : 'Number drill'),
         h('p', { class: 'k-muted' }, d.reverse ? 'Read the Korean, say the number, then tap to check.' : 'Say it in Korean, then tap to check.',
           ' Not part of daily review.'),
         h('div', { class: 'k-row', style: 'margin-bottom:10px' }, modes.map(function (m) {
@@ -677,7 +687,7 @@
         h('div', { class: 'k-card', onclick: function () { if (!d.revealed) { d.revealed = true; render(); } } },
           h('span', { class: 'k-card-tag' }, q.label),
           speakBtn(d.reverse || d.revealed ? q.ko : null),
-          d.reverse ? ko('div', 'k-front', q.ko) : h('div', { class: 'k-front k-num' }, q.show),
+          d.reverse ? ko('div', 'k-front', q.ko) : h('div', { class: 'k-front k-num' + (/^\d/.test(q.show) ? '' : ' word') }, q.show),
           d.revealed ? h('div', { class: 'k-back' },
             d.reverse ? h('div', { class: 'k-answer k-num' }, q.show) : ko('div', 'k-answer', q.ko),
             q.note ? h('div', { class: 'k-note', lang: 'ko' }, q.note) : null)
