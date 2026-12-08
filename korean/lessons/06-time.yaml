@@ -1,6 +1,5 @@
 # Source: Active Korean 1 Grammar Reference pp.146-147. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
 title: "Unit 6: Time 시간"
-upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
 
 vocab:
   - { ko: 시, en: "o'clock" }
@@ -19,13 +18,13 @@ vocab:
   - { ko: 샤워하다, en: "to take a shower" }
   - { ko: 비싸다, en: "expensive" }
   - { ko: 백화점, en: "department store" }
-  - { ko: 월요일, en: Monday }
+  - { ko: 월요일, en: Monday, sound: "워료일" }
   - { ko: 화요일, en: Tuesday }
   - { ko: 수요일, en: Wednesday }
-  - { ko: 목요일, en: Thursday }
-  - { ko: 금요일, en: Friday }
+  - { ko: 목요일, en: Thursday, sound: "모교일" }
+  - { ko: 금요일, en: Friday, sound: "그묘일" }
   - { ko: 토요일, en: Saturday }
-  - { ko: 일요일, en: Sunday }
+  - { ko: 일요일, en: Sunday, sound: "이료일" }
   - { ko: 반, en: half (past the hour), note: same as 삼십 분 }
 
 # Joining drill: two sentences linked by 하지만 on the front, the one-sentence -지만 version
