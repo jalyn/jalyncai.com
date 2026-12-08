@@ -76,6 +76,18 @@ hears, `cue` says in English what to answer, `a` is the model reply and `en` tra
 both. Use the book's own substitution items for variations. The card id is the lesson
 plus `q` and `cue`, so that pair must be unique in a unit.
 
+A unit can have `chunks`, verb-plus-noun phrases from its own sentences
+(`{ ko, en, sound?, lit?, parts? }`). Each is a "Chunk" card (English first, say the
+Korean), practised in sets of six in file order from the Lessons tab, so append new chunks
+rather than inserting them. The id is the lesson plus `ko`.
+
+A unit can have `joins`, pairs for combining sentences (`{ from, to, en, cue }` plus
+optional `from_parts`/`from_lit`/`to_parts`/`to_lit`). Each is a "Join" card: `from` on the
+front, `cue` says how to join, `to` on the back. The id is the lesson plus `from`. The
+Unit 6 -지만 pairs beyond the book's two examples were composed by Claude from words in
+Units 2-6 because Jalyn asked for them without sending the page; replace them with the
+book's own pairs if she sends it.
+
 ### Sentence breakdowns (`parts`, `lit`)
 
 A grammar example can carry `parts` and `lit`; a dialogue can carry `q_parts`/`q_lit` and

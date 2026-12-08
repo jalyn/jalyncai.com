@@ -83,7 +83,7 @@
   // How a word is said when its batchim changes the sound: 먹어요 -> 머거요.
   var soundOf = {};
   lessons.forEach(function (L) {
-    (L.vocab || []).forEach(function (v) { if (v.sound) soundOf[v.ko] = v.sound; });
+    (L.vocab || []).concat(L.chunks || []).forEach(function (v) { if (v.sound) soundOf[v.ko] = v.sound; });
     (L.grammar || []).forEach(function (g) {
       (g.forms || []).forEach(function (f) {
         if (f.sound) soundOf[f.to] = f.sound;
@@ -121,6 +121,17 @@
         add({ id: L.id + '|d|' + d.q + '|' + d.cue, tag: 'Reply', front: d.q, frontKo: true, sub: 'Answer: ' + d.cue,
           prompt: 'Say it aloud.', back: d.a, backKo: true, note: d.en, say: d.q, sayBack: d.a,
           built: [{ label: 'Question', ko: d.q, parts: d.q_parts, lit: d.q_lit }, { label: 'Answer', ko: d.a, parts: d.a_parts, lit: d.a_lit }] });
+      });
+      // Verb chunks: a verb with a noun it goes with. English first, say the Korean. Sets of six.
+      (L.chunks || []).forEach(function (c, i) {
+        add({ id: L.id + '|k|' + c.ko, tag: 'Chunk', set: Math.floor(i / 6) + 1, front: c.en, prompt: 'Say it in Korean.',
+          back: c.ko, backKo: true, say: c.ko, built: [c] });
+      });
+      // Joining drill: two sentences on the front, the one-sentence version on the back.
+      (L.joins || []).forEach(function (j) {
+        add({ id: L.id + '|j|' + j.from, tag: 'Join', front: j.from, frontKo: true, long: true, sub: 'Make it ' + (j.cue || 'one sentence'),
+          prompt: 'Say it aloud.', back: j.to, backKo: true, note: j.en, say: j.from, sayBack: j.to,
+          built: [{ label: 'Two sentences', ko: j.from, parts: j.from_parts, lit: j.from_lit }, { label: 'Joined', ko: j.to, parts: j.to_parts, lit: j.to_lit }] });
       });
       // Conjugated form -> meaning, so verbs are recognised the way they are heard.
       grammar.forEach(function (g) {
@@ -312,6 +323,8 @@
     }
     lessons.forEach(function (L) {
       (L.dialogues || []).forEach(function (d) { check(L.id, d.q, d.q_parts); check(L.id, d.a, d.a_parts); });
+      (L.chunks || []).forEach(function (c) { check(L.id, c.ko, c.parts); });
+      (L.joins || []).forEach(function (j) { check(L.id, j.from, j.from_parts); check(L.id, j.to, j.to_parts); });
       (L.grammar || []).forEach(function (g) { (g.examples || []).forEach(function (ex) { check(L.id, ex.ko, ex.parts); }); });
     });
   })();
@@ -429,7 +442,7 @@
     var box = h('div', { class: 'k-card', onclick: flip },
       h('span', { class: 'k-card-tag' }, card.tag + (st ? '' : ' · new')),
       speakBtn(s.flipped && card.sayBack ? card.sayBack : card.say && ((card.frontKo && !card.sayAfter) || s.flipped) ? card.say : null),
-      h('div', { class: 'k-front' + (card.glyph ? ' glyph' : ''), lang: card.frontKo ? 'ko' : null }, card.front),
+      h('div', { class: 'k-front' + (card.glyph ? ' glyph' : '') + (card.long ? ' long' : ''), lang: card.frontKo ? 'ko' : null }, card.front),
       card.frontKo ? soundLine(card.front) : null,
       card.sub ? h('div', { class: 'k-note' }, card.sub) : null,
       !s.flipped ? h('div', { class: 'k-hint' }, (card.prompt ? card.prompt + ' ' : '') + 'Tap to reveal') : null,
@@ -486,6 +499,10 @@
     var verbCards = cards.filter(function (c) { return c.verb; });
     var yo = yoForms();
     var replyCards = cards.filter(function (c) { return c.tag === 'Reply'; });
+    var chunkCards = cards.filter(function (c) { return c.tag === 'Chunk'; });
+    var joinCards = cards.filter(function (c) { return c.tag === 'Join'; });
+    var chunkSets = [];
+    chunkCards.forEach(function (c) { (chunkSets[c.set - 1] = chunkSets[c.set - 1] || []).push(c); });
     var meta = isActive(L) ? seen + '/' + cards.length + ' started'
       : 'upcoming' + (L.date ? ' · starts ' + String(L.date).slice(0, 10) : '');
     return h('details', { class: 'k-lesson', open: open },
@@ -504,12 +521,26 @@
           onclick: function () { startSession(verbCards, 'Verbs · ' + (L.title || L.id)); } }, 'Verbs only (' + verbCards.length + ')') : null,
         ' ', replyCards.length ? h('button', { class: 'k-btn small',
           onclick: function () { startSession(replyCards, 'Conversations · ' + (L.title || L.id)); } }, 'Conversations (' + replyCards.length + ')') : null,
+        ' ', joinCards.length ? h('button', { class: 'k-btn small',
+          onclick: function () { startSession(joinCards, 'Join · ' + (L.title || L.id)); } }, 'Join sentences (' + joinCards.length + ')') : null,
+        chunkSets.length ? h('div', { class: 'k-row', style: 'margin-top:4px' }, h('span', { class: 'k-muted' }, 'Verb chunks:'),
+          chunkSets.map(function (set, i) {
+            return h('button', { class: 'k-btn small', onclick: function () { startSession(set, 'Verb chunks ' + (i + 1) + ' · ' + (L.title || L.id)); } },
+              'Set ' + (i + 1) + ' (' + set.length + ')');
+          })) : null,
         (L.vocab || []).length ? [h('h3', null, 'Vocabulary'), h('table', { class: 'k-table' }, L.vocab.map(function (v) {
           return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null,
               yo[v.ko] ? h('div', { class: 'k-muted', lang: 'ko' }, '→ ' + yo[v.ko] + (soundOf[yo[v.ko]] ? ' [' + soundOf[yo[v.ko]] + ']' : '')) : null),
             h('td', null, speakBtn(v.ko, 'k-btn small')));
         }))] : null,
         (L.grammar || []).length ? [h('h3', null, 'Grammar'), L.grammar.map(renderGrammar)] : null,
+        (L.chunks || []).length ? [h('h3', null, 'Verb chunks'), h('table', { class: 'k-table' }, L.chunks.map(function (c) {
+          return h('tr', null, ko('td', null, c.ko), h('td', null, c.en, c.sound ? h('div', { class: 'k-muted', lang: 'ko' }, '[' + c.sound + ']') : null),
+            h('td', null, speakBtn(c.ko, 'k-btn small')));
+        }))] : null,
+        (L.joins || []).length ? [h('h3', null, 'Join sentences'), h('div', { class: 'k-examples' }, L.joins.map(function (j) {
+          return [ko('div', null, j.from + ' → ' + j.to), h('small', null, j.en)];
+        }))] : null,
         (L.dialogues || []).length ? [h('h3', null, 'Conversations'), h('div', { class: 'k-examples' }, L.dialogues.map(function (d) {
           return [ko('div', null, d.q + ' → ' + d.a), h('small', null, d.en)];
         }))] : null));

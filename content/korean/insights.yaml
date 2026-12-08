@@ -97,8 +97,14 @@
       - ["3 아 or 어?", "-아요/어요", "가요", "읽어요"]
       - ["3 아 or 어?", "-았어요/었어요", "갔어요", "읽었어요"]
       - ["3 아 or 어?", "-아/어 주세요", "가 주세요", "읽어 주세요"]
+  watch:
+    - "Turning two sentences joined by 하지만 into one with -지만: -지만 sticks onto the stem, and the stem is the dictionary form minus 다, not the 요 form minus 요. For 먹어요 that makes no difference to the first letter block (먹지만), but a merged verb has to be un-merged first: 가요 is 가지만, 마셔요 is 마시지만, 봐요 is 보지만, 배워요 is 배우지만, 해요 is 하지만."
+    - "That last one is the word itself. 하지만 is 하다 + 지만 standing in for the whole previous sentence. Joining just moves the 지만 off that stand-in 하 and onto the real verb, and the polite 요 is then said only once, at the very end."
   checks:
     - { unit: 6, q: "읽다 + -지만", a: "읽지만", why: "Type 1. It sticks straight onto the stem with no change." }
+    - { unit: 6, q: "마셔요 → -지만", a: "마시지만", why: "Go back to the stem 마시 (마시다) first; 마셔 only exists because 어요 merged in." }
+    - { unit: 6, q: "봐요 → -지만", a: "보지만", why: "The stem is 보 (보다). 봐 is 보 + 아 squeezed together, and -지만 brings no 아." }
+    - { unit: 6, q: "해요 → -지만", a: "하지만", why: "The stem is 하 (하다), which is also where the word 하지만 comes from." }
     - { unit: 9, q: "먹다 + -고 있어요", a: "먹고 있어요", why: "Type 1. It sticks straight onto the stem." }
     - { unit: 7, q: "Which type is -(으)ㄹ까요? and what does it check?", a: "Type 2", why: "The brackets around 으 mean it only checks for a batchim." }
 
