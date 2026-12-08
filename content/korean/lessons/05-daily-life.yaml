@@ -770,6 +770,8 @@ grammar:
     meaning_cards: true   # each form also becomes a card: 먹어요 -> to eat (먹다)
     meaning: informal polite present-tense ending
     note: Last stem vowel ㅏ or ㅗ + 아요; 하다 becomes 해요; everything else + 어요. Rising intonation makes it a question.
+    # `neg`: the 안 form for the verb drill when it is not simply 안 + the 요 form (noun + 하다
+    # verbs put 안 in the middle); `neg: false` leaves the verb out of the 안 drill.
     # `sound` / `from_sound`: how the form is actually said when the batchim changes it,
     # respelled in Hangul. These follow the standard pronunciation rules, not a page of the book.
     forms:
@@ -782,9 +784,9 @@ grammar:
       - { from: 싸다, to: 싸요 }
       - { from: 하다, to: 해요 }
       - { from: 좋아하다, to: 좋아해요, sound: "조아해요", from_sound: "조아하다" }
-      - { from: 공부하다, to: 공부해요 }
-      - { from: 일하다, to: 일해요 }
-      - { from: 운동하다, to: 운동해요 }
+      - { from: 공부하다, to: 공부해요, neg: "공부 안 해요" }
+      - { from: 일하다, to: 일해요, neg: "일 안 해요" }
+      - { from: 운동하다, to: 운동해요, neg: "운동 안 해요" }
       - { from: 따뜻하다, to: 따뜻해요, sound: "따뜨태요", from_sound: "따뜨타다" }
       - { from: 복잡하다, to: 복잡해요, sound: "복짜패요", from_sound: "복짜파다" }
       - { from: 먹다, to: 먹어요, sound: "머거요", from_sound: "먹따" }
@@ -792,12 +794,12 @@ grammar:
       - { from: 마시다, to: 마셔요 }
       - { from: 가르치다, to: 가르쳐요 }
       - { from: 배우다, to: 배워요 }
-      - { from: 맛있다, to: 맛있어요, sound: "마시써요", from_sound: "마싣따" }
-      - { from: 재미있다, to: 재미있어요, sound: "재미이써요", from_sound: "재미읻따" }
+      - { from: 맛있다, to: 맛있어요, sound: "마시써요", from_sound: "마싣따", neg: false }
+      - { from: 재미있다, to: 재미있어요, sound: "재미이써요", from_sound: "재미읻따", neg: false }
       # Unit 5 glossary verbs missing from the book's list, conjugated by the same rule:
       - { from: 입다, to: 입어요, sound: "이버요", from_sound: "입따" }
-      - { from: 청소하다, to: 청소해요 }
-      - { from: 빨래하다, to: 빨래해요 }
+      - { from: 청소하다, to: 청소해요, neg: "청소 안 해요" }
+      - { from: 빨래하다, to: 빨래해요, neg: "빨래 안 해요" }
 
   - pattern: N을/를
     meaning: object marker (the thing the verb acts on)

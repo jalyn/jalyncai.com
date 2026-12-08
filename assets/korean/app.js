@@ -350,12 +350,12 @@
   function render() {
     root.textContent = '';
     if (session) return append(root, renderSession());
-    var tabs = [['review', 'Review'], ['lessons', 'Lessons'], ['grammar', 'Grammar'], ['numbers', 'Numbers'], ['hangul', 'Hangul']];
+    var tabs = [['review', 'Review'], ['lessons', 'Lessons'], ['grammar', 'Grammar'], ['numbers', 'Drills'], ['hangul', 'Hangul']];
     append(root, h('div', { class: 'k-tabs', role: 'tablist' }, tabs.map(function (t) {
       return h('button', { class: 'k-tab', role: 'tab', 'aria-selected': String(view === t[0]),
         onclick: function () { view = t[0]; render(); } }, t[1]);
     })));
-    append(root, { review: renderHome, lessons: renderLessons, grammar: renderGrammarTab, numbers: renderNumbers, hangul: renderHangul }[view]());
+    append(root, { review: renderHome, lessons: renderLessons, grammar: renderGrammarTab, numbers: renderDrills, hangul: renderHangul }[view]());
   }
 
   function startSession(cards, label) {
@@ -609,6 +609,162 @@
       h('input', { class: 'k-search', type: 'search', placeholder: 'Search (Korean or English)', value: grammarQuery,
         'aria-label': 'Search grammar', oninput: function (e) { grammarQuery = e.target.value; fill(); } }),
       h('div', { style: 'margin-top:14px' }, list));
+  }
+
+  // ---------- Verb drill ----------
+  // Changes each verb of the 아요/어요 list (the grammar point with `meaning_cards`) into the
+  // 요 form, back to the dictionary form, the 안 form and the -지만 form, and explains each
+  // step on the back. The answer always comes from the lesson file; the steps are only shown
+  // when the rule worked out here reproduces that answer.
+  var VOWELS = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+  function jamo(ch) { var c = ch.charCodeAt(0) - 0xAC00; return { i: Math.floor(c / 588), v: Math.floor(c / 28) % 21, f: c % 28 }; }
+  function syll(i, v, f) { return String.fromCharCode(0xAC00 + (i * 21 + v) * 28 + f); }
+  var MERGE = { 0: 0, 8: 9, 13: 14, 20: 6 };   // ㅏ+아=ㅏ, ㅗ+아=ㅘ, ㅜ+어=ㅝ, ㅣ+어=ㅕ
+  function analyse(from, to) {
+    var stem = from.slice(0, -1), last = stem.slice(-1), a = { stem: stem, group: 'other' };
+    if (!/^[가-힣]+다$/.test(from)) return a;
+    if (last === '하') { a.group = 'hada'; a.expected = stem.slice(0, -1) + '해요'; }
+    else {
+      var j = jamo(last);
+      a.vowel = VOWELS[j.v]; a.bright = j.v === 0 || j.v === 8; a.ending = a.bright ? '아요' : '어요';
+      if (j.f) { a.group = 'add'; a.expected = stem + a.ending; }
+      else if (j.v in MERGE) {
+        a.group = 'merge'; a.merged = syll(j.i, MERGE[j.v], 0); a.mergedVowel = VOWELS[MERGE[j.v]];
+        a.expected = stem.slice(0, -1) + a.merged + '요';
+      }
+    }
+    if (a.expected !== to) a.group = 'other';
+    return a;
+  }
+  function yoSteps(v) {
+    var a = v.a, why = 'The last vowel of the stem is ' + a.vowel + (a.bright ? ', so it takes 아요.' : ', which is not ㅏ or ㅗ, so it takes 어요.');
+    if (a.group === 'hada') return ['Drop 다: the stem is ' + a.stem + '.', '하 never takes 아요 or 어요. 하다 always becomes 해요, so ' + v.from + ' is ' + v.to + '.'];
+    if (a.group === 'add') return ['Drop 다: the stem is ' + a.stem + '.', why, 'The stem ends in a batchim, so nothing merges: ' + a.stem + ' + ' + a.ending + ' = ' + v.to + '.'];
+    if (a.group === 'merge') return ['Drop 다: the stem is ' + a.stem + '.', why,
+      'No batchim, so the two vowels meet and ' + (a.vowel === 'ㅏ' ? 'the two ㅏ fold into one' : a.vowel + ' + ' + a.ending[0] + ' squeeze into ' + a.mergedVowel) +
+      ': ' + a.stem + ' + ' + a.ending + ' = ' + v.to + '.'];
+    return ['Drop 다: the stem is ' + a.stem + '.', 'This one does not follow the simple pattern here, so learn ' + v.to + ' as it is.'];
+  }
+  function backSteps(v) {
+    var a = v.a;
+    if (a.group === 'hada') return ['해요 is always 하다 underneath.', 'So ' + v.to + ' is ' + v.from + '.'];
+    if (a.group === 'add') return ['Take off ' + a.ending + ': what is left, ' + a.stem + ', is the stem.', 'Add 다: ' + v.from + '.'];
+    if (a.group === 'merge') return [a.vowel === 'ㅏ' ? 'The 아 of 아요 has folded into ' + a.merged + ', so just take off 요: the stem is ' + a.stem + '.'
+      : a.merged + ' is ' + a.stem.slice(-1) + ' + ' + a.ending[0] + ' squeezed together, so undo the merge: the stem is ' + a.stem + '.', 'Add 다: ' + v.from + '.'];
+    return ['Learn this pair as it is: ' + v.to + ' is ' + v.from + '.'];
+  }
+  var VERB_MODES = {
+    yo: ['다 → 요', function (v) { return { front: v.from, ask: 'polite present (요 form)', answer: v.to, steps: yoSteps(v) }; }],
+    back: ['요 → 다', function (v) { return { front: v.to, ask: 'dictionary form', answer: v.from, steps: backSteps(v) }; }],
+    an: ['안', function (v) {
+      if (v.neg === false) return null;
+      var split = typeof v.neg === 'string';
+      return { front: v.to, ask: 'make it negative with 안', answer: split ? v.neg : '안 ' + v.to,
+        steps: split ? [v.from + ' is a noun + 하다, so it is really "do ' + v.neg.split(' ')[0] + '".', '안 goes right before the doing: ' + v.neg + '.']
+          : ['안 goes directly in front of the verb: 안 ' + v.to + '.'].concat(v.a.group === 'hada' && v.from !== '하다' ? [v.from + ' is one word, not a noun + 하다, so it is not split.'] : []) };
+    }],
+    jiman: ['지만', function (v) {
+      var out = v.a.stem + '지만', wrong = v.to.slice(0, -1) + '지만';
+      return { front: v.to, ask: 'add -지만 (… but)', answer: out,
+        steps: backSteps(v).slice(0, v.a.group === 'other' ? 0 : 1).concat(['지만 sticks straight onto the stem ' + v.a.stem + ': no 아/어 choice and nothing merges.'],
+          v.a.group === 'merge' && wrong !== out ? ['Not ' + wrong + ': ' + v.to.slice(0, -1) + ' only exists inside ' + v.to + '.'] : []) };
+    }]
+  };
+  var VERB_GROUPS = [['add', 'Batchim: just add'], ['merge', 'No batchim: merge'], ['hada', '하다 → 해요']];
+  var verbDrill = { mode: 'yo', focus: 'all', queue: [], q: null, revealed: false, typed: '', right: 0, total: 0 };
+  function drillVerbs() {
+    var en = {}, list = [];
+    lessons.forEach(function (L) { (L.vocab || []).forEach(function (w) { if (!(w.ko in en)) en[w.ko] = w.en; }); });
+    lessons.forEach(function (L) {
+      if (!isActive(L)) return;
+      (L.grammar || []).forEach(function (g) {
+        if (g.meaning_cards) (g.forms || []).forEach(function (f) {
+          list.push({ from: f.from, to: f.to, neg: f.neg, en: en[f.from], a: analyse(f.from, f.to) });
+        });
+      });
+    });
+    return list;
+  }
+  function nextVerb(verbs) {
+    var d = verbDrill;
+    if (!d.queue.length) {
+      var modes = d.mode === 'mix' ? Object.keys(VERB_MODES) : [d.mode];
+      verbs.filter(function (v) { return d.focus === 'all' || v.a.group === d.focus; }).forEach(function (v) {
+        var q = VERB_MODES[modes[rand(0, modes.length - 1)]][1](v);
+        if (q) { q.en = v.en; d.queue.push(q); }
+      });
+      shuffle(d.queue);
+    }
+    d.q = d.queue.shift() || null; d.revealed = false; d.typed = '';
+  }
+  function sameAnswer(a, b) { return lettersOnly(a) === lettersOnly(b); }
+  function renderVerbDrill() {
+    var d = verbDrill, verbs = drillVerbs();
+    if (!verbs.length) return h('p', { class: 'k-muted' }, 'The verb drill starts with Unit 5.');
+    if (!d.q) nextVerb(verbs);
+    var q = d.q, typed = d.typed.trim(), ok = typed && q && sameAnswer(typed, q.answer);
+    function reset() { d.queue = []; d.q = null; d.right = d.total = 0; render(); }
+    function score(good) {
+      d.total++; if (good) d.right++; else d.queue.splice(Math.min(3, d.queue.length), 0, q);   // a miss comes back soon
+      nextVerb(verbs); render();
+    }
+    function reveal() { if (!d.revealed) { d.revealed = true; render(); } }
+    var input = h('input', { class: 'k-search k-type', type: 'text', lang: 'ko', placeholder: 'Type it (optional), then Check', value: d.typed,
+      autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Your answer',
+      oninput: function (e) { d.typed = e.target.value; },
+      onkeydown: function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); reveal(); } } });
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Verb changer'),
+        h('p', { class: 'k-muted' }, 'Say or type the changed form, then check. The back shows each step. A miss comes back a few verbs later. Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, Object.keys(VERB_MODES).concat(['mix']).map(function (m) {
+          return h('button', { class: 'k-btn small' + (d.mode === m ? ' primary' : ''), lang: 'ko',
+            onclick: function () { d.mode = m; reset(); } }, m === 'mix' ? 'Mixed' : VERB_MODES[m][0]);
+        })),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, h('span', { class: 'k-muted' }, 'Verbs:'),
+          [['all', 'All']].concat(VERB_GROUPS).map(function (g) {
+            return h('button', { class: 'k-btn small' + (d.focus === g[0] ? ' primary' : ''), lang: 'ko',
+              onclick: function () { d.focus = g[0]; reset(); } }, g[1]);
+          })),
+        !q ? h('p', { class: 'k-muted' }, 'No verbs in this group for this exercise.') : [
+          h('div', { class: 'k-card', onclick: reveal },
+            h('span', { class: 'k-card-tag', lang: 'ko' }, q.ask),
+            speakBtn(d.revealed ? q.answer : q.front),
+            ko('div', 'k-front', q.front),
+            q.en ? h('div', { class: 'k-note' }, q.en) : null,
+            d.revealed ? h('div', { class: 'k-back' },
+              typed ? h('div', { class: 'k-typed ' + (ok ? 'ok' : 'no'), lang: 'ko' }, (ok ? '✓ ' : '✗ ') + typed) : null,
+              ko('div', 'k-answer', q.answer), soundLine(q.answer),
+              h('ol', { class: 'k-steps', lang: 'ko' }, q.steps.map(function (t) { return h('li', null, t); })))
+              : h('div', { class: 'k-hint' }, 'Tap to reveal')),
+          d.revealed ? (typed
+            ? h('div', { class: 'k-grades', style: 'grid-template-columns:1fr' },
+                h('button', { class: 'k-grade ' + (ok ? 'good' : 'again'), onclick: function () { score(ok); } }, 'Next'))
+            : h('div', { class: 'k-grades', style: 'grid-template-columns:repeat(2,1fr)' },
+                h('button', { class: 'k-grade again', onclick: function () { score(false); } }, 'Missed'),
+                h('button', { class: 'k-grade good', onclick: function () { score(true); } }, 'Got it')))
+            : h('div', { class: 'k-row', style: 'margin-top:10px;flex-wrap:nowrap' }, input,
+                h('button', { class: 'k-btn', onclick: reveal }, 'Check'))],
+        h('div', { class: 'k-muted', style: 'margin-top:10px;text-align:right' }, d.total ? d.right + ' of ' + d.total + ' right' : '')),
+      h('div', { class: 'k-section' },
+        h('h2', null, 'The three kinds of verb'),
+        h('p', { class: 'k-muted' }, 'Every verb on your list changes in one of three ways. Know which kind it is and the change follows.'),
+        VERB_GROUPS.map(function (g) {
+          var mine = verbs.filter(function (v) { return v.a.group === g[0]; });
+          return mine.length ? h('div', { class: 'k-grammar' }, ko('b', null, g[1]),
+            h('div', { class: 'k-muted', lang: 'ko' }, { add: 'Pick 아요 (last vowel ㅏ or ㅗ) or 어요 (anything else) and attach it. Nothing else changes.',
+              merge: 'Same choice, but the stem ends in a vowel, so the two vowels run together: ㅏ+아 → ㅏ, ㅗ+아 → ㅘ, ㅜ+어 → ㅝ, ㅣ+어 → ㅕ. To go back, pull them apart again.',
+              hada: 'No choice to make. 하다 becomes 해요, whatever is in front of it.' }[g[0]]),
+            h('div', { class: 'k-forms', lang: 'ko' }, mine.map(function (v) { return h('span', null, v.from + ' → ', h('b', null, v.to)); }))) : null;
+        })));
+  }
+  var drillView = 'verbs';
+  function renderDrills() {
+    return h('div', null,
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['numbers', 'Numbers and days']].map(function (t) {
+        return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
+      })),
+      drillView === 'verbs' ? renderVerbDrill() : renderNumbers());
   }
 
   // ---------- Numbers ----------
