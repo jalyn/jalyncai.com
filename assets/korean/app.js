@@ -654,6 +654,7 @@
     return ['Learn this pair as it is: ' + v.to + ' is ' + v.from + '.'];
   }
   var VERB_MODES = {
+    en: ['English → 요', function (v) { return { front: '', ask: 'say it in Korean', answer: v.to, steps: yoSteps(v) }; }],
     yo: ['다 → 요', function (v) { return { front: v.from, ask: 'polite present (요 form)', answer: v.to, steps: yoSteps(v) }; }],
     back: ['요 → 다', function (v) { return { front: v.to, ask: 'dictionary form', answer: v.from, steps: backSteps(v) }; }],
     an: ['안', function (v) {
@@ -671,7 +672,7 @@
     }]
   };
   var VERB_GROUPS = [['add', 'Batchim: just add'], ['merge', 'No batchim: merge'], ['hada', '하다 → 해요']];
-  var verbDrill = { mode: 'yo', focus: 'all', queue: [], q: null, revealed: false, typed: '', right: 0, total: 0 };
+  var verbDrill = { mode: 'en', focus: 'all', noun: true, queue: [], q: null, revealed: false, typed: '', right: 0, total: 0 };
   function drillVerbs() {
     var en = {}, list = [];
     lessons.forEach(function (L) { (L.vocab || []).forEach(function (w) { if (!(w.ko in en)) en[w.ko] = w.en; }); });
@@ -679,7 +680,15 @@
       if (!isActive(L)) return;
       (L.grammar || []).forEach(function (g) {
         if (g.meaning_cards) (g.forms || []).forEach(function (f) {
-          list.push({ from: f.from, to: f.to, neg: f.neg, en: en[f.from], a: analyse(f.from, f.to) });
+          // The chunks that end in this verb's 요 form: 커피를 마셔요 -> { pre: '커피를 ', en: 'drink coffee' }.
+          var chunks = [];
+          lessons.forEach(function (M) {
+            (M.chunks || []).forEach(function (c) {
+              var cut = c.ko.length - f.to.length;
+              if (c.ko.slice(cut) === f.to && (cut === 0 || c.ko[cut - 1] === ' ')) chunks.push({ pre: c.ko.slice(0, cut), ko: c.ko, en: c.en });
+            });
+          });
+          list.push({ from: f.from, to: f.to, neg: f.neg, en: en[f.from], a: analyse(f.from, f.to), chunks: chunks });
         });
       });
     });
@@ -688,10 +697,15 @@
   function nextVerb(verbs) {
     var d = verbDrill;
     if (!d.queue.length) {
-      var modes = d.mode === 'mix' ? Object.keys(VERB_MODES) : [d.mode];
+      var modes = d.mode === 'mix' ? Object.keys(VERB_MODES).filter(function (m) { return m !== 'en' || d.noun; }) : [d.mode];
       verbs.filter(function (v) { return d.focus === 'all' || v.a.group === d.focus; }).forEach(function (v) {
-        var q = VERB_MODES[modes[rand(0, modes.length - 1)]][1](v);
-        if (q) { q.en = v.en; d.queue.push(q); }
+        var m = modes[rand(0, modes.length - 1)], q = VERB_MODES[m][1](v);
+        if (!q) return;
+        q.en = v.en; q.bare = q.answer;
+        var c = d.noun && v.chunks.length ? v.chunks[rand(0, v.chunks.length - 1)] : null;
+        if (m === 'en') { if (!c) return; q.front = c.en; q.frontEn = true; q.en = null; q.answer = c.ko; q.bare = c.ko; }
+        else if (c && c.pre) { q.front = c.pre + q.front; q.answer = c.pre + q.answer; q.en = c.en; q.noun = c.pre.trim(); }
+        d.queue.push(q);
       });
       shuffle(d.queue);
     }
@@ -702,7 +716,7 @@
     var d = verbDrill, verbs = drillVerbs();
     if (!verbs.length) return h('p', { class: 'k-muted' }, 'The verb drill starts with Unit 5.');
     if (!d.q) nextVerb(verbs);
-    var q = d.q, typed = d.typed.trim(), ok = typed && q && sameAnswer(typed, q.answer);
+    var q = d.q, typed = d.typed.trim(), ok = typed && q && (sameAnswer(typed, q.answer) || sameAnswer(typed, q.bare));
     function reset() { d.queue = []; d.q = null; d.right = d.total = 0; render(); }
     function score(good) {
       d.total++; if (good) d.right++; else d.queue.splice(Math.min(3, d.queue.length), 0, q);   // a miss comes back soon
@@ -717,7 +731,7 @@
       h('div', { class: 'k-section' },
         h('h2', null, 'Verb changer'),
         h('p', { class: 'k-muted' }, 'Say or type the changed form, then check. The back shows each step. A miss comes back a few verbs later. Not part of daily review.'),
-        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, Object.keys(VERB_MODES).concat(['mix']).map(function (m) {
+        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, Object.keys(VERB_MODES).filter(function (m) { return m !== 'en' || d.noun; }).concat(['mix']).map(function (m) {
           return h('button', { class: 'k-btn small' + (d.mode === m ? ' primary' : ''), lang: 'ko',
             onclick: function () { d.mode = m; reset(); } }, m === 'mix' ? 'Mixed' : VERB_MODES[m][0]);
         })),
@@ -729,13 +743,14 @@
         !q ? h('p', { class: 'k-muted' }, 'No verbs in this group for this exercise.') : [
           h('div', { class: 'k-card', onclick: reveal },
             h('span', { class: 'k-card-tag', lang: 'ko' }, q.ask),
-            speakBtn(d.revealed ? q.answer : q.front),
-            ko('div', 'k-front', q.front),
+            speakBtn(d.revealed ? q.answer : q.frontEn ? null : q.front),
+            q.frontEn ? h('div', { class: 'k-front' }, q.front) : ko('div', 'k-front', q.front),
             q.en ? h('div', { class: 'k-note' }, q.en) : null,
             d.revealed ? h('div', { class: 'k-back' },
               typed ? h('div', { class: 'k-typed ' + (ok ? 'ok' : 'no'), lang: 'ko' }, (ok ? '✓ ' : '✗ ') + typed) : null,
               ko('div', 'k-answer', q.answer), soundLine(q.answer),
-              h('ol', { class: 'k-steps', lang: 'ko' }, q.steps.map(function (t) { return h('li', null, t); })))
+              h('ol', { class: 'k-steps', lang: 'ko' }, q.steps.map(function (t) { return h('li', null, t); })),
+              q.noun ? h('div', { class: 'k-note', lang: 'ko' }, q.noun + ' stays as it is; only the verb changes.') : null)
               : h('div', { class: 'k-hint' }, 'Tap to reveal')),
           d.revealed ? (typed
             ? h('div', { class: 'k-grades', style: 'grid-template-columns:1fr' },
@@ -745,7 +760,10 @@
                 h('button', { class: 'k-grade good', onclick: function () { score(true); } }, 'Got it')))
             : h('div', { class: 'k-row', style: 'margin-top:10px;flex-wrap:nowrap' }, input,
                 h('button', { class: 'k-btn', onclick: reveal }, 'Check'))],
-        h('div', { class: 'k-muted', style: 'margin-top:10px;text-align:right' }, d.total ? d.right + ' of ' + d.total + ' right' : '')),
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:space-between' },
+          h('label', { class: 'k-muted' }, h('input', { type: 'checkbox', checked: d.noun,
+            onchange: function (e) { d.noun = e.target.checked; if (!d.noun && d.mode === 'en') d.mode = 'yo'; reset(); } }), ' With its noun (커피를 마시다)'),
+          h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))),
       h('div', { class: 'k-section' },
         h('h2', null, 'The three kinds of verb'),
         h('p', { class: 'k-muted' }, 'Every verb on your list changes in one of three ways. Know which kind it is and the change follows.'),

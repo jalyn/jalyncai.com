@@ -22,7 +22,10 @@ The verb changer takes every form of the grammar point with `meaning_cards` and 
 요 form, the dictionary form, the 안 form or the -지만 form, with the steps explained on the
 back. Answers come from the lesson file (`to`, `from`, and `neg` for the 안 form: a string
 where 안 goes inside a noun + 하다 verb, `false` to leave a verb out); the app only shows its
-step-by-step reasoning when its own rule reproduces `to`.
+step-by-step reasoning when its own rule reproduces `to`. With "With its noun" on (the
+default) each verb is shown inside one of the unit's `chunks` that ends in its 요 form
+(커피를 마시다 → 커피를 마셔요), and an English → 요 exercise asks for the whole chunk; a
+verb with no chunk is shown bare.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
 and, once Unit 6 is active, the clock and the days of the week (read from that unit's `vocab`). It stays inside what Units 3, 4 and 6 teach, so it
