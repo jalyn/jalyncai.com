@@ -163,3 +163,8 @@ Rules:
 
 Check the build before committing (the theme submodule must be checked out):
 `git submodule update --init && hugo -d /tmp/korean-check --noBuildLock`.
+
+Shipping: Jalyn asked (9 Dec 2026) that changes to the Korean page go live without being
+asked each time. Once a change is tested and pushed, open a pull request, merge it when
+the `deploy` check passes, and confirm the deploy on `main` succeeded. This covers the
+Korean page only; ask first for anything else on the site.
