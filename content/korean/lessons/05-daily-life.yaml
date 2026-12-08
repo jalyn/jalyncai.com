@@ -252,6 +252,44 @@ chunks:
       - { w: "사과", role: "noun", gloss: "apple" }
       - { w: "를", role: "object", gloss: "acted on" }
       - { w: "사요", role: "stem", gloss: "buy (사다 + 아요)" }
+  # Set 5: basic pairs Claude made up (at Jalyn's request) for the verbs the unit's sentences
+  # left without a noun, except 운동을 해요, which is the book's. Swap in the book's if they turn up.
+  - ko: "집에 와요"
+    en: "come home"
+    sound: "지베 와요"
+    lit: "home-[to] come"
+    parts:
+      - { w: "집", role: "noun", gloss: "home" }
+      - { w: "에", role: "place", gloss: "to (destination)" }
+      - { w: "와요", role: "stem", gloss: "come (오다 + 아요)" }
+  - ko: "영어를 가르쳐요"
+    en: "teach English"
+    lit: "English-[acted on] teach"
+    parts:
+      - { w: "영어", role: "noun", gloss: "English language" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "가르쳐요", role: "stem", gloss: "teach (가르치다 + 어요)" }
+  - ko: "오늘 일해요"
+    en: "work today"
+    lit: "today work"
+    parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "일해요", role: "stem", gloss: "work (일하다 becomes 일해요)" }
+  - ko: "날씨가 따뜻해요"
+    en: "the weather is warm"
+    sound: "날씨가 따뜨태요"
+    lit: "weather-[described] is-warm"
+    parts:
+      - { w: "날씨", role: "noun", gloss: "weather" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "따뜻해요", role: "stem", gloss: "be warm (따뜻하다 becomes 따뜻해요)" }
+  - ko: "운동을 해요"
+    en: "do exercise (with 을)"
+    lit: "exercise-[acted on] do"
+    parts:
+      - { w: "운동", role: "noun", gloss: "exercise" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
 
 # Conversations from the unit's Key Dialogues and Conversation Drills (pp.76-82), with the
 # book's own substitution items. Each becomes a "Reply" card: read or hear `q`, answer aloud.
