@@ -122,3 +122,4 @@
 .k-numtable td { font-size: 18px; } .k-numtable td:first-child { width: 2.5em; }
 .k-numtable td.k-muted { font-size: 14px; }
 .k-numnotes { margin: 12px 0 0 20px; line-height: 1.6; font-size: 16px; } .k-numnotes li { margin-bottom: 6px; }
+.k-front.k-num.word { font-size: 34px; }
