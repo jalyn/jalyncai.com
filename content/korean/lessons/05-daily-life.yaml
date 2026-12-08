@@ -60,6 +60,199 @@ vocab:
   - { ko: 날씨, en: "weather" }
   - { ko: 질문, en: "question" }
 
+# Verb chunks: each verb with a noun it goes with, taken from this unit's own sentences.
+# English on the front, say the Korean. Practised in sets of six from the Lessons tab.
+# `sound` is how the chunk is said when a batchim slides or changes (standard pronunciation).
+chunks:
+  - ko: "밥을 먹어요"
+    en: "eat a meal"
+    sound: "바블 머거요"
+    lit: "meal-[acted on] eat"
+    parts:
+      - { w: "밥", role: "noun", gloss: "meal" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - ko: "커피를 마셔요"
+    en: "drink coffee"
+    lit: "coffee-[acted on] drink"
+    parts:
+      - { w: "커피", role: "noun", gloss: "coffee" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "마셔요", role: "stem", gloss: "drink (마시다 + 어요)" }
+  - ko: "친구를 만나요"
+    en: "meet a friend"
+    lit: "friend-[acted on] meet"
+    parts:
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "만나요", role: "stem", gloss: "meet (만나다 + 아요)" }
+  - ko: "영화를 봐요"
+    en: "watch a movie"
+    lit: "movie-[acted on] watch"
+    parts:
+      - { w: "영화", role: "noun", gloss: "movie" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "봐요", role: "stem", gloss: "watch (보다 + 아요)" }
+  - ko: "옷을 사요"
+    en: "buy clothes"
+    sound: "오슬 사요"
+    lit: "clothes-[acted on] buy"
+    parts:
+      - { w: "옷", role: "noun", gloss: "clothes" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "사요", role: "stem", gloss: "buy (사다 + 아요)" }
+  - ko: "학교에 가요"
+    en: "go to school"
+    sound: "학꾜에 가요"
+    lit: "school-[to] go"
+    parts:
+      - { w: "학교", role: "noun", gloss: "school" }
+      - { w: "에", role: "place", gloss: "to (destination)" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+  - ko: "한국어를 배워요"
+    en: "learn Korean"
+    sound: "한구거를 배워요"
+    lit: "Korean language-[acted on] learn"
+    parts:
+      - { w: "한국어", role: "noun", gloss: "Korean language" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "배워요", role: "stem", gloss: "learn (배우다 + 어요)" }
+  - ko: "한국어를 공부해요"
+    en: "study Korean"
+    sound: "한구거를 공부해요"
+    lit: "Korean language-[acted on] study-do"
+    parts:
+      - { w: "한국어", role: "noun", gloss: "Korean language" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "공부", role: "noun", gloss: "study" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+  - ko: "책을 읽어요"
+    en: "read a book"
+    sound: "채글 일거요"
+    lit: "book-[acted on] read"
+    parts:
+      - { w: "책", role: "noun", gloss: "book" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "읽", role: "stem", gloss: "read (읽다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - ko: "옷을 입어요"
+    en: "put on clothes"
+    sound: "오슬 이버요"
+    lit: "clothes-[acted on] wear"
+    parts:
+      - { w: "옷", role: "noun", gloss: "clothes" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "입", role: "stem", gloss: "wear (입다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - ko: "집에 가요"
+    en: "go home"
+    sound: "지베 가요"
+    lit: "home-[to] go"
+    parts:
+      - { w: "집", role: "noun", gloss: "home" }
+      - { w: "에", role: "place", gloss: "to (destination)" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+  - ko: "운동해요"
+    en: "exercise"
+    lit: "exercise-do"
+    parts:
+      - { w: "운동", role: "noun", gloss: "exercise" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+  - ko: "청소해요"
+    en: "clean"
+    lit: "cleaning-do"
+    parts:
+      - { w: "청소", role: "noun", gloss: "cleaning" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+  - ko: "빨래해요"
+    en: "do laundry"
+    lit: "laundry-do"
+    parts:
+      - { w: "빨래", role: "noun", gloss: "laundry" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+  - ko: "커피를 좋아해요"
+    en: "like coffee"
+    sound: "커피를 조아해요"
+    lit: "coffee-[acted on] like"
+    parts:
+      - { w: "커피", role: "noun", gloss: "coffee" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "좋아해요", role: "stem", gloss: "like (좋아하다 becomes 좋아해요)" }
+  - ko: "텔레비전을 봐요"
+    en: "watch television"
+    sound: "텔레비저늘 봐요"
+    lit: "television-[acted on] watch"
+    parts:
+      - { w: "텔레비전", role: "noun", gloss: "television" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "봐요", role: "stem", gloss: "watch (보다 + 아요)" }
+  - ko: "녹차를 마셔요"
+    en: "drink green tea"
+    lit: "green tea-[acted on] drink"
+    parts:
+      - { w: "녹차", role: "noun", gloss: "green tea" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "마셔요", role: "stem", gloss: "drink (마시다 + 어요)" }
+  - ko: "고기를 먹어요"
+    en: "eat meat"
+    sound: "고기를 머거요"
+    lit: "meat-[acted on] eat"
+    parts:
+      - { w: "고기", role: "noun", gloss: "meat" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - ko: "김치가 맛있어요"
+    en: "the kimchi is tasty"
+    sound: "김치가 마시써요"
+    lit: "kimchi-[described] taste-exists"
+    parts:
+      - { w: "김치", role: "noun", gloss: "kimchi" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "맛있", role: "stem", gloss: "be tasty (맛 + 있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - ko: "가방이 싸요"
+    en: "the bag is cheap"
+    lit: "bag-[described] is-cheap"
+    parts:
+      - { w: "가방", role: "noun", gloss: "bag" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "싸요", role: "stem", gloss: "be cheap (싸다 + 아요)" }
+  - ko: "길이 복잡해요"
+    en: "the road is crowded"
+    sound: "기리 복짜패요"
+    lit: "road-[described] is-crowded"
+    parts:
+      - { w: "길", role: "noun", gloss: "road" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "복잡해요", role: "stem", gloss: "be crowded (복잡하다 becomes 복잡해요)" }
+  - ko: "날씨가 좋아요"
+    en: "the weather is good"
+    sound: "날씨가 조아요"
+    lit: "weather-[described] is-good"
+    parts:
+      - { w: "날씨", role: "noun", gloss: "weather" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "좋", role: "stem", gloss: "be good (좋다)" }
+      - { w: "아요", role: "ending", gloss: "polite present" }
+  - ko: "한국어가 재미있어요"
+    en: "Korean is interesting"
+    sound: "한구거가 재미이써요"
+    lit: "Korean language-[described] fun-exists"
+    parts:
+      - { w: "한국어", role: "noun", gloss: "Korean language" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "재미있", role: "stem", gloss: "be interesting (재미 + 있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - ko: "사과를 사요"
+    en: "buy apples"
+    lit: "apple-[acted on] buy"
+    parts:
+      - { w: "사과", role: "noun", gloss: "apple" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "사요", role: "stem", gloss: "buy (사다 + 아요)" }
+
 # Conversations from the unit's Key Dialogues and Conversation Drills (pp.76-82), with the
 # book's own substitution items. Each becomes a "Reply" card: read or hear `q`, answer aloud.
 dialogues:

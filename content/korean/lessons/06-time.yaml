@@ -28,6 +28,329 @@ vocab:
   - { ko: 일요일, en: Sunday }
   - { ko: 반, en: half (past the hour), note: same as 삼십 분 }
 
+# Joining drill: two sentences linked by 하지만 on the front, the one-sentence -지만 version
+# on the back. The first two are the book's examples split apart; the rest were built by
+# Claude from words already in Units 2-6 so that every kind of merged verb gets un-merged.
+joins:
+  - from: "불고기는 맛있어요. 하지만 비싸요."
+    to: "불고기는 맛있지만 비싸요."
+    en: "Bulgogi is tasty but expensive."
+    cue: "one sentence with -지만"
+    from_lit: "bulgogi-[topic] taste-exists. but is-expensive."
+    from_parts:
+      - { w: "불고기", role: "noun", gloss: "bulgogi" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "맛있", role: "stem", gloss: "be tasty (맛 + 있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "비싸요", role: "stem", gloss: "be expensive (비싸다 + 아요)" }
+    to_lit: "bulgogi-[topic] taste-exists-but is-expensive."
+    to_parts:
+      - { w: "불고기", role: "noun", gloss: "bulgogi" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "맛있", role: "stem", gloss: "be tasty (맛 + 있다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "비싸요", role: "stem", gloss: "be expensive (비싸다 + 아요)" }
+  - from: "나는 학교에 가요. 하지만 친구는 안 가요."
+    to: "나는 학교에 가지만 친구는 안 가요."
+    en: "I go to school but my friend does not."
+    cue: "one sentence with -지만"
+    from_lit: "I-[topic] school-[to] go. but friend-[topic] not go."
+    from_parts:
+      - { w: "나", role: "noun", gloss: "I (plain)" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "학교", role: "noun", gloss: "school" }
+      - { w: "에", role: "place", gloss: "to (destination)" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+    to_lit: "I-[topic] school-[to] go-but friend-[topic] not go."
+    to_parts:
+      - { w: "나", role: "noun", gloss: "I (plain)" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "학교", role: "noun", gloss: "school" }
+      - { w: "에", role: "place", gloss: "to (destination)" }
+      - { w: "가", role: "stem", gloss: "go (가다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+  - from: "김치는 싸요. 하지만 맛있어요."
+    to: "김치는 싸지만 맛있어요."
+    en: "Kimchi is cheap but tasty."
+    cue: "one sentence with -지만"
+    from_lit: "kimchi-[topic] is-cheap. but taste-exists."
+    from_parts:
+      - { w: "김치", role: "noun", gloss: "kimchi" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "싸요", role: "stem", gloss: "be cheap (싸다 + 아요)" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "맛있", role: "stem", gloss: "be tasty (맛 + 있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    to_lit: "kimchi-[topic] is-cheap-but taste-exists."
+    to_parts:
+      - { w: "김치", role: "noun", gloss: "kimchi" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "싸", role: "stem", gloss: "be cheap (싸다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "맛있", role: "stem", gloss: "be tasty (맛 + 있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - from: "저는 고기를 먹어요. 하지만 친구는 안 먹어요."
+    to: "저는 고기를 먹지만 친구는 안 먹어요."
+    en: "I eat meat but my friend does not."
+    cue: "one sentence with -지만"
+    from_lit: "I-[topic] meat-[acted on] eat. but friend-[topic] not eat."
+    from_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "고기", role: "noun", gloss: "meat" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    to_lit: "I-[topic] meat-[acted on] eat-but friend-[topic] not eat."
+    to_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "고기", role: "noun", gloss: "meat" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - from: "저는 커피를 마셔요. 하지만 녹차는 안 마셔요."
+    to: "저는 커피를 마시지만 녹차는 안 마셔요."
+    en: "I drink coffee but I don't drink green tea."
+    cue: "one sentence with -지만"
+    from_lit: "I-[topic] coffee-[acted on] drink. but green tea-[topic] not drink."
+    from_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "커피", role: "noun", gloss: "coffee" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "마셔요", role: "stem", gloss: "drink (마시다 + 어요)" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "녹차", role: "noun", gloss: "green tea" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "마셔요", role: "stem", gloss: "drink (마시다 + 어요)" }
+    to_lit: "I-[topic] coffee-[acted on] drink-but green tea-[topic] not drink."
+    to_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "커피", role: "noun", gloss: "coffee" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "마시", role: "stem", gloss: "drink (마시다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "녹차", role: "noun", gloss: "green tea" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "마셔요", role: "stem", gloss: "drink (마시다 + 어요)" }
+  - from: "저는 영화를 봐요. 하지만 텔레비전은 안 봐요."
+    to: "저는 영화를 보지만 텔레비전은 안 봐요."
+    en: "I watch movies but I don't watch television."
+    cue: "one sentence with -지만"
+    from_lit: "I-[topic] movie-[acted on] watch. but television-[topic] not watch."
+    from_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "영화", role: "noun", gloss: "movie" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "봐요", role: "stem", gloss: "watch (보다 + 아요)" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "텔레비전", role: "noun", gloss: "television" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "봐요", role: "stem", gloss: "watch (보다 + 아요)" }
+    to_lit: "I-[topic] movie-[acted on] watch-but television-[topic] not watch."
+    to_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "영화", role: "noun", gloss: "movie" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "보", role: "stem", gloss: "watch (보다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "텔레비전", role: "noun", gloss: "television" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "봐요", role: "stem", gloss: "watch (보다 + 아요)" }
+  - from: "저는 한국어를 배워요. 하지만 친구는 안 배워요."
+    to: "저는 한국어를 배우지만 친구는 안 배워요."
+    en: "I learn Korean but my friend does not."
+    cue: "one sentence with -지만"
+    from_lit: "I-[topic] Korean language-[acted on] learn. but friend-[topic] not learn."
+    from_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "한국어", role: "noun", gloss: "Korean language" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "배워요", role: "stem", gloss: "learn (배우다 + 어요)" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "배워요", role: "stem", gloss: "learn (배우다 + 어요)" }
+    to_lit: "I-[topic] Korean language-[acted on] learn-but friend-[topic] not learn."
+    to_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "한국어", role: "noun", gloss: "Korean language" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "배우", role: "stem", gloss: "learn (배우다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "배워요", role: "stem", gloss: "learn (배우다 + 어요)" }
+  - from: "저는 운동해요. 하지만 친구는 운동 안 해요."
+    to: "저는 운동하지만 친구는 운동 안 해요."
+    en: "I exercise but my friend does not."
+    cue: "one sentence with -지만"
+    from_lit: "I-[topic] exercise-do. but friend-[topic] exercise not do."
+    from_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "운동", role: "noun", gloss: "exercise" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "운동", role: "noun", gloss: "exercise" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+    to_lit: "I-[topic] exercise-do-but friend-[topic] exercise not do."
+    to_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "운동", role: "noun", gloss: "exercise" }
+      - { w: "하", role: "stem", gloss: "do (하다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "운동", role: "noun", gloss: "exercise" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+  - from: "저는 주스를 좋아해요. 하지만 우유는 안 좋아해요."
+    to: "저는 주스를 좋아하지만 우유는 안 좋아해요."
+    en: "I like juice but I don't like milk."
+    cue: "one sentence with -지만"
+    from_lit: "I-[topic] juice-[acted on] like. but milk-[topic] not like."
+    from_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "주스", role: "noun", gloss: "juice" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "좋아해요", role: "stem", gloss: "like (좋아하다 becomes 좋아해요)" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "우유", role: "noun", gloss: "milk" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "좋아해요", role: "stem", gloss: "like (좋아하다 becomes 좋아해요)" }
+    to_lit: "I-[topic] juice-[acted on] like-but milk-[topic] not like."
+    to_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "주스", role: "noun", gloss: "juice" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "좋아하", role: "stem", gloss: "like (좋아하다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "우유", role: "noun", gloss: "milk" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "좋아해요", role: "stem", gloss: "like (좋아하다 becomes 좋아해요)" }
+  - from: "이 가방은 좋아요. 하지만 비싸요."
+    to: "이 가방은 좋지만 비싸요."
+    en: "This bag is good but expensive."
+    cue: "one sentence with -지만"
+    from_lit: "this bag-[topic] is-good. but is-expensive."
+    from_parts:
+      - { w: "이", role: "other", gloss: "this" }
+      - { w: "가방", role: "noun", gloss: "bag" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "좋", role: "stem", gloss: "be good (좋다)" }
+      - { w: "아요", role: "ending", gloss: "polite present" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "비싸요", role: "stem", gloss: "be expensive (비싸다 + 아요)" }
+    to_lit: "this bag-[topic] is-good-but is-expensive."
+    to_parts:
+      - { w: "이", role: "other", gloss: "this" }
+      - { w: "가방", role: "noun", gloss: "bag" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "좋", role: "stem", gloss: "be good (좋다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "비싸요", role: "stem", gloss: "be expensive (비싸다 + 아요)" }
+  - from: "저는 책을 읽어요. 하지만 친구는 안 읽어요."
+    to: "저는 책을 읽지만 친구는 안 읽어요."
+    en: "I read books but my friend does not."
+    cue: "one sentence with -지만"
+    from_lit: "I-[topic] book-[acted on] read. but friend-[topic] not read."
+    from_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "책", role: "noun", gloss: "book" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "읽", role: "stem", gloss: "read (읽다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "읽", role: "stem", gloss: "read (읽다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    to_lit: "I-[topic] book-[acted on] read-but friend-[topic] not read."
+    to_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "책", role: "noun", gloss: "book" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "읽", role: "stem", gloss: "read (읽다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "읽", role: "stem", gloss: "read (읽다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - from: "저는 옷을 사요. 하지만 가방은 안 사요."
+    to: "저는 옷을 사지만 가방은 안 사요."
+    en: "I buy clothes but I don't buy bags."
+    cue: "one sentence with -지만"
+    from_lit: "I-[topic] clothes-[acted on] buy. but bag-[topic] not buy."
+    from_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "옷", role: "noun", gloss: "clothes" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "사요", role: "stem", gloss: "buy (사다 + 아요)" }
+      - { w: "하지만", role: "linker", gloss: "but (new sentence)" }
+      - { w: "가방", role: "noun", gloss: "bag" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "사요", role: "stem", gloss: "buy (사다 + 아요)" }
+    to_lit: "I-[topic] clothes-[acted on] buy-but bag-[topic] not buy."
+    to_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "옷", role: "noun", gloss: "clothes" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "사", role: "stem", gloss: "buy (사다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "가방", role: "noun", gloss: "bag" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "사요", role: "stem", gloss: "buy (사다 + 아요)" }
+
 grammar:
   - pattern: __시 __분
     meaning: telling the time (hour, minute)

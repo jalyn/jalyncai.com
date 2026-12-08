@@ -110,3 +110,7 @@
 
 .k-sound { margin-top: 2px; font-size: 15px; color: var(--secondary); }
 .k-sound b { font-size: 19px; font-weight: 500; color: var(--primary); }
+
+.k-front.long[lang="ko"] { font-size: 28px; }
+.k-table td:first-child { white-space: normal; }
+.k-front[lang="ko"], .k-answer[lang="ko"] { word-break: keep-all; overflow-wrap: anywhere; }
