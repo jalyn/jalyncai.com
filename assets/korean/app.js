@@ -350,12 +350,12 @@
   function render() {
     root.textContent = '';
     if (session) return append(root, renderSession());
-    var tabs = [['review', 'Review'], ['lessons', 'Lessons'], ['grammar', 'Grammar'], ['hangul', 'Hangul']];
+    var tabs = [['review', 'Review'], ['lessons', 'Lessons'], ['grammar', 'Grammar'], ['numbers', 'Numbers'], ['hangul', 'Hangul']];
     append(root, h('div', { class: 'k-tabs', role: 'tablist' }, tabs.map(function (t) {
       return h('button', { class: 'k-tab', role: 'tab', 'aria-selected': String(view === t[0]),
         onclick: function () { view = t[0]; render(); } }, t[1]);
     })));
-    append(root, { review: renderHome, lessons: renderLessons, grammar: renderGrammarTab, hangul: renderHangul }[view]());
+    append(root, { review: renderHome, lessons: renderLessons, grammar: renderGrammarTab, numbers: renderNumbers, hangul: renderHangul }[view]());
   }
 
   function startSession(cards, label) {
@@ -609,6 +609,100 @@
       h('input', { class: 'k-search', type: 'search', placeholder: 'Search (Korean or English)', value: grammarQuery,
         'aria-label': 'Search grammar', oninput: function (e) { grammarQuery = e.target.value; fill(); } }),
       h('div', { style: 'margin-top:14px' }, list));
+  }
+
+  // ---------- Numbers ----------
+  // A free drill (not graded into review) over the number material of Units 3, 4 and 6:
+  // native 1-12, Sino-Korean up to the 만 range, counters, prices and the clock.
+  var NATIVE = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열하나', '열둘'];
+  var NATIVE_SHORT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
+  var SINO = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  function sinoBelow10000(n) {
+    var out = '';
+    [[1000, '천'], [100, '백'], [10, '십']].forEach(function (u) {
+      var d = Math.floor(n / u[0]) % 10;
+      if (d) out += (d === 1 ? '' : SINO[d]) + u[1];   // 1 is not said before 십, 백, 천
+    });
+    return out + SINO[n % 10];
+  }
+  function sino(n) {
+    if (n < 10000) return sinoBelow10000(n);
+    var man = Math.floor(n / 10000), rest = n % 10000;
+    return (man === 1 ? '' : sinoBelow10000(man)) + '만' + (rest ? ' ' + sinoBelow10000(rest) : '');
+  }
+  function rand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  var COUNTERS = [['개', 'thing', 'things'], ['병', 'bottle', 'bottles'], ['잔', 'cup', 'cups']];
+  var NUM_MODES = {
+    native: ['Native 1–12', function () { var n = rand(1, 12); return { show: String(n), label: 'native Korean (counting)', ko: NATIVE[n] }; }],
+    sino: ['Sino 1–99', function () { var n = rand(1, 99); return { show: String(n), label: 'Sino-Korean (reading off)', ko: sino(n) }; }],
+    mixed: ['Either', function () { return NUM_MODES[Math.random() < 0.5 ? 'native' : 'sino'][1](); }],
+    count: ['Counters', function () {
+      var n = rand(1, 12), c = COUNTERS[rand(0, 2)];
+      return { show: n + ' ' + (n === 1 ? c[1] : c[2]), label: 'native number + ' + c[0], ko: NATIVE_SHORT[n] + ' ' + c[0],
+        note: n <= 4 || n >= 11 ? NATIVE[n] + ' shortens to ' + NATIVE_SHORT[n] + ' before a counter' : null };
+    }],
+    price: ['Prices', function () {
+      var k = rand(0, 2), n = k === 0 ? rand(1, 9) * 100 : k === 1 ? rand(10, 99) * 100 : rand(10, 99) * 1000;
+      return { show: n.toLocaleString('en-US') + '원', label: 'price (Sino-Korean + 원)', ko: sino(n) + ' 원' };
+    }],
+    time: ['Clock', function () {
+      var hr = rand(1, 12), m = rand(0, 11) * 5;
+      return { show: hr + ':' + (m < 10 ? '0' : '') + m, label: 'native hour + 시, Sino minutes + 분',
+        ko: NATIVE_SHORT[hr] + ' 시' + (m ? ' ' + sino(m) + ' 분' : ''), note: m === 30 ? 'or ' + NATIVE_SHORT[hr] + ' 시 반' : null };
+    }]
+  };
+  var numDrill = { mode: 'mixed', reverse: false, q: null, revealed: false, right: 0, total: 0 };
+  function newNumber() {
+    var prev = numDrill.q && numDrill.q.ko, q, tries = 0;
+    do { q = NUM_MODES[numDrill.mode][1](); } while (q.ko === prev && ++tries < 5);
+    numDrill.q = q; numDrill.revealed = false;
+  }
+  function renderNumbers() {
+    var d = numDrill;
+    var clockOn = lessons.some(function (L) { return /^06/.test(L.id) && isActive(L); });
+    var modes = ['mixed', 'native', 'sino', 'count', 'price'].concat(clockOn ? ['time'] : []);
+    if (modes.indexOf(d.mode) < 0) d.mode = 'mixed';
+    if (!d.q) newNumber();
+    var q = d.q;
+    function score(ok) { d.total++; if (ok) d.right++; newNumber(); render(); }
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Number drill'),
+        h('p', { class: 'k-muted' }, d.reverse ? 'Read the Korean, say the number, then tap to check.' : 'Say it in Korean, then tap to check.',
+          ' Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, modes.map(function (m) {
+          return h('button', { class: 'k-btn small' + (d.mode === m ? ' primary' : ''),
+            onclick: function () { d.mode = m; d.right = d.total = 0; newNumber(); render(); } }, NUM_MODES[m][0]);
+        })),
+        h('div', { class: 'k-card', onclick: function () { if (!d.revealed) { d.revealed = true; render(); } } },
+          h('span', { class: 'k-card-tag' }, q.label),
+          speakBtn(d.reverse || d.revealed ? q.ko : null),
+          d.reverse ? ko('div', 'k-front', q.ko) : h('div', { class: 'k-front k-num' }, q.show),
+          d.revealed ? h('div', { class: 'k-back' },
+            d.reverse ? h('div', { class: 'k-answer k-num' }, q.show) : ko('div', 'k-answer', q.ko),
+            q.note ? h('div', { class: 'k-note', lang: 'ko' }, q.note) : null)
+            : h('div', { class: 'k-hint' }, 'Tap to reveal')),
+        d.revealed ? h('div', { class: 'k-grades', style: 'grid-template-columns:repeat(2,1fr)' },
+          h('button', { class: 'k-grade again', onclick: function () { score(false); } }, 'Missed'),
+          h('button', { class: 'k-grade good', onclick: function () { score(true); } }, 'Got it')) : null,
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:space-between' },
+          h('label', { class: 'k-muted' }, h('input', { type: 'checkbox', checked: d.reverse,
+            onchange: function (e) { d.reverse = e.target.checked; newNumber(); render(); } }), ' Korean first'),
+          h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))),
+      h('div', { class: 'k-section' },
+        h('h2', null, 'The two sets'),
+        h('table', { class: 'k-itable k-numtable' },
+          h('tr', null, ['', 'Native', 'Before a counter', 'Sino'].map(function (c) { return h('th', null, c); })),
+          [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) {
+            return h('tr', null, h('td', null, n), ko('td', null, NATIVE[n]),
+              ko('td', n <= 4 ? null : 'k-muted', n <= 4 ? NATIVE_SHORT[n] : 'same'), ko('td', null, n === 10 ? '십' : SINO[n]));
+          })),
+        h('ul', { class: 'k-numnotes', lang: 'ko' },
+          h('li', null, 'Native: count how many (사과 하나, 커피 세 잔, 세 시). 11 and 12 are 열하나 and 열둘, 열한 and 열두 before a counter.'),
+          h('li', null, 'Sino: read a number off (prices, minutes, dates). Build it digit by digit: 이십삼 is 2·10·3, 천팔백 is 1000·8·100.'),
+          h('li', null, 'A leading 1 is not said: 10 is 십, 100 is 백, 1,000 is 천, 10,000 is 만, never 일십 or 일만.'),
+          h('li', null, 'Korean groups big numbers by 만 (10,000), not by thousands: 35,000 is 삼만 오천, three 만 and five 천.'),
+          h('li', null, '여덟 is said 여덜, and 십육 (16) is said 심뉵.'))));
   }
 
   // ---------- Hangul ----------
