@@ -16,6 +16,11 @@ An unlisted flashcard page at jalyncai.com/korean for revising Korean class mate
   progress in the browser's localStorage, a searchable Grammar tab, built-in Hangul deck
   and syllable drill.
 
+The Numbers tab is a free drill generated in `app.js` (not in the lesson files, and not part
+of daily review): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
+and, once Unit 6 is active, the clock. It stays inside what Units 3, 4 and 6 teach, so it
+has no native numbers above 12 (스물 and up are not in the book).
+
 ### Big ideas (`content/korean/insights.yaml`)
 
 Jalyn does not want the textbook repeated back. The Grammar tab opens on "Big ideas":
