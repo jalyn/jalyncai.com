@@ -2,12 +2,12 @@
 title: "Unit 6: Time 시간"
 
 vocab:
-  - { ko: 시, en: "o'clock" }
+  - { ko: 시, en: "o'clock", note: "時" }
   - { ko: 분, en: "minute(s)" }
   - { ko: 요일, en: "day of the week" }
   - { ko: 주말, en: "weekend" }
-  - { ko: 오전, en: "morning / a.m." }
-  - { ko: 오후, en: "afternoon / p.m." }
+  - { ko: 오전, en: "morning / a.m.", note: "午前" }
+  - { ko: 오후, en: "afternoon / p.m.", note: "午後" }
   - { ko: 언제, en: "when" }
   - { ko: 무슨, en: "what kind of" }
   - { ko: 쯤, en: "about / around" }
@@ -18,13 +18,13 @@ vocab:
   - { ko: 샤워하다, en: "to take a shower" }
   - { ko: 비싸다, en: "expensive" }
   - { ko: 백화점, en: "department store" }
-  - { ko: 월요일, en: Monday, sound: "워료일" }
-  - { ko: 화요일, en: Tuesday }
-  - { ko: 수요일, en: Wednesday }
-  - { ko: 목요일, en: Thursday, sound: "모교일" }
-  - { ko: 금요일, en: Friday, sound: "그묘일" }
-  - { ko: 토요일, en: Saturday }
-  - { ko: 일요일, en: Sunday, sound: "이료일" }
+  - { ko: 월요일, en: Monday, sound: "워료일", note: "月" }
+  - { ko: 화요일, en: Tuesday, note: "火" }
+  - { ko: 수요일, en: Wednesday, note: "水" }
+  - { ko: 목요일, en: Thursday, sound: "모교일", note: "木" }
+  - { ko: 금요일, en: Friday, sound: "그묘일", note: "金" }
+  - { ko: 토요일, en: Saturday, note: "土" }
+  - { ko: 일요일, en: Sunday, sound: "이료일", note: "日" }
   - { ko: 반, en: half (past the hour), note: same as 삼십 분 }
 
 # Joining drill: two sentences linked by 하지만 on the front, the one-sentence -지만 version
@@ -371,6 +371,8 @@ grammar:
   - pattern: 요일
     meaning: days of the week
     examples:
+      - ko: 오늘 무슨 요일이에요?
+        en: What day is it today?
       - ko: 오늘은 월요일이에요.
         en: Today is Monday.
       - ko: 내일은 무슨 요일이에요?

@@ -838,6 +838,12 @@ grammar:
       - { from: 입다, to: 입어요, sound: "이버요", from_sound: "입따" }
       - { from: 청소하다, to: 청소해요, neg: "청소 안 해요" }
       - { from: 빨래하다, to: 빨래해요, neg: "빨래 안 해요" }
+      # Unit 6 verbs and adjective (p. "Vocabulary" of Unit 6), conjugated by the same rule so
+      # they get Verb cards and appear in the verb changer:
+      - { from: 일어나다, to: 일어나요, sound: "이러나요", from_sound: "이러나다" }
+      - { from: 자다, to: 자요 }
+      - { from: 샤워하다, to: 샤워해요, neg: "샤워 안 해요" }
+      - { from: 비싸다, to: 비싸요 }
 
   - pattern: N을/를
     meaning: object marker (the thing the verb acts on)
