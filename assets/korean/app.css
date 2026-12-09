@@ -128,3 +128,8 @@
 .k-steps li { margin-bottom: 4px; }
 .k-typed { font-size: 20px; margin-bottom: 6px; } .k-typed.ok { color: var(--k-accent); } .k-typed.no { color: var(--k-again); text-decoration: line-through; }
 .k-type { flex: 1; min-width: 0; }
+.k-listen { cursor: default; }
+.k-listen-play { justify-content: center; margin: 18px 0 6px; }
+.k-listen-next { display: block; margin: 14px auto 0; }
+.k-listen-reply { margin-top: 10px; font-size: 17px; }
+.k-speak.inline { position: static; font-size: 16px; padding: 0 6px; background: none; border: 0; cursor: pointer; }
