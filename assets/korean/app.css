@@ -134,3 +134,8 @@
 .k-listen-reply { margin-top: 10px; font-size: 17px; }
 .k-speak.inline { position: static; font-size: 16px; padding: 0 6px; background: none; border: 0; cursor: pointer; }
 .k-listen-fail { margin-top: 12px; text-align: left; }
+.k-front.k-marker { font-size: 28px; line-height: 1.5; margin-top: 14px; }
+.k-gap { display: inline-block; min-width: 1.2em; margin: 0 2px; border-bottom: 3px solid var(--k-accent); text-align: center; }
+.k-gap.ok { color: var(--k-accent); } .k-gap.miss { color: #c0392b; border-color: #c0392b; }
+.k-marker-choices .k-grade { font-size: 22px; padding: 12px 0; }
+.k-marker-miss { text-align: left; }

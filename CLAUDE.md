@@ -16,7 +16,7 @@ An unlisted flashcard page at jalyncai.com/korean for revising Korean class mate
   progress in the browser's localStorage, a searchable Grammar tab, built-in Hangul deck
   and syllable drill.
 
-The Drills tab holds three free drills generated in `app.js`, none part of daily review.
+The Drills tab holds four free drills generated in `app.js`, none part of daily review.
 
 The verb changer takes every form of the grammar point with `meaning_cards` and asks for the
 요 form, the dictionary form, the 안 form or the -지만 form, with the steps explained on the
@@ -29,6 +29,10 @@ verb with no chunk is shown bare.
 
 The listening drill plays each distinct dialogue `q` of the active units through the device's
 Korean voice with the text hidden, then reveals the Korean, then the meaning and a model reply.
+
+The marker drill blanks one 은/는, 이/가 or 을/를 in a sentence of an active unit and asks for
+it. It is generated from `parts`: every segment whose role is topic, subject or object and
+whose `w` is one of those six. It runs even while the particle idea is paused.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
 and, once Unit 6 is active, the clock and the days of the week (read from that unit's `vocab`). It stays inside what Units 3, 4 and 6 teach, so it

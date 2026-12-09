@@ -801,10 +801,104 @@
   var drillView = 'verbs';
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['listen', 'Listening'], ['numbers', 'Numbers and days']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['listen', 'Listening'], ['markers', 'Markers'], ['numbers', 'Numbers']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : drillView === 'listen' ? renderListen() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : renderNumbers());
+  }
+
+  // ---------- Markers ----------
+  // A free drill built from the sentence breakdowns: every 은/는, 이/가 or 을/를 segment (role
+  // topic, subject or object) in an active unit's sentences becomes a blank to fill.
+  var MARKERS = {
+    topic: { pair: ['은', '는'], name: 'topic marker', why: '은/는 says what the sentence is about ("as for …"), or contrasts it with something else.' },
+    subject: { pair: ['이', '가'], name: 'subject marker', why: '이/가 points at the thing that exists, is missing, has the quality or does it.' },
+    object: { pair: ['을', '를'], name: 'object marker', why: '을/를 marks what the action lands on. Ask the verb "what?" and this noun is the answer.' }
+  };
+  var markerDrill = { mode: 'which', queue: [], q: null, picked: null, right: 0, total: 0 };
+  function markerItems() {
+    var seen = {}, out = [];
+    function take(text, en, parts, lit) {
+      text = String(text || '');
+      if (!parts || !partsFit(text, parts)) return;
+      var pos = 0;
+      parts.forEach(function (p) {
+        while (pos < text.length && !isLetter(text[pos])) pos++;
+        var at = pos, m = MARKERS[p.role];
+        pos += lettersOnly(p.w).length;
+        if (!m || m.pair.indexOf(p.w) < 0 || at === 0 || seen[text + '|' + at]) return;
+        var code = text.charCodeAt(at - 1) - 0xAC00;
+        if (code < 0 || code > 11171) return;
+        seen[text + '|' + at] = true;
+        out.push({ ko: text, en: en, parts: parts, lit: lit, at: at, w: p.w, role: p.role, batchim: code % 28 > 0,
+          noun: text.slice(text.lastIndexOf(' ', at) + 1, at) });
+      });
+    }
+    lessons.forEach(function (L) {
+      if (!isActive(L)) return;
+      (L.grammar || []).forEach(function (g) { (g.examples || []).forEach(function (ex) { take(ex.ko, ex.en, ex.parts, ex.lit); }); });
+      (L.dialogues || []).forEach(function (d) {
+        var en = String(d.en || '').split(' / ');
+        take(d.q, en[0], d.q_parts, d.q_lit); take(d.a, en[1] || en[0], d.a_parts, d.a_lit);
+      });
+      (L.chunks || []).forEach(function (c) { take(c.ko, c.en, c.parts, c.lit); });
+    });
+    return out;
+  }
+  function nextMarker() {
+    var d = markerDrill, prev = d.q && d.q.ko;
+    if (!d.queue.length) {
+      d.queue = shuffle(markerItems());
+      if (d.queue.length > 1 && d.queue[0].ko === prev) d.queue.push(d.queue.shift());
+    }
+    d.q = d.queue.shift() || null; d.picked = null;
+  }
+  function renderMarkers() {
+    var d = markerDrill;
+    if (!d.q) nextMarker();
+    var q = d.q;
+    if (!q) return h('div', { class: 'k-section' }, h('h2', null, 'Marker drill'), h('p', { class: 'k-muted' }, 'No sentences with markers in the active units yet.'));
+    var m = MARKERS[q.role], done = d.picked !== null, ok = d.picked === q.w;
+    var choices = d.mode === 'shape' ? m.pair : ['은', '는', '이', '가', '을', '를'];
+    function pick(c) {
+      if (done) return;
+      d.picked = c; d.total++;
+      if (c === q.w) d.right++; else d.queue.splice(Math.min(3, d.queue.length), 0, q);
+      render();
+    }
+    var verdict = null;
+    if (done && !ok) {
+      var other = Object.keys(MARKERS).filter(function (r) { return MARKERS[r].pair.indexOf(d.picked) >= 0; })[0];
+      verdict = other === q.role ? 'Right marker, wrong shape.'
+        : (other === 'object' || q.role === 'object') ? d.picked + ' is the ' + MARKERS[other].name + '.'
+        : 'This sentence has ' + q.w + '. 은/는 and 이/가 can both be grammatical on the same noun with a shift in emphasis; the frames in Grammar → Big ideas show which to lean on.';
+    }
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Marker drill'),
+        h('p', { class: 'k-muted' }, 'Fill the gap with 은/는, 이/가 or 을/를. Sentences come from your units. Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['which', 'Which marker?'], ['shape', 'Just the shape']].map(function (t) {
+          return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''),
+            onclick: function () { d.mode = t[0]; d.right = d.total = 0; nextMarker(); render(); } }, t[1]);
+        })),
+        h('div', { class: 'k-card k-listen' },
+          h('span', { class: 'k-card-tag' }, d.mode === 'shape' ? m.name + ': ' + m.pair.join(' or ') + '?' : 'Marker'),
+          done ? speakBtn(q.ko) : null,
+          h('div', { class: 'k-front k-marker', lang: 'ko' }, q.ko.slice(0, q.at),
+            h('span', { class: 'k-gap' + (done ? (ok ? ' ok' : ' miss') : '') }, done ? q.w : '\u00a0'), q.ko.slice(q.at + q.w.length)),
+          h('div', { class: 'k-sub' }, q.en),
+          done ? h('div', { class: 'k-back' },
+            verdict ? h('div', { class: 'k-note k-marker-miss' }, verdict) : null,
+            h('ul', { class: 'k-steps', lang: 'ko' },
+              h('li', null, m.why),
+              h('li', null, q.noun + (q.batchim ? ' ends in a consonant (받침), so it takes ' : ' ends in a vowel, so it takes ') + q.w + ', not ' + m.pair[q.batchim ? 1 : 0] + '.')),
+            builtToggle([{ ko: q.ko, parts: q.parts, lit: q.lit }])) : null),
+        done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { nextMarker(); render(); } }, 'Next')
+          : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:repeat(' + (choices.length > 2 ? 3 : 2) + ',1fr)' }, choices.map(function (c) {
+            return h('button', { class: 'k-grade', lang: 'ko', onclick: function () { pick(c); } }, c);
+          })),
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' },
+          h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))));
   }
 
   // ---------- Listening ----------
