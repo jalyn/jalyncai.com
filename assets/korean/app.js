@@ -801,10 +801,131 @@
   var drillView = 'verbs';
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['listen', 'Listening'], ['markers', 'Markers'], ['numbers', 'Numbers']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : renderNumbers());
+  }
+
+  // ---------- Questions ----------
+  // A free drill on asking. "Pick the word" blanks the question word (role `question` in the
+  // breakdown); "Ask it" shows a reply and asks for the question that gets it.
+  var QWORDS = {
+    '뭐': 'what. It stands in the slot of the thing you do not know.',
+    '뭘': 'what, as the object: 뭐 + 를 squeezed into one syllable.',
+    '어디': 'where. It stands in for the place and keeps the place particle (어디에).',
+    '언제': 'when. It stands in for the time word, with no particle.',
+    '몇': 'how many. It stands in for a number, so a counter follows it (몇 시, 몇 개).',
+    '무슨': 'which / what kind of. It never stands alone: a noun follows it (무슨 요일).',
+    '얼마': 'how much, for prices (얼마예요?).'
+  };
+  var Q_RULE = 'Nothing moves and the verb does not change: the question word goes where the answer will go.';
+  var qDrill = { mode: 'word', queue: [], q: null, picked: null, revealed: false, right: 0, total: 0 };
+  function questionItems(mode) {
+    var seen = {}, out = [];
+    function take(text, en, parts, lit, a, cue) {
+      text = String(text || '');
+      if (!/\?\s*$/.test(text)) return;
+      var pos = 0, word = null;
+      if (parts && partsFit(text, parts)) parts.forEach(function (p) {
+        while (pos < text.length && !isLetter(text[pos])) pos++;
+        if (p.role === 'question' && !word) word = { w: p.w, at: pos };
+        pos += lettersOnly(p.w).length;
+      });
+      var key = mode === 'word' ? text : text + '|' + a;
+      if (seen[key] || (mode === 'word' ? !word : !a)) return;
+      seen[key] = true;
+      out.push({ ko: text, en: en, parts: parts, lit: lit, a: a, cue: cue, word: word });
+    }
+    lessons.forEach(function (L) {
+      if (!isActive(L)) return;
+      (L.dialogues || []).forEach(function (d) { take(d.q, String(d.en || '').split(' / ')[0], d.q_parts, d.q_lit, d.a, d.cue); });
+      if (mode === 'word') (L.grammar || []).forEach(function (g) { (g.examples || []).forEach(function (ex) { take(ex.ko, ex.en, ex.parts, ex.lit); }); });
+    });
+    return out;
+  }
+  function nextQuestion() {
+    var d = qDrill, prev = d.q && d.q.ko;
+    if (!d.queue.length) {
+      d.queue = shuffle(questionItems(d.mode));
+      if (d.queue.length > 1 && d.queue[0].ko === prev) d.queue.push(d.queue.shift());
+    }
+    d.q = d.queue.shift() || null; d.picked = null; d.revealed = false;
+  }
+  function renderQuestions() {
+    var d = qDrill;
+    if (!d.q) nextQuestion();
+    var q = d.q;
+    function score(ok) {
+      d.total++;
+      if (ok) d.right++; else d.queue.splice(Math.min(3, d.queue.length), 0, q);
+    }
+    var body;
+    if (!q) body = h('p', { class: 'k-muted' }, 'No questions in the active units yet.');
+    else if (d.mode === 'word') {
+      var words = [];
+      questionItems('word').forEach(function (it) { if (words.indexOf(it.word.w) < 0) words.push(it.word.w); });
+      words.sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+      var w = q.word.w, done = d.picked !== null, both = (w === '뭐' || w === '뭘') && (d.picked === '뭐' || d.picked === '뭘');
+      var ok = d.picked === w || both;
+      body = [
+        h('div', { class: 'k-card k-listen' },
+          h('span', { class: 'k-card-tag' }, 'Question word'),
+          done ? speakBtn(q.ko) : null,
+          h('div', { class: 'k-front k-marker', lang: 'ko' }, q.ko.slice(0, q.word.at),
+            h('span', { class: 'k-gap wide' + (done ? (ok ? ' ok' : ' miss') : '') }, done ? w : '\u00a0'), q.ko.slice(q.word.at + w.length)),
+          h('div', { class: 'k-sub' }, q.en),
+          done ? h('div', { class: 'k-back' },
+            both && d.picked !== w ? h('div', { class: 'k-note k-marker-miss' }, 'Also fine. 뭘 is 뭐 + 를, and 를 is often left out in speech, so both are said.') : null,
+            h('ul', { class: 'k-steps', lang: 'ko' },
+              QWORDS[w] ? h('li', null, w + ': ' + QWORDS[w]) : null,
+              h('li', null, Q_RULE),
+              q.a ? h('li', null, 'A reply: ' + q.a) : null),
+            builtToggle([{ ko: q.ko, parts: q.parts, lit: q.lit }])) : null),
+        done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { nextQuestion(); render(); } }, 'Next')
+          : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:repeat(' + Math.min(4, words.length) + ',1fr)' }, words.map(function (c) {
+            return h('button', { class: 'k-grade', lang: 'ko', onclick: function () {
+              d.picked = c; score(c === w || ((w === '뭐' || w === '뭘') && (c === '뭐' || c === '뭘'))); render(); } }, c);
+          }))];
+    } else {
+      body = [
+        h('div', { class: 'k-card', onclick: function () { if (!d.revealed) { d.revealed = true; render(); } } },
+          h('span', { class: 'k-card-tag' }, 'Ask it'),
+          d.revealed ? speakBtn(q.ko) : null,
+          h('div', { class: 'k-note' }, 'You want this reply:'),
+          ko('div', 'k-front k-marker', q.a),
+          h('div', { class: 'k-sub' }, 'Ask: ' + q.en),
+          d.revealed ? h('div', { class: 'k-back' },
+            ko('div', 'k-answer', q.ko),
+            soundLine(q.ko),
+            h('ul', { class: 'k-steps', lang: 'ko' },
+              q.word ? [QWORDS[q.word.w] ? h('li', null, q.word.w + ': ' + QWORDS[q.word.w]) : null, h('li', null, Q_RULE)]
+                : h('li', null, 'A yes-or-no question is the statement itself with the voice rising at the end. No word is added.')),
+            builtToggle([{ ko: q.ko, parts: q.parts, lit: q.lit }]))
+            : h('div', { class: 'k-hint' }, 'Say the question, then tap to check')),
+        d.revealed ? h('div', { class: 'k-grades', style: 'grid-template-columns:repeat(2,1fr)' },
+          h('button', { class: 'k-grade again', onclick: function () { score(false); nextQuestion(); render(); } }, 'Missed'),
+          h('button', { class: 'k-grade good', onclick: function () { score(true); nextQuestion(); render(); } }, 'Got it')) : null];
+    }
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Question drill'),
+        h('p', { class: 'k-muted' }, d.mode === 'word' ? 'Tap the question word that fits the gap.' : 'Read the reply, then say the question that would get it.',
+          ' Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['word', 'Pick the word'], ['ask', 'Ask it']].map(function (t) {
+          return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''),
+            onclick: function () { d.mode = t[0]; d.queue = []; d.q = null; d.right = d.total = 0; render(); } }, t[1]);
+        })),
+        body,
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' },
+          h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))),
+      h('div', { class: 'k-section' },
+        h('h2', null, 'The question words so far'),
+        h('ul', { class: 'k-numnotes', lang: 'ko' },
+          h('li', null, Q_RULE + ' 밥을 먹어요 → 뭘 먹어요? 학교에 가요 → 어디에 가요?'),
+          Object.keys(QWORDS).filter(function (k) { return questionItems('word').some(function (it) { return it.word.w === k; }); })
+            .map(function (k) { return h('li', null, h('b', null, k), ' ' + QWORDS[k]); }),
+          h('li', null, 'No question word at all: say the statement with a rising voice (커피를 좋아해요?).'))));
   }
 
   // ---------- Markers ----------

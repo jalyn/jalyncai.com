@@ -139,3 +139,5 @@
 .k-gap.ok { color: var(--k-accent); } .k-gap.miss { color: #c0392b; border-color: #c0392b; }
 .k-marker-choices .k-grade { font-size: 22px; padding: 12px 0; }
 .k-marker-miss { text-align: left; }
+.k-gap.wide { min-width: 2.4em; }
+.k-numnotes, .k-steps { word-break: keep-all; overflow-wrap: anywhere; }
