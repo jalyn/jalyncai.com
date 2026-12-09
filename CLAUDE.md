@@ -16,7 +16,7 @@ An unlisted flashcard page at jalyncai.com/korean for revising Korean class mate
   progress in the browser's localStorage, a searchable Grammar tab, built-in Hangul deck
   and syllable drill.
 
-The Drills tab holds four free drills generated in `app.js`, none part of daily review.
+The Drills tab holds five free drills generated in `app.js`, none part of daily review.
 
 The verb changer takes every form of the grammar point with `meaning_cards` and asks for the
 요 form, the dictionary form, the 안 form or the -지만 form, with the steps explained on the
@@ -32,7 +32,13 @@ Korean voice with the text hidden, then reveals the Korean, then the meaning and
 
 The marker drill blanks one 은/는, 이/가 or 을/를 in a sentence of an active unit and asks for
 it. It is generated from `parts`: every segment whose role is topic, subject or object and
-whose `w` is one of those six. It runs even while the particle idea is paused.
+whose `w` is one of those six.
+
+The question drill has two modes. "Pick the word" blanks the `question`-role segment of a
+dialogue `q` or grammar example and offers the question words found in the active units (뭐
+and 뭘 are both accepted). "Ask it" shows a dialogue's `a` and the English of its `q` and asks
+for the question, yes/no questions included. The one-line notes per question word live in
+`QWORDS` in `app.js`; a word not listed there gets no note.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
 and, once Unit 6 is active, the clock and the days of the week (read from that unit's `vocab`). It stays inside what Units 3, 4 and 6 teach, so it
@@ -138,8 +144,8 @@ parts:
   Jalyn rather than guessing.
 
 An idea in `insights.yaml` with `paused: true` keeps its Rule cards out of daily review
-(they still run from "Test this idea"). The particle idea is paused at Jalyn's request
-until the Unit 5 verbs are solid; remove the flag when Jalyn says so.
+(they still run from "Test this idea"). No idea is paused at the moment: the particle idea
+was paused until Jalyn asked for it to be switched on (9 Dec 2026).
 
 Upcoming units are visible in the Lessons and Grammar tabs but their cards are not
 introduced in review. Jalyn can unlock one early with "Start this unit now" in the Lessons
