@@ -342,7 +342,12 @@
     findVoice();
     if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', findVoice);
   }
-  function speak(text, rate) {
+  var spokenQueue = [];
+  function speakWords(text, rate) {
+    var words = String(text).split(/\s+/).filter(Boolean);
+    speak(words[0], rate, words.slice(1));
+  }
+  function speak(text, rate, rest) {
     if (!canSpeak) return;
     if (!koVoice) findVoice();
     var u = new SpeechSynthesisUtterance(text), started = false;
@@ -352,10 +357,16 @@
     u.onstart = function () { started = true; failed(false); };
     u.onend = function () { started = true; };
     u.onerror = function (e) { started = true; if (e.error !== 'canceled' && e.error !== 'interrupted') failed(true); };
-    lastUtterance = u;
+    lastUtterance = u; spokenQueue = [u];
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     if (speechSynthesis.paused) speechSynthesis.resume();
     speechSynthesis.speak(u);
+    // Word by word: the rest of the sentence is queued behind the first word, one utterance each.
+    (rest || []).forEach(function (w) {
+      var n = new SpeechSynthesisUtterance(w);
+      n.lang = 'ko-KR'; n.rate = u.rate; if (koVoice) n.voice = koVoice;
+      spokenQueue.push(n); speechSynthesis.speak(n);
+    });
     setTimeout(function () { if (!started && lastUtterance === u) failed(true); }, 2500);
   }
   function speakBtn(text, cls) {
@@ -1088,7 +1099,8 @@
           h('span', { class: 'k-card-tag' }, 'Listen'),
           h('div', { class: 'k-row k-listen-play' },
             h('button', { class: 'k-btn primary', onclick: function () { speak(q.ko); } }, '▶ Play'),
-            h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.55); } }, '🐢 Slower')),
+            h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.35); } }, '🐢 Slower'),
+            h('button', { class: 'k-btn', onclick: function () { speakWords(q.ko, 0.6); } }, 'Word by word')),
           d.stage >= 1 ? h('div', { class: 'k-back' },
             ko('div', 'k-answer', q.ko),
             soundLine(q.ko),
