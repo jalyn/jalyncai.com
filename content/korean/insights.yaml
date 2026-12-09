@@ -31,6 +31,8 @@
     - "The table splits 미사코 씨는 옷을 사요. 그리고 집에 가요. Read it bottom-up once: 가요 (go), 집에 (to home); then 사요 (buy), 옷을 (clothes, acted on), 미사코 씨는 (as for Misako)."
     - "A sentence does not need every slot. 네, 싸요 is just yes plus a verb; who or what is left out when it is obvious."
     - "In speech the particle is sometimes dropped (책 읽어요). The noun's job is then read from the verb: reading needs something to be read."
+    - "마셔요 (drink) and 맛있어요 (is tasty) look alike but are built differently. 맛있어요 is 맛 + 있어요, so listen for the 있어요 at the end: four beats, 마-시-써-요, with a hard ss. 마셔요 is 마시다 squeezed, three beats, 마-셔-요, and no ㅅ underneath the first block."
+    - "The particle in front tells them apart too. Drinking acts on something, so it is 커피를 마셔요. Being tasty describes something, so it is 커피가 맛있어요. If you see 을/를 it cannot be 맛있어요."
     - "In the breakdowns under each sentence, a merged verb such as 가요 or 마셔요 is shown as one block, with the dictionary form and the ending it swallowed written underneath."
   checks:
     - { unit: 5, q: "마셔요: what is the dictionary form?", a: "마시다", why: "Strip the polite ending and undo the merge: 마시 + 어요 was squeezed into 마셔요." }
@@ -41,6 +43,9 @@
     - { unit: 5, q: "운동해요 + 안", a: "운동 안 해요", why: "운동하다 is the noun 운동 + 하다, and 안 goes right before the doing." }
     - { unit: 5, q: "좋아해요 + 안", a: "안 좋아해요", why: "좋아하다 is one word, not noun + 하다, so 안 goes in front of the whole verb." }
     - { unit: 5, q: "맛있다 = ? + 있다", a: "맛", why: "Literally taste exists; 재미있다 is built the same way." }
+    - { unit: 5, q: "마셔요 or 맛있어요: which one means “is tasty”?", a: "맛있어요", why: "It has 있어요 inside (맛 + 있어요, taste exists). 마셔요 is 마시다, to drink." }
+    - { unit: 5, q: "커피__ 마셔요. 커피__ 맛있어요.", a: "커피를 마셔요. 커피가 맛있어요.", why: "Drinking acts on the coffee (를). Being tasty describes the coffee (가)." }
+    - { unit: 5, q: "마시써요: how is it spelled, and what does it mean?", a: "맛있어요", why: "The ㅅ of 맛 slides over and 있어 is said 이써, so it sounds like 마시써요: is tasty. 마셔요 (drink) has only three beats." }
 
 - id: batchim-vowel
   title: After a batchim comes a vowel
