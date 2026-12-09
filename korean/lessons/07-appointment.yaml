@@ -1,6 +1,6 @@
 # Source: Active Korean 1 Grammar Reference pp.147-149. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
 title: "Unit 7: Appointment 약속"
-upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
+date: 2026-12-10   # first class
 
 vocab:
   - { ko: 월, en: "month" }
