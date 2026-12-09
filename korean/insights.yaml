@@ -188,7 +188,6 @@
     - { unit: 7, q: "After 뭘 먹을까요?, what does 비빔밥을 먹어요 mean?", a: "Let's eat bibimbap.", why: "The 요 form answers a suggestion as \"let's\"." }
 
 - id: role-particles
-  paused: true   # Jalyn is holding markers until the verbs are solid; remove to feed these into review
   title: Particles label each noun's job
   summary: 은/는, 이/가 and 을/를 tell you what each noun is doing. At this level, five sentence frames cover almost every case.
   units: [2, 4, 5, 6, 8]
