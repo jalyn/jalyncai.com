@@ -350,6 +350,388 @@ joins:
       - { w: "안", role: "negation", gloss: "not" }
       - { w: "사요", role: "stem", gloss: "buy (사다 + 아요)" }
 
+# Conversations. Jalyn asked for these without sending the unit's dialogue pages, so they are
+# built from the Grammar Reference question-and-answer pairs: those marked "book" are the
+# book's own lines (8시 is spelled out as 여덟 시 for speaking); the rest are variations Claude
+# made from words in Units 2-6. Replace them with the Key Dialogues if she sends those pages.
+dialogues:
+  - q: "지금 몇 시예요?"   # book
+    cue: "1:20"
+    a: "한 시 이십 분이에요."
+    en: "What time is it now? / It's one twenty."
+    q_lit: "now how many o'clock-is?"
+    q_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "예요", role: "ending", gloss: "is / am / are" }
+    a_lit: "one o'clock 20 minutes-is."
+    a_parts:
+      - { w: "한", role: "other", gloss: "one (하나 before a counter)" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "이십", role: "other", gloss: "20" }
+      - { w: "분", role: "noun", gloss: "minutes" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "지금 몇 시예요?"   # book
+    cue: "6:30"
+    a: "여섯 시 반이에요."
+    en: "What time is it now? / It's six thirty."
+    q_lit: "now how many o'clock-is?"
+    q_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "예요", role: "ending", gloss: "is / am / are" }
+    a_lit: "six o'clock half-is."
+    a_parts:
+      - { w: "여섯", role: "other", gloss: "six" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "반", role: "noun", gloss: "half" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "지금 몇 시예요?"
+    cue: "3:00"
+    a: "세 시예요."
+    en: "What time is it now? / It's three o'clock."
+    q_lit: "now how many o'clock-is?"
+    q_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "예요", role: "ending", gloss: "is / am / are" }
+    a_lit: "three o'clock-is."
+    a_parts:
+      - { w: "세", role: "other", gloss: "three (셋 before a counter)" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "예요", role: "ending", gloss: "is / am / are" }
+  - q: "지금 몇 시예요?"
+    cue: "9:10"
+    a: "아홉 시 십 분이에요."
+    en: "What time is it now? / It's ten past nine."
+    q_lit: "now how many o'clock-is?"
+    q_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "예요", role: "ending", gloss: "is / am / are" }
+    a_lit: "nine o'clock 10 minutes-is."
+    a_parts:
+      - { w: "아홉", role: "other", gloss: "nine" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "십", role: "other", gloss: "10" }
+      - { w: "분", role: "noun", gloss: "minutes" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "지금 몇 시예요?"
+    cue: "12:45"
+    a: "열두 시 사십오 분이에요."
+    en: "What time is it now? / It's twelve forty-five."
+    q_lit: "now how many o'clock-is?"
+    q_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "예요", role: "ending", gloss: "is / am / are" }
+    a_lit: "twelve o'clock 45 minutes-is."
+    a_parts:
+      - { w: "열두", role: "other", gloss: "twelve (열둘 before a counter)" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "사십오", role: "other", gloss: "45" }
+      - { w: "분", role: "noun", gloss: "minutes" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "지금 몇 시예요?"
+    cue: "5:30 p.m."
+    a: "오후 다섯 시 반이에요."
+    en: "What time is it now? / It's 5:30 p.m."
+    q_lit: "now how many o'clock-is?"
+    q_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "예요", role: "ending", gloss: "is / am / are" }
+    a_lit: "p.m. five o'clock half-is."
+    a_parts:
+      - { w: "오후", role: "time", gloss: "p.m. / afternoon" }
+      - { w: "다섯", role: "other", gloss: "five" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "반", role: "noun", gloss: "half" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "오늘 무슨 요일이에요?"   # book
+    cue: "Monday"
+    a: "오늘은 월요일이에요."
+    en: "What day is it today? / Today is Monday."
+    q_lit: "today which day of the week-is?"
+    q_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "무슨", role: "question", gloss: "which, what kind of" }
+      - { w: "요일", role: "noun", gloss: "day of the week" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "today-[topic] Monday-is."
+    a_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "월요일", role: "time", gloss: "Monday" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "오늘 무슨 요일이에요?"
+    cue: "Friday"
+    a: "오늘은 금요일이에요."
+    en: "What day is it today? / Today is Friday."
+    q_lit: "today which day of the week-is?"
+    q_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "무슨", role: "question", gloss: "which, what kind of" }
+      - { w: "요일", role: "noun", gloss: "day of the week" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "today-[topic] Friday-is."
+    a_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "금요일", role: "time", gloss: "Friday" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "내일은 무슨 요일이에요?"   # book
+    cue: "Tuesday"
+    a: "화요일이에요."
+    en: "What day is it tomorrow? / It's Tuesday."
+    q_lit: "tomorrow-[topic] which day of the week-is?"
+    q_parts:
+      - { w: "내일", role: "time", gloss: "tomorrow" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "무슨", role: "question", gloss: "which, what kind of" }
+      - { w: "요일", role: "noun", gloss: "day of the week" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "Tuesday-is."
+    a_parts:
+      - { w: "화요일", role: "time", gloss: "Tuesday" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "내일은 무슨 요일이에요?"
+    cue: "Sunday"
+    a: "일요일이에요."
+    en: "What day is it tomorrow? / It's Sunday."
+    q_lit: "tomorrow-[topic] which day of the week-is?"
+    q_parts:
+      - { w: "내일", role: "time", gloss: "tomorrow" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "무슨", role: "question", gloss: "which, what kind of" }
+      - { w: "요일", role: "noun", gloss: "day of the week" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "Sunday-is."
+    a_parts:
+      - { w: "일요일", role: "time", gloss: "Sunday" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "몇 시에 밥을 먹어요?"   # book
+    cue: "at 8 o'clock"
+    a: "여덟 시에 먹어요."
+    en: "What time do you eat? / I eat at eight o'clock."
+    q_lit: "how many o'clock-[at] meal-[acted on] eat?"
+    q_parts:
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "밥", role: "noun", gloss: "meal" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "eight o'clock-[at] eat."
+    a_parts:
+      - { w: "여덟", role: "other", gloss: "eight" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "몇 시에 일어나요?"
+    cue: "at 7 o'clock"
+    a: "일곱 시에 일어나요."
+    en: "What time do you get up? / I get up at seven."
+    q_lit: "how many o'clock-[at] get-up?"
+    q_parts:
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "일어나요", role: "stem", gloss: "get up (일어나다 + 아요)" }
+    a_lit: "seven o'clock-[at] get-up."
+    a_parts:
+      - { w: "일곱", role: "other", gloss: "seven" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "일어나요", role: "stem", gloss: "get up (일어나다 + 아요)" }
+  - q: "몇 시에 일어나요?"
+    cue: "around 6:30 (use 쯤)"
+    a: "여섯 시 반쯤 일어나요."
+    en: "What time do you get up? / I get up around six thirty."
+    q_lit: "how many o'clock-[at] get-up?"
+    q_parts:
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "일어나요", role: "stem", gloss: "get up (일어나다 + 아요)" }
+    a_lit: "six o'clock half-ish get-up."
+    a_parts:
+      - { w: "여섯", role: "other", gloss: "six" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "반", role: "noun", gloss: "half" }
+      - { w: "쯤", role: "other", gloss: "about, around" }
+      - { w: "일어나요", role: "stem", gloss: "get up (일어나다 + 아요)" }
+  - q: "몇 시에 자요?"
+    cue: "at 11 o'clock"
+    a: "열한 시에 자요."
+    en: "What time do you go to sleep? / I sleep at eleven."
+    q_lit: "how many o'clock-[at] sleep?"
+    q_parts:
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "자요", role: "stem", gloss: "sleep (자다 + 아요)" }
+    a_lit: "eleven o'clock-[at] sleep."
+    a_parts:
+      - { w: "열한", role: "other", gloss: "eleven (열하나 before a counter)" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "자요", role: "stem", gloss: "sleep (자다 + 아요)" }
+  - q: "몇 시에 샤워해요?"
+    cue: "at 7 a.m."
+    a: "오전 일곱 시에 샤워해요."
+    en: "What time do you shower? / I shower at 7 a.m."
+    q_lit: "how many o'clock-[at] shower-do?"
+    q_parts:
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "샤워", role: "noun", gloss: "shower" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+    a_lit: "a.m. seven o'clock-[at] shower-do."
+    a_parts:
+      - { w: "오전", role: "time", gloss: "a.m. / morning" }
+      - { w: "일곱", role: "other", gloss: "seven" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "샤워", role: "noun", gloss: "shower" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+  - q: "무슨 요일에 애니 씨를 만나요?"   # book
+    cue: "on Saturday"
+    a: "토요일에 만나요."
+    en: "What day are you meeting Annie? / On Saturday."
+    q_lit: "which day of the week-[at] Annie-[acted on] meet?"
+    q_parts:
+      - { w: "무슨", role: "question", gloss: "which, what kind of" }
+      - { w: "요일", role: "noun", gloss: "day of the week" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "애니", role: "noun", gloss: "Annie" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "만나요", role: "stem", gloss: "meet (만나다 + 아요)" }
+    a_lit: "Saturday-[at] meet."
+    a_parts:
+      - { w: "토요일", role: "time", gloss: "Saturday" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "만나요", role: "stem", gloss: "meet (만나다 + 아요)" }
+  - q: "언제 학교에 가요?"   # book
+    cue: "Mondays and Thursdays"
+    a: "월요일하고 목요일에 가요."
+    en: "When do you go to school? / On Mondays and Thursdays."
+    q_lit: "when school-[to] go?"
+    q_parts:
+      - { w: "언제", role: "question", gloss: "when" }
+      - { w: "학교", role: "noun", gloss: "school" }
+      - { w: "에", role: "place", gloss: "to (destination)" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+    a_lit: "Monday-and Thursday-[at] go."
+    a_parts:
+      - { w: "월요일", role: "time", gloss: "Monday" }
+      - { w: "하고", role: "linker", gloss: "and (joins nouns)" }
+      - { w: "목요일", role: "time", gloss: "Thursday" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+  - q: "언제 백화점에 가요?"
+    cue: "on the weekend"
+    a: "주말에 가요."
+    en: "When do you go to the department store? / On the weekend."
+    q_lit: "when department store-[to] go?"
+    q_parts:
+      - { w: "언제", role: "question", gloss: "when" }
+      - { w: "백화점", role: "noun", gloss: "department store" }
+      - { w: "에", role: "place", gloss: "to (destination)" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+    a_lit: "weekend-[at] go."
+    a_parts:
+      - { w: "주말", role: "time", gloss: "weekend" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+  - q: "언제 운동해요?"
+    cue: "in the morning"
+    a: "오전에 운동해요."
+    en: "When do you exercise? / I exercise in the morning."
+    q_lit: "when exercise-do?"
+    q_parts:
+      - { w: "언제", role: "question", gloss: "when" }
+      - { w: "운동", role: "noun", gloss: "exercise" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+    a_lit: "a.m.-[at] exercise-do."
+    a_parts:
+      - { w: "오전", role: "time", gloss: "a.m. / morning" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "운동", role: "noun", gloss: "exercise" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+  - q: "주말에 뭐 해요?"
+    cue: "meeting a friend, and watching a movie"
+    a: "친구를 만나요. 그리고 영화를 봐요."
+    en: "What do you do on the weekend? / I meet a friend. And I watch a movie."
+    q_lit: "weekend-[at] what do?"
+    q_parts:
+      - { w: "주말", role: "time", gloss: "weekend" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "뭐", role: "question", gloss: "what" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+    a_lit: "friend-[acted on] meet. and movie-[acted on] watch."
+    a_parts:
+      - { w: "친구", role: "noun", gloss: "friend" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "만나요", role: "stem", gloss: "meet (만나다 + 아요)" }
+      - { w: "그리고", role: "linker", gloss: "and (new sentence)" }
+      - { w: "영화", role: "noun", gloss: "movie" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "봐요", role: "stem", gloss: "watch (보다 + 아요)" }
+  - q: "오늘 일해요?"
+    cue: "no"
+    a: "아니요, 일 안 해요."
+    en: "Are you working today? / No, I'm not."
+    q_lit: "today work?"
+    q_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "일해요", role: "stem", gloss: "work (일하다 becomes 일해요)" }
+    a_lit: "no, work not do."
+    a_parts:
+      - { w: "아니요", role: "other", gloss: "no" }
+      - { w: "일", role: "noun", gloss: "work" }
+      - { w: "안", role: "negation", gloss: "not" }
+      - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+  - q: "불고기가 맛있어요?"
+    cue: "yes: tasty but expensive"
+    a: "네, 맛있지만 비싸요."
+    en: "Is the bulgogi tasty? / Yes, it's tasty but expensive."
+    q_lit: "bulgogi-[described] taste-exists?"
+    q_parts:
+      - { w: "불고기", role: "noun", gloss: "bulgogi" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "맛있", role: "stem", gloss: "be tasty (맛 + 있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, taste-exists-but is-expensive."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "맛있", role: "stem", gloss: "be tasty (맛 + 있다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "비싸요", role: "stem", gloss: "be expensive (비싸다 + 아요)" }
+  - q: "백화점이 싸요?"
+    cue: "no: it's expensive"
+    a: "아니요, 비싸요."
+    en: "Is the department store cheap? / No, it's expensive."
+    q_lit: "department store-[described] is-cheap?"
+    q_parts:
+      - { w: "백화점", role: "noun", gloss: "department store" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "싸요", role: "stem", gloss: "be cheap (싸다 + 아요)" }
+    a_lit: "no, is-expensive."
+    a_parts:
+      - { w: "아니요", role: "other", gloss: "no" }
+      - { w: "비싸요", role: "stem", gloss: "be expensive (비싸다 + 아요)" }
+
 grammar:
   - pattern: __시 __분
     meaning: telling the time (hour, minute)
