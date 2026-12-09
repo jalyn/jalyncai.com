@@ -26,6 +26,16 @@ vocab:
   - { ko: 토요일, en: Saturday, note: "土" }
   - { ko: 일요일, en: Sunday, sound: "이료일", note: "日" }
   - { ko: 반, en: half (past the hour), note: same as 삼십 분 }
+  # Day and time-of-day words Jalyn asked for (9 Dec 2026). They are not in the Unit 6 glossary:
+  # Claude supplied them. 오늘, 내일 and 지금 are in Unit 5; 점심 is in Unit 7. 저녁 was moved
+  # here from Unit 9, where the glossary files it.
+  - { ko: 어제, en: "yesterday", note: "no 에 after it, like 오늘 and 내일" }
+  - { ko: 그저께, en: "the day before yesterday", note: "no 에 after it; often shortened to 그제" }
+  - { ko: 모레, en: "the day after tomorrow", note: "no 에 after it" }
+  - { ko: 아침, en: "early morning / breakfast", note: "takes 에 as a time (아침에); 오전 is the a.m. half of the day" }
+  - { ko: 낮, en: "daytime", sound: "낟", note: "takes 에 (낮에); twelve noon is 낮 열두 시" }
+  - { ko: 저녁, en: "evening / dinner", note: "takes 에 as a time (저녁에)" }
+  - { ko: 밤, en: "night", note: "takes 에 (밤에)" }
 
 # Joining drill: two sentences linked by 하지만 on the front, the one-sentence -지만 version
 # on the back. The first two are the book's examples split apart; the rest were built by
