@@ -834,6 +834,8 @@
       });
       var key = mode === 'word' ? text : text + '|' + a;
       if (seen[key] || (mode === 'word' ? !word : !a)) return;
+      // With no English on the front, a yes/no question is only askable when the reply names its subject.
+      if (mode === 'ask' && !word && a.indexOf(text.slice(0, 2)) < 0) return;
       seen[key] = true;
       out.push({ ko: text, en: en, parts: parts, lit: lit, a: a, cue: cue, word: word });
     }
@@ -874,13 +876,13 @@
           done ? speakBtn(q.ko) : null,
           h('div', { class: 'k-front k-marker', lang: 'ko' }, q.ko.slice(0, q.word.at),
             h('span', { class: 'k-gap wide' + (done ? (ok ? ' ok' : ' miss') : '') }, done ? w : '\u00a0'), q.ko.slice(q.word.at + w.length)),
-          h('div', { class: 'k-sub' }, q.en),
+          q.a ? h('div', { class: 'k-q-reply', lang: 'ko' }, '→ ' + q.a) : null,
           done ? h('div', { class: 'k-back' },
+            h('div', { class: 'k-note' }, q.en),
             both && d.picked !== w ? h('div', { class: 'k-note k-marker-miss' }, 'Also fine. 뭘 is 뭐 + 를, and 를 is often left out in speech, so both are said.') : null,
             h('ul', { class: 'k-steps', lang: 'ko' },
               QWORDS[w] ? h('li', null, w + ': ' + QWORDS[w]) : null,
-              h('li', null, Q_RULE),
-              q.a ? h('li', null, 'A reply: ' + q.a) : null),
+              h('li', null, Q_RULE)),
             builtToggle([{ ko: q.ko, parts: q.parts, lit: q.lit }])) : null),
         done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { nextQuestion(); render(); } }, 'Next')
           : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:repeat(' + Math.min(4, words.length) + ',1fr)' }, words.map(function (c) {
@@ -894,9 +896,9 @@
           d.revealed ? speakBtn(q.ko) : null,
           h('div', { class: 'k-note' }, 'You want this reply:'),
           ko('div', 'k-front k-marker', q.a),
-          h('div', { class: 'k-sub' }, 'Ask: ' + q.en),
           d.revealed ? h('div', { class: 'k-back' },
             ko('div', 'k-answer', q.ko),
+            h('div', { class: 'k-note' }, q.en),
             soundLine(q.ko),
             h('ul', { class: 'k-steps', lang: 'ko' },
               q.word ? [QWORDS[q.word.w] ? h('li', null, q.word.w + ': ' + QWORDS[q.word.w]) : null, h('li', null, Q_RULE)]
@@ -910,7 +912,7 @@
     return h('div', null,
       h('div', { class: 'k-section' },
         h('h2', null, 'Question drill'),
-        h('p', { class: 'k-muted' }, d.mode === 'word' ? 'Tap the question word that fits the gap.' : 'Read the reply, then say the question that would get it.',
+        h('p', { class: 'k-muted' }, d.mode === 'word' ? 'Tap the question word that fits the gap. The line under it is the reply.' : 'Read the reply, then say the question that would get it.',
           ' Not part of daily review.'),
         h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['word', 'Pick the word'], ['ask', 'Ask it']].map(function (t) {
           return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''),

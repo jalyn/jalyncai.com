@@ -36,8 +36,9 @@ whose `w` is one of those six.
 
 The question drill has two modes. "Pick the word" blanks the `question`-role segment of a
 dialogue `q` or grammar example and offers the question words found in the active units (뭐
-and 뭘 are both accepted). "Ask it" shows a dialogue's `a` and the English of its `q` and asks
-for the question, yes/no questions included. The one-line notes per question word live in
+and 뭘 are both accepted). "Ask it" shows a dialogue's `a` and asks for the question, yes/no questions
+included. Jalyn asked for no English on the fronts, so the reply is the only clue and the
+English appears after answering. The one-line notes per question word live in
 `QWORDS` in `app.js`; a word not listed there gets no note.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
