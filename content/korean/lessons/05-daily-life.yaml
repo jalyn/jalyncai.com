@@ -5,6 +5,8 @@ date: 2026-12-07   # first class; new cards are held back until this day
 vocab:
   - { ko: 같이, en: "together", sound: "가치", note: "class note: 같이 가요 = let's go together" }
   - { ko: 못, en: "can't", note: "class note" }
+  - { ko: 이따가, en: "later", note: "class note: also said 이따" }
+  - { ko: 너, en: "you", note: "class note: 너는 is usually left out of the sentence" }
   - { ko: 하다, en: "to do" }
   - { ko: 먹다, en: "to eat" }
   - { ko: 마시다, en: "to drink" }
@@ -252,8 +254,9 @@ chunks:
       - { w: "사과", role: "noun", gloss: "apple" }
       - { w: "를", role: "object", gloss: "acted on" }
       - { w: "사요", role: "stem", gloss: "buy (사다 + 아요)" }
-  # Set 5: basic pairs Claude made up (at Jalyn's request) for the verbs the unit's sentences
-  # left without a noun, except 운동을 해요, which is the book's. Swap in the book's if they turn up.
+  # Set 5: pairs for the verbs the unit's sentences left without a noun. 날씨가 따뜻해요 (the
+  # unit's "Words that go together") and 운동을 해요 are the book's; the other three Claude
+  # made up at Jalyn's request. Swap in the book's if they turn up.
   - ko: "집에 와요"
     en: "come home"
     sound: "지베 와요"
