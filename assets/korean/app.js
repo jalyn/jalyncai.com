@@ -1037,6 +1037,13 @@
         seen[d.q] = true;
         out.push({ ko: d.q, en: String(d.en || '').split(' / ')[0], a: d.a, cue: d.cue, parts: d.q_parts, lit: d.q_lit });
       });
+      (L.grammar || []).forEach(function (g) {
+        (g.examples || []).forEach(function (ex) {
+          if (seen[ex.ko]) return;
+          seen[ex.ko] = true;
+          out.push({ ko: ex.ko, en: ex.en, parts: ex.parts, lit: ex.lit });
+        });
+      });
     });
     return out;
   }
@@ -1050,13 +1057,15 @@
   }
   function renderListen() {
     var d = listenDrill;
-    var units = lessons.filter(function (L) { return isActive(L) && (L.dialogues || []).length; });
+    var units = lessons.filter(function (L) {
+      return isActive(L) && ((L.dialogues || []).length || (L.grammar || []).some(function (g) { return (g.examples || []).length; }));
+    });
     if (d.unit !== 'all' && !units.some(function (L) { return L.id === d.unit; })) { d.unit = 'all'; d.queue = []; d.q = null; }
     if (!d.q) nextListen();
     var q = d.q;
     if (!canSpeak || !q) {
       return h('div', { class: 'k-section' }, h('h2', null, 'Listening drill'),
-        h('p', { class: 'k-muted' }, !canSpeak ? 'This browser has no speech voice, so there is nothing to play.' : 'No conversations in the active units yet.'));
+        h('p', { class: 'k-muted' }, !canSpeak ? 'This browser has no speech voice, so there is nothing to play.' : 'No sentences in the active units yet.'));
     }
     function score(ok) {
       d.total++;
@@ -1067,8 +1076,8 @@
     return h('div', null,
       h('div', { class: 'k-section' },
         h('h2', null, 'Listening drill'),
-        h('p', { class: 'k-muted' }, 'Questions from your conversations, sound only. Listen as often as you like, ',
-          'say what it means (or just answer it), then check. Not part of daily review.'),
+        h('p', { class: 'k-muted' }, 'Sentences from your units, sound only. Listen as often as you like, ',
+          'say what it means (or answer it, if it is a question), then check. Not part of daily review.'),
         units.length > 1 ? h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['all', 'All units']].concat(units.map(function (L) {
           return [L.id, String(L.title).split(':')[0]];
         })).map(function (u) {
@@ -1084,7 +1093,7 @@
             ko('div', 'k-answer', q.ko),
             soundLine(q.ko),
             d.stage >= 2 ? [h('div', { class: 'k-note' }, q.en),
-              h('div', { class: 'k-listen-reply' }, h('span', { class: 'k-muted' }, 'A reply (' + q.cue + '): '), ko('span', null, q.a), speakBtn(q.a, 'k-speak inline')),
+              !q.a ? null : h('div', { class: 'k-listen-reply' }, h('span', { class: 'k-muted' }, 'A reply (' + q.cue + '): '), ko('span', null, q.a), speakBtn(q.a, 'k-speak inline')),
               builtToggle([{ label: 'Question', ko: q.ko, parts: q.parts, lit: q.lit }])] : null) : null,
           speechFail ? h('div', { class: 'k-note k-listen-fail' }, 'No sound came out. Check the ringer switch is not on silent and the volume is up, ',
             'and open this page in Safari or Chrome itself, not inside another app. ',

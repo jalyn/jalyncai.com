@@ -27,8 +27,9 @@ default) each verb is shown inside one of the unit's `chunks` that ends in its �
 (커피를 마시다 → 커피를 마셔요), and an English → 요 exercise asks for the whole chunk; a
 verb with no chunk is shown bare.
 
-The listening drill plays each distinct dialogue `q` of the active units through the device's
-Korean voice with the text hidden, then reveals the Korean, then the meaning and a model reply.
+The listening drill plays each distinct dialogue `q` and grammar example of the active units
+through the device's Korean voice with the text hidden, then reveals the Korean, then the
+meaning and, for a dialogue, a model reply.
 
 The marker drill blanks one 은/는, 이/가 or 을/를 in a sentence of an active unit and asks for
 it. It is generated from `parts`: every segment whose role is topic, subject or object and
