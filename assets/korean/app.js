@@ -330,10 +330,10 @@
   })();
 
   var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  function speak(text) {
+  function speak(text, rate) {
     if (!canSpeak) return;
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ko-KR'; u.rate = 0.85;
+    u.lang = 'ko-KR'; u.rate = rate || 0.85;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
   function speakBtn(text, cls) {
@@ -779,10 +779,81 @@
   var drillView = 'verbs';
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['numbers', 'Numbers and days']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['listen', 'Listening'], ['numbers', 'Numbers and days']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'listen' ? renderListen() : renderNumbers());
+  }
+
+  // ---------- Listening ----------
+  // A free drill: hear a question from the active units' conversations with the text hidden,
+  // then reveal the Korean, then the meaning and a model reply. A missed line comes back three later.
+  var listenDrill = { unit: 'all', queue: [], q: null, stage: 0, right: 0, total: 0 };
+  function listenLines() {
+    var seen = {}, out = [];
+    lessons.forEach(function (L) {
+      if (!isActive(L) || (listenDrill.unit !== 'all' && listenDrill.unit !== L.id)) return;
+      (L.dialogues || []).forEach(function (d) {
+        if (seen[d.q]) return;
+        seen[d.q] = true;
+        out.push({ ko: d.q, en: String(d.en || '').split(' / ')[0], a: d.a, cue: d.cue, parts: d.q_parts, lit: d.q_lit });
+      });
+    });
+    return out;
+  }
+  function nextListen() {
+    var d = listenDrill, prev = d.q && d.q.ko;
+    if (!d.queue.length) {
+      d.queue = shuffle(listenLines());
+      if (d.queue.length > 1 && d.queue[0].ko === prev) d.queue.push(d.queue.shift());
+    }
+    d.q = d.queue.shift() || null; d.stage = 0;
+  }
+  function renderListen() {
+    var d = listenDrill;
+    var units = lessons.filter(function (L) { return isActive(L) && (L.dialogues || []).length; });
+    if (d.unit !== 'all' && !units.some(function (L) { return L.id === d.unit; })) { d.unit = 'all'; d.queue = []; d.q = null; }
+    if (!d.q) nextListen();
+    var q = d.q;
+    if (!canSpeak || !q) {
+      return h('div', { class: 'k-section' }, h('h2', null, 'Listening drill'),
+        h('p', { class: 'k-muted' }, !canSpeak ? 'This browser has no speech voice, so there is nothing to play.' : 'No conversations in the active units yet.'));
+    }
+    function score(ok) {
+      d.total++;
+      if (ok) d.right++; else d.queue.splice(Math.min(3, d.queue.length), 0, q);
+      nextListen(); render();
+      if (d.q) speak(d.q.ko);
+    }
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Listening drill'),
+        h('p', { class: 'k-muted' }, 'Questions from your conversations, sound only. Listen as often as you like, ',
+          'say what it means (or just answer it), then check. Not part of daily review.'),
+        units.length > 1 ? h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['all', 'All units']].concat(units.map(function (L) {
+          return [L.id, String(L.title).split(':')[0]];
+        })).map(function (u) {
+          return h('button', { class: 'k-btn small' + (d.unit === u[0] ? ' primary' : ''),
+            onclick: function () { d.unit = u[0]; d.queue = []; d.q = null; d.right = d.total = 0; render(); } }, u[1]);
+        })) : null,
+        h('div', { class: 'k-card k-listen' },
+          h('span', { class: 'k-card-tag' }, 'Listen'),
+          h('div', { class: 'k-row k-listen-play' },
+            h('button', { class: 'k-btn primary', onclick: function () { speak(q.ko); } }, '▶ Play'),
+            h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.55); } }, '🐢 Slower')),
+          d.stage >= 1 ? h('div', { class: 'k-back' },
+            ko('div', 'k-answer', q.ko),
+            soundLine(q.ko),
+            d.stage >= 2 ? [h('div', { class: 'k-note' }, q.en),
+              h('div', { class: 'k-listen-reply' }, h('span', { class: 'k-muted' }, 'A reply (' + q.cue + '): '), ko('span', null, q.a), speakBtn(q.a, 'k-speak inline')),
+              builtToggle([{ label: 'Question', ko: q.ko, parts: q.parts, lit: q.lit }])] : null) : null,
+          d.stage < 2 ? h('button', { class: 'k-btn k-listen-next', onclick: function () { d.stage++; render(); } },
+            d.stage === 0 ? 'Show the Korean' : 'Show the meaning') : null),
+        d.stage === 2 ? h('div', { class: 'k-grades', style: 'grid-template-columns:repeat(2,1fr)' },
+          h('button', { class: 'k-grade again', onclick: function () { score(false); } }, 'Needed the text'),
+          h('button', { class: 'k-grade good', onclick: function () { score(true); } }, 'Caught it by ear')) : null,
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' },
+          h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' by ear' : ''))));
   }
 
   // ---------- Numbers ----------
