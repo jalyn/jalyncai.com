@@ -141,3 +141,4 @@
 .k-marker-miss { text-align: left; }
 .k-gap.wide { min-width: 2.4em; }
 .k-numnotes, .k-steps { word-break: keep-all; overflow-wrap: anywhere; }
+.k-q-reply { margin-top: 10px; font-size: 19px; color: var(--secondary); word-break: keep-all; }
