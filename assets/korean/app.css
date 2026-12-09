@@ -133,3 +133,4 @@
 .k-listen-next { display: block; margin: 14px auto 0; }
 .k-listen-reply { margin-top: 10px; font-size: 17px; }
 .k-speak.inline { position: static; font-size: 16px; padding: 0 6px; background: none; border: 0; cursor: pointer; }
+.k-listen-fail { margin-top: 12px; text-align: left; }

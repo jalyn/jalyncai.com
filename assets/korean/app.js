@@ -330,11 +330,33 @@
   })();
 
   var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  // Some phones drop an utterance when cancel() comes right before speak(), when no voice is
+  // named, or when the utterance is garbage-collected, so: cancel only if something is playing,
+  // name the Korean voice once the list has loaded, and keep a reference until it ends.
+  var koVoice = null, speechFail = false, lastUtterance = null;
+  function findVoice() {
+    var vs = canSpeak ? speechSynthesis.getVoices() : [];
+    koVoice = vs.filter(function (v) { return /^ko\b/i.test(v.lang.replace('_', '-')); })[0] || null;
+  }
+  if (canSpeak) {
+    findVoice();
+    if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', findVoice);
+  }
   function speak(text, rate) {
     if (!canSpeak) return;
-    var u = new SpeechSynthesisUtterance(text);
+    if (!koVoice) findVoice();
+    var u = new SpeechSynthesisUtterance(text), started = false;
     u.lang = 'ko-KR'; u.rate = rate || 0.85;
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    if (koVoice) u.voice = koVoice;
+    function failed(yes) { if (speechFail !== yes) { speechFail = yes; if (view === 'numbers' && drillView === 'listen') render(); } }
+    u.onstart = function () { started = true; failed(false); };
+    u.onend = function () { started = true; };
+    u.onerror = function (e) { started = true; if (e.error !== 'canceled' && e.error !== 'interrupted') failed(true); };
+    lastUtterance = u;
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    if (speechSynthesis.paused) speechSynthesis.resume();
+    speechSynthesis.speak(u);
+    setTimeout(function () { if (!started && lastUtterance === u) failed(true); }, 2500);
   }
   function speakBtn(text, cls) {
     if (!canSpeak || !text) return null;
@@ -847,6 +869,9 @@
             d.stage >= 2 ? [h('div', { class: 'k-note' }, q.en),
               h('div', { class: 'k-listen-reply' }, h('span', { class: 'k-muted' }, 'A reply (' + q.cue + '): '), ko('span', null, q.a), speakBtn(q.a, 'k-speak inline')),
               builtToggle([{ label: 'Question', ko: q.ko, parts: q.parts, lit: q.lit }])] : null) : null,
+          speechFail ? h('div', { class: 'k-note k-listen-fail' }, 'No sound came out. Check the ringer switch is not on silent and the volume is up, ',
+            'and open this page in Safari or Chrome itself, not inside another app. ',
+            koVoice ? '' : 'This device also reports no Korean voice: on iPhone add one under Settings → Accessibility → Spoken Content → Voices → Korean.') : null,
           d.stage < 2 ? h('button', { class: 'k-btn k-listen-next', onclick: function () { d.stage++; render(); } },
             d.stage === 0 ? 'Show the Korean' : 'Show the meaning') : null),
         d.stage === 2 ? h('div', { class: 'k-grades', style: 'grid-template-columns:repeat(2,1fr)' },
