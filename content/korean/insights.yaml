@@ -277,6 +277,7 @@
     - "A day can be named three ways, and each has its own question. Counted from today (오늘, 내일) is asked with 언제. By weekday name (월요일) is asked with 무슨 요일. By number (십칠 일) is asked with 며칠."
     - "The weekdays are 요일 (曜日) with one character in front: 月 火 水 木 金 土 日. That is the Japanese way of naming days, not 星期, so learn the seven characters in that order: 월 화 수 목 금 토 일. 일요일 is 日曜日, the same 일 日 as the day of the month."
     - "The five days around today are native Korean, except 내일 來日, so they need to be learned as a row: 그저께, 어제, 오늘, 내일, 모레. Two back, one back, today, one ahead, two ahead."
+    - "Every rung has the same three seats: the one before, this one, the one after. For the day they are 어제, 오늘, 내일, with 그저께 and 모레 one step further out. The week, month and year have the same three seats, shown in the last note below, but your book does not teach those."
     - "The day itself splits two ways. 오전 and 오후 cut it in half at noon and go in front of the hour (오후 세 시). 아침, 낮, 저녁 and 밤 are the looser parts of the day, and 아침 and 저녁 double as breakfast and dinner."
   table:
     head: ["Rung", "Word", "Numbers", "에?", "Example"]
@@ -295,7 +296,7 @@
     - "Two months drop a sound: 유월 (June, not 육월) and 시월 (October, not 십월)."
     - "일 is three things: 1 in Sino-Korean, the day of the month, and the 일 of 일요일. They are all 一 or 日, so the sentence tells you which."
     - "Unit 8 adds lengths of time, and the numbers stay the same as on the clock: native for hours (한 시간), Sino-Korean for minutes (삼십 분). 시 is a point on the clock; 시간 時間 is how long."
-    - "Outside the book, so check with your teacher before relying on it: the week is 주 (週) and the year is 년 (年), with Sino-Korean numbers. Standard Korean builds last / this / next the same way on each rung: 지난주, 이번 주, 다음 주 (week); 지난달, 이번 달, 다음 달 (month). The year has its own three words: 작년 昨年, 올해, 내년 來年. Units 2-9 of your book use none of these."
+    - "Outside the book, so check with your teacher before relying on it: the week is 주 (週) and the year is 년 (年), with Sino-Korean numbers. Last / this / next, rung by rung. Day (in the book): 어제, 오늘, 내일. Week: 지난주, 이번 주, 다음 주. Month: 지난달, 이번 달, 다음 달. Year: 작년 昨年, 올해, 내년 來年. Notice 내일 來日 and 내년 來年 are built alike. Units 2-9 of your book use none of these."
     - "The stacked example 월요일 오후 세 시에 is one I put together from your book's words to show the order. The book's own stacked example is 월요일하고 목요일에."
   checks:
     - { unit: 6, q: "한 시 이십 분: which half is native Korean and which is Sino-Korean?", a: "한 시 is native, 이십 분 is Sino-Korean.", why: "The hour is the only rung that takes native numbers." }
