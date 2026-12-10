@@ -265,6 +265,51 @@
     - { unit: 6, q: "여섯 시 반＿ 일어나요. (I get up around six thirty.)", a: "쯤", why: "It sticks onto the time with no space." }
     - { unit: 5, q: "＿ 있어요? (Do you have a question?)", a: "질문", why: "質問. An ordinary noun, the thing that exists." }
 
+- id: time-ladder
+  title: "Time, rung by rung: minutes, hours, days, weeks, months, years"
+  summary: Every time word sits on one ladder, from 분 up to 월. Three decisions cover all of them. Which number system, what order, and 에 or no 에.
+  units: [6, 7]
+  why:
+    - "Think of time as a ladder: 분 (minute), 시 (hour), the part of the day, the day, the week, 월 (month), the year. Your book teaches every rung except the week and the year as counted units. Each rung has its own word, and nearly all of them are Chinese you already know: 분 分, 시 時, 일 日, 월 月, 오전 午前, 오후 午後, 주말 週末, 내일 來日, 생일 生日, 시간 時間."
+    - "Decision one is the number system, and there is a single exception. Everything on the calendar and the minutes take Sino-Korean numbers (이십 분, 십칠 일, 구월). Only the hour takes native numbers (한 시, 두 시, 열두 시). So 한 시 이십 분 switches system in the middle."
+    - "Decision two is the order, and it is the Chinese order: big to small. Month, then day, then weekday, then 오전 or 오후, then hour, then minute. 구월 이십육 일, never the day first. 오후 세 시, never 세 시 오후."
+    - "Decision three is 에. A point you can find on a clock or a calendar takes 에: 세 시에, 월요일에, 주말에, 아침에, 구월 이십육 일에. The words that are counted from today take nothing: 그저께, 어제, 오늘, 내일, 모레. 지금 and 언제 take nothing either. When several time words stack up, 에 goes on once, at the very end: 월요일하고 목요일에."
+    - "A day can be named three ways, and each has its own question. Counted from today (오늘, 내일) is asked with 언제. By weekday name (월요일) is asked with 무슨 요일. By number (십칠 일) is asked with 며칠."
+    - "The weekdays are 요일 (曜日) with one character in front: 月 火 水 木 金 土 日. That is the Japanese way of naming days, not 星期, so learn the seven characters in that order: 월 화 수 목 금 토 일. 일요일 is 日曜日, the same 일 日 as the day of the month."
+    - "The five days around today are native Korean, except 내일 來日, so they need to be learned as a row: 그저께, 어제, 오늘, 내일, 모레. Two back, one back, today, one ahead, two ahead."
+    - "The day itself splits two ways. 오전 and 오후 cut it in half at noon and go in front of the hour (오후 세 시). 아침, 낮, 저녁 and 밤 are the looser parts of the day, and 아침 and 저녁 double as breakfast and dinner."
+  table:
+    head: ["Rung", "Word", "Numbers", "에?", "Example"]
+    rows:
+      - ["minute", "분 分", "Sino-Korean", "yes", "이십 분"]
+      - ["hour", "시 時", "native", "yes", "한 시에, 여섯 시 반"]
+      - ["half of the day", "오전 午前 · 오후 午後", "none", "goes before the hour", "오후 세 시"]
+      - ["part of the day", "아침 · 낮 · 저녁 · 밤", "none", "yes", "아침에, 밤에"]
+      - ["day, from today", "그저께 · 어제 · 오늘 · 내일 · 모레", "none", "no", "내일 만나요"]
+      - ["day, by name", "월 · 화 · 수 · 목 · 금 · 토 · 일 + 요일", "none", "yes", "토요일에 만나요"]
+      - ["day, by number", "일 日", "Sino-Korean", "yes", "이십육 일"]
+      - ["end of the week", "주말 週末", "none", "yes", "주말에"]
+      - ["month", "월 月", "Sino-Korean", "yes", "구월, 시월"]
+      - ["week, year", "not in the book (see below)", "", "", ""]
+  watch:
+    - "Two months drop a sound: 유월 (June, not 육월) and 시월 (October, not 십월)."
+    - "일 is three things: 1 in Sino-Korean, the day of the month, and the 일 of 일요일. They are all 一 or 日, so the sentence tells you which."
+    - "Unit 8 adds lengths of time, and the numbers stay the same as on the clock: native for hours (한 시간), Sino-Korean for minutes (삼십 분). 시 is a point on the clock; 시간 時間 is how long."
+    - "Outside the book, so check with your teacher before relying on it: the week is 주 (週) and the year is 년 (年), with Sino-Korean numbers. Standard Korean builds last / this / next the same way on each rung: 지난주, 이번 주, 다음 주 (week); 지난달, 이번 달, 다음 달 (month). The year has its own three words: 작년 昨年, 올해, 내년 來年. Units 2-9 of your book use none of these."
+    - "The stacked example 월요일 오후 세 시에 is one I put together from your book's words to show the order. The book's own stacked example is 월요일하고 목요일에."
+  checks:
+    - { unit: 6, q: "한 시 이십 분: which half is native Korean and which is Sino-Korean?", a: "한 시 is native, 이십 분 is Sino-Korean.", why: "The hour is the only rung that takes native numbers." }
+    - { unit: 6, q: "내일＿ 만나요 and 토요일＿ 만나요: which gap takes 에?", a: "토요일에. 내일 takes nothing.", why: "A named point on the calendar takes 에. A day counted from today does not." }
+    - { unit: 6, q: "Finish the row: 그저께, 어제, 오늘, 내일, ＿", a: "모레", why: "Two back, one back, today, one ahead, two ahead. None of them takes 에." }
+    - { unit: 6, q: "Three in the afternoon: 세 시 오후 or 오후 세 시?", a: "오후 세 시", why: "Big to small: the half of the day comes before the hour." }
+    - { unit: 6, q: "Say the seven weekdays' first syllables in order, from Monday.", a: "월 화 수 목 금 토 일", why: "月 火 水 木 金 土 日, each followed by 요일 (曜日)." }
+    - { unit: 6, q: "오전 or 아침: which one goes in front of an hour to mean a.m.?", a: "오전", why: "午前. 아침 is the early part of the day, and also breakfast." }
+    - { unit: 6, q: "월요일하고 목요일＿ 가요. Where does 에 go, and how many times?", a: "Once, at the end: 목요일에.", why: "Stacked time words share a single 에 on the last one." }
+    - { unit: 7, q: "26 September: 이십육 일 구월 or 구월 이십육 일?", a: "구월 이십육 일", why: "Big to small, as in Chinese: month, then day." }
+    - { unit: 7, q: "Which number system goes with 월 and 일?", a: "Sino-Korean", why: "Everything on the calendar is Sino-Korean. Only the hour is native." }
+    - { unit: 7, q: "June and October: how are they written?", a: "유월, 시월", why: "육 and 십 each lose their last sound before 월." }
+    - { unit: 7, q: "A day can be asked three ways. Which question word goes with a weekday, and which with a date number?", a: "무슨 요일 for the weekday, 며칠 for the number.", why: "A weekday is a name, so 무슨. A date is a number, so 며칠. 언제 covers both." }
+
 - id: role-particles
   title: Particles label each noun's job
   summary: 은/는, 이/가 and 을/를 tell you what each noun is doing. At this level, five sentence frames cover almost every case.
