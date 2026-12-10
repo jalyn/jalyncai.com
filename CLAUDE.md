@@ -43,8 +43,12 @@ A "Words" filter splits the list into verbs and adjectives: a word counts as a v
 vocabulary `en` starts with "to " (or "not to "), so keep that convention.
 Once Unit 7 is active it has two more exercises. "Past" starts from the 요 form and swaps 요
 for ㅆ어요 (the rule is applied to every verb on the list; a form listed under the 았어요/었어요
-point wins if it differs). "Shall we" only uses the forms listed under the -(으)ㄹ까요 point,
-so add a verb there to drill it; keep irregular stems out unless the book gives them. The
+point wins if it differs). "Shall we" (Unit 7) and "Please do"
+(Unit 3, -(으)세요) go on the stem by the batchim rule, for every action verb of the list; a
+form listed under that grammar point wins, and `kka: false` / `seyo: false` on a form in the
+아요/어요 list leaves a verb out (먹다, 자다, 있다 take a different honorific word). Every verb on
+the list is regular for these endings; before adding a ㄹ, ㅂ, ㄷ or 으 irregular, give it its
+forms explicitly. Under the drill, "Every word, every form" lists all forms of each word. The
 book has no future tense in Units 2-9, so there is no future exercise.
 
 The listening drill plays each distinct dialogue `q` and grammar example of the active units

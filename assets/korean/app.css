@@ -148,3 +148,7 @@
 .k-pick { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--tertiary-bg); font-size: 16px; word-break: keep-all; overflow-wrap: anywhere; }
 .k-star { flex: none; min-width: 2.4em; }
 .k-star.on { color: var(--k-accent); border-color: var(--k-accent); }
+.k-vrow { border-bottom: 1px solid var(--tertiary-bg); padding: 8px 0; }
+.k-vrow summary { cursor: pointer; display: flex; gap: 8px; align-items: baseline; font-size: 17px; }
+.k-vrow summary .k-vyo { margin-left: auto; color: var(--k-accent); }
+.k-vrow table { margin-top: 8px; } .k-vrow td:first-child { width: 6em; font-size: 14px; } .k-vrow td { font-size: 18px; }
