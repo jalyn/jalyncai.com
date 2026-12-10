@@ -26,6 +26,11 @@ step-by-step reasoning when its own rule reproduces `to`. With "With its noun" o
 default) each verb is shown inside one of the unit's `chunks` that ends in its 요 form
 (커피를 마시다 → 커피를 마셔요), and an English → 요 exercise asks for the whole chunk; a
 verb with no chunk is shown bare.
+Once Unit 7 is active it has two more exercises. "Past" starts from the 요 form and swaps 요
+for ㅆ어요 (the rule is applied to every verb on the list; a form listed under the 았어요/었어요
+point wins if it differs). "Shall we" only uses the forms listed under the -(으)ㄹ까요 point,
+so add a verb there to drill it; keep irregular stems out unless the book gives them. The
+book has no future tense in Units 2-9, so there is no future exercise.
 
 The listening drill plays each distinct dialogue `q` and grammar example of the active units
 through the device's Korean voice with the text hidden, then reveals the Korean, then the
