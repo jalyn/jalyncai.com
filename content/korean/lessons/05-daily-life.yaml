@@ -816,6 +816,8 @@ grammar:
     # `sound` / `from_sound`: how the form is actually said when the batchim changes it,
     # respelled in Hangul. These follow the standard pronunciation rules, not a page of the book.
     forms:
+      # `seyo: false`: the polite request uses another word (드세요, 주무세요, 계세요), not taught yet.
+      # `kka: false`: "shall we" makes no sense for it.
       - { from: 사다, to: 사요 }
       - { from: 가다, to: 가요 }
       - { from: 만나다, to: 만나요 }
@@ -824,13 +826,13 @@ grammar:
       - { from: 좋다, to: 좋아요, sound: "조아요", from_sound: "조타" }
       - { from: 싸다, to: 싸요 }
       - { from: 하다, to: 해요 }
-      - { from: 좋아하다, to: 좋아해요, sound: "조아해요", from_sound: "조아하다" }
+      - { from: 좋아하다, to: 좋아해요, sound: "조아해요", from_sound: "조아하다", kka: false }
       - { from: 공부하다, to: 공부해요, neg: "공부 안 해요" }
       - { from: 일하다, to: 일해요, neg: "일 안 해요" }
       - { from: 운동하다, to: 운동해요, neg: "운동 안 해요" }
       - { from: 따뜻하다, to: 따뜻해요, sound: "따뜨태요", from_sound: "따뜨타다" }
       - { from: 복잡하다, to: 복잡해요, sound: "복짜패요", from_sound: "복짜파다" }
-      - { from: 먹다, to: 먹어요, sound: "머거요", from_sound: "먹따" }
+      - { from: 먹다, to: 먹어요, sound: "머거요", from_sound: "먹따", seyo: false }
       - { from: 읽다, to: 읽어요, sound: "일거요", from_sound: "익따" }
       - { from: 마시다, to: 마셔요 }
       - { from: 가르치다, to: 가르쳐요 }
@@ -844,14 +846,14 @@ grammar:
       # Unit 6 verbs and adjective (p. "Vocabulary" of Unit 6), conjugated by the same rule so
       # they get Verb cards and appear in the verb changer:
       - { from: 일어나다, to: 일어나요, sound: "이러나요", from_sound: "이러나다" }
-      - { from: 자다, to: 자요 }
+      - { from: 자다, to: 자요, seyo: false }
       - { from: 샤워하다, to: 샤워해요, neg: "샤워 안 해요" }
       - { from: 비싸다, to: 비싸요 }
       # Verbs from the Unit 3, 4 and 7 vocabulary, added by Claude (10 Dec 2026) so the verb
       # changer covers every verb Jalyn has met. All follow the same rule; 쓰다 is left out
       # because its 요 form (써요) drops ㅡ, which the book has not taught.
-      - { from: 있다, to: 있어요, sound: "이써요", from_sound: "읻따", neg: false }
-      - { from: 없다, to: 없어요, sound: "업써요", from_sound: "업따", neg: false }
+      - { from: 있다, to: 있어요, sound: "이써요", from_sound: "읻따", neg: false, seyo: false, kka: false }
+      - { from: 없다, to: 없어요, sound: "업써요", from_sound: "업따", neg: false, seyo: false, kka: false }
       - { from: 주다, to: 줘요 }
       - { from: 앉다, to: 앉아요, sound: "안자요", from_sound: "안따" }
       - { from: 기다리다, to: 기다려요 }

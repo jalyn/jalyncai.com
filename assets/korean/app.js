@@ -74,13 +74,15 @@
   function yoForms() {
     var map = {};
     // Unit 7's own past and -(으)ㄹ까요 forms, once that unit is active.
-    var past = {}, kka = {}, pastOn = false;
+    var past = {}, kka = {}, seyo = {}, pastOn = false, kkaOn = false, seyoOn = false;
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
       (L.grammar || []).forEach(function (g) {
-        var isPast = /았어요/.test(g.pattern), isKka = /ㄹ까요/.test(g.pattern);
+        var isPast = /았어요/.test(g.pattern), isKka = /ㄹ까요/.test(g.pattern), isSeyo = /\(으\)세요/.test(g.pattern);
         if (isPast) pastOn = true;
-        (g.forms || []).forEach(function (f) { if (isPast) past[f.from] = f.to; else if (isKka) kka[f.from] = f.to; });
+        if (isKka) kkaOn = true;
+        if (isSeyo) seyoOn = true;
+        (g.forms || []).forEach(function (f) { if (isPast) past[f.from] = f.to; else if (isKka) kka[f.from] = f.to; else if (isSeyo) seyo[f.from] = f.to; });
       });
     });
     lessons.forEach(function (L) {
@@ -797,29 +799,41 @@
         : ['Learn this one as it is: ' + v.from + ' → ' + out + '.'] };
   }];
   // "Shall we…?" (Unit 7): answers come only from the forms listed under the -(으)ㄹ까요 point.
-  VERB_MODES.kka = ['Shall we', function (v) {
-    if (!v.kka) return null;
-    var j = jamo(v.a.stem.slice(-1)), out = v.kka.replace(/\?$/, '');
-    var expected = j.f ? v.a.stem + '을까요' : v.a.stem.slice(0, -1) + syll(j.i, j.v, 8) + '까요';
-    return { front: v.from, ask: 'shall we…? (-(으)ㄹ까요?)', answer: out + '?',
-      steps: ['Drop 다: the stem is ' + v.a.stem + '.'].concat(expected !== out ? ['Learn this one as it is: ' + out + '?']
-        : j.f ? ['The stem ends in a batchim, so it takes 을까요: ' + v.a.stem + ' + 을까요 = ' + out + '?']
-          : ['The stem ends in a vowel, so ㄹ slides in under it: ' + v.a.stem + ' + ㄹ까요 = ' + out + '?'],
-        ['No 아/어 choice here. The only question is batchim or no batchim.']) };
-  }];
+  // "Shall we…?" (Unit 7) and "Please do" (Unit 3) go on the stem: batchim or no batchim.
+  // The rule runs on every action verb of the list; a form the lesson lists wins, and a verb
+  // marked `kka: false` / `seyo: false` in the lesson file is left out.
+  function stemMode(key, label, ask, suffix, make) {
+    VERB_MODES[key] = [label, function (v) {
+      if (!v[key + 'On'] || v.kind !== 'verb' || v[key] === false) return null;
+      var stem = v.a.stem, j = jamo(stem.slice(-1)), expected = make(stem, j), out = (typeof v[key] === 'string' ? v[key] : expected);
+      var bare = out.replace(/\?$/, '');
+      return { front: v.from, ask: ask, answer: out,
+        steps: ['Drop 다: the stem is ' + stem + '.'].concat(bare !== expected.replace(/\?$/, '') ? ['Learn this one as it is: ' + out]
+          : j.f ? ['The stem ends in a batchim, so 으 goes in between: ' + stem + ' + 으' + suffix + ' = ' + out]
+            : [key === 'kka' ? 'The stem ends in a vowel, so ㄹ slides in under it: ' + stem + ' + ㄹ까요 = ' + out
+              : 'The stem ends in a vowel, so ' + suffix + ' goes straight on: ' + stem + ' + ' + suffix + ' = ' + out],
+          ['No 아/어 choice here. The only question is batchim or no batchim.']) };
+    }];
+  }
+  stemMode('kka', 'Shall we', 'shall we…? (-(으)ㄹ까요?)', 'ㄹ까요?', function (stem, j) {
+    return j.f ? stem + '을까요?' : stem.slice(0, -1) + syll(j.i, j.v, 8) + '까요?';
+  });
+  stemMode('seyo', 'Please do', 'please do… (-(으)세요)', '세요', function (stem, j) { return j.f ? stem + '으세요' : stem + '세요'; });
   var VERB_GROUPS = [['add', 'Batchim: just add'], ['merge', 'No batchim: merge'], ['hada', '하다 → 해요']];
   var verbDrill = { mode: 'en', focus: 'all', kind: 'all', noun: true, queue: [], q: null, revealed: false, typed: '', right: 0, total: 0 };
   function drillVerbs() {
     var en = {}, list = [];
     lessons.forEach(function (L) { (L.vocab || []).forEach(function (w) { if (!(w.ko in en)) en[w.ko] = w.en; }); });
     // Unit 7's own past and -(으)ㄹ까요 forms, once that unit is active.
-    var past = {}, kka = {}, pastOn = false;
+    var past = {}, kka = {}, seyo = {}, pastOn = false, kkaOn = false, seyoOn = false;
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
       (L.grammar || []).forEach(function (g) {
-        var isPast = /았어요/.test(g.pattern), isKka = /ㄹ까요/.test(g.pattern);
+        var isPast = /았어요/.test(g.pattern), isKka = /ㄹ까요/.test(g.pattern), isSeyo = /\(으\)세요/.test(g.pattern);
         if (isPast) pastOn = true;
-        (g.forms || []).forEach(function (f) { if (isPast) past[f.from] = f.to; else if (isKka) kka[f.from] = f.to; });
+        if (isKka) kkaOn = true;
+        if (isSeyo) seyoOn = true;
+        (g.forms || []).forEach(function (f) { if (isPast) past[f.from] = f.to; else if (isKka) kka[f.from] = f.to; else if (isSeyo) seyo[f.from] = f.to; });
       });
     });
     lessons.forEach(function (L) {
@@ -835,7 +849,7 @@
             });
           });
           list.push({ from: f.from, to: f.to, neg: f.neg, en: en[f.from], kind: /^(not )?to /.test(String(en[f.from] || 'to ')) ? 'verb' : 'adj', a: analyse(f.from, f.to), chunks: chunks,
-            pastOn: pastOn, past: past[f.from], kka: kka[f.from] });
+            pastOn: pastOn, past: past[f.from], kkaOn: kkaOn, kka: f.kka === false ? false : kka[f.from], seyoOn: seyoOn, seyo: f.seyo === false ? false : seyo[f.from] });
         });
       });
     });
@@ -879,7 +893,7 @@
         h('h2', null, 'Verb changer'),
         h('p', { class: 'k-muted' }, 'Say or type the changed form, then check. The back shows each step. A miss comes back a few verbs later. Not part of daily review.'),
         h('div', { class: 'k-row', style: 'margin-bottom:8px' }, Object.keys(VERB_MODES).filter(function (m) {
-          return (m !== 'en' || d.noun) && (m !== 'past' || verbs[0].pastOn) && (m !== 'kka' || verbs.some(function (v) { return v.kka; }));
+          return (m !== 'en' || d.noun) && (m !== 'past' || verbs[0].pastOn) && (m !== 'kka' || verbs[0].kkaOn) && (m !== 'seyo' || verbs[0].seyoOn);
         }).concat(['mix']).map(function (m) {
           return h('button', { class: 'k-btn small' + (d.mode === m ? ' primary' : ''), lang: 'ko',
             onclick: function () { d.mode = m; reset(); } }, m === 'mix' ? 'Mixed' : VERB_MODES[m][0]);
@@ -922,7 +936,19 @@
         verbs[0].pastOn ? h('div', { class: 'k-grammar', style: 'margin-bottom:18px' }, h('b', null, 'Past and "shall we": nothing new to decide'),
           h('div', { class: 'k-muted', lang: 'ko' }, 'Past is the 요 form with 요 swapped for ㅆ어요 (가요 → 갔어요, 먹어요 → 먹었어요, 해요 → 했어요). ',
             '"Shall we" goes on the dictionary stem instead: ㄹ까요 after a vowel (갈까요?), 을까요 after a batchim (먹을까요?).')) : null,
-        h('h2', null, 'The three kinds of verb'),
+        h('h2', null, 'Every word, every form'),
+        h('p', { class: 'k-muted' }, 'Tap a word to see all of its forms. A dash means that form is not used for it.'),
+        h('div', { class: 'k-allforms' }, verbs.map(function (v) {
+          function form(m) { var q = VERB_MODES[m] && VERB_MODES[m][1](v); return q ? q.answer : null; }
+          var rows = [['stem', v.a.stem + '-'], ['present', v.to], ['past', form('past')], ['not', form('an')], ['but', form('jiman')],
+            ['shall we', form('kka')], ['please do', form('seyo')]];
+          return h('details', { class: 'k-vrow' },
+            h('summary', null, ko('b', null, v.from), h('span', { class: 'k-muted' }, ' ' + (v.en || '')), ko('span', 'k-vyo', v.to)),
+            h('table', { class: 'k-itable' }, rows.map(function (r) {
+              return h('tr', null, h('td', { class: 'k-muted' }, r[0]), ko('td', null, r[1] || '–'));
+            })));
+        })),
+        h('h2', { style: 'margin-top:24px' }, 'The three kinds of verb'),
         h('p', { class: 'k-muted' }, 'Every verb on your list changes in one of three ways. Know which kind it is and the change follows.'),
         VERB_GROUPS.map(function (g) {
           var mine = verbs.filter(function (v) { return v.a.group === g[0]; });
