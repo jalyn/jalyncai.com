@@ -100,6 +100,7 @@ vocabulary is added from Jalyn's class notes and photos as each unit is taught.
 ```yaml
 title: "Unit 3: Restaurant 식당"
 date: 2026-12-11          # optional: first class; a future date keeps the unit "upcoming"
+                          # or "2026-12-11 14:00" (quoted) to start at a time, on the device's clock
 upcoming: true            # optional: same effect with no date; delete when the unit starts
 vocab:
   - ko: 물
