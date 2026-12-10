@@ -32,6 +32,542 @@ vocab:
   - { ko: 십일월, en: November }
   - { ko: 십이월, en: December }
   - { ko: 며칠, en: what date, note: only for asking the date; 언제 (when) also works }
+  # From the Key Dialogues and Conversation Drills pages (pp.104-109).
+  - { ko: 시간, en: "time", note: "시간이 있어요 / 없어요: to have / not have time" }
+  - { ko: 약속, en: "appointment / plans", note: "약속이 있어요: I have plans" }
+  - { ko: 어때요, en: "how about…?", note: "for a follow-up suggestion: 그럼 N은/는 어때요?" }
+
+# Conversations from the unit's Key Dialogues, Practice and Conversation Drills pages
+# (pp.104-109). Lines marked "book" are the book's own; the rest fill the book's substitution
+# tables into its model lines (dates and times are spelled out for speaking).
+dialogues:
+  - q: "산에 갈까요?"   # book
+    cue: "agree"
+    a: "네, 좋아요."
+    en: "Shall we go to the mountain? / Yes, that's fine."
+    q_lit: "mountain-[to] go-shall-we?"
+    q_parts:
+      - { w: "산", role: "noun", gloss: "mountain" }
+      - { w: "에", role: "place", gloss: "to (destination)" }
+      - { w: "갈까요", role: "stem", gloss: "shall we go (가다 + ㄹ까요)" }
+    a_lit: "yes, is-good."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "좋", role: "stem", gloss: "be good (좋다)" }
+      - { w: "아요", role: "ending", gloss: "polite present" }
+  - q: "내일 영화 볼까요?"   # book
+    cue: "no time tomorrow"
+    a: "내일은 시간이 없어요."
+    en: "Shall we see a movie tomorrow? / I don't have time tomorrow."
+    q_lit: "tomorrow movie watch-shall-we?"
+    q_parts:
+      - { w: "내일", role: "time", gloss: "tomorrow" }
+      - { w: "영화", role: "noun", gloss: "movie" }
+      - { w: "볼까요", role: "stem", gloss: "shall we watch (보다 + ㄹ까요)" }
+    a_lit: "tomorrow-[topic] time-[described] not-exist."
+    a_parts:
+      - { w: "내일", role: "time", gloss: "tomorrow" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "시간", role: "noun", gloss: "time" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "없", role: "stem", gloss: "not exist (없다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "내일은 시간이 없어요."   # book
+    cue: "suggest Saturday instead"
+    a: "그럼 토요일은 어때요?"
+    en: "I don't have time tomorrow. / Then how about Saturday?"
+    q_lit: "tomorrow-[topic] time-[described] not-exist."
+    q_parts:
+      - { w: "내일", role: "time", gloss: "tomorrow" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "시간", role: "noun", gloss: "time" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "없", role: "stem", gloss: "not exist (없다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "then Saturday-[topic] how-about?"
+    a_parts:
+      - { w: "그럼", role: "linker", gloss: "then, in that case" }
+      - { w: "토요일", role: "time", gloss: "Saturday" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "어때요", role: "question", gloss: "how about…? (set phrase)" }
+  - q: "그럼 토요일은 어때요?"   # book
+    cue: "agree"
+    a: "좋아요."
+    en: "Then how about Saturday? / Sounds good."
+    q_lit: "then Saturday-[topic] how-about?"
+    q_parts:
+      - { w: "그럼", role: "linker", gloss: "then, in that case" }
+      - { w: "토요일", role: "time", gloss: "Saturday" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "어때요", role: "question", gloss: "how about…? (set phrase)" }
+    a_lit: "is-good."
+    a_parts:
+      - { w: "좋", role: "stem", gloss: "be good (좋다)" }
+      - { w: "아요", role: "ending", gloss: "polite present" }
+  - q: "시청 앞에서 만날까요?"
+    cue: "it's crowded there"
+    a: "시청 앞은 복잡해요."
+    en: "Shall we meet in front of city hall? / It's crowded in front of city hall."
+    q_lit: "city hall front-[at] meet-shall-we?"
+    q_parts:
+      - { w: "시청", role: "noun", gloss: "city hall" }
+      - { w: "앞", role: "noun", gloss: "front" }
+      - { w: "에서", role: "place", gloss: "at (where the action happens)" }
+      - { w: "만날까요", role: "stem", gloss: "shall we meet (만나다 + ㄹ까요)" }
+    a_lit: "city hall front-[topic] is-crowded."
+    a_parts:
+      - { w: "시청", role: "noun", gloss: "city hall" }
+      - { w: "앞", role: "noun", gloss: "front" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "복잡해요", role: "stem", gloss: "be crowded (복잡하다 becomes 복잡해요)" }
+  - q: "시청 앞은 복잡해요."
+    cue: "suggest Seoul Bookstore"
+    a: "그럼 서울책방은 어때요?"
+    en: "It's crowded in front of city hall. / Then how about Seoul Bookstore?"
+    q_lit: "city hall front-[topic] is-crowded."
+    q_parts:
+      - { w: "시청", role: "noun", gloss: "city hall" }
+      - { w: "앞", role: "noun", gloss: "front" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "복잡해요", role: "stem", gloss: "be crowded (복잡하다 becomes 복잡해요)" }
+    a_lit: "then Seoul Bookstore-[topic] how-about?"
+    a_parts:
+      - { w: "그럼", role: "linker", gloss: "then, in that case" }
+      - { w: "서울책방", role: "noun", gloss: "Seoul Bookstore" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "어때요", role: "question", gloss: "how about…? (set phrase)" }
+  - q: "토요일에 공원에 갈까요?"
+    cue: "you have plans on Saturday"
+    a: "토요일은 약속이 있어요."
+    en: "Shall we go to the park on Saturday? / I have plans on Saturday."
+    q_lit: "Saturday-[at] park-[to] go-shall-we?"
+    q_parts:
+      - { w: "토요일", role: "time", gloss: "Saturday" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "공원", role: "noun", gloss: "park" }
+      - { w: "에", role: "place", gloss: "to (destination)" }
+      - { w: "갈까요", role: "stem", gloss: "shall we go (가다 + ㄹ까요)" }
+    a_lit: "Saturday-[topic] appointment-[described] exist."
+    a_parts:
+      - { w: "토요일", role: "time", gloss: "Saturday" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "약속", role: "noun", gloss: "appointment" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "토요일은 약속이 있어요."
+    cue: "suggest Sunday"
+    a: "그럼 일요일은 어때요?"
+    en: "I have plans on Saturday. / Then how about Sunday?"
+    q_lit: "Saturday-[topic] appointment-[described] exist."
+    q_parts:
+      - { w: "토요일", role: "time", gloss: "Saturday" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "약속", role: "noun", gloss: "appointment" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "then Sunday-[topic] how-about?"
+    a_parts:
+      - { w: "그럼", role: "linker", gloss: "then, in that case" }
+      - { w: "일요일", role: "time", gloss: "Sunday" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "어때요", role: "question", gloss: "how about…? (set phrase)" }
+  - q: "오늘이 며칠이에요?"   # book
+    cue: "October 17"
+    a: "오늘은 시월 십칠 일이에요."
+    en: "What's the date today? / Today is October 17."
+    q_lit: "today-[described] what date-is?"
+    q_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "today-[topic] October 17 day-is."
+    a_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "시월", role: "time", gloss: "October (10월)" }
+      - { w: "십칠", role: "other", gloss: "17" }
+      - { w: "일", role: "noun", gloss: "day (of the month)" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "오늘이 며칠이에요?"   # book
+    cue: "September 3"
+    a: "구월 삼 일이에요."
+    en: "What's the date today? / It's September 3."
+    q_lit: "today-[described] what date-is?"
+    q_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "September 3 day-is."
+    a_parts:
+      - { w: "구월", role: "time", gloss: "September (9월)" }
+      - { w: "삼", role: "other", gloss: "3" }
+      - { w: "일", role: "noun", gloss: "day (of the month)" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "오늘이 며칠이에요?"
+    cue: "October 15"
+    a: "시월 십오 일이에요."
+    en: "What's the date today? / It's October 15."
+    q_lit: "today-[described] what date-is?"
+    q_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "October 15 day-is."
+    a_parts:
+      - { w: "시월", role: "time", gloss: "October (10월)" }
+      - { w: "십오", role: "other", gloss: "15" }
+      - { w: "일", role: "noun", gloss: "day (of the month)" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "오늘이 며칠이에요?"
+    cue: "August 20"
+    a: "팔월 이십 일이에요."
+    en: "What's the date today? / It's August 20."
+    q_lit: "today-[described] what date-is?"
+    q_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "August 20 day-is."
+    a_parts:
+      - { w: "팔월", role: "time", gloss: "August (8월)" }
+      - { w: "이십", role: "other", gloss: "20" }
+      - { w: "일", role: "noun", gloss: "day (of the month)" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "오늘이 며칠이에요?"
+    cue: "June 6"
+    a: "유월 육 일이에요."
+    en: "What's the date today? / It's June 6."
+    q_lit: "today-[described] what date-is?"
+    q_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "June 6 day-is."
+    a_parts:
+      - { w: "유월", role: "time", gloss: "June (6월)" }
+      - { w: "육", role: "other", gloss: "6" }
+      - { w: "일", role: "noun", gloss: "day (of the month)" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "오늘이 며칠이에요?"
+    cue: "April 23"
+    a: "사월 이십삼 일이에요."
+    en: "What's the date today? / It's April 23."
+    q_lit: "today-[described] what date-is?"
+    q_parts:
+      - { w: "오늘", role: "time", gloss: "today" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "April 23 day-is."
+    a_parts:
+      - { w: "사월", role: "time", gloss: "April (4월)" }
+      - { w: "이십삼", role: "other", gloss: "23" }
+      - { w: "일", role: "noun", gloss: "day (of the month)" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "어제 뭘 했어요?"   # book
+    cue: "taught English"
+    a: "영어를 가르쳤어요."
+    en: "What did you do yesterday? / I taught English."
+    q_lit: "yesterday what-[acted on] did?"
+    q_parts:
+      - { w: "어제", role: "time", gloss: "yesterday" }
+      - { w: "뭘", role: "question", gloss: "what (뭐 + 를)" }
+      - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
+    a_lit: "English language-[acted on] taught."
+    a_parts:
+      - { w: "영어", role: "noun", gloss: "English language" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "가르쳤어요", role: "stem", gloss: "taught (가르치다 + 었어요)" }
+  - q: "어제 뭘 했어요?"   # book
+    cue: "read a book"
+    a: "책을 읽었어요."
+    en: "What did you do yesterday? / I read a book."
+    q_lit: "yesterday what-[acted on] did?"
+    q_parts:
+      - { w: "어제", role: "time", gloss: "yesterday" }
+      - { w: "뭘", role: "question", gloss: "what (뭐 + 를)" }
+      - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
+    a_lit: "book-[acted on] read-[past]."
+    a_parts:
+      - { w: "책", role: "noun", gloss: "book" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "읽", role: "stem", gloss: "read (읽다)" }
+      - { w: "었어요", role: "ending", gloss: "past" }
+  - q: "어제 뭘 했어요?"   # book
+    cue: "drank coffee"
+    a: "커피를 마셨어요."
+    en: "What did you do yesterday? / I drank coffee."
+    q_lit: "yesterday what-[acted on] did?"
+    q_parts:
+      - { w: "어제", role: "time", gloss: "yesterday" }
+      - { w: "뭘", role: "question", gloss: "what (뭐 + 를)" }
+      - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
+    a_lit: "coffee-[acted on] drank."
+    a_parts:
+      - { w: "커피", role: "noun", gloss: "coffee" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "마셨어요", role: "stem", gloss: "drank (마시다 + 었어요)" }
+  - q: "어제 뭘 했어요?"   # book
+    cue: "swam"
+    a: "수영했어요."
+    en: "What did you do yesterday? / I swam."
+    q_lit: "yesterday what-[acted on] did?"
+    q_parts:
+      - { w: "어제", role: "time", gloss: "yesterday" }
+      - { w: "뭘", role: "question", gloss: "what (뭐 + 를)" }
+      - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
+    a_lit: "swimming-did."
+    a_parts:
+      - { w: "수영", role: "noun", gloss: "swimming" }
+      - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
+  - q: "어제 뭘 했어요?"   # book
+    cue: "watched a movie"
+    a: "영화를 봤어요."
+    en: "What did you do yesterday? / I watched a movie."
+    q_lit: "yesterday what-[acted on] did?"
+    q_parts:
+      - { w: "어제", role: "time", gloss: "yesterday" }
+      - { w: "뭘", role: "question", gloss: "what (뭐 + 를)" }
+      - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
+    a_lit: "movie-[acted on] watched."
+    a_parts:
+      - { w: "영화", role: "noun", gloss: "movie" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "봤어요", role: "stem", gloss: "watched (보다 + 았어요)" }
+  - q: "어제 뭘 했어요?"   # book
+    cue: "ate a meal"
+    a: "밥을 먹었어요."
+    en: "What did you do yesterday? / I ate a meal."
+    q_lit: "yesterday what-[acted on] did?"
+    q_parts:
+      - { w: "어제", role: "time", gloss: "yesterday" }
+      - { w: "뭘", role: "question", gloss: "what (뭐 + 를)" }
+      - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
+    a_lit: "meal-[acted on] eat-[past]."
+    a_parts:
+      - { w: "밥", role: "noun", gloss: "meal" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "었어요", role: "ending", gloss: "past" }
+  - q: "어디에서 만날까요?"   # book
+    cue: "in front of the library"
+    a: "도서관 앞에서 만나요."
+    en: "Where shall we meet? / Let's meet in front of the library."
+    q_lit: "where-[at] meet-shall-we?"
+    q_parts:
+      - { w: "어디", role: "question", gloss: "where" }
+      - { w: "에서", role: "place", gloss: "at (where the action happens)" }
+      - { w: "만날까요", role: "stem", gloss: "shall we meet (만나다 + ㄹ까요)" }
+    a_lit: "library front-[at] meet."
+    a_parts:
+      - { w: "도서관", role: "noun", gloss: "library" }
+      - { w: "앞", role: "noun", gloss: "front" }
+      - { w: "에서", role: "place", gloss: "at (where the action happens)" }
+      - { w: "만나요", role: "stem", gloss: "meet (만나다 + 아요)" }
+  - q: "도서관 앞은 복잡해요."   # book
+    cue: "suggest in front of the bookstore"
+    a: "그럼 책방 앞은 어때요?"
+    en: "It's crowded in front of the library. / Then how about in front of the bookstore?"
+    q_lit: "library front-[topic] is-crowded."
+    q_parts:
+      - { w: "도서관", role: "noun", gloss: "library" }
+      - { w: "앞", role: "noun", gloss: "front" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "복잡해요", role: "stem", gloss: "be crowded (복잡하다 becomes 복잡해요)" }
+    a_lit: "then bookstore front-[topic] how-about?"
+    a_parts:
+      - { w: "그럼", role: "linker", gloss: "then, in that case" }
+      - { w: "책방", role: "noun", gloss: "bookstore" }
+      - { w: "앞", role: "noun", gloss: "front" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "어때요", role: "question", gloss: "how about…? (set phrase)" }
+  - q: "뭘 먹을까요?"   # book
+    cue: "naengmyeon"
+    a: "냉면을 먹어요."
+    en: "What shall we eat? / Let's eat naengmyeon."
+    q_lit: "what-[acted on] eat-shall-we?"
+    q_parts:
+      - { w: "뭘", role: "question", gloss: "what (뭐 + 를)" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "을까요", role: "ending", gloss: "shall we…?" }
+    a_lit: "naengmyeon-[acted on] eat."
+    a_parts:
+      - { w: "냉면", role: "noun", gloss: "naengmyeon (cold noodles)" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "몇 시에 만날까요?"   # book
+    cue: "at 3 o'clock"
+    a: "세 시에 만나요."
+    en: "What time shall we meet? / Let's meet at three."
+    q_lit: "how many o'clock-[at] meet-shall-we?"
+    q_parts:
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "만날까요", role: "stem", gloss: "shall we meet (만나다 + ㄹ까요)" }
+    a_lit: "three o'clock-[at] meet."
+    a_parts:
+      - { w: "세", role: "other", gloss: "three (셋 before a counter)" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "만나요", role: "stem", gloss: "meet (만나다 + 아요)" }
+  - q: "몇 시에 만날까요?"   # book
+    cue: "at 2, in front of the school"
+    a: "두 시에 학교 앞에서 만나요."
+    en: "What time shall we meet? / Let's meet at two in front of the school."
+    q_lit: "how many o'clock-[at] meet-shall-we?"
+    q_parts:
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "만날까요", role: "stem", gloss: "shall we meet (만나다 + ㄹ까요)" }
+    a_lit: "two o'clock-[at] school front-[at] meet."
+    a_parts:
+      - { w: "두", role: "other", gloss: "two (둘 before a counter)" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "학교", role: "noun", gloss: "school" }
+      - { w: "앞", role: "noun", gloss: "front" }
+      - { w: "에서", role: "place", gloss: "at (where the action happens)" }
+      - { w: "만나요", role: "stem", gloss: "meet (만나다 + 아요)" }
+  - q: "몇 시에 만날까요?"
+    cue: "at 8:30"
+    a: "여덟 시 반에 만나요."
+    en: "What time shall we meet? / Let's meet at eight thirty."
+    q_lit: "how many o'clock-[at] meet-shall-we?"
+    q_parts:
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "만날까요", role: "stem", gloss: "shall we meet (만나다 + ㄹ까요)" }
+    a_lit: "eight o'clock half-[at] meet."
+    a_parts:
+      - { w: "여덟", role: "other", gloss: "eight" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "반", role: "noun", gloss: "half" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "만나요", role: "stem", gloss: "meet (만나다 + 아요)" }
+  - q: "몇 시에 만날까요?"
+    cue: "at 10 o'clock"
+    a: "열 시에 만나요."
+    en: "What time shall we meet? / Let's meet at ten."
+    q_lit: "how many o'clock-[at] meet-shall-we?"
+    q_parts:
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "만날까요", role: "stem", gloss: "shall we meet (만나다 + ㄹ까요)" }
+    a_lit: "ten o'clock-[at] meet."
+    a_parts:
+      - { w: "열", role: "other", gloss: "ten" }
+      - { w: "시", role: "noun", gloss: "o'clock" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "만나요", role: "stem", gloss: "meet (만나다 + 아요)" }
+  - q: "토요일에 영화 볼까요?"   # book
+    cue: "ask what date Saturday is"
+    a: "토요일이 며칠이에요?"
+    en: "Shall we see a movie on Saturday? / What date is Saturday?"
+    q_lit: "Saturday-[at] movie watch-shall-we?"
+    q_parts:
+      - { w: "토요일", role: "time", gloss: "Saturday" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "영화", role: "noun", gloss: "movie" }
+      - { w: "볼까요", role: "stem", gloss: "shall we watch (보다 + ㄹ까요)" }
+    a_lit: "Saturday-[described] what date-is?"
+    a_parts:
+      - { w: "토요일", role: "time", gloss: "Saturday" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "토요일이 며칠이에요?"   # book
+    cue: "May 3"
+    a: "오월 삼 일이에요."
+    en: "What date is Saturday? / It's May 3."
+    q_lit: "Saturday-[described] what date-is?"
+    q_parts:
+      - { w: "토요일", role: "time", gloss: "Saturday" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "May 3 day-is."
+    a_parts:
+      - { w: "오월", role: "time", gloss: "May (5월)" }
+      - { w: "삼", role: "other", gloss: "3" }
+      - { w: "일", role: "noun", gloss: "day (of the month)" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "일요일에 산에 갈까요?"
+    cue: "ask what date Sunday is"
+    a: "일요일이 며칠이에요?"
+    en: "Shall we go to the mountain on Sunday? / What date is Sunday?"
+    q_lit: "Sunday-[at] mountain-[to] go-shall-we?"
+    q_parts:
+      - { w: "일요일", role: "time", gloss: "Sunday" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "산", role: "noun", gloss: "mountain" }
+      - { w: "에", role: "place", gloss: "to (destination)" }
+      - { w: "갈까요", role: "stem", gloss: "shall we go (가다 + ㄹ까요)" }
+    a_lit: "Sunday-[described] what date-is?"
+    a_parts:
+      - { w: "일요일", role: "time", gloss: "Sunday" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "일요일이 며칠이에요?"
+    cue: "August 26"
+    a: "팔월 이십육 일이에요."
+    en: "What date is Sunday? / It's August 26."
+    q_lit: "Sunday-[described] what date-is?"
+    q_parts:
+      - { w: "일요일", role: "time", gloss: "Sunday" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "August 26 day-is."
+    a_parts:
+      - { w: "팔월", role: "time", gloss: "August (8월)" }
+      - { w: "이십육", role: "other", gloss: "26" }
+      - { w: "일", role: "noun", gloss: "day (of the month)" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "목요일에 수영할까요?"
+    cue: "ask what date Thursday is"
+    a: "목요일이 며칠이에요?"
+    en: "Shall we swim on Thursday? / What date is Thursday?"
+    q_lit: "Thursday-[at] swimming-do-shall-we?"
+    q_parts:
+      - { w: "목요일", role: "time", gloss: "Thursday" }
+      - { w: "에", role: "place", gloss: "at / on (a time)" }
+      - { w: "수영", role: "noun", gloss: "swimming" }
+      - { w: "할까요", role: "stem", gloss: "shall we do (하다 + ㄹ까요)" }
+    a_lit: "Thursday-[described] what date-is?"
+    a_parts:
+      - { w: "목요일", role: "time", gloss: "Thursday" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+  - q: "목요일이 며칠이에요?"
+    cue: "October 20"
+    a: "시월 이십 일이에요."
+    en: "What date is Thursday? / It's October 20."
+    q_lit: "Thursday-[described] what date-is?"
+    q_parts:
+      - { w: "목요일", role: "time", gloss: "Thursday" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "며칠", role: "question", gloss: "what date" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
+    a_lit: "October 20 day-is."
+    a_parts:
+      - { w: "시월", role: "time", gloss: "October (10월)" }
+      - { w: "이십", role: "other", gloss: "20" }
+      - { w: "일", role: "noun", gloss: "day (of the month)" }
+      - { w: "이에요", role: "ending", gloss: "is / am / are" }
 
 grammar:
   - pattern: V-(으)ㄹ까요?
@@ -43,12 +579,33 @@ grammar:
     examples:
       - ko: 뭘 먹을까요?
         en: What shall we eat?
+        lit: "what-[acted on] eat-shall-we?"
+        parts:
+          - { w: "뭘", role: "question", gloss: "what (뭐 + 를)" }
+          - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+          - { w: "을까요", role: "ending", gloss: "shall we…?" }
       - ko: 비빔밥을 먹어요.
         en: Let's eat bibimbap.
+        lit: "bibimbap-[acted on] eat."
+        parts:
+          - { w: "비빔밥", role: "noun", gloss: "bibimbap" }
+          - { w: "을", role: "object", gloss: "acted on" }
+          - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
       - ko: 어디에 갈까요?
         en: Where shall we go?
+        lit: "where-[to] go-shall-we?"
+        parts:
+          - { w: "어디", role: "question", gloss: "where" }
+          - { w: "에", role: "place", gloss: "to (destination)" }
+          - { w: "갈까요", role: "stem", gloss: "shall we go (가다 + ㄹ까요)" }
       - ko: 산에 가요.
         en: Let's go to the mountain.
+        lit: "mountain-[to] go."
+        parts:
+          - { w: "산", role: "noun", gloss: "mountain" }
+          - { w: "에", role: "place", gloss: "to (destination)" }
+          - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
 
   - pattern: __월 __일
     meaning: dates (month, then day)
@@ -56,8 +613,25 @@ grammar:
     examples:
       - ko: 오늘은 구월 이십육 일이에요.
         en: Today is September 26.
+        lit: "today-[topic] September 26 day-is."
+        parts:
+          - { w: "오늘", role: "time", gloss: "today" }
+          - { w: "은", role: "topic", gloss: "topic" }
+          - { w: "구월", role: "time", gloss: "September (9월)" }
+          - { w: "이십육", role: "other", gloss: "26" }
+          - { w: "일", role: "noun", gloss: "day (of the month)" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }
       - ko: 제 생일은 삼월 십일 일이에요.
         en: My birthday is March 11.
+        lit: "my birthday-[topic] March 11 day-is."
+        parts:
+          - { w: "제", role: "other", gloss: "my" }
+          - { w: "생일", role: "noun", gloss: "birthday" }
+          - { w: "은", role: "topic", gloss: "topic" }
+          - { w: "삼월", role: "time", gloss: "March (3월)" }
+          - { w: "십일", role: "other", gloss: "11" }
+          - { w: "일", role: "noun", gloss: "day (of the month)" }
+          - { w: "이에요", role: "ending", gloss: "is / am / are" }
 
   - pattern: A/V-았어요/었어요
     meaning: past tense
@@ -81,23 +655,79 @@ grammar:
     examples:
       - ko: 어제 뭘 했어요?
         en: What did you do yesterday?
+        lit: "yesterday what-[acted on] did?"
+        parts:
+          - { w: "어제", role: "time", gloss: "yesterday" }
+          - { w: "뭘", role: "question", gloss: "what (뭐 + 를)" }
+          - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
       - ko: 저는 어제 친구를 만났어요.
         en: I met a friend yesterday.
+        lit: "I-[topic] yesterday friend-[acted on] met."
+        parts:
+          - { w: "저", role: "noun", gloss: "I" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "어제", role: "time", gloss: "yesterday" }
+          - { w: "친구", role: "noun", gloss: "friend" }
+          - { w: "를", role: "object", gloss: "acted on" }
+          - { w: "만났어요", role: "stem", gloss: "met (만나다 + 았어요)" }
       - ko: 마이클 씨는 중국어를 공부했어요.
         en: Michael studied Chinese.
+        lit: "Michael [topic] Chinese language-[acted on] study-did."
+        parts:
+          - { w: "마이클", role: "noun", gloss: "Michael" }
+          - { w: "씨", role: "other", gloss: "polite name tag" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "중국어", role: "noun", gloss: "Chinese language" }
+          - { w: "를", role: "object", gloss: "acted on" }
+          - { w: "공부", role: "noun", gloss: "study" }
+          - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
       - ko: 재민 씨는 산에 갔어요.
         en: Jaemin went hiking.
+        lit: "Jaemin [topic] mountain-[to] went."
+        parts:
+          - { w: "재민", role: "noun", gloss: "Jaemin" }
+          - { w: "씨", role: "other", gloss: "polite name tag" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "산", role: "noun", gloss: "mountain" }
+          - { w: "에", role: "place", gloss: "to (destination)" }
+          - { w: "갔어요", role: "stem", gloss: "went (가다 + 았어요)" }
 
   - pattern: N에서
     meaning: at / in N (place where an action happens)
     examples:
       - ko: 어디에서 점심을 먹어요?
         en: Where do you eat lunch?
+        lit: "where-[at] lunch-[acted on] eat?"
+        parts:
+          - { w: "어디", role: "question", gloss: "where" }
+          - { w: "에서", role: "place", gloss: "at (where the action happens)" }
+          - { w: "점심", role: "noun", gloss: "lunch" }
+          - { w: "을", role: "object", gloss: "acted on" }
+          - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
       - ko: 식당에서 먹어요.
         en: I eat at the restaurant.
+        lit: "restaurant-[at] eat."
+        parts:
+          - { w: "식당", role: "noun", gloss: "restaurant" }
+          - { w: "에서", role: "place", gloss: "at (where the action happens)" }
+          - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
         blank: 에서
       - ko: 어디에서 운동했어요?
         en: Where did you exercise?
+        lit: "where-[at] exercise-did?"
+        parts:
+          - { w: "어디", role: "question", gloss: "where" }
+          - { w: "에서", role: "place", gloss: "at (where the action happens)" }
+          - { w: "운동", role: "noun", gloss: "exercise" }
+          - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
       - ko: 공원에서 운동했어요.
         en: I exercised at the park.
+        lit: "park-[at] exercise-did."
+        parts:
+          - { w: "공원", role: "noun", gloss: "park" }
+          - { w: "에서", role: "place", gloss: "at (where the action happens)" }
+          - { w: "운동", role: "noun", gloss: "exercise" }
+          - { w: "했어요", role: "stem", gloss: "did (하다 becomes 했어요)" }
         blank: 에서
