@@ -16,6 +16,15 @@ An unlisted flashcard page at jalyncai.com/korean for revising Korean class mate
   progress in the browser's localStorage, a searchable Grammar tab, built-in Hangul deck
   and syllable drill.
 
+Jalyn asked (10 Dec 2026) for no repeated cards, so the app makes one card per thing:
+- a vocabulary word is one card, Korean → English by default (`vocabDir` in Settings can make
+  it English → Korean or both);
+- a "Verb" card (요 form → meaning) only where the 요 form no longer starts with the stem
+  (마셔요, 봐요, 공부해요), since the word's vocabulary card covers the rest;
+- an example gets no "Sentence" card when it has a `blank` (the Fill-in card covers it) or is
+  word for word a line of one of the unit's dialogues.
+Progress on a card that is no longer made stays in storage and returns if the setting changes.
+
 "My list" on the Review tab is a hand-picked set of cards (ids in `picked` in localStorage,
 so on that device only, and included in the progress export). Cards are starred from its search
 box or with ☆ during any session; practising it grades cards into the normal schedule.
