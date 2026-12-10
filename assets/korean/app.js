@@ -56,7 +56,12 @@
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
   function isScheduled(L) {
-    return !L.upcoming && (!L.date || String(L.date).slice(0, 10) <= isoToday());
+    if (L.upcoming) return false;
+    if (!L.date) return true;
+    // `date` may carry a time ("2026-12-11 14:00"): the unit then starts at that time on this device's clock.
+    var d = String(L.date).replace('T', ' '), n = new Date();
+    if (d.length <= 10) return d <= isoToday();
+    return d.slice(0, 16) <= isoToday() + ' ' + ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2);
   }
   // "Start this unit now" on an upcoming unit unlocks it on this device.
   function isActive(L) {
@@ -611,7 +616,7 @@
     var chunkSets = [];
     chunkCards.forEach(function (c) { (chunkSets[c.set - 1] = chunkSets[c.set - 1] || []).push(c); });
     var meta = isActive(L) ? seen + '/' + cards.length + ' started'
-      : 'upcoming' + (L.date ? ' · starts ' + String(L.date).slice(0, 10) : '');
+      : 'upcoming' + (L.date ? ' · starts ' + String(L.date).replace('T', ' ').slice(0, 16) : '');
     return h('details', { class: 'k-lesson', open: open },
       h('summary', null, L.title || L.id, h('small', null, meta)),
       h('div', { class: 'k-lesson-body' },

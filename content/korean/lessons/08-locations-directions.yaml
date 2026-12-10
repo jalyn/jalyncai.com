@@ -1,6 +1,6 @@
 # Source: Active Korean 1 Grammar Reference pp.149-150. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
 title: "Unit 8: Locations & Directions 위치와 방향"
-upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
+date: "2026-12-11 14:00"   # starts at 2pm on the device's clock (Jalyn asked to hold it until then)
 
 vocab:
   - { ko: 걸리다, en: "to take (time)" }
