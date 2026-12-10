@@ -439,7 +439,7 @@
       });
       list.textContent = '';
       if (!found.length) return append(list, h('p', { class: 'k-muted' }, q || pick.lesson ? 'No cards match.' : 'Nothing picked yet. Search or choose a unit, then tap ☆.'));
-      found.slice(0, 80).forEach(function (c) {
+      found.forEach(function (c) {
         var star = h('button', { class: 'k-btn small k-star' + (state.picked[c.id] ? ' on' : ''), 'aria-label': 'Add to or remove from My list' }, state.picked[c.id] ? '★' : '☆');
         star.onclick = function () {
           togglePick(c.id); star.textContent = state.picked[c.id] ? '★' : '☆'; star.classList.toggle('on', !!state.picked[c.id]); head();
@@ -448,7 +448,7 @@
           h('div', null, h('span', { lang: c.frontKo ? 'ko' : null }, c.front), h('span', { class: 'k-muted' }, ' → '), h('span', { lang: c.backKo ? 'ko' : null }, c.back),
             h('small', { class: 'k-muted' }, ' · ' + c.tag))));
       });
-      if (found.length > 80) append(list, h('p', { class: 'k-muted' }, 'Showing 80 of ' + found.length + '. Type more to narrow it down.'));
+      if (q || pick.lesson) append(list, h('p', { class: 'k-muted' }, found.length + ' cards'));
     }
     head(); fill();
     return h('div', { class: 'k-section' },
