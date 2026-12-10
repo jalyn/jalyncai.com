@@ -187,6 +187,43 @@
     - { unit: 5, q: "Answer 어디에 가요? with 식당", a: "식당에 가요.", why: "The answer goes in the slot where the question word was." }
     - { unit: 7, q: "After 뭘 먹을까요?, what does 비빔밥을 먹어요 mean?", a: "Let's eat bibimbap.", why: "The 요 form answers a suggestion as \"let's\"." }
 
+- id: question-words
+  title: Pick the question word by the shape of the answer
+  summary: Decide what kind of answer you expect (a place, a thing, a number with a counter, a name) and the question word follows. Then it sits exactly where that answer will sit.
+  units: [3, 4, 5, 6, 7]
+  why:
+    - "Work backwards from the answer. If the answer will be a place, ask 어디. If it will be a thing, ask 뭐. The question word is a placeholder for the answer, so it takes the answer's seat and the answer's particle: 학교에 가요 is asked 어디에 가요?, and 식당에서 먹어요 is asked 어디에서 먹어요?."
+    - "몇 means \"how many\", so it stands in for a number. A number in Korean comes with a counter, and 몇 keeps that counter: the answer 세 시 is asked 몇 시, the answer 세 개 is asked 몇 개. Hear 몇 and you know a number is wanted; the word after it tells you which kind."
+    - "A date is also a number, so it is asked with the same idea. 며칠 is how \"몇 + 일\" (how many + day) is written and said, as one word. The answer is a month and a day in Sino-Korean numbers (시월 십칠 일)."
+    - "Weekdays are different because they are names, not numbers. You cannot ask \"how many\" of a name, so the book uses 무슨 (which, what kind of) plus the noun: 무슨 요일. 무슨 never stands alone; the noun after it says what sort of answer is wanted."
+    - "언제 is the general \"when\". Any time answer fits it (내일, 주말에, 세 시에, 월요일에). 몇 시, 무슨 요일 and 며칠 are the precise versions, used when the asker wants that particular kind of time."
+    - "When listening, you do not need the whole sentence. Catch the question word and the verb at the end. 몇 시에 … 만날까요? is \"a time … shall we meet\", and that is enough to answer 세 시에 만나요."
+  table:
+    head: ["The answer is…", "Ask with", "Question → answer"]
+    rows:
+      - ["a place", "어디 (+ 에 / 에서)", "어디에 가요? → 학교에 가요."]
+      - ["a thing", "뭐 / 뭘", "뭘 먹을까요? → 냉면을 먹어요."]
+      - ["an hour", "몇 시", "몇 시에 만날까요? → 세 시에 만나요."]
+      - ["a count", "몇 개 (몇 + its counter)", "몇 개예요? → 세 개예요."]
+      - ["a weekday", "무슨 요일", "오늘 무슨 요일이에요? → 월요일이에요."]
+      - ["a date", "며칠", "오늘이 며칠이에요? → 시월 십칠 일이에요."]
+      - ["any time at all", "언제", "언제 학교에 가요? → 월요일에 가요."]
+      - ["a price", "얼마", "이 가방은 얼마예요? → 삼만 오천 원이에요."]
+  watch:
+    - "며칠 is spelled 며칠, never 몇일."
+    - "The question word keeps its place in the sentence. Do not move it to the front the way English does: 오늘 무슨 요일이에요?, with 오늘 first."
+    - "To ask only the month, standard Korean says 몇 월 (몇 월이에요? → 시월이에요). It follows the same 몇 + counter idea, but it has not appeared on the book pages so far, so check it with your teacher."
+    - "Asking the date, the book says 오늘이 며칠이에요? with 이, and the reply switches to 오늘은."
+  checks:
+    - { unit: 5, q: "The answer will be a place. Which question word?", a: "어디", why: "어디 stands in for the place and keeps its particle: 어디에, 어디에서." }
+    - { unit: 6, q: "The answer is 세 시. Which two words ask for it?", a: "몇 시", why: "An hour is a number, so 몇, followed by the answer's own counter 시." }
+    - { unit: 6, q: "Why is it 무슨 요일 and not 몇 요일?", a: "Weekdays are names, not numbers.", why: "몇 asks for a number. 무슨 + noun asks which one." }
+    - { unit: 6, q: "언제 or 몇 시: which one can 내일 answer?", a: "언제", why: "언제 is the general when. 몇 시 wants an hour." }
+    - { unit: 7, q: "The answer is 시월 십칠 일. Which question word?", a: "며칠", why: "A date is asked with 며칠 (how many + day, written as one word)." }
+    - { unit: 7, q: "You hear 며칠. What kind of answer is wanted?", a: "A date: month + day, in Sino-Korean numbers.", why: "오늘이 며칠이에요? → 오늘은 시월 십칠 일이에요." }
+    - { unit: 7, q: "식당에서 먹어요: ask where.", a: "어디에서 먹어요?", why: "어디 takes the answer's seat and keeps its particle 에서." }
+    - { unit: 6, q: "You only catch 몇 시 … 만나요? What do you answer with?", a: "A time: 세 시에 만나요.", why: "The question word and the final verb carry the question." }
+
 - id: role-particles
   title: Particles label each noun's job
   summary: 은/는, 이/가 and 을/를 tell you what each noun is doing. At this level, five sentence frames cover almost every case.
