@@ -576,6 +576,18 @@ grammar:
     forms:
       - { from: 가다, to: "갈까요?" }
       - { from: 먹다, to: "먹을까요?" }
+      # the rest of the book's practice on p.104
+      - { from: 보다, to: "볼까요?" }
+      - { from: 읽다, to: "읽을까요?" }
+      - { from: 만나다, to: "만날까요?" }
+      # added by Claude for the verb drill (regular verbs from Units 5-7 only)
+      - { from: 하다, to: "할까요?" }
+      - { from: 마시다, to: "마실까요?" }
+      - { from: 사다, to: "살까요?" }
+      - { from: 배우다, to: "배울까요?" }
+      - { from: 공부하다, to: "공부할까요?" }
+      - { from: 운동하다, to: "운동할까요?" }
+      - { from: 수영하다, to: "수영할까요?" }
     examples:
       - ko: 뭘 먹을까요?
         en: What shall we eat?

@@ -72,6 +72,16 @@
   // lends its forms to the vocabulary: dictionary form -> 요 form, once that unit is active.
   function yoForms() {
     var map = {};
+    // Unit 7's own past and -(으)ㄹ까요 forms, once that unit is active.
+    var past = {}, kka = {}, pastOn = false;
+    lessons.forEach(function (L) {
+      if (!isActive(L)) return;
+      (L.grammar || []).forEach(function (g) {
+        var isPast = /았어요/.test(g.pattern), isKka = /ㄹ까요/.test(g.pattern);
+        if (isPast) pastOn = true;
+        (g.forms || []).forEach(function (f) { if (isPast) past[f.from] = f.to; else if (isKka) kka[f.from] = f.to; });
+      });
+    });
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
       (L.grammar || []).forEach(function (g) {
@@ -704,11 +714,48 @@
           v.a.group === 'merge' && wrong !== out ? ['Not ' + wrong + ': ' + v.to.slice(0, -1) + ' only exists inside ' + v.to + '.'] : []) };
     }]
   };
+  // Past tense (Unit 7): the 요 form with 요 swapped for ㅆ어요. The lesson's own form wins if it differs.
+  function pastOfYo(yo) {
+    var body = yo.slice(0, -1), last = body.slice(-1);
+    if (yo.slice(-1) !== '요' || !/[가-힣]/.test(last)) return null;
+    var j = jamo(last);
+    return j.f ? null : body.slice(0, -1) + syll(j.i, j.v, 20) + '어요';
+  }
+  VERB_MODES.past = ['Past', function (v) {
+    if (!v.pastOn) return null;
+    var rule = pastOfYo(v.to), out = v.past || rule, cut = v.to.slice(0, -1);
+    if (!out) return null;
+    return { front: v.to, ask: 'past tense (았어요 / 었어요)', answer: out,
+      steps: out === rule ? ['Start from the 요 form, ' + v.to + ': the 아/어 choice and any merge are already done in it.',
+        'Take off 요, tuck ㅆ under the last syllable and add 어요: ' + cut + ' → ' + out.slice(0, -2) + ' + 어요 = ' + out + '.']
+        : ['Learn this one as it is: ' + v.from + ' → ' + out + '.'] };
+  }];
+  // "Shall we…?" (Unit 7): answers come only from the forms listed under the -(으)ㄹ까요 point.
+  VERB_MODES.kka = ['Shall we', function (v) {
+    if (!v.kka) return null;
+    var j = jamo(v.a.stem.slice(-1)), out = v.kka.replace(/\?$/, '');
+    var expected = j.f ? v.a.stem + '을까요' : v.a.stem.slice(0, -1) + syll(j.i, j.v, 8) + '까요';
+    return { front: v.from, ask: 'shall we…? (-(으)ㄹ까요?)', answer: out + '?',
+      steps: ['Drop 다: the stem is ' + v.a.stem + '.'].concat(expected !== out ? ['Learn this one as it is: ' + out + '?']
+        : j.f ? ['The stem ends in a batchim, so it takes 을까요: ' + v.a.stem + ' + 을까요 = ' + out + '?']
+          : ['The stem ends in a vowel, so ㄹ slides in under it: ' + v.a.stem + ' + ㄹ까요 = ' + out + '?'],
+        ['No 아/어 choice here. The only question is batchim or no batchim.']) };
+  }];
   var VERB_GROUPS = [['add', 'Batchim: just add'], ['merge', 'No batchim: merge'], ['hada', '하다 → 해요']];
   var verbDrill = { mode: 'en', focus: 'all', noun: true, queue: [], q: null, revealed: false, typed: '', right: 0, total: 0 };
   function drillVerbs() {
     var en = {}, list = [];
     lessons.forEach(function (L) { (L.vocab || []).forEach(function (w) { if (!(w.ko in en)) en[w.ko] = w.en; }); });
+    // Unit 7's own past and -(으)ㄹ까요 forms, once that unit is active.
+    var past = {}, kka = {}, pastOn = false;
+    lessons.forEach(function (L) {
+      if (!isActive(L)) return;
+      (L.grammar || []).forEach(function (g) {
+        var isPast = /았어요/.test(g.pattern), isKka = /ㄹ까요/.test(g.pattern);
+        if (isPast) pastOn = true;
+        (g.forms || []).forEach(function (f) { if (isPast) past[f.from] = f.to; else if (isKka) kka[f.from] = f.to; });
+      });
+    });
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
       (L.grammar || []).forEach(function (g) {
@@ -721,7 +768,8 @@
               if (c.ko.slice(cut) === f.to && (cut === 0 || c.ko[cut - 1] === ' ')) chunks.push({ pre: c.ko.slice(0, cut), ko: c.ko, en: c.en });
             });
           });
-          list.push({ from: f.from, to: f.to, neg: f.neg, en: en[f.from], a: analyse(f.from, f.to), chunks: chunks });
+          list.push({ from: f.from, to: f.to, neg: f.neg, en: en[f.from], a: analyse(f.from, f.to), chunks: chunks,
+            pastOn: pastOn, past: past[f.from], kka: kka[f.from] });
         });
       });
     });
@@ -764,7 +812,9 @@
       h('div', { class: 'k-section' },
         h('h2', null, 'Verb changer'),
         h('p', { class: 'k-muted' }, 'Say or type the changed form, then check. The back shows each step. A miss comes back a few verbs later. Not part of daily review.'),
-        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, Object.keys(VERB_MODES).filter(function (m) { return m !== 'en' || d.noun; }).concat(['mix']).map(function (m) {
+        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, Object.keys(VERB_MODES).filter(function (m) {
+          return (m !== 'en' || d.noun) && (m !== 'past' || verbs[0].pastOn) && (m !== 'kka' || verbs.some(function (v) { return v.kka; }));
+        }).concat(['mix']).map(function (m) {
           return h('button', { class: 'k-btn small' + (d.mode === m ? ' primary' : ''), lang: 'ko',
             onclick: function () { d.mode = m; reset(); } }, m === 'mix' ? 'Mixed' : VERB_MODES[m][0]);
         })),
@@ -798,6 +848,9 @@
             onchange: function (e) { d.noun = e.target.checked; if (!d.noun && d.mode === 'en') d.mode = 'yo'; reset(); } }), ' With its noun (커피를 마시다)'),
           h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))),
       h('div', { class: 'k-section' },
+        verbs[0].pastOn ? h('div', { class: 'k-grammar', style: 'margin-bottom:18px' }, h('b', null, 'Past and "shall we": nothing new to decide'),
+          h('div', { class: 'k-muted', lang: 'ko' }, 'Past is the 요 form with 요 swapped for ㅆ어요 (가요 → 갔어요, 먹어요 → 먹었어요, 해요 → 했어요). ',
+            '"Shall we" goes on the dictionary stem instead: ㄹ까요 after a vowel (갈까요?), 을까요 after a batchim (먹을까요?).')) : null,
         h('h2', null, 'The three kinds of verb'),
         h('p', { class: 'k-muted' }, 'Every verb on your list changes in one of three ways. Know which kind it is and the change follows.'),
         VERB_GROUPS.map(function (g) {
