@@ -142,3 +142,5 @@
 .k-gap.wide { min-width: 2.4em; }
 .k-numnotes, .k-steps { word-break: keep-all; overflow-wrap: anywhere; }
 .k-q-reply { margin-top: 10px; font-size: 19px; color: var(--secondary); word-break: keep-all; }
+.k-hl { border-bottom: 3px solid var(--k-accent); padding-bottom: 1px; }
+.k-match-choices .k-grade { font-size: 18px; }
