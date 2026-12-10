@@ -676,6 +676,8 @@
         a.expected = stem.slice(0, -1) + a.merged + '요';
       }
     }
+    // No batchim and a vowel that does not squeeze together with 어 (쉬다 → 쉬어요): nothing merges.
+    if (a.group === 'other' && a.ending && stem + a.ending === to) a.plain = true;
     if (a.expected !== to) a.group = 'other';
     return a;
   }
@@ -686,6 +688,7 @@
     if (a.group === 'merge') return ['Drop 다: the stem is ' + a.stem + '.', why,
       'No batchim, so the two vowels meet and ' + (a.vowel === 'ㅏ' ? 'the two ㅏ fold into one' : a.vowel + ' + ' + a.ending[0] + ' squeeze into ' + a.mergedVowel) +
       ': ' + a.stem + ' + ' + a.ending + ' = ' + v.to + '.'];
+    if (a.plain) return ['Drop 다: the stem is ' + a.stem + '.', why, a.vowel + ' and 어 do not squeeze together, so nothing merges: ' + a.stem + ' + ' + a.ending + ' = ' + v.to + '.'];
     return ['Drop 다: the stem is ' + a.stem + '.', 'This one does not follow the simple pattern here, so learn ' + v.to + ' as it is.'];
   }
   function backSteps(v) {
@@ -694,6 +697,7 @@
     if (a.group === 'add') return ['Take off ' + a.ending + ': what is left, ' + a.stem + ', is the stem.', 'Add 다: ' + v.from + '.'];
     if (a.group === 'merge') return [a.vowel === 'ㅏ' ? 'The 아 of 아요 has folded into ' + a.merged + ', so just take off 요: the stem is ' + a.stem + '.'
       : a.merged + ' is ' + a.stem.slice(-1) + ' + ' + a.ending[0] + ' squeezed together, so undo the merge: the stem is ' + a.stem + '.', 'Add 다: ' + v.from + '.'];
+    if (a.plain) return ['Take off ' + a.ending + ': what is left, ' + a.stem + ', is the stem.', 'Add 다: ' + v.from + '.'];
     return ['Learn this pair as it is: ' + v.to + ' is ' + v.from + '.'];
   }
   var VERB_MODES = {
@@ -710,7 +714,7 @@
     jiman: ['지만', function (v) {
       var out = v.a.stem + '지만', wrong = v.to.slice(0, -1) + '지만';
       return { front: v.to, ask: 'add -지만 (… but)', answer: out,
-        steps: backSteps(v).slice(0, v.a.group === 'other' ? 0 : 1).concat(['지만 sticks straight onto the stem ' + v.a.stem + ': no 아/어 choice and nothing merges.'],
+        steps: backSteps(v).slice(0, v.a.group === 'other' && !v.a.plain ? 0 : 1).concat(['지만 sticks straight onto the stem ' + v.a.stem + ': no 아/어 choice and nothing merges.'],
           v.a.group === 'merge' && wrong !== out ? ['Not ' + wrong + ': ' + v.to.slice(0, -1) + ' only exists inside ' + v.to + '.'] : []) };
     }]
   };
@@ -742,7 +746,7 @@
         ['No 아/어 choice here. The only question is batchim or no batchim.']) };
   }];
   var VERB_GROUPS = [['add', 'Batchim: just add'], ['merge', 'No batchim: merge'], ['hada', '하다 → 해요']];
-  var verbDrill = { mode: 'en', focus: 'all', noun: true, queue: [], q: null, revealed: false, typed: '', right: 0, total: 0 };
+  var verbDrill = { mode: 'en', focus: 'all', kind: 'all', noun: true, queue: [], q: null, revealed: false, typed: '', right: 0, total: 0 };
   function drillVerbs() {
     var en = {}, list = [];
     lessons.forEach(function (L) { (L.vocab || []).forEach(function (w) { if (!(w.ko in en)) en[w.ko] = w.en; }); });
@@ -768,7 +772,7 @@
               if (c.ko.slice(cut) === f.to && (cut === 0 || c.ko[cut - 1] === ' ')) chunks.push({ pre: c.ko.slice(0, cut), ko: c.ko, en: c.en });
             });
           });
-          list.push({ from: f.from, to: f.to, neg: f.neg, en: en[f.from], a: analyse(f.from, f.to), chunks: chunks,
+          list.push({ from: f.from, to: f.to, neg: f.neg, en: en[f.from], kind: /^(not )?to /.test(String(en[f.from] || 'to ')) ? 'verb' : 'adj', a: analyse(f.from, f.to), chunks: chunks,
             pastOn: pastOn, past: past[f.from], kka: kka[f.from] });
         });
       });
@@ -779,7 +783,7 @@
     var d = verbDrill;
     if (!d.queue.length) {
       var modes = d.mode === 'mix' ? Object.keys(VERB_MODES).filter(function (m) { return m !== 'en' || d.noun; }) : [d.mode];
-      verbs.filter(function (v) { return d.focus === 'all' || v.a.group === d.focus; }).forEach(function (v) {
+      verbs.filter(function (v) { return (d.focus === 'all' || v.a.group === d.focus) && (d.kind === 'all' || v.kind === d.kind); }).forEach(function (v) {
         var m = modes[rand(0, modes.length - 1)], q = VERB_MODES[m][1](v);
         if (!q) return;
         q.en = v.en; q.bare = q.answer;
@@ -818,7 +822,12 @@
           return h('button', { class: 'k-btn small' + (d.mode === m ? ' primary' : ''), lang: 'ko',
             onclick: function () { d.mode = m; reset(); } }, m === 'mix' ? 'Mixed' : VERB_MODES[m][0]);
         })),
-        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, h('span', { class: 'k-muted' }, 'Verbs:'),
+        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, h('span', { class: 'k-muted' }, 'Words:'),
+          [['all', 'All'], ['verb', 'Verbs (to do)'], ['adj', 'Adjectives (to be)']].map(function (g) {
+            return h('button', { class: 'k-btn small' + (d.kind === g[0] ? ' primary' : ''),
+              onclick: function () { d.kind = g[0]; reset(); } }, g[1]);
+          })),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, h('span', { class: 'k-muted' }, 'Pattern:'),
           [['all', 'All']].concat(VERB_GROUPS).map(function (g) {
             return h('button', { class: 'k-btn small' + (d.focus === g[0] ? ' primary' : ''), lang: 'ko',
               onclick: function () { d.focus = g[0]; reset(); } }, g[1]);
