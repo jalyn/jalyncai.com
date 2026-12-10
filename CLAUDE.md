@@ -16,6 +16,10 @@ An unlisted flashcard page at jalyncai.com/korean for revising Korean class mate
   progress in the browser's localStorage, a searchable Grammar tab, built-in Hangul deck
   and syllable drill.
 
+"My list" on the Review tab is a hand-picked set of cards (ids in `picked` in localStorage,
+so on that device only, and included in the progress export). Cards are starred from its search
+box or with ☆ during any session; practising it grades cards into the normal schedule.
+
 The Drills tab holds five free drills generated in `app.js`, none part of daily review.
 
 The verb changer takes every form of the grammar point with `meaning_cards` and asks for the
