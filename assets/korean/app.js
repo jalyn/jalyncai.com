@@ -895,7 +895,75 @@
     '어때요': 'how about…? It comes last, after the thing you suggest + 은/는.'
   };
   var Q_RULE = 'Nothing moves and the verb does not change: the question word goes where the answer will go.';
-  var qDrill = { mode: 'word', queue: [], q: null, picked: null, revealed: false, right: 0, total: 0 };
+  // "Match the answer": a generated answer with one part underlined; pick the question word
+  // that asks for that part. Each entry: [button, first unit, why, generator -> { pre, key, post, q }].
+  var MONTHS = ['일월', '이월', '삼월', '사월', '오월', '유월', '칠월', '팔월', '구월', '시월', '십일월', '십이월'];
+  function pickOne(a) { return a[rand(0, a.length - 1)]; }
+  function objMark(w) { return (w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? '을' : '를'; }
+  var QMATCH = [
+    ['어디', 5, 'A place → 어디. It takes the answer\'s seat and keeps its particle (에 or 에서).', function () {
+      if (unitActive(7) && Math.random() < 0.4) return { key: pickOne(['식당', '학교', '공원', '집']) + '에서', post: ' 점심을 먹어요.', q: '어디에서 점심을 먹어요?' };
+      return { key: pickOne(['학교', '식당', '집', '병원', '시장', '공원']) + '에', post: ' 가요.', q: '어디에 가요?' };
+    }],
+    ['뭐', 5, 'A thing → 뭐 (뭘 is 뭐 + 를).', function () {
+      var t = pickOne([['커피', '마셔요'], ['비빔밥', '먹어요'], ['책', '읽어요'], ['영화', '봐요'], ['사과', '사요']]);
+      return { key: t[0] + objMark(t[0]), post: ' ' + t[1] + '.', q: '뭐 ' + t[1] + '?' };
+    }],
+    ['몇 개', 3, 'A count → 몇 (how many) + the answer\'s own counter: 몇 개.', function () {
+      return { key: NATIVE_SHORT[rand(1, 10)] + ' 개', post: '예요.', q: '몇 개예요?' };
+    }],
+    ['얼마', 4, 'A price → 얼마.', function () { return { key: sino(rand(1, 9) * 1000) + ' 원', post: '이에요.', q: '얼마예요?' }; }],
+    ['몇 시', 6, 'An hour is a number, so 몇 + the answer\'s own counter: 몇 시.', function () {
+      return { key: NATIVE_SHORT[rand(1, 12)] + ' 시에', post: ' 일어나요.', q: '몇 시에 일어나요?' };
+    }],
+    ['무슨 요일', 6, 'Weekdays are names, not numbers, so it is 무슨 (which) + 요일, not 몇.', function () {
+      return DAYS.length ? { pre: '오늘은 ', key: pickOne(DAYS).ko, post: '이에요.', q: '오늘 무슨 요일이에요?' } : null;
+    }],
+    ['언제', 6, 'Any time word → 언제, the general "when".', function () {
+      return { key: pickOne(['내일', '주말에', '오전에', '오후에']), post: ' 운동해요.', q: '언제 운동해요?' };
+    }],
+    ['며칠', 7, 'A date → 며칠: think "몇 + 일" (how many + day), written as one word.', function () {
+      return { pre: '오늘은 ', key: pickOne(MONTHS) + ' ' + sino(rand(1, 30)) + ' 일', post: '이에요.', q: '오늘이 며칠이에요?' };
+    }],
+    ['몇 월', 7, 'A month is a number + 월, so 몇 월. (Not on your book pages so far: standard Korean, check with your teacher.)', function () {
+      return { key: pickOne(MONTHS), post: '이에요.', q: '몇 월이에요?' };
+    }]
+  ];
+  var TIME_Q = ['몇 시', '무슨 요일', '며칠', '몇 월'];
+  var matchDrill = { q: null, picked: null, right: 0, total: 0 };
+  function nextMatch() {
+    var on = QMATCH.filter(function (c) { return unitActive(c[1]); }), prev = matchDrill.q && matchDrill.q.cat, c, q = null, tries = 0;
+    while (on.length && !q && tries++ < 20) { c = pickOne(on); if (on.length > 1 && c[0] === prev) continue; q = c[3](); }
+    if (q) { q.cat = c[0]; q.why = c[2]; }
+    matchDrill.q = q; matchDrill.picked = null;
+  }
+  function renderMatch() {
+    var d = matchDrill;
+    if (!d.q) nextMatch();
+    var q = d.q;
+    if (!q) return h('p', { class: 'k-muted' }, 'This starts with Unit 5.');
+    var cats = QMATCH.filter(function (c) { return unitActive(c[1]); }).map(function (c) { return c[0]; });
+    var done = d.picked !== null, also = d.picked === '언제' && TIME_Q.indexOf(q.cat) >= 0, ok = d.picked === q.cat || also;
+    return [
+      h('div', { class: 'k-card k-listen' },
+        h('span', { class: 'k-card-tag' }, 'Which question?'),
+        done ? speakBtn(q.q) : null,
+        h('div', { class: 'k-front k-marker', lang: 'ko' }, q.pre || '', h('span', { class: 'k-hl' }, q.key), q.post),
+        done ? h('div', { class: 'k-back' },
+          h('div', { class: 'k-typed ' + (ok ? 'ok' : 'no'), lang: 'ko' }, (ok ? '✓ ' : '✗ ') + d.picked),
+          ko('div', 'k-answer', q.q),
+          h('ul', { class: 'k-steps', lang: 'ko' },
+            also ? h('li', null, '언제 would get this answer too, but ' + q.cat + ' is the exact question for it.') : null,
+            h('li', null, q.why))) : null),
+      done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { nextMatch(); render(); } }, 'Next')
+        : h('div', { class: 'k-grades k-marker-choices k-match-choices', style: 'grid-template-columns:repeat(3,1fr)' }, cats.map(function (c) {
+          return h('button', { class: 'k-grade', lang: 'ko', onclick: function () {
+            d.picked = c; d.total++; if (c === q.cat || (c === '언제' && TIME_Q.indexOf(q.cat) >= 0)) d.right++; render(); } }, c === '뭐' ? '뭐 / 뭘' : c);
+        })),
+      h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' },
+        h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))];
+  }
+  var qDrill = { mode: 'match', queue: [], q: null, picked: null, revealed: false, right: 0, total: 0 };
   function questionItems(mode) {
     var seen = {}, out = [];
     function take(text, en, parts, lit, a, cue) {
@@ -931,14 +999,15 @@
   }
   function renderQuestions() {
     var d = qDrill;
-    if (!d.q) nextQuestion();
+    if (d.mode !== 'match' && !d.q) nextQuestion();
     var q = d.q;
     function score(ok) {
       d.total++;
       if (ok) d.right++; else d.queue.splice(Math.min(3, d.queue.length), 0, q);
     }
     var body;
-    if (!q) body = h('p', { class: 'k-muted' }, 'No questions in the active units yet.');
+    if (d.mode === 'match') body = renderMatch();
+    else if (!q) body = h('p', { class: 'k-muted' }, 'No questions in the active units yet.');
     else if (d.mode === 'word') {
       var words = [];
       questionItems('word').forEach(function (it) { if (words.indexOf(it.word.w) < 0) words.push(it.word.w); });
@@ -987,9 +1056,9 @@
     return h('div', null,
       h('div', { class: 'k-section' },
         h('h2', null, 'Question drill'),
-        h('p', { class: 'k-muted' }, d.mode === 'word' ? 'Tap the question word that fits the gap. The line under it is the reply.' : 'Read the reply, then say the question that would get it.',
+        h('p', { class: 'k-muted' }, d.mode === 'match' ? 'Look at the underlined part of the answer and tap the question word that asks for it.' : d.mode === 'word' ? 'Tap the question word that fits the gap. The line under it is the reply.' : 'Read the reply, then say the question that would get it.',
           ' Not part of daily review.'),
-        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['word', 'Pick the word'], ['ask', 'Ask it']].map(function (t) {
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['match', 'Match the answer'], ['word', 'Pick the word'], ['ask', 'Ask it']].map(function (t) {
           return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''),
             onclick: function () { d.mode = t[0]; d.queue = []; d.q = null; d.right = d.total = 0; render(); } }, t[1]);
         })),

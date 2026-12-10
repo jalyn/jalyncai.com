@@ -42,7 +42,11 @@ The marker drill blanks one 은/는, 이/가 or 을/를 in a sentence of an acti
 it. It is generated from `parts`: every segment whose role is topic, subject or object and
 whose `w` is one of those six.
 
-The question drill has two modes. "Pick the word" blanks the `question`-role segment of a
+The question drill has three modes. "Match the answer" (the default) generates an answer in
+`app.js` (`QMATCH`: a place, thing, count, price, hour, weekday, time word, date or month, each
+gated on its unit), underlines the key part and asks which question word gets it; 언제 is also
+accepted for the precise time questions. 몇 월 is in it at Jalyn's request although the book
+pages so far do not show it. "Pick the word" blanks the `question`-role segment of a
 dialogue `q` or grammar example and offers the question words found in the active units (뭐
 and 뭘 are both accepted). "Ask it" shows a dialogue's `a` and asks for the question, yes/no questions
 included. Jalyn asked for no English on the fronts, so the reply is the only clue and the
