@@ -847,6 +847,17 @@ grammar:
       - { from: 자다, to: 자요 }
       - { from: 샤워하다, to: 샤워해요, neg: "샤워 안 해요" }
       - { from: 비싸다, to: 비싸요 }
+      # Verbs from the Unit 3, 4 and 7 vocabulary, added by Claude (10 Dec 2026) so the verb
+      # changer covers every verb Jalyn has met. All follow the same rule; 쓰다 is left out
+      # because its 요 form (써요) drops ㅡ, which the book has not taught.
+      - { from: 있다, to: 있어요, sound: "이써요", from_sound: "읻따", neg: false }
+      - { from: 없다, to: 없어요, sound: "업써요", from_sound: "업따", neg: false }
+      - { from: 주다, to: 줘요 }
+      - { from: 앉다, to: 앉아요, sound: "안자요", from_sound: "안따" }
+      - { from: 기다리다, to: 기다려요 }
+      - { from: 쉬다, to: 쉬어요 }
+      - { from: 숙제하다, to: 숙제해요, neg: "숙제 안 해요" }
+      - { from: 수영하다, to: 수영해요, neg: "수영 안 해요" }
 
   - pattern: N을/를
     meaning: object marker (the thing the verb acts on)
