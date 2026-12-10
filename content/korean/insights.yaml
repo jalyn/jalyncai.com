@@ -224,6 +224,46 @@
     - { unit: 7, q: "식당에서 먹어요: ask where.", a: "어디에서 먹어요?", why: "어디 takes the answer's seat and keeps its particle 에서." }
     - { unit: 6, q: "You only catch 몇 시 … 만나요? What do you answer with?", a: "A time: 세 시에 만나요.", why: "The question word and the final verb carry the question." }
 
+- id: small-words
+  title: The small words that will not stick
+  summary: 지금, 요즘, 아주, 그럼 and friends have no particle, no ending and usually no Chinese behind them, so memory has nothing to hang them on. Give each one a job and a seat in a sentence instead.
+  units: [4, 5, 6, 7]
+  why:
+    - "There is a pattern, and it is about hooks. Most nouns you learn come with one: a Chinese word you already know (학교 學校, 시간 時間, 도서관 圖書館) or something you can picture (커피, 가방). The words that slip are mostly native Korean, with no Chinese behind them, and they name nothing you can picture. This is my reading of your list, not something from the book."
+    - "They also share a grammar: none of them takes a particle and none of them changes form. That is why they feel like loose pieces. But it also means each one can only do one of a few jobs, and each job has a fixed seat in the sentence."
+    - "Time setters say when, and sit at the front: 지금 뭐 해요?, 요즘 운동해요?. 언제 is the question version and takes the same seat. 지금 is this moment; 요즘 is this stretch of days or weeks."
+    - "Tuners adjust the verb or adjective and sit directly in front of it: 아주 맛있어요, 안 가요, 같이 가요. If you hear one, the very next word is the verb."
+    - "Links are the first word of a new sentence and tie it to the one before. 그리고 adds more (and). 하지만 turns against it (but). 그럼 reacts to what the other person just said and moves on (then, in that case), which is why it opens so many replies in Unit 7."
+    - "So do not memorise them as word = word. Keep one short sentence for each and recall the sentence. The seat and the neighbours do the remembering."
+    - "Two words on your list do have Chinese behind them, so use it: 질문 is 質問 and 지금 is 只今. 질문 is an ordinary noun (질문 있어요?); it only feels like a small word because it is abstract."
+  table:
+    head: ["Job", "Seat", "Words"]
+    rows:
+      - ["Sets the time", "front of the sentence, no particle", "지금 now · 요즘 these days · 오늘 · 내일 · 어제 · 이따가 later"]
+      - ["Asks the time", "same seat as a time setter", "언제 when"]
+      - ["Tunes the verb", "directly before the verb or adjective", "아주 very · 안 not · 못 can't · 같이 together"]
+      - ["Links to the sentence before", "first word of the new sentence", "그리고 and · 하지만 but · 그럼 then, in that case"]
+      - ["Softens a time", "stuck on the end of it, no space", "쯤 about (여섯 시 반쯤)"]
+  watch:
+    - "The example sentences for 아주, 같이, 못, 이따가 and 질문 on these cards are ones I put together from your book's words, because the pages you sent have no sentence with them."
+    - "그리고 joins sentences. To join two nouns the book uses 하고 (월요일하고 목요일)."
+    - "같이 is said 가치."
+  checks:
+    - { unit: 5, q: "＿ 뭐 해요? (What are you doing now?)", a: "지금", why: "只今. This moment. A time setter: first in the sentence, no particle." }
+    - { unit: 5, q: "＿ 운동해요? (Do you exercise these days?)", a: "요즘", why: "A stretch of time around now, not this minute. Same front seat." }
+    - { unit: 5, q: "지금 or 요즘: which one means this very moment?", a: "지금", why: "요즘 is these days. 지금 is right now." }
+    - { unit: 5, q: "김치가 ＿ 맛있어요. (The kimchi is very tasty.)", a: "아주", why: "A tuner: it sits directly before the word it strengthens." }
+    - { unit: 5, q: "＿ 가요. (Let's go together.)", a: "같이", why: "A tuner, right before the verb. Said 가치." }
+    - { unit: 5, q: "오늘은 ＿ 가요. (I can't go today.)", a: "못", why: "A tuner like 안, right before the verb. 안 is do not; 못 is cannot." }
+    - { unit: 5, q: "＿ 만나요. (Let's meet later.)", a: "이따가", why: "A time setter: later today. Front seat, no particle." }
+    - { unit: 5, q: "친구를 만나요. ＿ 영화를 봐요. (And I watch a movie.)", a: "그리고", why: "A link that adds one more sentence." }
+    - { unit: 6, q: "불고기는 맛있어요. ＿ 비싸요. (But it is expensive.)", a: "하지만", why: "A link that turns against the sentence before." }
+    - { unit: 7, q: "내일은 시간이 없어요. → ＿ 토요일은 어때요? (Then how about Saturday?)", a: "그럼", why: "A link that reacts to what was just said and moves on." }
+    - { unit: 6, q: "그리고, 하지만, 그럼: which one answers what the other person just said?", a: "그럼", why: "그리고 adds, 하지만 contrasts, 그럼 reacts: then, in that case." }
+    - { unit: 6, q: "＿ 학교에 가요? (When do you go to school?)", a: "언제", why: "The question version of a time setter, in the same seat." }
+    - { unit: 6, q: "여섯 시 반＿ 일어나요. (I get up around six thirty.)", a: "쯤", why: "It sticks onto the time with no space." }
+    - { unit: 5, q: "＿ 있어요? (Do you have a question?)", a: "질문", why: "質問. An ordinary noun, the thing that exists." }
+
 - id: role-particles
   title: Particles label each noun's job
   summary: 은/는, 이/가 and 을/를 tell you what each noun is doing. At this level, five sentence frames cover almost every case.

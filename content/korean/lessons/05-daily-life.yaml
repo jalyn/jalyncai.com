@@ -34,7 +34,7 @@ vocab:
   - { ko: 그리고, en: "and (linking sentences)" }
   - { ko: 오늘, en: "today" }
   - { ko: 내일, en: "tomorrow" }
-  - { ko: 지금, en: "now" }
+  - { ko: 지금, en: "now", note: "只今" }
   - { ko: 요즘, en: "these days / nowadays" }
   - { ko: 우리, en: "we / our" }
   - { ko: 친구, en: "friend" }
@@ -60,7 +60,7 @@ vocab:
   - { ko: 공부, en: "study / learning" }
   - { ko: 운동, en: "exercise / workout" }
   - { ko: 날씨, en: "weather" }
-  - { ko: 질문, en: "question" }
+  - { ko: 질문, en: "question", note: "質問" }
 
 # Verb chunks: each verb with a noun it goes with, taken from this unit's own sentences.
 # English on the front, say the Korean. Practised in sets of six from the Lessons tab.
