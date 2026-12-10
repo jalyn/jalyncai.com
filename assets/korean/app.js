@@ -31,7 +31,7 @@
     var s = {};
     try { s = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { /* start fresh */ }
     s.cards = s.cards || {};
-    s.settings = Object.assign({ newPerDay: 10, hangul: true, hangulPerDay: 5, shuffle: true }, s.settings);
+    s.settings = Object.assign({ newPerDay: 10, hangul: true, hangulPerDay: 5, shuffle: true, vocabDir: 'ko' }, s.settings);
     s.newLog = s.newLog || {};
     s.picked = s.picked || {};   // card ids Jalyn chose for "My list"
     return s;
@@ -124,7 +124,10 @@
         if (!(v.ko in firstEn)) firstEn[v.ko] = v.en;
         return L.id + '|v|' + v.ko + (firstEn[v.ko] === v.en ? '' : '#' + v.en);
       }
-      vocab.forEach(function (v) {
+      // One card per word by default (settings.vocabDir: 'ko' Korean first, 'en' English first, 'both').
+      var dir = state.settings.vocabDir, said = {};
+      (L.dialogues || []).forEach(function (d) { said[d.q] = said[d.a] = true; });
+      if (dir !== 'en') vocab.forEach(function (v) {
         add({ id: vid(v) + '|r', tag: 'Vocab', verb: isVerbWord(v.ko), front: v.ko, frontKo: true, back: v.en, note: vnote(v), say: v.ko });
       });
       // Conversations: see or hear the line, answer aloud, then check against the model reply.
@@ -149,6 +152,9 @@
         if (!g.meaning_cards) return;
         (g.forms || []).forEach(function (f) {
           if (!meaningOf[f.from]) return;
+          // Only where the 요 form no longer looks like the dictionary form (마셔요, 봐요, 해요):
+          // otherwise the word's own vocabulary card already covers it.
+          if (f.to.indexOf(f.from.slice(0, -1)) === 0) return;
           add({ id: L.id + '|y|' + f.from, tag: 'Verb', verb: true, front: f.to, frontKo: true, back: meaningOf[f.from],
             note: 'dictionary form: ' + f.from, say: f.to });
         });
@@ -156,6 +162,8 @@
       grammar.forEach(function (g) {
         add({ id: L.id + '|g|' + g.pattern, tag: 'Grammar', front: g.meaning, prompt: 'Which pattern?', back: g.pattern, backKo: true, note: g.note, examples: g.examples });
         (g.examples || []).forEach(function (ex) {
+          // Not when the same sentence is already a fill-in card or a line of a conversation.
+          if ((ex.blank && ex.ko.indexOf(ex.blank) >= 0) || said[ex.ko]) return;
           add({ id: L.id + '|e|' + ex.ko, tag: 'Sentence', front: ex.ko, frontKo: true, back: ex.en, note: g.pattern, say: ex.ko, built: [ex] });
         });
       });
@@ -174,8 +182,8 @@
             back: ex.ko, backKo: true, note: g.pattern + (g.note ? ' — ' + g.note : ''), say: ex.ko, sayAfter: true, built: [ex] });
         });
       });
-      vocab.forEach(function (v) {
-        add({ id: vid(v) + '|p', tag: 'Vocab', kind: 'recall', pairId: vid(v) + '|r', verb: isVerbWord(v.ko), front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: vnote(v), say: v.ko });
+      if (dir !== 'ko') vocab.forEach(function (v) {
+        add({ id: vid(v) + '|p', tag: 'Vocab', kind: 'recall', pairId: dir === 'both' ? vid(v) + '|r' : null, verb: isVerbWord(v.ko), front: v.en, prompt: 'In Korean?', back: v.ko, backKo: true, note: vnote(v), say: v.ko });
       });
     });
     // "Rule" cards from the Big ideas: apply a cross-unit rule and say why.
@@ -500,6 +508,10 @@
     return h('details', { class: 'k-section k-settings' },
       h('summary', { class: 'k-muted' }, 'Settings & backup'),
       num('newPerDay', 'New lesson cards per day'),
+      h('label', null, 'Vocabulary cards ', h('select', { onchange: function (e) { state.settings.vocabDir = e.target.value; save(); render(); } },
+        [['ko', 'Korean → English (one card a word)'], ['en', 'English → Korean (one card a word)'], ['both', 'Both directions (two cards a word)']].map(function (o) {
+          return h('option', { value: o[0], selected: state.settings.vocabDir === o[0] }, o[1]);
+        }))),
       h('label', null, h('input', { type: 'checkbox', checked: state.settings.shuffle,
         onchange: function (e) { state.settings.shuffle = e.target.checked; save(); } }), ' Shuffle cards in each session'),
       h('label', null, h('input', { type: 'checkbox', checked: state.settings.hangul,
