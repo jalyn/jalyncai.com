@@ -211,6 +211,7 @@
       - ["a price", "얼마", "이 가방은 얼마예요? → 삼만 오천 원이에요."]
   watch:
     - "며칠 is spelled 며칠, never 몇일."
+    - "Going from the English words: what = 뭐 / 뭘, where = 어디, when = 언제, how many = 몇 + counter, how much = 얼마, which / what kind of = 무슨 + noun, how about = 어때요. The book's Units 2-9 have no word for who, why or how (in what way). Standard Korean uses 누구 (who), 왜 (why) and 어떻게 (how), and they sit in the answer's seat like the others, but they are outside the book, so check with your teacher before relying on them."
     - "The question word keeps its place in the sentence. Do not move it to the front the way English does: 오늘 무슨 요일이에요?, with 오늘 first."
     - "To ask only the month, standard Korean says 몇 월 (몇 월이에요? → 시월이에요). It follows the same 몇 + counter idea, but it has not appeared on the book pages so far, so check it with your teacher."
     - "Asking the date, the book says 오늘이 며칠이에요? with 이, and the reply switches to 오늘은."
