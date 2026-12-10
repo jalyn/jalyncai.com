@@ -941,18 +941,7 @@
         verbs[0].pastOn ? h('div', { class: 'k-grammar', style: 'margin-bottom:18px' }, h('b', null, 'Past and "shall we": nothing new to decide'),
           h('div', { class: 'k-muted', lang: 'ko' }, 'Past is the 요 form with 요 swapped for ㅆ어요 (가요 → 갔어요, 먹어요 → 먹었어요, 해요 → 했어요). ',
             '"Shall we" goes on the dictionary stem instead: ㄹ까요 after a vowel (갈까요?), 을까요 after a batchim (먹을까요?).')) : null,
-        h('h2', null, 'Every word, every form'),
-        h('p', { class: 'k-muted' }, 'Tap a word to see all of its forms. A dash means that form is not used for it.'),
-        h('div', { class: 'k-allforms' }, verbs.map(function (v) {
-          function form(m) { var q = VERB_MODES[m] && VERB_MODES[m][1](v); return q ? q.answer : null; }
-          var rows = [['stem', v.a.stem + '-'], ['present', v.to], ['past', form('past')], ['not', form('an')], ['but', form('jiman')],
-            ['shall we', form('kka')], ['please do', form('seyo')]];
-          return h('details', { class: 'k-vrow' },
-            h('summary', null, ko('b', null, v.from), h('span', { class: 'k-muted' }, ' ' + (v.en || '')), ko('span', 'k-vyo', v.to)),
-            h('table', { class: 'k-itable' }, rows.map(function (r) {
-              return h('tr', null, h('td', { class: 'k-muted' }, r[0]), ko('td', null, r[1] || '–'));
-            })));
-        })),
+        h('p', null, h('button', { class: 'k-btn small', onclick: function () { drillView = 'vlist'; render(); window.scrollTo(0, 0); } }, 'See every word with all its forms →')),
         h('h2', { style: 'margin-top:24px' }, 'The three kinds of verb'),
         h('p', { class: 'k-muted' }, 'Every verb on your list changes in one of three ways. Know which kind it is and the change follows.'),
         VERB_GROUPS.map(function (g) {
@@ -964,13 +953,61 @@
             h('div', { class: 'k-forms', lang: 'ko' }, mine.map(function (v) { return h('span', null, v.from + ' → ', h('b', null, v.to)); }))) : null;
         })));
   }
+  // The verb list: every word of the verb changer with each form and, under it, how that form is made.
+  // Forms and reasons come from VERB_MODES, so the list and the drill cannot disagree.
+  var vlist = { q: '', how: true };
+  function renderVerbList() {
+    var keep = verbDrill.kind; verbDrill.kind = 'all';
+    var verbs = drillVerbs(); verbDrill.kind = keep;
+    if (!verbs.length) return h('p', { class: 'k-muted' }, 'The verb list starts with Unit 5.');
+    var FORMS = [['yo', 'present'], ['past', 'past'], ['an', 'not'], ['jiman', 'but'], ['kka', 'shall we'], ['seyo', 'please do']];
+    var needle = vlist.q.trim().toLowerCase();
+    // One line per form: what is joined to what. The drill's cards give the longer reasoning.
+    function shortHow(m, v, r) {
+      var a = v.a, st = a.stem, bat = jamo(st.slice(-1)).f;
+      if (r.steps.some(function (t) { return /^Learn this one|does not follow the simple pattern/.test(t); })) return 'learn it as it is';
+      if (m === 'yo') return a.group === 'hada' ? '하다 → 해요' : st + ' + ' + a.ending + (a.group === 'merge' ? (a.vowel === 'ㅏ' ? ' (ㅏ + 아 → ㅏ)' : ' (' + a.vowel + ' + ' + a.ending[0] + ' → ' + a.mergedVowel + ')') : '');
+      if (m === 'past') return v.to + ': 요 → ㅆ어요';
+      if (m === 'an') return typeof v.neg === 'string' ? '안 goes before 해요' : '안 + ' + v.to;
+      if (m === 'jiman') return st + ' + 지만';
+      if (m === 'kka') return st + (bat ? ' + 을까요? (batchim)' : ' + ㄹ까요? (vowel)');
+      if (m === 'seyo') return st + (bat ? ' + 으세요 (batchim)' : ' + 세요 (vowel)');
+      return '';
+    }
+    function block(v) {
+      return h('div', { class: 'k-vblock' },
+        h('div', { class: 'k-vhead' }, ko('b', null, v.from), h('span', { class: 'k-muted' }, ' ' + (v.en || '')), ko('span', 'k-vyo', 'stem ' + v.a.stem + '-')),
+        FORMS.map(function (f) {
+          if (!VERB_MODES[f[0]]) return null;
+          var r = VERB_MODES[f[0]][1](v);
+          if (!r && (f[0] === 'past' && !v.pastOn || f[0] === 'kka' && !v.kkaOn || f[0] === 'seyo' && !v.seyoOn)) return null;
+          var how = r ? shortHow(f[0], v, r) : '';
+          return h('div', { class: 'k-vform' }, h('span', { class: 'k-muted k-vlabel' }, f[1]), ko('b', null, r ? r.answer : '–'),
+            vlist.how && how ? ko('span', 'k-muted k-vhow', how) : null);
+        }));
+    }
+    function section(kind, title) {
+      var mine = verbs.filter(function (v) { return v.kind === kind && (!needle || v.from.indexOf(needle) >= 0 || v.to.indexOf(needle) >= 0 || String(v.en || '').toLowerCase().indexOf(needle) >= 0); });
+      return mine.length ? [h('h2', { style: 'margin-top:20px' }, title + ' (' + mine.length + ')'), mine.map(block)] : null;
+    }
+    var box = h('input', { class: 'k-search', type: 'search', placeholder: 'Find a word (Korean or English)', value: vlist.q, 'aria-label': 'Find a word',
+      oninput: function () { vlist.q = this.value; var at = this.selectionStart; render(); var n = document.querySelector('.k-vlist .k-search'); if (n) { n.focus(); n.setSelectionRange(at, at); } } });
+    return h('div', { class: 'k-vlist' },
+      h('div', { class: 'k-grammar', style: 'margin-bottom:14px' }, h('b', null, 'Two starting points'),
+        h('div', { class: 'k-muted', lang: 'ko' }, 'From the 요 form: past (요 → ㅆ어요) and 안 (put 안 in front). ',
+          'From the stem (drop 다): -지만, -(으)ㄹ까요? and -(으)세요, where the only question is batchim or no batchim. A dash means that form is not used for the word.')),
+      box,
+      h('div', { class: 'k-row', style: 'margin:10px 0' },
+        h('button', { class: 'k-btn small', onclick: function () { vlist.how = !vlist.how; render(); } }, vlist.how ? 'Hide the how' : 'Show the how')),
+      section('verb', 'Verbs'), section('adj', 'Adjectives'));
+  }
   var drillView = 'verbs';
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : renderNumbers());
   }
 
   // ---------- Questions ----------

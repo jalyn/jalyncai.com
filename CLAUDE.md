@@ -48,7 +48,7 @@ point wins if it differs). "Shall we" (Unit 7) and "Please do"
 form listed under that grammar point wins, and `kka: false` / `seyo: false` on a form in the
 아요/어요 list leaves a verb out (먹다, 자다, 있다 take a different honorific word). Every verb on
 the list is regular for these endings; before adding a ㄹ, ㅂ, ㄷ or 으 irregular, give it its
-forms explicitly. Under the drill, "Every word, every form" lists all forms of each word. The
+forms explicitly. The "Verb list" view on the Drills tab (Jalyn asked for a plain list) shows every word with each form and how it is made, from the same code as the drill. The
 book has no future tense in Units 2-9, so there is no future exercise.
 
 The listening drill plays each distinct dialogue `q` and grammar example of the active units
