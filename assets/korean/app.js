@@ -685,6 +685,9 @@
         h('div', { class: 'k-row', style: 'margin-top:14px' },
           ready.length ? h('button', { class: 'k-btn small primary',
             onclick: function () { startSession(ready, I.title); } }, 'Test this idea (' + ready.length + ')') : null,
+          I.id === 'question-words' ? h('button', { class: 'k-btn small', onclick: function () {
+            view = 'numbers'; drillView = 'questions'; qDrill.mode = 'ear'; qDrill.queue = []; qDrill.q = null; qDrill.right = qDrill.total = 0; render(); window.scrollTo(0, 0);
+          } }, '🔊 Drill these by ear') : null,
           h('span', { class: 'k-muted' }, 'Units ' + (I.units || []).join(', ') +
             (I.paused ? ' · on hold: not in daily review yet' : '') +
             (ready.length < cards.length ? ' · ' + (cards.length - ready.length) + ' more cards unlock with later units' : '')))));
@@ -1119,10 +1122,34 @@
     });
     return out;
   }
+  // "By ear": a question word, alone or inside a question, is played with the text hidden; pick what it asks.
+  // 누구, 왜 and 어떻게 are not in the book: Jalyn asked for them (11 Dec 2026), so their sentences are
+  // composed here from the book's words and marked as outside the book on the card.
+  var EAR = [['뭐', 'what'], ['뭘', 'what'], ['어디', 'where'], ['언제', 'when'], ['몇', 'how many'], ['얼마', 'how much'], ['무슨', 'which'],
+    ['며칠', 'what date'], ['어때요', 'how about'], ['누구', 'who'], ['왜', 'why'], ['어떻게', 'how']];
+  var EAR_EXTRA = [
+    ['누구', '누구예요?', 'Who is it?'], ['누구', '누구를 만나요?', 'Who are you meeting?'],
+    ['왜', '왜 안 가요?', 'Why are you not going?'], ['왜', '왜 한국어를 공부해요?', 'Why do you study Korean?'],
+    ['어떻게', '어떻게 가요?', 'How do you get there?'], ['어떻게', '어떻게 해요?', 'How do you do it?']];
+  var EAR_NOTE = { '누구': 'who. It stands in for the person.', '왜': 'why. It usually comes first, before what is being asked about.', '어떻게': 'how, in what way. It sits right before the verb.' };
+  function earMeaning(w) { for (var i = 0; i < EAR.length; i++) if (EAR[i][0] === w) return EAR[i][1]; return null; }
+  function earItems() {
+    var out = [], words = {};
+    questionItems('word').forEach(function (it) {
+      if (!earMeaning(it.word.w)) return;
+      words[it.word.w] = true;
+      out.push({ ko: it.ko, en: it.en, w: it.word.w, at: it.word.at, parts: it.parts, lit: it.lit });
+    });
+    if (!out.length) return out;
+    EAR_EXTRA.forEach(function (x) { words[x[0]] = true; out.push({ ko: x[1], en: x[2], w: x[0], at: x[1].indexOf(x[0]), extra: true }); });
+    // Each word also comes up on its own, twice, so the bare sound gets practised.
+    Object.keys(words).forEach(function (w) { for (var i = 0; i < 2; i++) out.push({ ko: w, en: earMeaning(w), w: w, at: 0, alone: true, extra: !!EAR_NOTE[w] }); });
+    return out;
+  }
   function nextQuestion() {
     var d = qDrill, prev = d.q && d.q.ko;
     if (!d.queue.length) {
-      d.queue = shuffle(questionItems(d.mode));
+      d.queue = shuffle(d.mode === 'ear' ? earItems() : questionItems(d.mode));
       if (d.queue.length > 1 && d.queue[0].ko === prev) d.queue.push(d.queue.shift());
     }
     d.q = d.queue.shift() || null; d.picked = null; d.revealed = false;
@@ -1138,6 +1165,33 @@
     var body;
     if (d.mode === 'match') body = renderMatch();
     else if (!q) body = h('p', { class: 'k-muted' }, 'No questions in the active units yet.');
+    else if (d.mode === 'ear') {
+      var labels = [];
+      earItems().forEach(function (it) { var m = earMeaning(it.w); if (labels.indexOf(m) < 0) labels.push(m); });
+      var order = EAR.map(function (e) { return e[1]; });
+      labels.sort(function (x, y) { return order.indexOf(x) - order.indexOf(y); });
+      var want = earMeaning(q.w), answered = d.picked !== null, right = d.picked === want;
+      body = [
+        h('div', { class: 'k-card k-listen' },
+          h('span', { class: 'k-card-tag' }, 'By ear'),
+          h('div', { class: 'k-listen-play' },
+            h('button', { class: 'k-btn primary', onclick: function () { speak(q.ko, 0.85); } }, '🔊 Play'),
+            h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.35); } }, '🐢 Slower')),
+          speechFail ? h('div', { class: 'k-note k-listen-fail' }, 'No sound came out. Check the ringer switch is not on silent and the volume is up, or try headphones.') : null,
+          answered ? h('div', { class: 'k-back' },
+            h('div', { class: 'k-front k-marker', lang: 'ko' }, q.ko.slice(0, q.at), h('span', { class: 'k-gap wide ' + (right ? 'ok' : 'miss') }, q.w), q.ko.slice(q.at + q.w.length)),
+            h('div', { class: 'k-note' }, q.alone ? q.w + ' = ' + want : q.en),
+            right ? null : h('div', { class: 'k-note k-marker-miss' }, 'You picked "' + d.picked + '". The word was ' + q.w + ' (' + want + ').'),
+            h('ul', { class: 'k-steps', lang: 'ko' },
+              QWORDS[q.w] || EAR_NOTE[q.w] ? h('li', null, q.w + ': ' + (QWORDS[q.w] || EAR_NOTE[q.w])) : null,
+              q.extra ? h('li', null, 'Not in the book: ' + q.w + ' is standard Korean, added because you asked. Check it with your teacher.') : null),
+            q.parts ? builtToggle([{ ko: q.ko, parts: q.parts, lit: q.lit }]) : null)
+            : h('div', { class: 'k-hint' }, 'Listen, then tap what it is asking')),
+        answered ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { nextQuestion(); render(); if (d.q) speak(d.q.ko, 0.85); } }, 'Next (plays it)')
+          : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:repeat(3,1fr)' }, labels.map(function (c) {
+            return h('button', { class: 'k-grade', onclick: function () { d.picked = c; score(c === want); render(); } }, c);
+          }))];
+    }
     else if (d.mode === 'word') {
       var words = [];
       questionItems('word').forEach(function (it) { if (words.indexOf(it.word.w) < 0) words.push(it.word.w); });
@@ -1186,9 +1240,9 @@
     return h('div', null,
       h('div', { class: 'k-section' },
         h('h2', null, 'Question drill'),
-        h('p', { class: 'k-muted' }, d.mode === 'match' ? 'Look at the underlined part of the answer and tap the question word that asks for it.' : d.mode === 'word' ? 'Tap the question word that fits the gap. The line under it is the reply.' : 'Read the reply, then say the question that would get it.',
+        h('p', { class: 'k-muted' }, d.mode === 'match' ? 'Look at the underlined part of the answer and tap the question word that asks for it.' : d.mode === 'ear' ? 'Press Play, listen without reading, and tap what the question word is asking. Sometimes it is the word on its own, sometimes a whole question.' : d.mode === 'word' ? 'Tap the question word that fits the gap. The line under it is the reply.' : 'Read the reply, then say the question that would get it.',
           ' Not part of daily review.'),
-        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['match', 'Match the answer'], ['word', 'Pick the word'], ['ask', 'Ask it']].map(function (t) {
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['match', 'Match the answer'], ['word', 'Pick the word'], ['ask', 'Ask it'], ['ear', '🔊 By ear']].map(function (t) {
           return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''),
             onclick: function () { d.mode = t[0]; d.queue = []; d.q = null; d.right = d.total = 0; render(); } }, t[1]);
         })),
