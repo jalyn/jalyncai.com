@@ -26,6 +26,8 @@ step-by-step reasoning when its own rule reproduces `to`. With "With its noun" o
 default) each verb is shown inside one of the unit's `chunks` that ends in its 요 form
 (커피를 마시다 → 커피를 마셔요), and an English → 요 exercise asks for the whole chunk; a
 verb with no chunk is shown bare.
+A "Words" filter splits the list into verbs and adjectives: a word counts as a verb when its
+vocabulary `en` starts with "to " (or "not to "), so keep that convention.
 Once Unit 7 is active it has two more exercises. "Past" starts from the 요 form and swaps 요
 for ㅆ어요 (the rule is applied to every verb on the list; a form listed under the 았어요/었어요
 point wins if it differs). "Shall we" only uses the forms listed under the -(으)ㄹ까요 point,
