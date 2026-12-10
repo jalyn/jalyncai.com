@@ -59,7 +59,7 @@ The marker drill blanks one 은/는, 이/가 or 을/를 in a sentence of an acti
 it. It is generated from `parts`: every segment whose role is topic, subject or object and
 whose `w` is one of those six.
 
-The question drill has three modes. "Match the answer" (the default) generates an answer in
+The question drill has four modes. "Match the answer" (the default) generates an answer in
 `app.js` (`QMATCH`: a place, thing, count, price, hour, weekday, time word, date or month, each
 gated on its unit), underlines the key part and asks which question word gets it; 언제 is also
 accepted for the precise time questions. 몇 월 is in it at Jalyn's request although the book
@@ -67,7 +67,11 @@ pages so far do not show it. "Pick the word" blanks the `question`-role segment 
 dialogue `q` or grammar example and offers the question words found in the active units (뭐
 and 뭘 are both accepted). "Ask it" shows a dialogue's `a` and asks for the question, yes/no questions
 included. Jalyn asked for no English on the fronts, so the reply is the only clue and the
-English appears after answering. The one-line notes per question word live in
+English appears after answering. "By ear" (also opened from the question-words idea in the Grammar tab) plays a question
+word, alone or inside a question of the active units, with the text hidden and asks what it
+is asking, in English. Jalyn asked (11 Dec 2026) to have 누구, 왜 and 어떻게 in it although the
+book does not teach them: their six sentences (`EAR_EXTRA`) were composed by Claude from book
+words and the card says so. The one-line notes per question word live in
 `QWORDS` in `app.js`; a word not listed there gets no note.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
