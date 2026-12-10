@@ -828,7 +828,9 @@
     '언제': 'when. It stands in for the time word, with no particle.',
     '몇': 'how many. It stands in for a number, so a counter follows it (몇 시, 몇 개).',
     '무슨': 'which / what kind of. It never stands alone: a noun follows it (무슨 요일).',
-    '얼마': 'how much, for prices (얼마예요?).'
+    '얼마': 'how much, for prices (얼마예요?).',
+    '며칠': 'what date. 이에요 follows it directly (며칠이에요?).',
+    '어때요': 'how about…? It comes last, after the thing you suggest + 은/는.'
   };
   var Q_RULE = 'Nothing moves and the verb does not change: the question word goes where the answer will go.';
   var qDrill = { mode: 'word', queue: [], q: null, picked: null, revealed: false, right: 0, total: 0 };
