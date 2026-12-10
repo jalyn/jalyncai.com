@@ -33,6 +33,7 @@
     s.cards = s.cards || {};
     s.settings = Object.assign({ newPerDay: 10, hangul: true, hangulPerDay: 5, shuffle: true }, s.settings);
     s.newLog = s.newLog || {};
+    s.picked = s.picked || {};   // card ids Jalyn chose for "My list"
     return s;
   }
   function save() {
@@ -409,6 +410,51 @@
   }
 
   // ---------- Review home ----------
+  // "My list": cards picked by hand, practised on demand. Grades still feed the normal schedule.
+  function togglePick(id) { if (state.picked[id]) delete state.picked[id]; else state.picked[id] = 1; save(); }
+  var pick = { q: '', lesson: '' };
+  function renderMyList() {
+    var all = buildCards(), list = h('div', { class: 'k-picks' }), go = h('button', { class: 'k-btn primary' }), clear = h('button', { class: 'k-btn small' }, 'Clear list');
+    function mine() { return all.filter(function (c) { return state.picked[c.id]; }); }
+    function head() {
+      var n = mine().length;
+      go.textContent = 'Practise my list (' + n + ')'; go.disabled = !n; clear.hidden = !n;
+    }
+    go.onclick = function () { startSession(mine(), 'My list'); };
+    clear.onclick = function () { if (confirm('Remove every card from My list? Review progress is kept.')) { state.picked = {}; save(); head(); fill(); } };
+    function fill() {
+      var q = lettersOnly(pick.q).toLowerCase(), found;
+      if (!q && !pick.lesson) found = mine();
+      else found = all.filter(function (c) {
+        return (!pick.lesson || c.lessonId === pick.lesson) &&
+          (!q || lettersOnly(c.front + ' ' + c.back + ' ' + c.tag).toLowerCase().indexOf(q) >= 0);
+      });
+      list.textContent = '';
+      if (!found.length) return append(list, h('p', { class: 'k-muted' }, q || pick.lesson ? 'No cards match.' : 'Nothing picked yet. Search or choose a unit, then tap ☆.'));
+      found.slice(0, 80).forEach(function (c) {
+        var star = h('button', { class: 'k-btn small k-star' + (state.picked[c.id] ? ' on' : ''), 'aria-label': 'Add to or remove from My list' }, state.picked[c.id] ? '★' : '☆');
+        star.onclick = function () {
+          togglePick(c.id); star.textContent = state.picked[c.id] ? '★' : '☆'; star.classList.toggle('on', !!state.picked[c.id]); head();
+        };
+        append(list, h('div', { class: 'k-pick' }, star,
+          h('div', null, h('span', { lang: c.frontKo ? 'ko' : null }, c.front), h('span', { class: 'k-muted' }, ' → '), h('span', { lang: c.backKo ? 'ko' : null }, c.back),
+            h('small', { class: 'k-muted' }, ' · ' + c.tag))));
+      });
+      if (found.length > 80) append(list, h('p', { class: 'k-muted' }, 'Showing 80 of ' + found.length + '. Type more to narrow it down.'));
+    }
+    head(); fill();
+    return h('div', { class: 'k-section' },
+      h('h2', null, 'My list'),
+      h('p', { class: 'k-muted' }, 'Pick your own cards to practise. You can also tap ☆ on any card during a session.'),
+      h('div', { class: 'k-row', style: 'margin-bottom:10px' }, go, clear),
+      h('input', { class: 'k-search', type: 'search', placeholder: 'Search cards (Korean or English)', value: pick.q, autocomplete: 'off',
+        oninput: function (e) { pick.q = e.target.value; fill(); } }),
+      h('select', { class: 'k-search', style: 'margin-top:8px', 'aria-label': 'Unit', onchange: function (e) { pick.lesson = e.target.value; fill(); } },
+        [h('option', { value: '' }, pick.q ? 'All units' : 'Show: my picked cards')].concat(lessons.map(function (L) {
+          return h('option', { value: L.id, selected: pick.lesson === L.id }, L.title);
+        }))),
+      list);
+  }
   function renderHome() {
     var q = reviewQueue();
     var count = q.due.length + q.fresh.length;
@@ -430,6 +476,7 @@
         var log = newLog(); log.extra = (log.extra || 0) + 10; save(); render();
       } }, 'Add ' + Math.min(10, q.more) + ' more new cards today'),
         h('span', { class: 'k-muted' }, '  ' + q.more + ' waiting')) : null,
+      renderMyList(),
       renderSettings());
   }
 
@@ -476,7 +523,10 @@
     var s = session, card = s.queue[0];
     var top = h('div', { class: 'k-session-top' },
       h('span', { class: 'k-muted' }, s.label + ' · ' + s.queue.length + ' left'),
-      h('button', { class: 'k-btn small', onclick: endSession }, 'End'));
+      h('span', null,
+        card ? h('button', { class: 'k-btn small k-star' + (state.picked[card.id] ? ' on' : ''), title: 'Add to or remove from My list',
+          onclick: function () { togglePick(card.id); render(); } }, state.picked[card.id] ? '★ My list' : '☆ My list') : null,
+        ' ', h('button', { class: 'k-btn small', onclick: endSession }, 'End')));
     if (!card) {
       return h('div', null, top, h('div', { class: 'k-card', onclick: endSession },
         h('div', { class: 'k-front' }, '잘했어요! 🎉'), h('div', { class: 'k-hint' }, 'Session complete. Tap to finish.')));

@@ -144,3 +144,7 @@
 .k-q-reply { margin-top: 10px; font-size: 19px; color: var(--secondary); word-break: keep-all; }
 .k-hl { border-bottom: 3px solid var(--k-accent); padding-bottom: 1px; }
 .k-match-choices .k-grade { font-size: 18px; }
+.k-picks { margin-top: 10px; }
+.k-pick { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--tertiary-bg); font-size: 16px; word-break: keep-all; overflow-wrap: anywhere; }
+.k-star { flex: none; min-width: 2.4em; }
+.k-star.on { color: var(--k-accent); border-color: var(--k-accent); }
