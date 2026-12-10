@@ -152,3 +152,9 @@
 .k-vrow summary { cursor: pointer; display: flex; gap: 8px; align-items: baseline; font-size: 17px; }
 .k-vrow summary .k-vyo { margin-left: auto; color: var(--k-accent); }
 .k-vrow table { margin-top: 8px; } .k-vrow td:first-child { width: 6em; font-size: 14px; } .k-vrow td { font-size: 18px; }
+.k-vblock { border-bottom: 1px solid var(--tertiary-bg); padding: 12px 0; }
+.k-vhead { display: flex; gap: 8px; align-items: baseline; font-size: 19px; margin-bottom: 6px; }
+.k-vhead .k-vyo { margin-left: auto; color: var(--k-accent); font-size: 15px; white-space: nowrap; }
+.k-vform { padding: 3px 0; font-size: 18px; }
+.k-vlabel { display: inline-block; width: 5.2em; font-size: 13px; }
+.k-vhow { font-size: 13px; margin-left: 10px; }
