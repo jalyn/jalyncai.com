@@ -1367,10 +1367,14 @@
         out.push({ ko: d.q, en: String(d.en || '').split(' / ')[0], a: d.a, cue: d.cue, parts: d.q_parts, lit: d.q_lit });
       });
       (L.grammar || []).forEach(function (g) {
-        (g.examples || []).forEach(function (ex) {
+        (g.examples || []).forEach(function (ex, i, all) {
           if (seen[ex.ko]) return;
           seen[ex.ko] = true;
-          out.push({ ko: ex.ko, en: ex.en, parts: ex.parts, lit: ex.lit });
+          // The book prints a question and its answer as neighbouring examples: the next line is the
+          // answer unless it is a question too, or the example says `answered: false`.
+          var next = all[i + 1], isQ = function (t) { return /\?\s*$/.test(String(t)); };
+          var a = isQ(ex.ko) && ex.answered !== false && next && !isQ(next.ko) ? next.ko : null;
+          out.push({ ko: ex.ko, en: ex.en, parts: ex.parts, lit: ex.lit, a: a });
         });
       });
     });
@@ -1423,7 +1427,7 @@
             ko('div', 'k-answer', q.ko),
             soundLine(q.ko),
             d.stage >= 2 ? [h('div', { class: 'k-note' }, q.en),
-              !q.a ? null : h('div', { class: 'k-listen-reply' }, h('span', { class: 'k-muted' }, 'A reply (' + q.cue + '): '), ko('span', null, q.a), speakBtn(q.a, 'k-speak inline')),
+              !q.a ? null : h('div', { class: 'k-listen-reply' }, h('span', { class: 'k-muted' }, q.cue ? 'A reply (' + q.cue + '): ' : 'The answer: '), ko('span', null, q.a), speakBtn(q.a, 'k-speak inline')),
               builtToggle([{ label: 'Question', ko: q.ko, parts: q.parts, lit: q.lit }])] : null) : null,
           speechFail ? h('div', { class: 'k-note k-listen-fail' }, 'No sound came out. Check the ringer switch is not on silent and the volume is up, ',
             'and open this page in Safari or Chrome itself, not inside another app. ',

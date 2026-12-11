@@ -98,6 +98,7 @@ grammar:
         en: I came home at 5 o'clock.
         blank: 으로
       - ko: 교실로 갈까요?
+        answered: false   # the next example is not its answer
         en: Shall we go to the classroom?
         blank: 로
       - ko: 앞으로 오세요.
@@ -111,6 +112,7 @@ grammar:
         en: It takes 10 minutes to the subway station.
         blank: 까지
       - ko: 제주도까지 얼마나 걸려요?
+        answered: false   # the next example is not its answer
         en: How long does it take to Jeju Island?
       - ko: 집에서 학교까지 한 시간 걸려요.
         en: It takes one hour from home to school.
