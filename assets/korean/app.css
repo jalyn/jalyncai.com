@@ -158,3 +158,5 @@
 .k-vform { padding: 3px 0; font-size: 18px; }
 .k-vlabel { display: inline-block; width: 5.2em; font-size: 13px; }
 .k-vhow { font-size: 13px; margin-left: 10px; }
+.k-date-pick { margin: 14px 0 4px; gap: 8px; flex-wrap: nowrap; }
+.k-date-pick select { flex: 1; min-width: 0; }

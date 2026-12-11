@@ -1388,8 +1388,74 @@
     }
     d.q = d.queue.shift() || null; d.stage = 0;
   }
+  // Dates by ear (Unit 7): a month and a day are spoken inside one of the unit's sentence frames;
+  // pick the month and the day you heard. Generated here, like the numbers drill.
+  var dateEar = { q: null, queue: [], since: 0, m: 0, day: 0, done: false, right: 0, total: 0 };
+  var DATE_FRAMES = [['', '이에요.', 'It is {d}.'], ['오늘은 ', '이에요.', 'Today is {d}.'], ['제 생일은 ', '이에요.', 'My birthday is {d}.'],
+    ['시험은 ', '이에요.', 'The test is on {d}.'], ['', '에 만날까요?', 'Shall we meet on {d}?'], ['', '', '{d}']];
+  var MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function nextDate() {
+    var d = dateEar;
+    // A missed date comes back after two new ones.
+    if (d.queue.length && d.since >= 2) { d.q = d.queue.shift(); d.since = 0; }
+    else {
+      d.since++;
+      var m = rand(1, 12), day = rand(1, [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]), f = pickOne(DATE_FRAMES);
+      var date = MONTHS[m - 1] + ' ' + sino(day) + ' 일';
+      d.q = { m: m, day: day, date: date, ko: f[0] + date + f[1], en: f[2].replace('{d}', day + ' ' + MONTH_EN[m - 1]) };
+    }
+    d.m = 0; d.day = 0; d.done = false;
+  }
+  function listenKinds() {
+    if (!unitActive(7)) return null;
+    return h('div', { class: 'k-row', style: 'margin-bottom:12px' }, [['lines', 'Sentences'], ['dates', 'Dates']].map(function (t) {
+      return h('button', { class: 'k-btn small' + ((listenDrill.kind || 'lines') === t[0] ? ' primary' : ''), onclick: function () { listenDrill.kind = t[0]; render(); } }, t[1]);
+    }));
+  }
+  function renderDateEar() {
+    var d = dateEar;
+    if (!d.q) nextDate();
+    var q = d.q, ok = d.m === q.m && d.day === q.day;
+    function sel(label, n, val, set, name) {
+      var opts = [h('option', { value: '0' }, label)];
+      for (var i = 1; i <= n; i++) opts.push(h('option', i === val ? { value: String(i), selected: 'selected' } : { value: String(i) }, name ? name(i) : String(i)));
+      return h('select', { class: 'k-search', 'aria-label': label, disabled: d.done, onchange: function () { set(+this.value); render(); } }, opts);
+    }
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Listening drill'),
+        listenKinds(),
+        h('p', { class: 'k-muted' }, 'A date is said out loud. Pick the month and the day you heard, then check. Not part of daily review.'),
+        h('div', { class: 'k-card k-listen' },
+          h('span', { class: 'k-card-tag' }, 'Date by ear'),
+          h('div', { class: 'k-listen-play' },
+            h('button', { class: 'k-btn primary', onclick: function () { speak(q.ko, 0.85); } }, '🔊 Play'),
+            h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.35); } }, '🐢 Slower'),
+            h('button', { class: 'k-btn', onclick: function () { speakWords(q.ko, 0.6); } }, 'Word by word')),
+          speechFail ? h('div', { class: 'k-note k-listen-fail' }, 'No sound came out. Check the ringer switch is not on silent and the volume is up, or try headphones.') : null,
+          h('div', { class: 'k-row k-date-pick' },
+            sel('Month', 12, d.m, function (v) { d.m = v; }, function (i) { return i + ' · ' + MONTH_EN[i - 1].slice(0, 3); }),
+            sel('Day', 31, d.day, function (v) { d.day = v; })),
+          d.done ? h('div', { class: 'k-back' },
+            ko('div', 'k-answer', q.ko),
+            h('div', { class: 'k-note' }, q.en),
+            ok ? null : h('div', { class: 'k-note k-marker-miss' }, 'You picked ' + (d.day || '?') + ' ' + (d.m ? MONTH_EN[d.m - 1] : '?') + '. It was ' + q.day + ' ' + MONTH_EN[q.m - 1] + '.'),
+            h('ul', { class: 'k-steps', lang: 'ko' },
+              h('li', null, MONTHS[q.m - 1] + ' = month ' + q.m + (q.m === 6 ? ' (육 drops its ㄱ: 유월)' : q.m === 10 ? ' (십 drops its ㅂ: 시월)' : '') + '. ' + sino(q.day) + ' 일 = day ' + q.day + '.'),
+              h('li', null, 'Month first, then day, both in Sino-Korean numbers.'),
+              q.day % 10 === 1 && q.day !== 11 || q.day === 11 ? h('li', null, 'Careful: ' + sino(q.day) + ' 일 has 일 twice. The first is the number 1, the second is "day".') : null))
+            : h('div', { class: 'k-hint' }, 'Listen, then pick the month and the day')),
+        d.done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { nextDate(); render(); speak(d.q.ko, 0.85); } }, 'Next (plays it)')
+          : h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', disabled: !(d.m && d.day), onclick: function () {
+            d.done = true; d.total++;
+            if (ok) d.right++; else { d.queue.push(q); d.since = 0; }
+            render();
+          } }, 'Check'),
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))));
+  }
   function renderListen() {
     var d = listenDrill;
+    if (d.kind === 'dates' && unitActive(7) && canSpeak) return renderDateEar();
     var units = lessons.filter(function (L) {
       return isActive(L) && ((L.dialogues || []).length || (L.grammar || []).some(function (g) { return (g.examples || []).length; }));
     });
@@ -1409,6 +1475,7 @@
     return h('div', null,
       h('div', { class: 'k-section' },
         h('h2', null, 'Listening drill'),
+        listenKinds(),
         h('p', { class: 'k-muted' }, 'Sentences from your units, sound only. Listen as often as you like, ',
           'say what it means (or answer it, if it is a question), then check. Not part of daily review.'),
         units.length > 1 ? h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['all', 'All units']].concat(units.map(function (L) {
