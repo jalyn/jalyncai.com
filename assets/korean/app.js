@@ -1007,7 +1007,7 @@
   // Directions drill (Unit 8), generated from the unit's own words: position words (위 아래 앞 뒤 옆 안),
   // which way (앞으로, 왼쪽으로…), and 로 or 으로. Sentences follow the book's three patterns:
   // "N이/가 N' 위에 있어요", "N(으)로 가다/오다" and -(으)세요.
-  var POS = [['위', 'on / above'], ['아래', 'under'], ['앞', 'in front of'], ['뒤', 'behind'], ['옆', 'beside'], ['안', 'inside']];
+  var POS = [['위', 'on / above'], ['아래', 'under'], ['앞', 'in front of'], ['뒤', 'behind'], ['옆', 'beside'], ['안', 'inside'], ['밖', 'outside']];
   var POS_THINGS = [['우산', 'umbrella'], ['가방', 'bag'], ['책', 'book'], ['모자', 'hat'], ['시계', 'watch'], ['컴퓨터', 'computer'], ['코트', 'coat']];
   var POS_REFS = [['의자', 'chair'], ['책상', 'desk'], ['침대', 'bed'], ['소파', 'sofa'], ['옷장', 'wardrobe'], ['냉장고', 'refrigerator']];
   var POS_BOXES = [['가방', 'bag'], ['옷장', 'wardrobe'], ['냉장고', 'refrigerator'], ['방', 'room']];
@@ -1021,7 +1021,7 @@
   var dirDrill = { mode: 'pos', q: null, queue: [], since: 0, picked: null, right: 0, total: 0 };
   function makeDir(mode) {
     if (mode === 'pos') {
-      var p = pickOne(POS), ref = pickOne(p[0] === '안' ? POS_BOXES : POS_REFS), th = pickOne(POS_THINGS.filter(function (t) { return t[0] !== ref[0]; }));
+      var p = pickOne(POS), ref = pickOne(p[0] === '안' || p[0] === '밖' ? POS_BOXES : POS_REFS), th = pickOne(POS_THINGS.filter(function (t) { return t[0] !== ref[0]; }));
       var pre = th[0] + subjMark(th[0]) + ' ' + ref[0] + ' ', post = '에 있어요.', ko = pre + p[0] + post;
       var en = 'The ' + th[1] + ' is ' + p[1].split(' / ')[0] + ' the ' + ref[1] + '.';
       var why = ['The position word comes after the thing it is measured from: ' + ref[0] + ' ' + p[0] + ', never ' + p[0] + ' ' + ref[0] + '.', 'Then 에 있어요 says it is there.'];
@@ -1031,10 +1031,11 @@
         : { tag: 'Where is it?', ko: ko, pre: pre, key: p[0], post: post, clue: en, hint: 'Which word fills the gap?', choices: POS.map(function (x) { return x[0]; }), answer: p[0], en: en, why: why, koChoices: true };
     }
     if (mode === 'way') {
-      var w = pickOne(WAYS), v = pickOne(RO_VERBS.slice(0, 2)), ro = roMark(w[0]);
-      return { tag: 'Which way?', ko: w[0] + ro + ' ' + v[0] + '.', pre: '', key: w[0] + ro, post: ' ' + v[0] + '.', show: true, hint: 'Which way are you being sent?',
-        choices: WAYS.map(function (x) { return x[1]; }), answer: w[1], en: v[1] + ' ' + w[1] + '.',
-        why: [w[0] + ' + ' + ro + ': (으)로 is "toward".', 'With a general direction only (으)로 works, not 에.'] };
+      // Half the time with the book's 쭉 (straight on): 왼쪽으로 쭉 가세요.
+      var w = pickOne(WAYS), v = pickOne(RO_VERBS.slice(0, 2)), ro = roMark(w[0]), jjuk = Math.random() < 0.5 ? ' 쭉' : '';
+      return { tag: 'Which way?', ko: w[0] + ro + jjuk + ' ' + v[0] + '.', pre: '', key: w[0] + ro, post: jjuk + ' ' + v[0] + '.', show: true, hint: 'Which way are you being sent?',
+        choices: WAYS.map(function (x) { return x[1]; }), answer: w[1], en: v[1] + (jjuk ? ' straight ' : ' ') + w[1] + '.',
+        why: (jjuk ? ['쭉 is "straight on, all the way". It sits right before the verb.'] : []).concat([w[0] + ' + ' + ro + ': (으)로 is "toward".', 'With a general direction only (으)로 works, not 에.']) };
     }
     var pl = pickOne(RO_PLACES), vb = pickOne(RO_VERBS), r = roMark(pl[0]), f = jamo(pl[0].slice(-1)).f;
     return { tag: '로 or 으로', ko: pl[0] + r + ' ' + vb[0] + (/\?$/.test(vb[0]) ? '' : '.'), pre: pl[0], key: r, post: ' ' + vb[0] + (/\?$/.test(vb[0]) ? '' : '.'), hint: '로 or 으로?',
@@ -1083,7 +1084,7 @@
         h('ul', { class: 'k-numnotes', lang: 'ko' },
           h('li', null, 'Where something is: thing + 이/가, then place + position word + 에 있어요. 우산이 의자 위에 있어요.'),
           POS.map(function (x) { return h('li', null, h('b', null, x[0]), ' ' + x[1]); }),
-          h('li', null, 'Which way: direction + (으)로 + 가세요 / 오세요. 앞으로 오세요.'),
+          h('li', null, 'Which way: direction + (으)로 + 가세요 / 오세요. 앞으로 오세요. Add 쭉 for straight on: 앞으로 쭉 가세요.'),
           h('li', null, h('b', null, '왼쪽'), ' left · ', h('b', null, '오른쪽'), ' right · ', h('b', null, '앞'), ' front · ', h('b', null, '뒤'), ' back · ', h('b', null, '옆'), ' side'),
           h('li', null, '로 after a vowel or ㄹ (학교로, 교실로), 으로 after any other batchim (앞으로, 왼쪽으로).'))));
   }
@@ -1107,6 +1108,7 @@
     '몇': 'how many. It stands in for a number, so a counter follows it (몇 시, 몇 개).',
     '무슨': 'which / what kind of. It never stands alone: a noun follows it (무슨 요일).',
     '얼마': 'how much, for prices (얼마예요?).',
+    '얼마나': 'how long, how much of an amount (얼마나 걸려요?). 얼마 on its own asks a price.',
     '며칠': 'what date. 이에요 follows it directly (며칠이에요?).',
     '어때요': 'how about…? It comes last, after the thing you suggest + 은/는.'
   };
@@ -1208,7 +1210,7 @@
   // "By ear": a question word, alone or inside a question, is played with the text hidden; pick what it asks.
   // 누구, 왜 and 어떻게 are not in the book: Jalyn asked for them (11 Dec 2026), so their sentences are
   // composed here from the book's words and marked as outside the book on the card.
-  var EAR = [['뭐', 'what'], ['뭘', 'what'], ['어디', 'where'], ['언제', 'when'], ['몇', 'how many'], ['얼마', 'how much'], ['무슨', 'which'],
+  var EAR = [['뭐', 'what'], ['뭘', 'what'], ['어디', 'where'], ['언제', 'when'], ['몇', 'how many'], ['얼마', 'how much'], ['얼마나', 'how long'], ['무슨', 'which'],
     ['며칠', 'what date'], ['어때요', 'how about'], ['누구', 'who'], ['왜', 'why'], ['어떻게', 'how']];
   var EAR_EXTRA = [
     ['누구', '누구예요?', 'Who is it?'], ['누구', '누구를 만나요?', 'Who are you meeting?'],

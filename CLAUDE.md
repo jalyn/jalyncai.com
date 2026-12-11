@@ -83,8 +83,9 @@ words and the card says so. The one-line notes per question word live in
 
 The directions drill (Unit 8, Jalyn asked for it) is generated in `app.js` from the unit's words
 and three book patterns: "Where is it?" (위 아래 앞 뒤 옆 안 in "N이/가 N' 위에 있어요", read or
-filled in), "Which way?" (앞으로 / 왼쪽으로 … 가세요 / 오세요) and "로 or 으로". The unit has no
-dialogue pages yet, so every sentence in it is composed by the app, not quoted from the book.
+filled in; 밖 is from Jalyn's class note), "Which way?" (앞으로 / 왼쪽으로 … (쭉) 가세요 / 오세요)
+and "로 or 으로". Its sentences are composed by the app from those patterns, not quoted from the
+book; the book's own Unit 8 conversations (pp.116-122) are in the lesson file's `dialogues`.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
 and, once Unit 6 is active, the clock and the days of the week (read from that unit's `vocab`). It stays inside what Units 3, 4 and 6 teach, so it
