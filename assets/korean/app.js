@@ -33,6 +33,7 @@
     s.cards = s.cards || {};
     s.settings = Object.assign({ newPerDay: 10, hangul: true, hangulPerDay: 5, shuffle: true, vocabDir: 'ko' }, s.settings);
     s.newLog = s.newLog || {};
+    s.qfMiss = s.qfMiss || {};   // quick-fire misses: word -> { en, group, n, row }
     s.picked = s.picked || {};   // card ids Jalyn chose for "My list"
     return s;
   }
@@ -1113,6 +1114,7 @@
   }
   function qfPool() {
     var seen = {}, all = [];
+    if (qf.set === 'missed') return Object.keys(state.qfMiss).map(function (k) { return { ko: k, en: state.qfMiss[k].en, group: state.qfMiss[k].group }; });
     if (qf.set === 'forms') return qfForms();
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
@@ -1125,13 +1127,18 @@
     });
     return all;
   }
+  function qfOthers(q) {   // where the wrong choices come from
+    if (qf.set !== 'missed') return qfPool();
+    var keep = qf.set; qf.set = q.group ? 'forms' : 'all';
+    var all = qfPool(); qf.set = keep; return all;
+  }
   function qfNext() {
     var d = qf, pool = qfPool(), prev = d.q && d.q.ko, q, n = 0;
     clearTimeout(d.timer);
-    if (pool.length < 4) { d.q = null; return; }
+    if (pool.length < (d.set === 'missed' ? 1 : 4)) { d.q = null; return; }
     if (d.queue.length && d.since >= 2) { q = d.queue.shift(); d.since = 0; }
     else { do { q = pickOne(pool); } while (q.ko === prev && ++n < 8); d.since++; }
-    var wrong = shuffle(pool.filter(function (x) { return x.en !== q.en && x.ko !== q.ko && (!q.group || x.group === q.group); })).slice(0, 3);
+    var wrong = shuffle(qfOthers(q).filter(function (x) { return x.en !== q.en && x.ko !== q.ko && (!q.group || x.group === q.group); })).slice(0, 3);
     d.q = { ko: q.ko, en: q.en, group: q.group, choices: shuffle(wrong.map(function (x) { return x.en; }).concat([q.en])) };
     d.out = false;
     var token = ++d.token;
@@ -1144,8 +1151,16 @@
   function qfScore(ok) {
     var d = qf;
     d.total++;
-    if (ok) { d.right++; d.streak++; if (d.streak > d.best) d.best = d.streak; }
-    else { d.streak = 0; d.queue.push({ ko: d.q.ko, en: d.q.en, group: d.q.group }); d.since = 0; }
+    var rec = state.qfMiss[d.q.ko];
+    if (ok) {
+      d.right++; d.streak++; if (d.streak > d.best) d.best = d.streak;
+      // A recorded miss is dropped once it has been right three times running.
+      if (rec && ++rec.row >= 3) delete state.qfMiss[d.q.ko];
+    } else {
+      d.streak = 0; d.queue.push({ ko: d.q.ko, en: d.q.en, group: d.q.group }); d.since = 0;
+      state.qfMiss[d.q.ko] = { en: d.q.en, group: d.q.group, n: (rec ? rec.n : 0) + 1, row: 0 };
+    }
+    save();
   }
   function renderQuick() {
     var d = qf, q = d.q, pool = qfPool();
@@ -1155,7 +1170,8 @@
     }
     var units = lessons.filter(function (L) { return isActive(L) && (L.vocab || []).length; });
     var card;
-    if (pool.length < 4) card = h('p', { class: 'k-muted' }, 'Not enough words in this set yet.');
+    var missed = Object.keys(state.qfMiss).sort(function (x, y) { return state.qfMiss[y].n - state.qfMiss[x].n || x.localeCompare(y, 'ko'); });
+    if (pool.length < (d.set === 'missed' ? 1 : 4)) card = h('p', { class: 'k-muted' }, d.set === 'missed' ? 'No misses recorded. Nice.' : 'Not enough words in this set yet.');
     else if (!q) card = h('button', { class: 'k-btn primary', style: 'display:block;width:100%;padding:16px', onclick: function () { qfNext(); render(); } }, 'Start (' + pool.length + ' words)');
     else card = [
       h('div', { class: 'k-qf-bar' }, d.out ? null : h('i', { style: 'animation-duration:' + (d.secs + (d.input === 'hear' ? 1.5 : 0)) + 's' })),
@@ -1177,14 +1193,26 @@
       h('div', { class: 'k-section' },
         h('h2', null, 'Quick fire'),
         h('p', { class: 'k-muted' }, 'One word, four choices, a few seconds. Tap the meaning and the next word appears at once. A miss comes back. Not part of daily review.'),
-        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('set', 'time', 'Time words'), unitActive(5) ? opt('set', 'forms', 'Verb forms') : null, opt('set', 'verbs', 'Verbs'), opt('set', 'all', 'All words'),
+        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('set', 'time', 'Time words'), unitActive(5) ? opt('set', 'forms', 'Verb forms') : null, opt('set', 'verbs', 'Verbs'), opt('set', 'all', 'All words'), missed.length ? opt('set', 'missed', 'My misses (' + missed.length + ')') : null,
           units.map(function (L) { return opt('set', L.id, String(L.title).split(':')[0]); })),
         h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('input', 'see', 'See it'), canSpeak ? opt('input', 'hear', '🔊 Hear it') : null),
         h('div', { class: 'k-row', style: 'margin-bottom:12px' }, opt('secs', 6, '6 s'), opt('secs', 4, '4 s'), opt('secs', 3, '3 s'), opt('secs', 2, '2 s')),
         card,
         h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:space-between' },
           h('span', { class: 'k-muted' }, d.total ? 'Streak ' + d.streak + ' · best ' + d.best : ''),
-          h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))));
+          h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))),
+      h('div', { class: 'k-section' },
+        h('h2', null, 'What you got wrong (' + missed.length + ')'),
+        h('p', { class: 'k-muted' }, missed.length ? 'Every miss and timeout is kept here, on this device, most-missed first. A word leaves the list once you get it right three times in a row. "My misses" above drills only these.'
+          : 'Misses and timeouts will be listed here.'),
+        missed.length ? h('table', { class: 'k-itable k-qf-miss' }, missed.map(function (k) {
+          var m = state.qfMiss[k];
+          return h('tr', null, ko('td', null, h('b', null, k)), h('td', null, m.en), h('td', { class: 'k-muted' }, '×' + m.n + (m.row ? ' · ' + m.row + '/3' : '')),
+            h('td', null, speakBtn(k, 'k-speak inline')));
+        })) : null,
+        missed.length ? h('div', { class: 'k-row', style: 'margin-top:10px' }, h('button', { class: 'k-btn small', onclick: function () {
+          if (confirm('Clear the list of quick-fire misses?')) { state.qfMiss = {}; save(); if (d.set === 'missed') { d.set = 'time'; reset(); } render(); }
+        } }, 'Clear the list')) : null));
   }
   var drillView = 'verbs';
   function renderDrills() {
