@@ -29,7 +29,7 @@ Progress on a card that is no longer made stays in storage and returns if the se
 so on that device only, and included in the progress export). Cards are starred from its search
 box or with ☆ during any session; practising it grades cards into the normal schedule.
 
-The Drills tab holds five free drills generated in `app.js`, none part of daily review.
+The Drills tab holds six free drills generated in `app.js`, none part of daily review.
 
 The verb changer takes every form of the grammar point with `meaning_cards` and asks for the
 요 form, the dictionary form, the 안 form or the -지만 form, with the steps explained on the
@@ -80,6 +80,11 @@ is asking, in English. Jalyn asked (11 Dec 2026) to have 누구, 왜 and 어떻�
 book does not teach them: their six sentences (`EAR_EXTRA`) were composed by Claude from book
 words and the card says so. The one-line notes per question word live in
 `QWORDS` in `app.js`; a word not listed there gets no note.
+
+The directions drill (Unit 8, Jalyn asked for it) is generated in `app.js` from the unit's words
+and three book patterns: "Where is it?" (위 아래 앞 뒤 옆 안 in "N이/가 N' 위에 있어요", read or
+filled in), "Which way?" (앞으로 / 왼쪽으로 … 가세요 / 오세요) and "로 or 으로". The unit has no
+dialogue pages yet, so every sentence in it is composed by the app, not quoted from the book.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
 and, once Unit 6 is active, the clock and the days of the week (read from that unit's `vocab`). It stays inside what Units 3, 4 and 6 teach, so it

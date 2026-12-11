@@ -1004,13 +1004,96 @@
         h('button', { class: 'k-btn small', onclick: function () { vlist.how = !vlist.how; render(); } }, vlist.how ? 'Hide the how' : 'Show the how')),
       section('verb', 'Verbs'), section('adj', 'Adjectives'));
   }
+  // Directions drill (Unit 8), generated from the unit's own words: position words (위 아래 앞 뒤 옆 안),
+  // which way (앞으로, 왼쪽으로…), and 로 or 으로. Sentences follow the book's three patterns:
+  // "N이/가 N' 위에 있어요", "N(으)로 가다/오다" and -(으)세요.
+  var POS = [['위', 'on / above'], ['아래', 'under'], ['앞', 'in front of'], ['뒤', 'behind'], ['옆', 'beside'], ['안', 'inside']];
+  var POS_THINGS = [['우산', 'umbrella'], ['가방', 'bag'], ['책', 'book'], ['모자', 'hat'], ['시계', 'watch'], ['컴퓨터', 'computer'], ['코트', 'coat']];
+  var POS_REFS = [['의자', 'chair'], ['책상', 'desk'], ['침대', 'bed'], ['소파', 'sofa'], ['옷장', 'wardrobe'], ['냉장고', 'refrigerator']];
+  var POS_BOXES = [['가방', 'bag'], ['옷장', 'wardrobe'], ['냉장고', 'refrigerator'], ['방', 'room']];
+  var WAYS = [['앞', 'to the front'], ['뒤', 'to the back'], ['옆', 'to the side'], ['왼쪽', 'to the left'], ['오른쪽', 'to the right']];
+  var RO_PLACES = [['앞', 'the front'], ['뒤', 'the back'], ['옆', 'the side'], ['왼쪽', 'the left'], ['오른쪽', 'the right'], ['교실', 'the classroom'], ['호텔', 'the hotel'],
+    ['화장실', 'the rest room'], ['집', 'home'], ['학교', 'school'], ['은행', 'the bank'], ['우체국', 'the post office'], ['약국', 'the pharmacy'], ['지하철역', 'the subway station'],
+    ['서울대학교', 'Seoul National University'], ['방', 'the room'], ['가게', 'the shop']];
+  var RO_VERBS = [['가세요', 'Please go'], ['오세요', 'Please come'], ['가요', 'I am going'], ['갈까요?', 'Shall we go']];
+  function subjMark(w) { return jamo(w.slice(-1)).f ? '이' : '가'; }
+  function roMark(w) { var f = jamo(w.slice(-1)).f; return f && f !== 8 ? '으로' : '로'; }
+  var dirDrill = { mode: 'pos', q: null, queue: [], since: 0, picked: null, right: 0, total: 0 };
+  function makeDir(mode) {
+    if (mode === 'pos') {
+      var p = pickOne(POS), ref = pickOne(p[0] === '안' ? POS_BOXES : POS_REFS), th = pickOne(POS_THINGS.filter(function (t) { return t[0] !== ref[0]; }));
+      var pre = th[0] + subjMark(th[0]) + ' ' + ref[0] + ' ', post = '에 있어요.', ko = pre + p[0] + post;
+      var en = 'The ' + th[1] + ' is ' + p[1].split(' / ')[0] + ' the ' + ref[1] + '.';
+      var why = ['The position word comes after the thing it is measured from: ' + ref[0] + ' ' + p[0] + ', never ' + p[0] + ' ' + ref[0] + '.', 'Then 에 있어요 says it is there.'];
+      // Half the time read the Korean and pick the meaning; half the time fill the Korean gap from the English.
+      return Math.random() < 0.5
+        ? { tag: 'Where is it?', ko: ko, pre: pre, key: p[0], post: post, show: true, hint: 'Which position is it?', choices: POS.map(function (x) { return x[1]; }), answer: p[1], en: en, why: why }
+        : { tag: 'Where is it?', ko: ko, pre: pre, key: p[0], post: post, clue: en, hint: 'Which word fills the gap?', choices: POS.map(function (x) { return x[0]; }), answer: p[0], en: en, why: why, koChoices: true };
+    }
+    if (mode === 'way') {
+      var w = pickOne(WAYS), v = pickOne(RO_VERBS.slice(0, 2)), ro = roMark(w[0]);
+      return { tag: 'Which way?', ko: w[0] + ro + ' ' + v[0] + '.', pre: '', key: w[0] + ro, post: ' ' + v[0] + '.', show: true, hint: 'Which way are you being sent?',
+        choices: WAYS.map(function (x) { return x[1]; }), answer: w[1], en: v[1] + ' ' + w[1] + '.',
+        why: [w[0] + ' + ' + ro + ': (으)로 is "toward".', 'With a general direction only (으)로 works, not 에.'] };
+    }
+    var pl = pickOne(RO_PLACES), vb = pickOne(RO_VERBS), r = roMark(pl[0]), f = jamo(pl[0].slice(-1)).f;
+    return { tag: '로 or 으로', ko: pl[0] + r + ' ' + vb[0] + (/\?$/.test(vb[0]) ? '' : '.'), pre: pl[0], key: r, post: ' ' + vb[0] + (/\?$/.test(vb[0]) ? '' : '.'), hint: '로 or 으로?',
+      choices: ['로', '으로'], answer: r, koChoices: true, en: vb[1] + ' to ' + pl[1] + (/\?$/.test(vb[0]) ? '?' : '.'),
+      why: [!f ? pl[0] + ' ends in a vowel, so 로.' : f === 8 ? pl[0] + ' ends in ㄹ. ㄹ is the one batchim that still takes 로.' : pl[0] + ' ends in a batchim, so 으 goes in between: 으로.',
+        '로 after a vowel or ㄹ, 으로 after any other batchim.'] };
+  }
+  function nextDir() {
+    var d = dirDrill;
+    if (d.queue.length && d.since >= 2) { d.q = d.queue.shift(); d.since = 0; }
+    else { var prev = d.q && d.q.ko, n = 0; do { d.q = makeDir(d.mode); } while (d.q.ko === prev && ++n < 5); d.since++; }
+    d.picked = null;
+  }
+  function renderDirections() {
+    var d = dirDrill, L8 = lessons.filter(function (L) { return /^08/.test(L.id); })[0];
+    if (!unitActive(8)) return h('div', { class: 'k-section' }, h('h2', null, 'Directions drill'),
+      h('p', { class: 'k-muted' }, 'This drill starts with Unit 8' + (L8 && L8.date ? ' (' + String(L8.date).replace('T', ' ').slice(0, 16) + ')' : '') + '. To use it sooner, open Unit 8 in the Lessons tab and tap "Start this unit now".'));
+    if (!d.q) nextDir();
+    var q = d.q, done = d.picked !== null, ok = d.picked === q.answer;
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Directions drill'),
+        h('p', { class: 'k-muted' }, 'Where things are and which way to go, built from Unit 8 words. Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['pos', 'Where is it?'], ['way', 'Which way?'], ['ro', '로 or 으로']].map(function (t) {
+          return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''), onclick: function () { d.mode = t[0]; d.q = null; d.queue = []; d.right = d.total = 0; render(); } }, t[1]);
+        })),
+        h('div', { class: 'k-card k-listen' },
+          h('span', { class: 'k-card-tag' }, q.tag),
+          q.show || done ? speakBtn(q.ko) : null,
+          q.clue ? h('div', { class: 'k-note' }, q.clue) : null,
+          h('div', { class: 'k-front k-marker', lang: 'ko' }, q.pre,
+            q.show ? h('span', { class: 'k-hl' }, q.key) : h('span', { class: 'k-gap' + (q.key.length > 1 || !done ? ' wide' : '') + (done ? (ok ? ' ok' : ' miss') : '') }, done ? q.key : '\u00a0'), q.post),
+          done ? h('div', { class: 'k-back' },
+            h('div', { class: 'k-note' }, q.en),
+            ok ? null : h('div', { class: 'k-note k-marker-miss' }, 'You picked "' + d.picked + '". It is "' + q.answer + '".'),
+            h('ul', { class: 'k-steps', lang: 'ko' }, q.why.map(function (t) { return h('li', null, t); })))
+            : h('div', { class: 'k-hint' }, q.hint)),
+        done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { nextDir(); render(); } }, 'Next')
+          : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:repeat(' + (q.choices.length > 3 ? 3 : q.choices.length) + ',1fr)' }, q.choices.map(function (c) {
+            return h('button', q.koChoices ? { class: 'k-grade', lang: 'ko', onclick: pick } : { class: 'k-grade', onclick: pick }, c);
+            function pick() { d.picked = c; d.total++; if (c === q.answer) d.right++; else { d.queue.push(q); d.since = 0; } render(); }
+          })),
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))),
+      h('div', { class: 'k-section' },
+        h('h2', null, 'The pieces'),
+        h('ul', { class: 'k-numnotes', lang: 'ko' },
+          h('li', null, 'Where something is: thing + 이/가, then place + position word + 에 있어요. 우산이 의자 위에 있어요.'),
+          POS.map(function (x) { return h('li', null, h('b', null, x[0]), ' ' + x[1]); }),
+          h('li', null, 'Which way: direction + (으)로 + 가세요 / 오세요. 앞으로 오세요.'),
+          h('li', null, h('b', null, '왼쪽'), ' left · ', h('b', null, '오른쪽'), ' right · ', h('b', null, '앞'), ' front · ', h('b', null, '뒤'), ' back · ', h('b', null, '옆'), ' side'),
+          h('li', null, '로 after a vowel or ㄹ (학교로, 교실로), 으로 after any other batchim (앞으로, 왼쪽으로).'))));
+  }
   var drillView = 'verbs';
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : renderNumbers());
   }
 
   // ---------- Questions ----------
