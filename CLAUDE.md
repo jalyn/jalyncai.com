@@ -92,7 +92,9 @@ four English choices and a 2-6 second clock (or, with "English → Korean", the 
 Korean choices); tapping an answer brings the next word at once and a
 miss or timeout returns after two others. Sets: time words (`QF_TIME` in `app.js`, looked up in
 the units' `vocab`), verb forms (a conjugated form from the verb changer; the choices are the same
-verb's other forms), verbs (`ko` ending in 다), all words, or one unit. Misses and timeouts are
+verb's other forms), verbs, all words, or one unit. Jalyn asked for the forms she hears, so a
+verb or adjective is shown as its 요 form from the 아요/어요 list, never as 다; a verb with no 요
+form there (쓰다, and Unit 9's verbs until that unit starts) is left out of quick fire. Misses and timeouts are
 recorded in `qfMiss` in localStorage (that device only, in the progress export), listed under the
 drill most-missed first, drillable as "My misses", and dropped after three right in a row.
 
