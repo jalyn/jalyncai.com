@@ -1088,13 +1088,94 @@
           h('li', null, h('b', null, '왼쪽'), ' left · ', h('b', null, '오른쪽'), ' right · ', h('b', null, '앞'), ' front · ', h('b', null, '뒤'), ' back · ', h('b', null, '옆'), ' side'),
           h('li', null, '로 after a vowel or ㄹ (학교로, 교실로), 으로 after any other batchim (앞으로, 왼쪽으로).'))));
   }
+  // Quick fire (Jalyn asked for speed, 11 Dec 2026): one word, seen or heard, four English choices and
+  // a few seconds on the clock. Tapping an answer shows the next word at once, so it runs as fast as
+  // she can go; a miss or a timeout comes back after two other words. Words and meanings come from the
+  // active units' vocabulary, so nothing here is outside the lesson files.
+  var QF_TIME = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일', '일월', '이월', '삼월', '사월', '오월', '유월', '칠월', '팔월', '구월', '시월', '십일월', '십이월',
+    '그저께', '어제', '오늘', '내일', '모레', '아침', '낮', '저녁', '밤', '오전', '오후', '주말', '지금', '요즘', '언제', '며칠', '요일', '생일', '시간'];
+  var qf = { set: 'time', input: 'see', secs: 4, q: null, last: null, queue: [], since: 0, right: 0, total: 0, streak: 0, best: 0, token: 0, out: false, timer: null };
+  function qfPool() {
+    var seen = {}, all = [];
+    lessons.forEach(function (L) {
+      if (!isActive(L)) return;
+      (L.vocab || []).forEach(function (v) {
+        var k = String(v.ko), en = String(v.en || '').replace(/ · .*$/, '');
+        if (!en || seen[k]) return;
+        if (qf.set === 'time' ? QF_TIME.indexOf(k) < 0 : qf.set === 'verbs' ? !/다$/.test(k) : qf.set !== 'all' && qf.set !== L.id) return;
+        seen[k] = true; all.push({ ko: k, en: en });
+      });
+    });
+    return all;
+  }
+  function qfNext() {
+    var d = qf, pool = qfPool(), prev = d.q && d.q.ko, q, n = 0;
+    clearTimeout(d.timer);
+    if (pool.length < 4) { d.q = null; return; }
+    if (d.queue.length && d.since >= 2) { q = d.queue.shift(); d.since = 0; }
+    else { do { q = pickOne(pool); } while (q.ko === prev && ++n < 8); d.since++; }
+    var wrong = shuffle(pool.filter(function (x) { return x.en !== q.en && x.ko !== q.ko; })).slice(0, 3);
+    d.q = { ko: q.ko, en: q.en, choices: shuffle(wrong.map(function (x) { return x.en; }).concat([q.en])) };
+    d.out = false;
+    var token = ++d.token;
+    d.timer = setTimeout(function () {
+      if (d.token !== token || session || view !== 'numbers' || drillView !== 'quick') return;
+      d.out = true; qfScore(false); render();
+    }, (d.secs + (d.input === 'hear' ? 1.5 : 0)) * 1000);
+    if (d.input === 'hear') speak(q.ko, 0.9);
+  }
+  function qfScore(ok) {
+    var d = qf;
+    d.total++;
+    if (ok) { d.right++; d.streak++; if (d.streak > d.best) d.best = d.streak; }
+    else { d.streak = 0; d.queue.push({ ko: d.q.ko, en: d.q.en }); d.since = 0; }
+  }
+  function renderQuick() {
+    var d = qf, q = d.q, pool = qfPool();
+    function reset() { clearTimeout(d.timer); d.token++; d.q = null; d.last = null; d.queue = []; d.right = d.total = d.streak = d.best = 0; }
+    function opt(key, val, label) {
+      return h('button', { class: 'k-btn small' + (d[key] === val ? ' primary' : ''), onclick: function () { d[key] = val; reset(); render(); } }, label);
+    }
+    var units = lessons.filter(function (L) { return isActive(L) && (L.vocab || []).length; });
+    var card;
+    if (pool.length < 4) card = h('p', { class: 'k-muted' }, 'Not enough words in this set yet.');
+    else if (!q) card = h('button', { class: 'k-btn primary', style: 'display:block;width:100%;padding:16px', onclick: function () { qfNext(); render(); } }, 'Start (' + pool.length + ' words)');
+    else card = [
+      h('div', { class: 'k-qf-bar' }, d.out ? null : h('i', { style: 'animation-duration:' + (d.secs + (d.input === 'hear' ? 1.5 : 0)) + 's' })),
+      h('div', { class: 'k-card k-listen' },
+        h('span', { class: 'k-card-tag' }, 'Quick fire'),
+        d.input === 'hear' && !d.out ? h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.9); } }, '🔊 Again')
+          : [speakBtn(q.ko), ko('div', 'k-front', q.ko)],
+        d.out ? h('div', { class: 'k-back' }, h('div', { class: 'k-answer' }, q.en), h('div', { class: 'k-note k-marker-miss' }, 'Out of time. It comes back in a moment.')) : null),
+      d.out ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { d.last = null; qfNext(); render(); } }, 'Next')
+        : h('div', { class: 'k-grades k-qf-choices' }, q.choices.map(function (c) {
+          return h('button', { class: 'k-grade', onclick: function () {
+            var ok = c === q.en;
+            qfScore(ok); d.last = { ok: ok, ko: q.ko, en: q.en, picked: c };
+            qfNext(); render();
+          } }, c);
+        })),
+      d.last ? h('div', { class: 'k-qf-last ' + (d.last.ok ? 'ok' : 'miss') }, (d.last.ok ? '✓ ' : '✗ '), ko('b', null, d.last.ko), ' = ' + d.last.en + (d.last.ok ? '' : ' (you picked "' + d.last.picked + '")')) : null];
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Quick fire'),
+        h('p', { class: 'k-muted' }, 'One word, four choices, a few seconds. Tap the meaning and the next word appears at once. A miss comes back. Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('set', 'time', 'Time words'), opt('set', 'verbs', 'Verbs'), opt('set', 'all', 'All words'),
+          units.map(function (L) { return opt('set', L.id, String(L.title).split(':')[0]); })),
+        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('input', 'see', 'See it'), canSpeak ? opt('input', 'hear', '🔊 Hear it') : null),
+        h('div', { class: 'k-row', style: 'margin-bottom:12px' }, opt('secs', 6, '6 s'), opt('secs', 4, '4 s'), opt('secs', 3, '3 s'), opt('secs', 2, '2 s')),
+        card,
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:space-between' },
+          h('span', { class: 'k-muted' }, d.total ? 'Streak ' + d.streak + ' · best ' + d.best : ''),
+          h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))));
+  }
   var drillView = 'verbs';
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : renderNumbers());
   }
 
   // ---------- Questions ----------

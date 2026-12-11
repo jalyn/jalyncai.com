@@ -160,3 +160,9 @@
 .k-vhow { font-size: 13px; margin-left: 10px; }
 .k-date-pick { margin: 14px 0 4px; gap: 8px; flex-wrap: nowrap; }
 .k-date-pick select { flex: 1; min-width: 0; }
+.k-qf-bar { height: 6px; border-radius: 3px; background: var(--tertiary-bg); margin-bottom: 8px; overflow: hidden; }
+.k-qf-bar i { display: block; height: 100%; background: var(--k-accent); animation: k-qf linear forwards; }
+@keyframes k-qf { from { width: 100%; } to { width: 0; } }
+.k-qf-choices { grid-template-columns: repeat(2, 1fr); }
+.k-qf-choices .k-grade { padding: 16px 6px; font-size: 16px; min-height: 64px; overflow-wrap: anywhere; }
+.k-qf-last { margin-top: 10px; font-size: 15px; } .k-qf-last.ok { color: var(--k-accent); } .k-qf-last.miss { color: var(--k-again); }
