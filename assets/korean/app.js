@@ -1068,7 +1068,7 @@
           q.show || done ? speakBtn(q.ko) : null,
           q.clue ? h('div', { class: 'k-note' }, q.clue) : null,
           h('div', { class: 'k-front k-marker', lang: 'ko' }, q.pre,
-            q.show ? h('span', { class: 'k-hl' }, q.key) : h('span', { class: 'k-gap' + (q.key.length > 1 || !done ? ' wide' : '') + (done ? (ok ? ' ok' : ' miss') : '') }, done ? q.key : '\u00a0'), q.post),
+            q.show ? (done ? h('span', { class: 'k-hl' }, q.key) : q.key) : h('span', { class: 'k-gap' + (q.key.length > 1 || !done ? ' wide' : '') + (done ? (ok ? ' ok' : ' miss') : '') }, done ? q.key : '\u00a0'), q.post),
           done ? h('div', { class: 'k-back' },
             h('div', { class: 'k-note' }, q.en),
             ok ? null : h('div', { class: 'k-note k-marker-miss' }, 'You picked "' + d.picked + '". It is "' + q.answer + '".'),
