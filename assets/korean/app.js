@@ -1095,7 +1095,7 @@
   // active units' vocabulary, so nothing here is outside the lesson files.
   var QF_TIME = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일', '일월', '이월', '삼월', '사월', '오월', '유월', '칠월', '팔월', '구월', '시월', '십일월', '십이월',
     '그저께', '어제', '오늘', '내일', '모레', '아침', '낮', '저녁', '밤', '오전', '오후', '주말', '지금', '요즘', '언제', '며칠', '요일', '생일', '시간'];
-  var qf = { set: 'time', input: 'see', secs: 4, q: null, last: null, queue: [], since: 0, right: 0, total: 0, streak: 0, best: 0, token: 0, out: false, timer: null };
+  var qf = { set: 'time', dir: 'ko', input: 'see', secs: 4, q: null, last: null, queue: [], since: 0, right: 0, total: 0, streak: 0, best: 0, token: 0, out: false, timer: null };
   // The "Verb forms" set: a conjugated form (가요, 갔어요, 갈까요?, 가세요, 안 가요) and the choices are
   // the same verb's other forms, so the ear has to catch the ending. Forms come from the verb changer.
   var QF_FORMS = [['yo', 'now'], ['past', 'past'], ['kka', 'shall we?'], ['seyo', 'please do'], ['an', 'not']];
@@ -1139,14 +1139,16 @@
     if (d.queue.length && d.since >= 2) { q = d.queue.shift(); d.since = 0; }
     else { do { q = pickOne(pool); } while (q.ko === prev && ++n < 8); d.since++; }
     var wrong = shuffle(qfOthers(q).filter(function (x) { return x.en !== q.en && x.ko !== q.ko && (!q.group || x.group === q.group); })).slice(0, 3);
-    d.q = { ko: q.ko, en: q.en, group: q.group, choices: shuffle(wrong.map(function (x) { return x.en; }).concat([q.en])) };
+    // dir 'ko': Korean in front, English choices. dir 'en': English in front, Korean choices.
+    var rev = d.dir === 'en';
+    d.q = { ko: q.ko, en: q.en, group: q.group, rev: rev, answer: rev ? q.ko : q.en, choices: shuffle(wrong.map(function (x) { return rev ? x.ko : x.en; }).concat([rev ? q.ko : q.en])) };
     d.out = false;
     var token = ++d.token;
     d.timer = setTimeout(function () {
       if (d.token !== token || session || view !== 'numbers' || drillView !== 'quick') return;
       d.out = true; qfScore(false); render();
-    }, (d.secs + (d.input === 'hear' ? 1.5 : 0)) * 1000);
-    if (d.input === 'hear') speak(q.ko, 0.9);
+    }, (d.secs + (d.input === 'hear' && !rev ? 1.5 : 0)) * 1000);
+    if (d.input === 'hear' && !rev) speak(q.ko, 0.9);
   }
   function qfScore(ok) {
     var d = qf;
@@ -1174,19 +1176,21 @@
     if (pool.length < (d.set === 'missed' ? 1 : 4)) card = h('p', { class: 'k-muted' }, d.set === 'missed' ? 'No misses recorded. Nice.' : 'Not enough words in this set yet.');
     else if (!q) card = h('button', { class: 'k-btn primary', style: 'display:block;width:100%;padding:16px', onclick: function () { qfNext(); render(); } }, 'Start (' + pool.length + ' words)');
     else card = [
-      h('div', { class: 'k-qf-bar' }, d.out ? null : h('i', { style: 'animation-duration:' + (d.secs + (d.input === 'hear' ? 1.5 : 0)) + 's' })),
+      h('div', { class: 'k-qf-bar' }, d.out ? null : h('i', { style: 'animation-duration:' + (d.secs + (d.input === 'hear' && !q.rev ? 1.5 : 0)) + 's' })),
       h('div', { class: 'k-card k-listen' },
         h('span', { class: 'k-card-tag' }, 'Quick fire'),
-        d.input === 'hear' && !d.out ? h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.9); } }, '🔊 Again')
-          : [speakBtn(q.ko), ko('div', 'k-front', q.ko)],
-        d.out ? h('div', { class: 'k-back' }, h('div', { class: 'k-answer' }, q.en), h('div', { class: 'k-note k-marker-miss' }, 'Out of time. It comes back in a moment.')) : null),
+        q.rev ? [d.out ? speakBtn(q.ko) : null, h('div', { class: 'k-front k-qf-en' }, q.en)]
+          : d.input === 'hear' && !d.out ? h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.9); } }, '🔊 Again')
+            : [speakBtn(q.ko), ko('div', 'k-front', q.ko)],
+        d.out ? h('div', { class: 'k-back' }, q.rev ? ko('div', 'k-answer', q.ko) : h('div', { class: 'k-answer' }, q.en), h('div', { class: 'k-note k-marker-miss' }, 'Out of time. It comes back in a moment.')) : null),
       d.out ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { d.last = null; qfNext(); render(); } }, 'Next')
         : h('div', { class: 'k-grades k-qf-choices' }, q.choices.map(function (c) {
-          return h('button', { class: 'k-grade', onclick: function () {
-            var ok = c === q.en;
+          return h('button', q.rev ? { class: 'k-grade k-qf-ko', lang: 'ko', onclick: tap } : { class: 'k-grade', onclick: tap }, c);
+          function tap() {
+            var ok = c === q.answer;
             qfScore(ok); d.last = { ok: ok, ko: q.ko, en: q.en, picked: c };
             qfNext(); render();
-          } }, c);
+          }
         })),
       d.last ? h('div', { class: 'k-qf-last ' + (d.last.ok ? 'ok' : 'miss') }, (d.last.ok ? '✓ ' : '✗ '), ko('b', null, d.last.ko), ' = ' + d.last.en + (d.last.ok ? '' : ' (you picked "' + d.last.picked + '")')) : null];
     return h('div', null,
@@ -1195,7 +1199,8 @@
         h('p', { class: 'k-muted' }, 'One word, four choices, a few seconds. Tap the meaning and the next word appears at once. A miss comes back. Not part of daily review.'),
         h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('set', 'time', 'Time words'), unitActive(5) ? opt('set', 'forms', 'Verb forms') : null, opt('set', 'verbs', 'Verbs'), opt('set', 'all', 'All words'), missed.length ? opt('set', 'missed', 'My misses (' + missed.length + ')') : null,
           units.map(function (L) { return opt('set', L.id, String(L.title).split(':')[0]); })),
-        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('input', 'see', 'See it'), canSpeak ? opt('input', 'hear', '🔊 Hear it') : null),
+        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('dir', 'ko', 'Korean → English'), opt('dir', 'en', 'English → Korean')),
+        d.dir === 'en' ? null : h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('input', 'see', 'See it'), canSpeak ? opt('input', 'hear', '🔊 Hear it') : null),
         h('div', { class: 'k-row', style: 'margin-bottom:12px' }, opt('secs', 6, '6 s'), opt('secs', 4, '4 s'), opt('secs', 3, '3 s'), opt('secs', 2, '2 s')),
         card,
         h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:space-between' },

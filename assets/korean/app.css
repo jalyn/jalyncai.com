@@ -167,3 +167,4 @@
 .k-qf-choices .k-grade { padding: 16px 6px; font-size: 16px; min-height: 64px; overflow-wrap: anywhere; }
 .k-qf-last { margin-top: 10px; font-size: 15px; } .k-qf-last.ok { color: var(--k-accent); } .k-qf-last.miss { color: var(--k-again); }
 .k-qf-miss td { font-size: 16px; vertical-align: middle; } .k-qf-miss td:first-child { font-size: 19px; white-space: nowrap; }
+.k-qf-choices .k-qf-ko { font-size: 21px; } .k-front.k-qf-en { font-size: 26px; }

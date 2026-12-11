@@ -88,7 +88,8 @@ and "로 or 으로". Its sentences are composed by the app from those patterns, 
 book; the book's own Unit 8 conversations (pp.116-122) are in the lesson file's `dialogues`.
 
 Quick fire (Jalyn asked for speed) shows or speaks one vocabulary word of the active units with
-four English choices and a 2-6 second clock; tapping an answer brings the next word at once and a
+four English choices and a 2-6 second clock (or, with "English → Korean", the English with four
+Korean choices); tapping an answer brings the next word at once and a
 miss or timeout returns after two others. Sets: time words (`QF_TIME` in `app.js`, looked up in
 the units' `vocab`), verb forms (a conjugated form from the verb changer; the choices are the same
 verb's other forms), verbs (`ko` ending in 다), all words, or one unit. Misses and timeouts are
