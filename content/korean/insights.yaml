@@ -249,6 +249,7 @@
     - "The example sentences for 아주, 같이, 못, 이따가 and 질문 on these cards are ones I put together from your book's words, because the pages you sent have no sentence with them."
     - "그리고 joins sentences. To join two nouns the book uses 하고 (월요일하고 목요일)."
     - "같이 is said 가치."
+    - "그럼 and 지금 get mixed up because they look alike: two syllables, a ㄱ, an ㅡ, a final ㅁ, and both open a sentence. Split them by their meaningful half. 지금 ends in 금, which is 今 (now), so it is about time. 그럼 starts with 그 (that, as in 이 / 그 / 저), so it points back at what was just said: that being so, then."
   checks:
     - { unit: 5, q: "＿ 뭐 해요? (What are you doing now?)", a: "지금", why: "只今. This moment. A time setter: first in the sentence, no particle." }
     - { unit: 5, q: "＿ 운동해요? (Do you exercise these days?)", a: "요즘", why: "A stretch of time around now, not this minute. Same front seat." }
@@ -264,6 +265,9 @@
     - { unit: 6, q: "＿ 학교에 가요? (When do you go to school?)", a: "언제", why: "The question version of a time setter, in the same seat." }
     - { unit: 6, q: "여섯 시 반＿ 일어나요. (I get up around six thirty.)", a: "쯤", why: "It sticks onto the time with no space." }
     - { unit: 5, q: "＿ 있어요? (Do you have a question?)", a: "질문", why: "質問. An ordinary noun, the thing that exists." }
+    - { unit: 7, q: "그럼 or 지금: which one has 今 (now) in it?", a: "지금", why: "지금 is 只今, and 금 is 今. 그럼 starts with 그 (that) and points back at what was just said." }
+    - { unit: 6, q: "＿ 몇 시예요? (What time is it now?)", a: "지금", why: "It sets the time: this moment. 금 is 今." }
+    - { unit: 7, q: "그럼 or 지금: which one answers what the other person just said?", a: "그럼", why: "그 is that. 그럼 is that being so, then. 지금 only says when." }
 
 - id: time-ladder
   title: "Time, rung by rung: minutes, hours, days, weeks, months, years"
