@@ -38,6 +38,632 @@ vocab:
   - { ko: 왼쪽, en: left side }
   - { ko: 오른쪽, en: right side }
   - { ko: 시간, en: hour(s) of duration, note: "with native numbers (한 시간, 두 시간)" }
+  # Expressions and conversation pages (pp.115-122)
+  - { ko: 근처, en: "vicinity / nearby", note: "이 근처에 N이/가 있어요? = is there an N around here?" }
+  - { ko: 쭉, en: "straight (on)", note: "앞으로 쭉 가세요 = go straight ahead" }
+  - { ko: 얼마나, en: "how long / how much", note: "얼마나 걸려요? = how long does it take? 얼마 on its own asks a price" }
+  - { ko: 이쪽, en: "this way / this side" }
+  - { ko: 고맙습니다, en: "thank you", note: "감사합니다 means the same" }
+  - { ko: 감사합니다, en: "thank you (감사)", note: "感謝. Same as 고맙습니다" }
+  - { ko: 휴대 전화, en: "mobile phone", note: "携帶 電話" }
+  - { ko: 치즈, en: "cheese" }
+  # Jalyn's handwritten class notes on pp.115 and 118
+  - { ko: 밖, en: "outside", note: "class note; the opposite of 안" }
+  - { ko: 지하, en: "underground / basement", note: "class note. 地下, as in 지하철" }
+
+# Conversations from the unit's Key Dialogues, Practice and Conversation Drills pages
+# (pp.116-122). Lines marked "book" are the book's own; the rest fill the book's substitution
+# tables and maps into its model lines (minutes are spelled out for speaking).
+dialogues:
+  - q: "방에 컴퓨터가 있어요?"   # book
+    cue: "yes"
+    a: "네, 있어요."
+    en: "Do you have a computer in your room? / Yes, I do."
+    q_lit: "room-[at] computer-[described] exist?"
+    q_parts:
+      - { w: "방", role: "noun", gloss: "room" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "컴퓨터", role: "noun", gloss: "computer" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, exist."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "방에 옷장이 있어요?"   # book
+    cue: "no"
+    a: "아니요, 없어요."
+    en: "Do you have a closet in your room? / No, I don't."
+    q_lit: "room-[at] wardrobe-[described] exist?"
+    q_parts:
+      - { w: "방", role: "noun", gloss: "room" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "옷장", role: "noun", gloss: "wardrobe" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "no, not-exist."
+    a_parts:
+      - { w: "아니요", role: "other", gloss: "no" }
+      - { w: "없", role: "stem", gloss: "not exist (없다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "방에 텔레비전이 있어요?"   # book
+    cue: "yes"
+    a: "네, 있어요."
+    en: "Do you have a television in your room? / Yes, I do."
+    q_lit: "room-[at] television-[described] exist?"
+    q_parts:
+      - { w: "방", role: "noun", gloss: "room" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "텔레비전", role: "noun", gloss: "television" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, exist."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "방에 냉장고가 있어요?"
+    cue: "no"
+    a: "아니요, 없어요."
+    en: "Do you have a refrigerator in your room? / No, I don't."
+    q_lit: "room-[at] refrigerator-[described] exist?"
+    q_parts:
+      - { w: "방", role: "noun", gloss: "room" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "냉장고", role: "noun", gloss: "refrigerator" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "no, not-exist."
+    a_parts:
+      - { w: "아니요", role: "other", gloss: "no" }
+      - { w: "없", role: "stem", gloss: "not exist (없다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "방에 침대가 있어요?"
+    cue: "yes"
+    a: "네, 있어요."
+    en: "Do you have a bed in your room? / Yes, I do."
+    q_lit: "room-[at] bed-[described] exist?"
+    q_parts:
+      - { w: "방", role: "noun", gloss: "room" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "침대", role: "noun", gloss: "bed" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, exist."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "방에 소파가 있어요?"
+    cue: "no"
+    a: "아니요, 없어요."
+    en: "Do you have a sofa in your room? / No, I don't."
+    q_lit: "room-[at] sofa-[described] exist?"
+    q_parts:
+      - { w: "방", role: "noun", gloss: "room" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "소파", role: "noun", gloss: "sofa" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "no, not-exist."
+    a_parts:
+      - { w: "아니요", role: "other", gloss: "no" }
+      - { w: "없", role: "stem", gloss: "not exist (없다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "책이 어디에 있어요?"   # book
+    cue: "on the desk"
+    a: "책상 위에 있어요."
+    en: "Where is the book? / It's on the desk."
+    q_lit: "book-[described] where-[at] exist?"
+    q_parts:
+      - { w: "책", role: "noun", gloss: "book" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "어디", role: "question", gloss: "where" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "desk top-[at] exist."
+    a_parts:
+      - { w: "책상", role: "noun", gloss: "desk" }
+      - { w: "위", role: "noun", gloss: "top" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "식당이 몇 층에 있어요?"   # book
+    cue: "on the third floor"
+    a: "삼 층에 있어요."
+    en: "What floor is the restaurant on? / It's on the third floor."
+    q_lit: "restaurant-[described] how many floor-[at] exist?"
+    q_parts:
+      - { w: "식당", role: "noun", gloss: "restaurant" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "몇", role: "question", gloss: "how many" }
+      - { w: "층", role: "noun", gloss: "floor" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "3 floor-[at] exist."
+    a_parts:
+      - { w: "삼", role: "other", gloss: "3" }
+      - { w: "층", role: "noun", gloss: "floor" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "이 근처에 세탁소가 있어요?"   # book
+    cue: "yes"
+    a: "네, 있어요."
+    en: "Is there a dry cleaner's around here? / Yes, there is."
+    q_lit: "this vicinity-[at] dry cleaner's-[described] exist?"
+    q_parts:
+      - { w: "이", role: "other", gloss: "this" }
+      - { w: "근처", role: "noun", gloss: "vicinity, nearby" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "세탁소", role: "noun", gloss: "dry cleaner's" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, exist."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "이 버스는 서울대학교로 가요?"   # book
+    cue: "yes"
+    a: "네, 가요."
+    en: "Does this bus go to Seoul National University? / Yes, it does."
+    q_lit: "this bus-[topic] Seoul National University-[toward] go?"
+    q_parts:
+      - { w: "이", role: "other", gloss: "this" }
+      - { w: "버스", role: "noun", gloss: "bus" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "서울대학교", role: "noun", gloss: "Seoul National University" }
+      - { w: "로", role: "place", gloss: "toward" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+    a_lit: "yes, go."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+  - q: "지하철역까지 얼마나 걸려요?"   # book
+    cue: "about 10 minutes"
+    a: "십 분쯤 걸려요."
+    en: "How long does it take to the subway station? / It takes about 10 minutes."
+    q_lit: "subway station-[as-far-as] how-long takes?"
+    q_parts:
+      - { w: "지하철역", role: "noun", gloss: "subway station" }
+      - { w: "까지", role: "place", gloss: "as far as" }
+      - { w: "얼마나", role: "question", gloss: "how long / how much" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+    a_lit: "10 minutes-about takes."
+    a_parts:
+      - { w: "십", role: "other", gloss: "10" }
+      - { w: "분", role: "noun", gloss: "minute(s)" }
+      - { w: "쯤", role: "other", gloss: "about" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+  - q: "세탁소까지 얼마나 걸려요?"   # book
+    cue: "10 minutes"
+    a: "십 분 걸려요."
+    en: "How long does it take to the dry cleaner's? / It takes 10 minutes."
+    q_lit: "dry cleaner's-[as-far-as] how-long takes?"
+    q_parts:
+      - { w: "세탁소", role: "noun", gloss: "dry cleaner's" }
+      - { w: "까지", role: "place", gloss: "as far as" }
+      - { w: "얼마나", role: "question", gloss: "how long / how much" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+    a_lit: "10 minutes takes."
+    a_parts:
+      - { w: "십", role: "other", gloss: "10" }
+      - { w: "분", role: "noun", gloss: "minute(s)" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+  - q: "가게까지 얼마나 걸려요?"
+    cue: "5 minutes"
+    a: "오 분 걸려요."
+    en: "How long does it take to the shop? / It takes 5 minutes."
+    q_lit: "shop-[as-far-as] how-long takes?"
+    q_parts:
+      - { w: "가게", role: "noun", gloss: "shop" }
+      - { w: "까지", role: "place", gloss: "as far as" }
+      - { w: "얼마나", role: "question", gloss: "how long / how much" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+    a_lit: "5 minutes takes."
+    a_parts:
+      - { w: "오", role: "other", gloss: "5" }
+      - { w: "분", role: "noun", gloss: "minute(s)" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+  - q: "우체국까지 얼마나 걸려요?"
+    cue: "30 minutes"
+    a: "삼십 분 걸려요."
+    en: "How long does it take to the post office? / It takes 30 minutes."
+    q_lit: "post office-[as-far-as] how-long takes?"
+    q_parts:
+      - { w: "우체국", role: "noun", gloss: "post office" }
+      - { w: "까지", role: "place", gloss: "as far as" }
+      - { w: "얼마나", role: "question", gloss: "how long / how much" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+    a_lit: "30 minutes takes."
+    a_parts:
+      - { w: "삼십", role: "other", gloss: "30" }
+      - { w: "분", role: "noun", gloss: "minute(s)" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+  - q: "백화점까지 얼마나 걸려요?"
+    cue: "one hour"
+    a: "한 시간 걸려요."
+    en: "How long does it take to the department store? / It takes one hour."
+    q_lit: "department store-[as-far-as] how-long takes?"
+    q_parts:
+      - { w: "백화점", role: "noun", gloss: "department store" }
+      - { w: "까지", role: "place", gloss: "as far as" }
+      - { w: "얼마나", role: "question", gloss: "how long / how much" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+    a_lit: "one hour takes."
+    a_parts:
+      - { w: "한", role: "other", gloss: "one (하나 before a counter)" }
+      - { w: "시간", role: "noun", gloss: "hour(s)" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+  - q: "은행까지 얼마나 걸려요?"
+    cue: "15 minutes"
+    a: "십오 분 걸려요."
+    en: "How long does it take to the bank? / It takes 15 minutes."
+    q_lit: "bank-[as-far-as] how-long takes?"
+    q_parts:
+      - { w: "은행", role: "noun", gloss: "bank" }
+      - { w: "까지", role: "place", gloss: "as far as" }
+      - { w: "얼마나", role: "question", gloss: "how long / how much" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+    a_lit: "15 minutes takes."
+    a_parts:
+      - { w: "십오", role: "other", gloss: "15" }
+      - { w: "분", role: "noun", gloss: "minute(s)" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+  - q: "생선이 어디에 있어요?"   # book
+    cue: "straight to the left, next to the meat shop"
+    a: "왼쪽으로 쭉 가세요. 생선은 고기 가게 옆에 있어요."
+    en: "Where is the fish? / Go straight to the left. The fish is next to the meat shop."
+    q_lit: "fish-[described] where-[at] exist?"
+    q_parts:
+      - { w: "생선", role: "noun", gloss: "fish" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "어디", role: "question", gloss: "where" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "left-[toward] straight please-go. fish-[topic] meat shop beside-[at] exist."
+    a_parts:
+      - { w: "왼쪽", role: "noun", gloss: "left side" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "생선", role: "noun", gloss: "fish" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "고기", role: "noun", gloss: "meat" }
+      - { w: "가게", role: "noun", gloss: "shop" }
+      - { w: "옆", role: "noun", gloss: "side, beside" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "주스는 어디에 있어요?"   # book
+    cue: "straight ahead, next to the liquor"
+    a: "앞으로 쭉 가세요. 술 옆에 있어요."
+    en: "Where is the juice? / Go straight ahead. It's next to the liquor."
+    q_lit: "juice-[topic] where-[at] exist?"
+    q_parts:
+      - { w: "주스", role: "noun", gloss: "juice" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "어디", role: "question", gloss: "where" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "front-[toward] straight please-go. liquor beside-[at] exist."
+    a_parts:
+      - { w: "앞", role: "noun", gloss: "front" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "술", role: "noun", gloss: "liquor" }
+      - { w: "옆", role: "noun", gloss: "side, beside" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "야채가 어디에 있어요?"
+    cue: "straight to the right, next to the fruit"
+    a: "오른쪽으로 쭉 가세요. 야채는 과일 옆에 있어요."
+    en: "Where are the vegetables? / Go straight to the right. The vegetables are next to the fruit."
+    q_lit: "vegetables-[described] where-[at] exist?"
+    q_parts:
+      - { w: "야채", role: "noun", gloss: "vegetables" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "어디", role: "question", gloss: "where" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "right-[toward] straight please-go. vegetables-[topic] fruit beside-[at] exist."
+    a_parts:
+      - { w: "오른쪽", role: "noun", gloss: "right side" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "야채", role: "noun", gloss: "vegetables" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "과일", role: "noun", gloss: "fruit" }
+      - { w: "옆", role: "noun", gloss: "side, beside" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "우유는 어디에 있어요?"
+    cue: "straight ahead, next to the juice"
+    a: "앞으로 쭉 가세요. 주스 옆에 있어요."
+    en: "Where is the milk? / Go straight ahead. It's next to the juice."
+    q_lit: "milk-[topic] where-[at] exist?"
+    q_parts:
+      - { w: "우유", role: "noun", gloss: "milk" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "어디", role: "question", gloss: "where" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "front-[toward] straight please-go. juice beside-[at] exist."
+    a_parts:
+      - { w: "앞", role: "noun", gloss: "front" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "주스", role: "noun", gloss: "juice" }
+      - { w: "옆", role: "noun", gloss: "side, beside" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "고기가 어디에 있어요?"
+    cue: "straight to the left, next to the fish shop"
+    a: "왼쪽으로 쭉 가세요. 고기는 생선 가게 옆에 있어요."
+    en: "Where is the meat? / Go straight to the left. The meat is next to the fish shop."
+    q_lit: "meat-[described] where-[at] exist?"
+    q_parts:
+      - { w: "고기", role: "noun", gloss: "meat" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "어디", role: "question", gloss: "where" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "left-[toward] straight please-go. meat-[topic] fish shop beside-[at] exist."
+    a_parts:
+      - { w: "왼쪽", role: "noun", gloss: "left side" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "고기", role: "noun", gloss: "meat" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "생선", role: "noun", gloss: "fish" }
+      - { w: "가게", role: "noun", gloss: "shop" }
+      - { w: "옆", role: "noun", gloss: "side, beside" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "과일은 어디에 있어요?"
+    cue: "straight to the right, next to the vegetables"
+    a: "오른쪽으로 쭉 가세요. 야채 옆에 있어요."
+    en: "Where is the fruit? / Go straight to the right. It's next to the vegetables."
+    q_lit: "fruit-[topic] where-[at] exist?"
+    q_parts:
+      - { w: "과일", role: "noun", gloss: "fruit" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "어디", role: "question", gloss: "where" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "right-[toward] straight please-go. vegetables beside-[at] exist."
+    a_parts:
+      - { w: "오른쪽", role: "noun", gloss: "right side" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "야채", role: "noun", gloss: "vegetables" }
+      - { w: "옆", role: "noun", gloss: "side, beside" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "술이 어디에 있어요?"
+    cue: "straight ahead, next to the cola"
+    a: "앞으로 쭉 가세요. 술은 콜라 옆에 있어요."
+    en: "Where is the liquor? / Go straight ahead. The liquor is next to the cola."
+    q_lit: "liquor-[described] where-[at] exist?"
+    q_parts:
+      - { w: "술", role: "noun", gloss: "liquor" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "어디", role: "question", gloss: "where" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "front-[toward] straight please-go. liquor-[topic] cola beside-[at] exist."
+    a_parts:
+      - { w: "앞", role: "noun", gloss: "front" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "술", role: "noun", gloss: "liquor" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "콜라", role: "noun", gloss: "cola" }
+      - { w: "옆", role: "noun", gloss: "side, beside" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "아이스크림은 어디에 있어요?"
+    cue: "straight to the right, next to the cheese"
+    a: "오른쪽으로 쭉 가세요. 치즈 옆에 있어요."
+    en: "Where is the ice cream? / Go straight to the right. It's next to the cheese."
+    q_lit: "ice cream-[topic] where-[at] exist?"
+    q_parts:
+      - { w: "아이스크림", role: "noun", gloss: "ice cream" }
+      - { w: "은", role: "topic", gloss: "topic" }
+      - { w: "어디", role: "question", gloss: "where" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "right-[toward] straight please-go. cheese beside-[at] exist."
+    a_parts:
+      - { w: "오른쪽", role: "noun", gloss: "right side" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "치즈", role: "noun", gloss: "cheese" }
+      - { w: "옆", role: "noun", gloss: "side, beside" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "이 근처에 백화점이 있어요?"   # book
+    cue: "yes: straight this way, then on the right"
+    a: "네, 있어요. 이쪽으로 쭉 가세요. 그럼 오른쪽에 있어요."
+    en: "Is there a department store around here? / Yes, there is. Go straight this way. Then it's on the right."
+    q_lit: "this vicinity-[at] department store-[described] exist?"
+    q_parts:
+      - { w: "이", role: "other", gloss: "this" }
+      - { w: "근처", role: "noun", gloss: "vicinity, nearby" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "백화점", role: "noun", gloss: "department store" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, exist. this way-[toward] straight please-go. then right-[at] exist."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+      - { w: "이쪽", role: "noun", gloss: "this way" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "그럼", role: "linker", gloss: "then, in that case" }
+      - { w: "오른쪽", role: "noun", gloss: "right side" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "이 근처에 우체국이 있어요?"
+    cue: "yes: straight this way, then on the left"
+    a: "네, 있어요. 이쪽으로 쭉 가세요. 그럼 왼쪽에 있어요."
+    en: "Is there a post office around here? / Yes, there is. Go straight this way. Then it's on the left."
+    q_lit: "this vicinity-[at] post office-[described] exist?"
+    q_parts:
+      - { w: "이", role: "other", gloss: "this" }
+      - { w: "근처", role: "noun", gloss: "vicinity, nearby" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "우체국", role: "noun", gloss: "post office" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, exist. this way-[toward] straight please-go. then left-[at] exist."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+      - { w: "이쪽", role: "noun", gloss: "this way" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "그럼", role: "linker", gloss: "then, in that case" }
+      - { w: "왼쪽", role: "noun", gloss: "left side" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "이 근처에 세탁소가 있어요?"
+    cue: "yes: straight this way, then on the right"
+    a: "네, 있어요. 이쪽으로 쭉 가세요. 그럼 오른쪽에 있어요."
+    en: "Is there a dry cleaner's around here? / Yes, there is. Go straight this way. Then it's on the right."
+    q_lit: "this vicinity-[at] dry cleaner's-[described] exist?"
+    q_parts:
+      - { w: "이", role: "other", gloss: "this" }
+      - { w: "근처", role: "noun", gloss: "vicinity, nearby" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "세탁소", role: "noun", gloss: "dry cleaner's" }
+      - { w: "가", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, exist. this way-[toward] straight please-go. then right-[at] exist."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+      - { w: "이쪽", role: "noun", gloss: "this way" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "그럼", role: "linker", gloss: "then, in that case" }
+      - { w: "오른쪽", role: "noun", gloss: "right side" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "이 근처에 은행이 있어요?"
+    cue: "yes: straight this way, then on the left"
+    a: "네, 있어요. 이쪽으로 쭉 가세요. 그럼 왼쪽에 있어요."
+    en: "Is there a bank around here? / Yes, there is. Go straight this way. Then it's on the left."
+    q_lit: "this vicinity-[at] bank-[described] exist?"
+    q_parts:
+      - { w: "이", role: "other", gloss: "this" }
+      - { w: "근처", role: "noun", gloss: "vicinity, nearby" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "은행", role: "noun", gloss: "bank" }
+      - { w: "이", role: "subject", gloss: "described" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, exist. this way-[toward] straight please-go. then left-[at] exist."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+      - { w: "이쪽", role: "noun", gloss: "this way" }
+      - { w: "으로", role: "place", gloss: "toward" }
+      - { w: "쭉", role: "adverb", gloss: "straight on" }
+      - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - { w: "그럼", role: "linker", gloss: "then, in that case" }
+      - { w: "왼쪽", role: "noun", gloss: "left side" }
+      - { w: "에", role: "place", gloss: "at (location)" }
+      - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "얼마나 걸려요?"   # book
+    cue: "about 10 minutes"
+    a: "십 분쯤 걸려요."
+    en: "How long does it take? / It takes about 10 minutes."
+    q_lit: "how-long takes?"
+    q_parts:
+      - { w: "얼마나", role: "question", gloss: "how long / how much" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+    a_lit: "10 minutes-about takes."
+    a_parts:
+      - { w: "십", role: "other", gloss: "10" }
+      - { w: "분", role: "noun", gloss: "minute(s)" }
+      - { w: "쯤", role: "other", gloss: "about" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+  - q: "얼마나 걸려요?"
+    cue: "about 5 minutes"
+    a: "오 분쯤 걸려요."
+    en: "How long does it take? / It takes about 5 minutes."
+    q_lit: "how-long takes?"
+    q_parts:
+      - { w: "얼마나", role: "question", gloss: "how long / how much" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+    a_lit: "5 minutes-about takes."
+    a_parts:
+      - { w: "오", role: "other", gloss: "5" }
+      - { w: "분", role: "noun", gloss: "minute(s)" }
+      - { w: "쯤", role: "other", gloss: "about" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+  - q: "십 분쯤 걸려요."   # book
+    cue: "thank them"
+    a: "고맙습니다."
+    en: "It takes about 10 minutes. / Thank you."
+    q_lit: "10 minutes-about takes."
+    q_parts:
+      - { w: "십", role: "other", gloss: "10" }
+      - { w: "분", role: "noun", gloss: "minute(s)" }
+      - { w: "쯤", role: "other", gloss: "about" }
+      - { w: "걸려요", role: "stem", gloss: "take time (걸리다 + 어요)" }
+    a_lit: "thank-you."
+    a_parts:
+      - { w: "고맙습니다", role: "other", gloss: "thank you (set phrase)" }
 
 grammar:
   - pattern: N이/가 N'에 있다/없다
@@ -80,6 +706,51 @@ grammar:
       - ko: 우산이 가방 안에 있어요.
         en: The umbrella is inside the bag.
         blank: 안
+      - ko: 책이 침대 위에 있어요.
+        en: The book is on the bed.
+        lit: "book-[described] bed top-[at] exist."
+        parts:
+          - { w: "책", role: "noun", gloss: "book" }
+          - { w: "이", role: "subject", gloss: "described" }
+          - { w: "침대", role: "noun", gloss: "bed" }
+          - { w: "위", role: "noun", gloss: "top" }
+          - { w: "에", role: "place", gloss: "at (location)" }
+          - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
+      - ko: 시계가 의자 옆에 있어요.
+        en: The clock is beside the chair.
+        lit: "clock-[described] chair beside-[at] exist."
+        parts:
+          - { w: "시계", role: "noun", gloss: "clock" }
+          - { w: "가", role: "subject", gloss: "described" }
+          - { w: "의자", role: "noun", gloss: "chair" }
+          - { w: "옆", role: "noun", gloss: "side, beside" }
+          - { w: "에", role: "place", gloss: "at (location)" }
+          - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
+      - ko: 휴대 전화가 의자 아래에 있어요.
+        en: The mobile phone is under the chair.
+        lit: "portable telephone-[described] chair under-[at] exist."
+        parts:
+          - { w: "휴대", role: "noun", gloss: "portable" }
+          - { w: "전화", role: "noun", gloss: "telephone" }
+          - { w: "가", role: "subject", gloss: "described" }
+          - { w: "의자", role: "noun", gloss: "chair" }
+          - { w: "아래", role: "noun", gloss: "under" }
+          - { w: "에", role: "place", gloss: "at (location)" }
+          - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
+      - ko: 책상이 침대 옆에 있어요.
+        en: The desk is beside the bed.
+        lit: "desk-[described] bed beside-[at] exist."
+        parts:
+          - { w: "책상", role: "noun", gloss: "desk" }
+          - { w: "이", role: "subject", gloss: "described" }
+          - { w: "침대", role: "noun", gloss: "bed" }
+          - { w: "옆", role: "noun", gloss: "side, beside" }
+          - { w: "에", role: "place", gloss: "at (location)" }
+          - { w: "있", role: "stem", gloss: "exist / have (있다)" }
+          - { w: "어요", role: "ending", gloss: "polite present" }
 
   - pattern: N(으)로 가다/오다
     meaning: go / come toward N (direction)
@@ -103,6 +774,51 @@ grammar:
         blank: 로
       - ko: 앞으로 오세요.
         en: Please come to the front.
+      - ko: 오른쪽으로 가세요.
+        en: Please go to the right.
+        lit: "right-[toward] please-go."
+        parts:
+          - { w: "오른쪽", role: "noun", gloss: "right side" }
+          - { w: "으로", role: "place", gloss: "toward" }
+          - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - ko: 왼쪽으로 가세요.
+        en: Please go to the left.
+        lit: "left-[toward] please-go."
+        parts:
+          - { w: "왼쪽", role: "noun", gloss: "left side" }
+          - { w: "으로", role: "place", gloss: "toward" }
+          - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - ko: 앞으로 가세요.
+        en: Please go forward.
+        lit: "front-[toward] please-go."
+        parts:
+          - { w: "앞", role: "noun", gloss: "front" }
+          - { w: "으로", role: "place", gloss: "toward" }
+          - { w: "가세요", role: "stem", gloss: "please go (가다 + 세요)" }
+      - ko: 뒤로 가요.
+        en: I am going to the back.
+        blank: 로
+        lit: "back-[toward] go."
+        parts:
+          - { w: "뒤", role: "noun", gloss: "back" }
+          - { w: "로", role: "place", gloss: "toward" }
+          - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+      - ko: 한국으로 왔어요.
+        en: I came to Korea.
+        blank: 으로
+        lit: "Korea-[toward] came."
+        parts:
+          - { w: "한국", role: "noun", gloss: "Korea" }
+          - { w: "으로", role: "place", gloss: "toward" }
+          - { w: "왔어요", role: "stem", gloss: "came (오다 + 았어요)" }
+      - ko: 옆으로 오세요.
+        en: Please come to the side.
+        blank: 으로
+        lit: "beside-[toward] please-come."
+        parts:
+          - { w: "옆", role: "noun", gloss: "side, beside" }
+          - { w: "으로", role: "place", gloss: "toward" }
+          - { w: "오세요", role: "stem", gloss: "please come (오다 + 세요)" }
 
   - pattern: N까지
     meaning: to / as far as N
