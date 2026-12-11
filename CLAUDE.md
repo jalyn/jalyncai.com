@@ -53,7 +53,8 @@ book has no future tense in Units 2-9, so there is no future exercise.
 
 The listening drill plays each distinct dialogue `q` and grammar example of the active units
 through the device's Korean voice with the text hidden, then reveals the Korean, then the
-meaning and, for a dialogue, a model reply.
+meaning and, for a dialogue, a model reply. A dialogue `q` that is a written prompt (it contains `+` or `:`)
+is left out, since nobody says it.
 
 The marker drill blanks one 은/는, 이/가 or 을/를 in a sentence of an active unit and asks for
 it. It is generated from `parts`: every segment whose role is topic, subject or object and
