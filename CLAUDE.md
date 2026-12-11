@@ -58,6 +58,10 @@ example as its answer unless that is a question too; put `answered: false` on a 
 next example is not its answer. A dialogue `q` that is a written prompt (it contains `+` or `:`)
 is left out, since nobody says it.
 
+Once Unit 7 is active the listening drill has a "Dates" side (Jalyn asked for it): a random
+month and day are spoken inside one of a few Unit 7 sentence frames (`DATE_FRAMES` in
+`app.js`), and the month and day are picked from two lists.
+
 The marker drill blanks one 은/는, 이/가 or 을/를 in a sentence of an active unit and asks for
 it. It is generated from `parts`: every segment whose role is topic, subject or object and
 whose `w` is one of those six.
