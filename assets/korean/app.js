@@ -1113,16 +1113,24 @@
     return out;
   }
   function qfPool() {
-    var seen = {}, all = [];
+    var seen = {}, all = [], yo = {};
     if (qf.set === 'missed') return Object.keys(state.qfMiss).map(function (k) { return { ko: k, en: state.qfMiss[k].en, group: state.qfMiss[k].group }; });
     if (qf.set === 'forms') return qfForms();
+    // Jalyn asked (11 Dec 2026) for verbs and adjectives in the form she hears, not the 다 form:
+    // each is shown as its 요 form from the 아요/어요 list. A verb with no 요 form there is left out.
+    lessons.forEach(function (L) {
+      (L.grammar || []).forEach(function (g) { if (g.meaning_cards) (g.forms || []).forEach(function (f) { yo[f.from] = f.to; }); });
+    });
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
       (L.vocab || []).forEach(function (v) {
         var k = String(v.ko), en = String(v.en || '').replace(/ · .*$/, '');
+        var verb = !!yo[k] || (/[가-힣]다$/.test(k) && /^(not )?to /.test(en));
         if (!en || seen[k]) return;
-        if (qf.set === 'time' ? QF_TIME.indexOf(k) < 0 : qf.set === 'verbs' ? !/다$/.test(k) : qf.set !== 'all' && qf.set !== L.id) return;
-        seen[k] = true; all.push({ ko: k, en: en });
+        if (qf.set === 'time' ? QF_TIME.indexOf(k) < 0 : qf.set === 'verbs' ? !verb : qf.set !== 'all' && qf.set !== L.id) return;
+        seen[k] = true;
+        if (verb && !yo[k]) return;
+        all.push({ ko: yo[k] || k, en: en });
       });
     });
     return all;

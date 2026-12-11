@@ -857,6 +857,7 @@ grammar:
       - { from: 주다, to: 줘요 }
       - { from: 앉다, to: 앉아요, sound: "안자요", from_sound: "안따" }
       - { from: 기다리다, to: 기다려요 }
+      - { from: 걸리다, to: 걸려요, kka: false, seyo: false }   # Unit 8 word; 걸려요 is the book's own form (p.120)
       - { from: 쉬다, to: 쉬어요 }
       - { from: 숙제하다, to: 숙제해요, neg: "숙제 안 해요" }
       - { from: 수영하다, to: 수영해요, neg: "수영 안 해요" }
