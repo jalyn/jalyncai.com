@@ -1095,8 +1095,25 @@
   var QF_TIME = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일', '일월', '이월', '삼월', '사월', '오월', '유월', '칠월', '팔월', '구월', '시월', '십일월', '십이월',
     '그저께', '어제', '오늘', '내일', '모레', '아침', '낮', '저녁', '밤', '오전', '오후', '주말', '지금', '요즘', '언제', '며칠', '요일', '생일', '시간'];
   var qf = { set: 'time', input: 'see', secs: 4, q: null, last: null, queue: [], since: 0, right: 0, total: 0, streak: 0, best: 0, token: 0, out: false, timer: null };
+  // The "Verb forms" set: a conjugated form (가요, 갔어요, 갈까요?, 가세요, 안 가요) and the choices are
+  // the same verb's other forms, so the ear has to catch the ending. Forms come from the verb changer.
+  var QF_FORMS = [['yo', 'now'], ['past', 'past'], ['kka', 'shall we?'], ['seyo', 'please do'], ['an', 'not']];
+  function qfForms() {
+    var keep = verbDrill.kind; verbDrill.kind = 'all';
+    var verbs = drillVerbs(), out = []; verbDrill.kind = keep;
+    verbs.forEach(function (v) {
+      var base = String(v.en || '').replace(/^not to /, 'not ').replace(/^to /, '').split(' / ')[0];
+      if (!base) return;
+      QF_FORMS.forEach(function (f) {
+        var r = VERB_MODES[f[0]] && VERB_MODES[f[0]][1](v);
+        if (r) out.push({ ko: r.answer, en: base + ' · ' + f[1], group: v.from });
+      });
+    });
+    return out;
+  }
   function qfPool() {
     var seen = {}, all = [];
+    if (qf.set === 'forms') return qfForms();
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
       (L.vocab || []).forEach(function (v) {
@@ -1114,8 +1131,8 @@
     if (pool.length < 4) { d.q = null; return; }
     if (d.queue.length && d.since >= 2) { q = d.queue.shift(); d.since = 0; }
     else { do { q = pickOne(pool); } while (q.ko === prev && ++n < 8); d.since++; }
-    var wrong = shuffle(pool.filter(function (x) { return x.en !== q.en && x.ko !== q.ko; })).slice(0, 3);
-    d.q = { ko: q.ko, en: q.en, choices: shuffle(wrong.map(function (x) { return x.en; }).concat([q.en])) };
+    var wrong = shuffle(pool.filter(function (x) { return x.en !== q.en && x.ko !== q.ko && (!q.group || x.group === q.group); })).slice(0, 3);
+    d.q = { ko: q.ko, en: q.en, group: q.group, choices: shuffle(wrong.map(function (x) { return x.en; }).concat([q.en])) };
     d.out = false;
     var token = ++d.token;
     d.timer = setTimeout(function () {
@@ -1128,7 +1145,7 @@
     var d = qf;
     d.total++;
     if (ok) { d.right++; d.streak++; if (d.streak > d.best) d.best = d.streak; }
-    else { d.streak = 0; d.queue.push({ ko: d.q.ko, en: d.q.en }); d.since = 0; }
+    else { d.streak = 0; d.queue.push({ ko: d.q.ko, en: d.q.en, group: d.q.group }); d.since = 0; }
   }
   function renderQuick() {
     var d = qf, q = d.q, pool = qfPool();
@@ -1160,7 +1177,7 @@
       h('div', { class: 'k-section' },
         h('h2', null, 'Quick fire'),
         h('p', { class: 'k-muted' }, 'One word, four choices, a few seconds. Tap the meaning and the next word appears at once. A miss comes back. Not part of daily review.'),
-        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('set', 'time', 'Time words'), opt('set', 'verbs', 'Verbs'), opt('set', 'all', 'All words'),
+        h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('set', 'time', 'Time words'), unitActive(5) ? opt('set', 'forms', 'Verb forms') : null, opt('set', 'verbs', 'Verbs'), opt('set', 'all', 'All words'),
           units.map(function (L) { return opt('set', L.id, String(L.title).split(':')[0]); })),
         h('div', { class: 'k-row', style: 'margin-bottom:8px' }, opt('input', 'see', 'See it'), canSpeak ? opt('input', 'hear', '🔊 Hear it') : null),
         h('div', { class: 'k-row', style: 'margin-bottom:12px' }, opt('secs', 6, '6 s'), opt('secs', 4, '4 s'), opt('secs', 3, '3 s'), opt('secs', 2, '2 s')),

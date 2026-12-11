@@ -90,7 +90,8 @@ book; the book's own Unit 8 conversations (pp.116-122) are in the lesson file's 
 Quick fire (Jalyn asked for speed) shows or speaks one vocabulary word of the active units with
 four English choices and a 2-6 second clock; tapping an answer brings the next word at once and a
 miss or timeout returns after two others. Sets: time words (`QF_TIME` in `app.js`, looked up in
-the units' `vocab`), verbs (`ko` ending in 다), all words, or one unit.
+the units' `vocab`), verb forms (a conjugated form from the verb changer; the choices are the same
+verb's other forms), verbs (`ko` ending in 다), all words, or one unit.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
 and, once Unit 6 is active, the clock and the days of the week (read from that unit's `vocab`). It stays inside what Units 3, 4 and 6 teach, so it
