@@ -1361,7 +1361,8 @@
     lessons.forEach(function (L) {
       if (!isActive(L) || (listenDrill.unit !== 'all' && listenDrill.unit !== L.id)) return;
       (L.dialogues || []).forEach(function (d) {
-        if (seen[d.q]) return;
+        // A prompt such as "미사코 씨: 옷을 사다 + 집에 가다" is an exercise to read, not a line anyone says.
+        if (seen[d.q] || /[+:=→]/.test(d.q)) return;
         seen[d.q] = true;
         out.push({ ko: d.q, en: String(d.en || '').split(' / ')[0], a: d.a, cue: d.cue, parts: d.q_parts, lit: d.q_lit });
       });
