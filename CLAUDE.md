@@ -29,7 +29,7 @@ Progress on a card that is no longer made stays in storage and returns if the se
 so on that device only, and included in the progress export). Cards are starred from its search
 box or with ☆ during any session; practising it grades cards into the normal schedule.
 
-The Drills tab holds six free drills generated in `app.js`, none part of daily review.
+The Drills tab holds seven free drills generated in `app.js`, none part of daily review.
 
 The verb changer takes every form of the grammar point with `meaning_cards` and asks for the
 요 form, the dictionary form, the 안 form or the -지만 form, with the steps explained on the
@@ -86,6 +86,11 @@ and three book patterns: "Where is it?" (위 아래 앞 뒤 옆 안 in "N이/가
 filled in; 밖 is from Jalyn's class note), "Which way?" (앞으로 / 왼쪽으로 … (쭉) 가세요 / 오세요)
 and "로 or 으로". Its sentences are composed by the app from those patterns, not quoted from the
 book; the book's own Unit 8 conversations (pp.116-122) are in the lesson file's `dialogues`.
+
+Quick fire (Jalyn asked for speed) shows or speaks one vocabulary word of the active units with
+four English choices and a 2-6 second clock; tapping an answer brings the next word at once and a
+miss or timeout returns after two others. Sets: time words (`QF_TIME` in `app.js`, looked up in
+the units' `vocab`), verbs (`ko` ending in 다), all words, or one unit.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
 and, once Unit 6 is active, the clock and the days of the week (read from that unit's `vocab`). It stays inside what Units 3, 4 and 6 teach, so it
