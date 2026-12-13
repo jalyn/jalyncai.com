@@ -102,6 +102,12 @@ The numbers drill is generated the same way (not in the lesson files): native 1�
 and, once Unit 6 is active, the clock and the days of the week (read from that unit's `vocab`). It stays inside what Units 3, 4 and 6 teach, so it
 has no native numbers above 12 (스물 and up are not in the book).
 
+In the Lessons tab (Jalyn asked for it to be easier to take in) a unit opens on its Grammar as
+numbered cards: pattern, meaning, rule, forms as pills and two examples with the `blank` piece
+highlighted, the rest folded under "N more examples". Vocabulary, Verb chunks, Join sentences and
+Conversations (drawn as chat bubbles) are folding sections below it, closed until tapped. The
+Grammar tab's "By unit" view uses the same cards without numbers.
+
 ### Big ideas (`content/korean/insights.yaml`)
 
 Jalyn does not want the textbook repeated back. The Grammar tab opens on "Big ideas":
