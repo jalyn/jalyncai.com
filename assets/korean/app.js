@@ -672,13 +672,51 @@
   // ---------- Grammar: big ideas + per-unit reference ----------
   var grammarQuery = '', grammarView = 'ideas';
   function matches(obj, q) { return !q || JSON.stringify(obj).toLowerCase().indexOf(q) >= 0; }
+  // An idea can carry `steps` (Jalyn asked for something easier to take in than paragraphs): numbered
+  // cards with a question, its answer with the new piece marked, a one-line note and an optional
+  // diagram ("pos": position words around a box, "ways": the four directions).
+  function markText(text, marks) {
+    var out = [], rest = String(text);
+    (marks || []).forEach(function (m) {
+      var i = rest.indexOf(m);
+      if (i < 0) return;
+      if (i) out.push(rest.slice(0, i));
+      out.push(h('span', { class: 'k-new' }, m)); rest = rest.slice(i + m.length);
+    });
+    if (rest) out.push(rest);
+    return out;
+  }
+  function ideaDiagram(kind) {
+    function cell(cls, w, en) { return h('div', { class: 'k-pos-c ' + cls }, h('b', { lang: 'ko' }, w), h('span', null, en)); }
+    if (kind === 'pos') return h('div', { class: 'k-pos' },
+      cell('up', '위', 'on'), cell('back', '뒤', 'behind'), cell('side', '옆', 'beside'),
+      h('div', { class: 'k-pos-box' }, h('b', { lang: 'ko' }, '안'), h('span', null, 'inside')),
+      cell('front', '앞', 'in front'), cell('down', '아래', 'under'));
+    if (kind === 'ways') return h('div', { class: 'k-ways' },
+      cell('up', '앞으로', '↑ forward'), cell('side', '왼쪽으로', '← left'), h('div', { class: 'k-ways-me' }, '🧍'),
+      cell('right', '오른쪽으로', 'right →'), cell('down', '뒤로', '↓ back'));
+    return null;
+  }
+  function renderIdeaStep(st, i) {
+    return h('div', { class: 'k-step' },
+      h('div', { class: 'k-step-head' }, h('span', { class: 'k-step-n' }, String(i + 1)), h('span', { class: 'k-step-t' }, st.title), speakBtn([st.q, st.a].filter(Boolean).join(' '))),
+      st.q ? h('div', { class: 'k-step-q', lang: 'ko' }, markText(st.q, st.mark)) : null,
+      st.a ? h('div', { class: 'k-step-a', lang: 'ko' }, markText(st.a, st.mark)) : null,
+      st.en ? h('div', { class: 'k-step-en' }, st.en) : null,
+      st.diagram ? ideaDiagram(st.diagram) : null,
+      st.new ? h('div', { class: 'k-step-new' }, h('b', null, 'New: '), st.new) : null,
+      st.note ? h('div', { class: 'k-step-note' }, st.note) : null);
+  }
   function renderInsight(I, all) {
     var cards = all.filter(function (c) { return c.ideaId === I.id; });
     var ready = cards.filter(function (c) { return c.active; });
     return h('details', { class: 'k-lesson k-idea' },
       h('summary', null, I.title, h('div', { class: 'k-idea-sum' }, I.summary)),
       h('div', { class: 'k-lesson-body' },
-        (I.why || []).map(function (p) { return h('p', null, p); }),
+        (I.steps || []).length ? h('div', { class: 'k-steps-v' }, I.steps.map(renderIdeaStep)) : null,
+        (I.steps || []).length && (I.why || []).length
+          ? h('details', { class: 'k-more' }, h('summary', null, 'The long version'), I.why.map(function (p) { return h('p', null, p); }))
+          : (I.why || []).map(function (p) { return h('p', null, p); }),
         I.table ? h('div', { class: 'k-scroll' }, h('table', { class: 'k-itable' },
           h('tr', null, I.table.head.map(function (c) { return h('th', null, c); })),
           I.table.rows.map(function (r) { return h('tr', null, r.map(function (c) { return h('td', null, c); })); }))) : null,

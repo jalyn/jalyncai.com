@@ -110,6 +110,10 @@ cross-unit explanations of *why* groups of rules behave alike (batchim then vowe
 `table`, `watch` notes and `checks`, which become "Rule" cards introduced once the
 check's `unit` is active.
 
+- An idea can have `steps` (Jalyn asked for something easier to take in than paragraphs): numbered
+  cards `{ title, q?, a?, en?, mark?, diagram?, new?, note? }`. `mark` lists substrings to highlight
+  in `q`/`a`, in order; `diagram` is `"pos"` (position words round a box) or `"ways"` (the four
+  directions), both drawn in `app.js`. With `steps`, the `why` paragraphs fold under "The long version".
 - This file is Claude's own synthesis, so accuracy matters more than coverage. Only
   generalise over grammar the book's units 2–9 contain, use the book's own example words,
   and flag anything outside the book as such instead of teaching it.
