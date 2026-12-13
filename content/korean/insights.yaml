@@ -315,6 +315,43 @@
     - { unit: 7, q: "June and October: how are they written?", a: "유월, 시월", why: "육 and 십 each lose their last sound before 월." }
     - { unit: 7, q: "A day can be asked three ways. Which question word goes with a weekday, and which with a date number?", a: "무슨 요일 for the weekday, 며칠 for the number.", why: "A weekday is a name, so 무슨. A date is a number, so 며칠. 언제 covers both." }
 
+- id: unit-8-map
+  title: "Unit 8 in order: is there one, where, which way, how long"
+  summary: Unit 8 is one conversation with a stranger on the street, taken in five small steps. Each step adds a single new piece to a sentence you already know.
+  units: [8]
+  why:
+    - "The five grammar points of Unit 8 are not five separate rules. They are the four things you ask when you are looking for something: is there one, where is it, which way do I go, how long does it take. Learn them in that order, because each one is the last one plus one new piece."
+    - "Step 1, is there one. This is 있어요 and 없어요, which you have had since Unit 3, with a place in front marked by 에: 방에 침대가 있어요? 이 근처에 세탁소가 있어요? The answer is only 네, 있어요 or 아니요, 없어요. Nothing here is new except the word 근처 (近處)."
+    - "Step 2, where is it. Swap the place for 어디 and keep the 에: 책이 어디에 있어요? The answer puts a place back in the same seat: 2층에 있어요. For a floor the question is 몇 층에 있어요?, answered with a Sino number: 삼 층에 있어요."
+    - "Step 3, zoom in. To be more exact than a room or a floor, name a landmark and add a position word after it, then 에 as before: 책상 위에 있어요. The order is the Chinese order, 桌子上: landmark first, position second. So the only new thing in step 3 is the list of position words: 위 on, 아래 under, 앞 in front, 뒤 behind, 옆 beside, 안 inside."
+    - "Step 4, which way. Now the verb changes from being somewhere (있어요) to moving (가세요, 오세요), so the particle changes from 에 to (으)로: 왼쪽으로 쭉 가세요. The direction words are the same position words plus 왼쪽, 오른쪽 and 이쪽. 로 or 으로 is the batchim decision you already know, with ㄹ counting as a vowel (교실로)."
+    - "Step 5, how long. 까지 marks where the trip ends and 걸려요 is the verb for taking time: 지하철역까지 얼마나 걸려요? The answer is a duration and then the same verb: 십 분 걸려요. Minutes take Sino numbers (십 분) and hours take native numbers plus 시간 (한 시간). If you name the start, it takes 에서: 집에서 학교까지."
+    - "The book's own full answer strings steps 1, 4 and 2 together: 네, 있어요. 이쪽으로 쭉 가세요. 그럼 오른쪽에 있어요. Yes there is one, go this way, then it is on the right. Notice the particle flip inside it: 이쪽으로 with 가세요, 오른쪽에 with 있어요."
+  table:
+    head: ["You ask", "You hear back", "The new piece"]
+    rows:
+      - ["1. 이 근처에 세탁소가 있어요?", "네, 있어요. / 아니요, 없어요.", "근처"]
+      - ["2. 책이 어디에 있어요?", "2층에 있어요.", "어디에, 몇 층에"]
+      - ["3. 책이 어디에 있어요?", "책상 위에 있어요.", "a position word after the landmark"]
+      - ["4. 생선이 어디에 있어요?", "왼쪽으로 쭉 가세요.", "(으)로 + 가세요"]
+      - ["5. 지하철역까지 얼마나 걸려요?", "십 분 걸려요.", "까지, 얼마나, 걸려요"]
+  watch:
+    - "에 or (으)로 is decided by the verb. 있어요 and 없어요 take 에 (옆에 있어요). 가세요 and 오세요 with a direction take (으)로 (옆으로 오세요). The same word 옆 takes both."
+    - "The position word never goes in front of the landmark. 의자 위, not 위 의자."
+    - "When you answer where something is, the thing usually switches from 이/가 to 은/는 or is dropped, because it is already known: 생선이 어디에 있어요? → 생선은 고기 가게 옆에 있어요."
+    - "얼마 asks a price (얼마예요?). 얼마나 asks how long with 걸려요."
+    - "쯤 after the duration means about: 십 분쯤 걸려요."
+  checks:
+    - { unit: 8, q: "Unit 8 has four questions to ask on the street. What are they, in order?", a: "Is there one? Where is it? Which way? How long does it take?", why: "있어요? → 어디에 있어요? → (으)로 가세요 → 까지 얼마나 걸려요?" }
+    - { unit: 8, q: "Ask if there is a laundry around here.", a: "이 근처에 세탁소가 있어요?", why: "Place + 에, thing + 이/가, then 있어요." }
+    - { unit: 8, q: "책이 어디에 있어요? Answer: on the desk.", a: "책상 위에 있어요.", why: "Landmark, then position word, then 에. The order is 桌子上." }
+    - { unit: 8, q: "옆__ 있어요. 옆__ 오세요. Which particles?", a: "옆에 있어요. 옆으로 오세요.", why: "있어요 takes 에. A verb of moving with a direction takes (으)로." }
+    - { unit: 8, q: "Tell someone to go straight on to the left.", a: "왼쪽으로 쭉 가세요.", why: "Direction + 으로 after a batchim, then 쭉, then 가세요." }
+    - { unit: 8, q: "Ask how long it takes to the subway station.", a: "지하철역까지 얼마나 걸려요?", why: "까지 marks where the trip ends. 얼마나 with 걸려요 asks how long." }
+    - { unit: 8, q: "Say it takes one hour from home to school.", a: "집에서 학교까지 한 시간 걸려요.", why: "에서 for the start, 까지 for the end. Hours take native numbers plus 시간." }
+    - { unit: 8, q: "이쪽으로 쭉 가세요. 그럼 오른쪽__ 있어요.", a: "오른쪽에 있어요.", why: "The verb is 있어요 now, so the particle goes back to 에." }
+    - { unit: 8, q: "식당이 몇 층에 있어요? Answer: the third floor.", a: "삼 층에 있어요.", why: "Floors take Sino numbers, and the place keeps 에 before 있어요." }
+
 - id: role-particles
   title: Particles label each noun's job
   summary: 은/는, 이/가 and 을/를 tell you what each noun is doing. At this level, five sentence frames cover almost every case.
