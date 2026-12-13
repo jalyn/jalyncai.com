@@ -595,15 +595,28 @@
   });
 
   // ---------- Lessons ----------
-  function renderGrammar(g) {
-    return h('div', { class: 'k-grammar' }, ko('b', null, g.pattern), ' — ', g.meaning,
-      g.note ? h('div', { class: 'k-muted' }, g.note) : null,
+  // A grammar point as a card (Jalyn asked for the Lessons content to be easier to take in): number,
+  // pattern, meaning, rule, forms as pills, then two examples with the point's own piece (`blank`)
+  // highlighted. The other examples fold away.
+  function renderGrammar(g, n) {
+    function example(ex) {
+      return h('div', { class: 'k-ex' },
+        h('div', { class: 'k-ex-ko', lang: 'ko' }, ex.blank ? markText(ex.ko, [ex.blank]) : ex.ko, speakBtn(ex.ko, 'k-speak inline')),
+        h('small', null, ex.en), breakdown(ex.ko, ex.parts, ex.lit));
+    }
+    var exs = g.examples || [];
+    return h('div', { class: 'k-grammar k-gp' },
+      h('div', { class: 'k-step-head' }, n ? h('span', { class: 'k-step-n' }, String(n)) : null, h('b', { class: 'k-gp-pat', lang: 'ko' }, g.pattern)),
+      h('div', { class: 'k-gp-mean' }, g.meaning),
+      g.note ? h('div', { class: 'k-gp-note' }, g.note) : null,
       (g.forms || []).length ? h('div', { class: 'k-forms', lang: 'ko' }, g.forms.map(function (f) {
         return h('span', null, f.from + ' → ', h('b', null, f.to));
       })) : null,
-      (g.examples || []).length ? h('div', { class: 'k-examples' }, g.examples.map(function (ex) {
-        return [ko('div', null, ex.ko), h('small', null, ex.en), breakdown(ex.ko, ex.parts, ex.lit)];
-      })) : null);
+      exs.length ? h('div', { class: 'k-examples' }, exs.slice(0, 2).map(example),
+        exs.length > 2 ? h('details', { class: 'k-more' }, h('summary', null, (exs.length - 2) + ' more example' + (exs.length > 3 ? 's' : '')), exs.slice(2).map(example)) : null) : null);
+  }
+  function lessonSec(title, count, open, body) {
+    return h('details', { class: 'k-sec', open: open }, h('summary', null, title, h('small', null, String(count))), body);
   }
   function renderLesson(L, all, open) {
     var cards = all.filter(function (c) { return c.lessonId === L.id; });
@@ -641,22 +654,23 @@
             return h('button', { class: 'k-btn small', onclick: function () { startSession(set, 'Verb chunks ' + (i + 1) + ' · ' + (L.title || L.id)); } },
               'Set ' + (i + 1) + ' (' + set.length + ')');
           })) : null,
-        (L.vocab || []).length ? [h('h3', null, 'Vocabulary'), h('table', { class: 'k-table' }, L.vocab.map(function (v) {
+        (L.grammar || []).length ? lessonSec('Grammar', L.grammar.length, true, L.grammar.map(function (g, i) { return renderGrammar(g, i + 1); })) : null,
+        (L.vocab || []).length ? lessonSec('Vocabulary', L.vocab.length, false, h('table', { class: 'k-table' }, L.vocab.map(function (v) {
           return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null,
               yo[v.ko] ? h('div', { class: 'k-muted', lang: 'ko' }, '→ ' + yo[v.ko] + (soundOf[yo[v.ko]] ? ' [' + soundOf[yo[v.ko]] + ']' : '')) : null),
             h('td', null, speakBtn(v.ko, 'k-btn small')));
-        }))] : null,
-        (L.grammar || []).length ? [h('h3', null, 'Grammar'), L.grammar.map(renderGrammar)] : null,
-        (L.chunks || []).length ? [h('h3', null, 'Verb chunks'), h('table', { class: 'k-table' }, L.chunks.map(function (c) {
+        }))) : null,
+        (L.chunks || []).length ? lessonSec('Verb chunks', L.chunks.length, false, h('table', { class: 'k-table' }, L.chunks.map(function (c) {
           return h('tr', null, ko('td', null, c.ko), h('td', null, c.en, c.sound ? h('div', { class: 'k-muted', lang: 'ko' }, '[' + c.sound + ']') : null),
             h('td', null, speakBtn(c.ko, 'k-btn small')));
-        }))] : null,
-        (L.joins || []).length ? [h('h3', null, 'Join sentences'), h('div', { class: 'k-examples' }, L.joins.map(function (j) {
-          return [ko('div', null, j.from + ' → ' + j.to), h('small', null, j.en)];
-        }))] : null,
-        (L.dialogues || []).length ? [h('h3', null, 'Conversations'), h('div', { class: 'k-examples' }, L.dialogues.map(function (d) {
-          return [ko('div', null, d.q + ' → ' + d.a), h('small', null, d.en)];
-        }))] : null));
+        }))) : null,
+        (L.joins || []).length ? lessonSec('Join sentences', L.joins.length, false, h('div', { class: 'k-examples' }, L.joins.map(function (j) {
+          return h('div', { class: 'k-chat' }, ko('div', 'k-bub q', j.from), ko('div', 'k-bub a', j.to), h('small', null, j.en));
+        }))) : null,
+        (L.dialogues || []).length ? lessonSec('Conversations', L.dialogues.length, false, h('div', { class: 'k-examples' }, L.dialogues.map(function (d) {
+          return h('div', { class: 'k-chat' }, h('div', { class: 'k-bub q', lang: 'ko' }, d.q, speakBtn(d.q, 'k-speak inline')),
+            h('div', { class: 'k-bub a', lang: 'ko' }, d.a, speakBtn(d.a, 'k-speak inline')), h('small', null, d.en));
+        }))) : null));
   }
   function renderLessons() {
     if (!lessons.length) return h('p', { class: 'k-muted' }, 'No lessons yet. Add a YAML file to content/korean/lessons/.');
@@ -745,7 +759,7 @@
           any = true;
           append(list, h('div', { class: 'k-section' },
             h('h2', null, L.title || L.id, isActive(L) ? null : h('small', { class: 'k-muted' }, ' · upcoming')),
-            hits.map(renderGrammar)));
+            hits.map(function (g) { return renderGrammar(g); })));
         });
       }
       if (!any) append(list, h('p', { class: 'k-muted' }, 'Nothing matches.'));
