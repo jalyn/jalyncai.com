@@ -319,6 +319,13 @@
   title: "Unit 8 in order: is there one, where, which way, how long"
   summary: Unit 8 is one conversation with a stranger on the street, taken in five small steps. Each step adds a single new piece to a sentence you already know.
   units: [8]
+  steps:
+    - { title: "Is there one?", q: "이 근처에 세탁소가 있어요?", a: "네, 있어요.", en: "Is there a laundry around here? Yes, there is.", mark: ["근처에"], new: "근처 (近處) nearby", note: "Otherwise the 있어요 / 없어요 you know from Unit 3. No is 아니요, 없어요." }
+    - { title: "Where is it?", q: "책이 어디에 있어요?", a: "2층에 있어요.", en: "Where is the book? It is on the second floor.", mark: ["에"], new: "어디에 asks, place + 에 answers", note: "For a floor ask 몇 층에 있어요? and answer with a Sino number: 삼 층에 있어요." }
+    - { title: "Zoom in", q: "책이 어디에 있어요?", a: "책상 위에 있어요.", en: "It is on the desk.", mark: ["위"], diagram: "pos", new: "a position word after the landmark, then 에", note: "Chinese order, 桌子上: landmark first, position second." }
+    - { title: "Which way?", q: "생선이 어디에 있어요?", a: "왼쪽으로 쭉 가세요.", en: "Where is the fish? Go straight on to the left.", mark: ["으로"], diagram: "ways", new: "direction + (으)로 + 가세요 / 오세요", note: "The verb moves now, so 에 becomes (으)로. 로 after a vowel or ㄹ (뒤로, 교실로), 으로 after any other batchim." }
+    - { title: "How long?", q: "지하철역까지 얼마나 걸려요?", a: "십 분 걸려요.", en: "How long does it take to the subway station? It takes 10 minutes.", mark: ["까지", "걸려요"], new: "까지 as far as · 얼마나 how long · 걸려요 it takes", note: "Minutes are Sino (십 분), hours are native + 시간 (한 시간). From … to is 집에서 학교까지." }
+    - { title: "All together", a: "네, 있어요. 이쪽으로 쭉 가세요. 그럼 오른쪽에 있어요.", en: "Yes, there is. Go straight this way. Then it is on the right.", mark: ["으로", "에"], note: "The book's full answer is steps 1, 4 and 2 in a row. Watch the particle flip: 으로 with 가세요, 에 with 있어요." }
   why:
     - "The five grammar points of Unit 8 are not five separate rules. They are the four things you ask when you are looking for something: is there one, where is it, which way do I go, how long does it take. Learn them in that order, because each one is the last one plus one new piece."
     - "Step 1, is there one. This is 있어요 and 없어요, which you have had since Unit 3, with a place in front marked by 에: 방에 침대가 있어요? 이 근처에 세탁소가 있어요? The answer is only 네, 있어요 or 아니요, 없어요. Nothing here is new except the word 근처 (近處)."
@@ -327,14 +334,6 @@
     - "Step 4, which way. Now the verb changes from being somewhere (있어요) to moving (가세요, 오세요), so the particle changes from 에 to (으)로: 왼쪽으로 쭉 가세요. The direction words are the same position words plus 왼쪽, 오른쪽 and 이쪽. 로 or 으로 is the batchim decision you already know, with ㄹ counting as a vowel (교실로)."
     - "Step 5, how long. 까지 marks where the trip ends and 걸려요 is the verb for taking time: 지하철역까지 얼마나 걸려요? The answer is a duration and then the same verb: 십 분 걸려요. Minutes take Sino numbers (십 분) and hours take native numbers plus 시간 (한 시간). If you name the start, it takes 에서: 집에서 학교까지."
     - "The book's own full answer strings steps 1, 4 and 2 together: 네, 있어요. 이쪽으로 쭉 가세요. 그럼 오른쪽에 있어요. Yes there is one, go this way, then it is on the right. Notice the particle flip inside it: 이쪽으로 with 가세요, 오른쪽에 with 있어요."
-  table:
-    head: ["You ask", "You hear back", "The new piece"]
-    rows:
-      - ["1. 이 근처에 세탁소가 있어요?", "네, 있어요. / 아니요, 없어요.", "근처"]
-      - ["2. 책이 어디에 있어요?", "2층에 있어요.", "어디에, 몇 층에"]
-      - ["3. 책이 어디에 있어요?", "책상 위에 있어요.", "a position word after the landmark"]
-      - ["4. 생선이 어디에 있어요?", "왼쪽으로 쭉 가세요.", "(으)로 + 가세요"]
-      - ["5. 지하철역까지 얼마나 걸려요?", "십 분 걸려요.", "까지, 얼마나, 걸려요"]
   watch:
     - "에 or (으)로 is decided by the verb. 있어요 and 없어요 take 에 (옆에 있어요). 가세요 and 오세요 with a direction take (으)로 (옆으로 오세요). The same word 옆 takes both."
     - "The position word never goes in front of the landmark. 의자 위, not 위 의자."
