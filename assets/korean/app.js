@@ -654,6 +654,9 @@
             return h('button', { class: 'k-btn small', onclick: function () { startSession(set, 'Verb chunks ' + (i + 1) + ' · ' + (L.title || L.id)); } },
               'Set ' + (i + 1) + ' (' + set.length + ')');
           })) : null,
+        insights.filter(function (I) { return (I.steps || []).length && (I.units || []).length === 1 && I.units[0] === parseInt(L.id, 10); }).map(function (I) {
+          return lessonSec('How the sentences fit together', I.steps.length, true, h('div', { class: 'k-steps-v' }, I.steps.map(renderIdeaStep)));
+        }),
         (L.grammar || []).length ? lessonSec('Grammar', L.grammar.length, true, L.grammar.map(function (g, i) { return renderGrammar(g, i + 1); })) : null,
         (L.vocab || []).length ? lessonSec('Vocabulary', L.vocab.length, false, h('table', { class: 'k-table' }, L.vocab.map(function (v) {
           return h('tr', null, ko('td', null, v.ko), h('td', null, v.en, v.note ? h('div', { class: 'k-muted' }, v.note) : null,
@@ -669,7 +672,8 @@
         }))) : null,
         (L.dialogues || []).length ? lessonSec('Conversations', L.dialogues.length, false, h('div', { class: 'k-examples' }, L.dialogues.map(function (d) {
           return h('div', { class: 'k-chat' }, h('div', { class: 'k-bub q', lang: 'ko' }, d.q, speakBtn(d.q, 'k-speak inline')),
-            h('div', { class: 'k-bub a', lang: 'ko' }, d.a, speakBtn(d.a, 'k-speak inline')), h('small', null, d.en));
+            h('div', { class: 'k-bub a', lang: 'ko' }, d.a, speakBtn(d.a, 'k-speak inline')), h('small', null, d.en),
+            d.q_parts || d.a_parts ? h('details', { class: 'k-more k-chat-built' }, h('summary', null, 'How it is built'), breakdown(d.q, d.q_parts, d.q_lit), breakdown(d.a, d.a_parts, d.a_lit)) : null);
         }))) : null));
   }
   function renderLessons() {
@@ -711,12 +715,20 @@
       cell('right', '오른쪽으로', 'right →'), cell('down', '뒤로', '↓ back'));
     return null;
   }
+  // Word-by-word chips for a step's answer, when a lesson has that exact sentence broken down.
+  var partsOf = {};
+  lessons.forEach(function (L) {
+    (L.dialogues || []).forEach(function (d) { if (d.q_parts) partsOf[d.q] = [d.q_parts, d.q_lit]; if (d.a_parts) partsOf[d.a] = [d.a_parts, d.a_lit]; });
+    (L.grammar || []).forEach(function (g) { (g.examples || []).forEach(function (ex) { if (ex.parts) partsOf[ex.ko] = [ex.parts, ex.lit]; }); });
+  });
   function renderIdeaStep(st, i) {
+    var built = st.a && partsOf[st.a];
     return h('div', { class: 'k-step' },
       h('div', { class: 'k-step-head' }, h('span', { class: 'k-step-n' }, String(i + 1)), h('span', { class: 'k-step-t' }, st.title), speakBtn([st.q, st.a].filter(Boolean).join(' '))),
       st.q ? h('div', { class: 'k-step-q', lang: 'ko' }, markText(st.q, st.mark)) : null,
       st.a ? h('div', { class: 'k-step-a', lang: 'ko' }, markText(st.a, st.mark)) : null,
       st.en ? h('div', { class: 'k-step-en' }, st.en) : null,
+      built ? h('div', { class: 'k-step-built' }, breakdown(st.a, built[0], built[1])) : null,
       st.diagram ? ideaDiagram(st.diagram) : null,
       st.new ? h('div', { class: 'k-step-new' }, h('b', null, 'New: '), st.new) : null,
       st.note ? h('div', { class: 'k-step-note' }, st.note) : null);

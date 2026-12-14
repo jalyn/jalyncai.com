@@ -227,3 +227,6 @@
 .k-front.k-read.long { font-size: 28px; }
 .k-front.k-read.passage { font-size: 22px; line-height: 1.9; text-align: left; font-weight: 400; }
 .k-read-lines { text-align: left; }
+
+.k-step-built { margin: 8px 0 2px; } .k-step-built .k-parts { justify-content: flex-start; }
+.k-chat-built { margin: 2px 4px 0; } .k-chat-built .k-parts { justify-content: flex-start; }
