@@ -1135,25 +1135,38 @@
   }
   function finishBuild(o) {
     o.tag = 'Build it'; o.ko = o.tiles.join(' '); o.answer = o.ko; o.ok = [o.ko].concat(o.alt || []);
-    o.bank = shuffle(o.tiles.concat([o.decoy]));
+    // Jalyn asked for the markers to be tested inside the sentence building: every marker is its own
+    // tile, stuck onto the word before it, and the bank adds the markers it could be confused with.
+    var bank = [], used = {}, extra = [];
+    o.tiles.forEach(function (t) {
+      var m = /^(.+?)(으로|로|에서|까지|에|이|가|은|는)([.?]?)$/.exec(t);
+      if (!m) { bank.push({ t: t }); return; }
+      bank.push({ t: m[1] }); bank.push({ t: m[2] + m[3], m: true }); used[m[2]] = true;
+    });
+    var RIVAL = { '이': ['가'], '가': ['이'], '은': ['는'], '는': ['은'], '로': ['으로', '에'], '으로': ['로', '에'], '에': ['으로', '에서'], '까지': ['에서'], '에서': ['까지'] };
+    Object.keys(used).forEach(function (k) { RIVAL[k].forEach(function (x) { if (!used[x] && extra.indexOf(x) < 0) extra.push(x); }); });
+    shuffle(extra).slice(0, 3).forEach(function (x) { bank.push({ t: x, m: true }); });
+    if (o.decoy && !/(으로|로|에서|까지|에|이|가|은|는)$/.test(o.decoy)) bank.push({ t: o.decoy });
+    o.bank = shuffle(bank);
     return o;
   }
   function renderBuild(modes) {
-    var d = dirDrill, q = d.q, done = d.picked !== null, ok = done && q.ok.indexOf(d.picked) >= 0;
+    function same(x) { var k = String(x).replace(/\s/g, ''); return q.ok.some(function (a) { return a.replace(/\s/g, '') === k; }); }
+    var d = dirDrill, q = d.q, done = d.picked !== null, ok = done && same(d.picked);
     function tile(i, used) {
-      return h('button', { class: 'k-tile' + (used ? ' used' : ''), lang: 'ko', disabled: done || used, onclick: function () { d.built.push(i); render(); } }, q.bank[i].replace(/[.?]$/, ''));
+      return h('button', { class: 'k-tile' + (q.bank[i].m ? ' mk' : '') + (used ? ' used' : ''), lang: 'ko', disabled: done || used, onclick: function () { d.built.push(i); render(); } }, q.bank[i].t.replace(/[.?]$/, ''));
     }
     return h('div', null,
       h('div', { class: 'k-section' },
         h('h2', null, 'Directions drill'),
-        h('p', { class: 'k-muted' }, 'Put the sentence together from the tiles. One tile is a decoy. Not part of daily review.'),
+        h('p', { class: 'k-muted' }, 'Put the sentence together from the tiles, markers included: a green tile sticks to the word before it. Some tiles are decoys. Not part of daily review.'),
         modes,
         h('div', { class: 'k-card k-listen' },
           h('span', { class: 'k-card-tag' }, q.tag),
           done ? speakBtn(q.ko) : null,
           h('div', { class: 'k-note', style: 'font-size:17px' }, q.en),
           h('div', { class: 'k-build-line' + (done ? (ok ? ' ok' : ' miss') : ''), lang: 'ko' }, d.built.length ? d.built.map(function (i, n) {
-            return h('button', { class: 'k-tile', disabled: done, title: 'Take back', onclick: function () { d.built.splice(n, 1); render(); } }, q.bank[i].replace(/[.?]$/, ''));
+            return h('button', { class: 'k-tile' + (q.bank[i].m ? ' mk stuck' : ''), disabled: done, title: 'Take back', onclick: function () { d.built.splice(n, 1); render(); } }, q.bank[i].t.replace(/[.?]$/, ''));
           }) : h('span', { class: 'k-muted' }, 'Tap the words in order')),
           done ? h('div', { class: 'k-back' },
             ko('div', 'k-answer', q.ko),
@@ -1162,8 +1175,8 @@
             : h('div', { class: 'k-build-bank' }, q.bank.map(function (t, i) { return tile(i, d.built.indexOf(i) >= 0); }))),
         done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { nextDir(); render(); } }, 'Next')
           : h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', disabled: !d.built.length, onclick: function () {
-            d.picked = d.built.map(function (i) { return q.bank[i]; }).join(' '); d.total++;
-            if (q.ok.indexOf(d.picked) >= 0) d.right++; else { d.queue.push(q); d.since = 0; }
+            d.picked = d.built.map(function (i, n) { return (n && !q.bank[i].m ? ' ' : '') + q.bank[i].t; }).join(''); d.total++;
+            if (same(d.picked)) d.right++; else { d.queue.push(q); d.since = 0; }
             render();
           } }, 'Check'),
         h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))));
