@@ -1168,8 +1168,46 @@
           } }, 'Check'),
         h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))));
   }
+  // "Markers" (Jalyn asked for her markers to be tested in this drill, 14 Dec 2026): one particle of a
+  // Unit 8 sentence is blanked and four are offered. The English is shown, since it is what decides
+  // between, say, 까지 and 에서. The frames are the same book patterns as "Build it".
+  function makeDirMark() {
+    var pl = pickOne(NEAR_PLACES), k = rand(1, 11), pre, key, post, en, why, ch;
+    var PLACE4 = ['에', '으로', '까지', '에서'];
+    if (k === 1) { pre = '이 근처'; key = '에'; post = ' ' + pl[0] + subjMark(pl[0]) + ' 있어요?'; en = 'Is there a ' + pl[1] + ' around here?'; ch = PLACE4;
+      why = ['근처 is a place and the verb is 있어요, so 에.', '(으)로 would need a verb of moving.']; }
+    else if (k === 2) { pre = pl[0]; key = subjMark(pl[0]); post = ' 어디에 있어요?'; en = 'Where is the ' + pl[1] + '?'; ch = ['이', '가', '에', '로'];
+      why = [pl[0] + (key === '이' ? ' ends in a batchim, so 이.' : ' ends in a vowel, so 가.'), 'It is the thing being asked about, so it takes the subject marker.']; }
+    else if (k === 3) { pre = pl[0] + subjMark(pl[0]) + ' 어디'; key = '에'; post = ' 있어요?'; en = 'Where is the ' + pl[1] + '?'; ch = ['에', '로', '까지', '에서'];
+      why = ['어디 stands where the place will be, and 있어요 takes 에.']; }
+    else if (k === 4) {
+      var p = pickOne(POS.slice(0, 6)), ref = pickOne(p[0] === '안' ? POS_BOXES : POS_REFS), th = pickOne(POS_THINGS.filter(function (t) { return t[0] !== ref[0]; }));
+      pre = th[0] + subjMark(th[0]) + ' ' + ref[0] + ' ' + p[0]; key = '에'; post = ' 있어요.'; en = 'The ' + th[1] + ' is ' + p[1].split(' / ')[0] + ' the ' + ref[1] + '.'; ch = ['에', roMark(p[0]), '까지', '에서'];
+      why = ['있어요 says where something is, so the position word takes 에.', p[0] + roMark(p[0]) + ' would be moving that way.']; }
+    else if (k === 5) {
+      var w = pickOne(WAYS.slice(3).concat([['앞', 'ahead'], ['이쪽', 'this way']])), v = pickOne(RO_VERBS.slice(0, 2));
+      pre = w[0]; key = roMark(w[0]); post = ' 쭉 ' + v[0] + '.'; en = v[1] + ' straight ' + w[1] + '.'; ch = ['로', '으로', '에', '에서'];
+      why = ['A direction with ' + v[0] + ' takes (으)로.', w[0] + ' ends in ' + (key === '으로' ? 'a batchim, so 으로.' : 'a vowel, so 로.')]; }
+    else if (k === 6) { pre = pl[0]; key = '까지'; post = ' 얼마나 걸려요?'; en = 'How long does it take to the ' + pl[1] + '?'; ch = ['까지', '에서', '에', subjMark(pl[0])];
+      why = ['까지 marks where the trip ends: "as far as".', '에서 would make it "from the ' + pl[1] + '".']; }
+    else if (k === 7) { var t = pickOne(TAKES); pre = '집'; key = '에서'; post = ' ' + pl[0] + '까지 ' + t[0] + ' 걸려요.'; en = 'It takes ' + t[1] + ' from home to the ' + pl[1] + '.'; ch = ['에서', '까지', '에', '으로'];
+      why = ['에서 marks the starting point, 까지 the end.']; }
+    else if (k === 8) { var t2 = pickOne(TAKES); pre = '집에서 ' + pl[0]; key = '까지'; post = ' ' + t2[0] + ' 걸려요.'; en = 'It takes ' + t2[1] + ' from home to the ' + pl[1] + '.'; ch = ['까지', '에서', '에', subjMark(pl[0])];
+      why = ['에서 … 까지 is the from … to pair.']; }
+    else if (k === 9) { var side = pickOne([['오른쪽', 'right'], ['왼쪽', 'left']]); pre = '이쪽으로 쭉 가세요. 그럼 ' + side[0]; key = '에'; post = ' 있어요.'; en = 'Go straight this way. Then it is on the ' + side[1] + '.'; ch = ['에', '으로', '까지', '에서'];
+      why = ['The verb has changed to 있어요, so the particle goes back to 에.', '으로 belonged to 가세요 in the first sentence.']; }
+    else { var gp = goodPair(), sw = pickOne(SHOP_WAYS), first = sw[0] + '으로 쭉 가세요. ';
+      en = 'Go straight ' + sw[1] + '. The ' + gp[0][1] + isAre(gp[0]) + 'next to the ' + gp[1][1] + '.';
+      if (k === 10) { pre = first + gp[0][0]; key = topMark(gp[0][0]); post = ' ' + gp[1][0] + ' 옆에 있어요.'; ch = ['은', '는', '에', '로'];
+        why = [gp[0][0] + ' was just asked about, so it is the known topic: 은/는.', gp[0][0] + (key === '은' ? ' ends in a batchim, so 은.' : ' ends in a vowel, so 는.')]; }
+      else { pre = first + gp[0][0] + topMark(gp[0][0]) + ' ' + gp[1][0] + ' 옆'; key = '에'; post = ' 있어요.'; ch = ['에', '으로', '까지', '에서'];
+        why = ['옆 is where it is, with 있어요, so 에.', '옆으로 would be moving to the side.']; } }
+    var seen = {}; ch = ch.filter(function (c) { if (seen[c]) return false; seen[c] = true; return true; });
+    return { tag: 'Markers', ko: pre + key + post, pre: pre, key: key, post: post, clue: en, hint: 'Which marker fills the gap?', choices: shuffle(ch), answer: key, koChoices: true, en: en, why: why };
+  }
   function makeDir(mode) {
     if (mode === 'build') return makeBuild();
+    if (mode === 'mark') return makeDirMark();
     if (mode === 'pos') {
       var p = pickOne(POS), ref = pickOne(p[0] === '안' || p[0] === '밖' ? POS_BOXES : POS_REFS), th = pickOne(POS_THINGS.filter(function (t) { return t[0] !== ref[0]; }));
       var pre = th[0] + subjMark(th[0]) + ' ' + ref[0] + ' ', post = '에 있어요.', ko = pre + p[0] + post;
@@ -1205,7 +1243,7 @@
       h('p', { class: 'k-muted' }, 'This drill starts with Unit 8' + (L8 && L8.date ? ' (' + String(L8.date).replace('T', ' ').slice(0, 16) + ')' : '') + '. To use it sooner, open Unit 8 in the Lessons tab and tap "Start this unit now".'));
     if (!d.q) nextDir();
     var q = d.q, done = d.picked !== null, ok = d.picked === q.answer;
-    var modes = h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['build', 'Build it'], ['pos', 'Where is it?'], ['way', 'Which way?'], ['ro', '로 or 으로']].map(function (t) {
+    var modes = h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['build', 'Build it'], ['mark', 'Markers'], ['pos', 'Where is it?'], ['way', 'Which way?'], ['ro', '로 or 으로']].map(function (t) {
           return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''), onclick: function () { d.mode = t[0]; d.q = null; d.built = []; d.queue = []; d.right = d.total = 0; render(); } }, t[1]);
         }));
     if (d.mode === 'build') return renderBuild(modes);
