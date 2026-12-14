@@ -1495,21 +1495,122 @@
     ["가을", "autumn"],
     ["겨울", "winter"],
     ["날씨", "weather"]];
-  // Short passages for reading aloud (Jalyn asked for sentence and passage reading, 14 Dec 2026).
-  // Composed by Claude, not quoted from the book, using only the words and grammar of the units up
-  // to `unit`; a passage shows once that unit is active.
-  var READ_PASSAGES = [
-    {"unit": 4, "title": "At the shop", "lines": [["여기는 가게예요.", "This is a shop."], ["가방하고 모자가 있어요.", "There are bags and hats."], ["이 가방은 얼마예요?", "How much is this bag?"], ["삼만 원이에요.", "It is 30,000 won."], ["저 모자는 얼마예요?", "How much is that hat over there?"], ["만 오천 원이에요.", "It is 15,000 won."], ["그럼 모자 주세요.", "Then the hat, please."]]},
-    {"unit": 5, "title": "Annie's day", "lines": [["저는 애니예요.", "I am Annie."], ["캐나다 사람이에요.", "I am Canadian."], ["요즘 한국어를 공부해요.", "These days I study Korean."], ["한국어가 재미있어요.", "Korean is fun."], ["오늘 친구를 만나요.", "Today I am meeting a friend."], ["같이 영화를 봐요.", "We watch a film together."], ["그리고 식당에 가요.", "And we go to a restaurant."], ["불고기를 먹어요.", "We eat bulgogi."], ["불고기가 아주 맛있어요.", "The bulgogi is very tasty."]]},
-    {"unit": 5, "title": "At the restaurant", "lines": [["여기는 식당이에요.", "This is a restaurant."], ["메뉴가 있어요.", "There is a menu."], ["저는 비빔밥을 좋아해요.", "I like bibimbap."], ["친구는 냉면을 좋아해요.", "My friend likes cold noodles."], ["비빔밥 하나하고 냉면 하나 주세요.", "One bibimbap and one cold noodles, please."], ["그리고 콜라 두 병 주세요.", "And two bottles of cola, please."], ["이 식당은 싸요.", "This restaurant is cheap."], ["그리고 아주 맛있어요.", "And it is very tasty."]]},
-    {"unit": 6, "title": "A bank clerk's week", "lines": [["저는 은행원이에요.", "I am a bank clerk."], ["아침 일곱 시에 일어나요.", "I get up at seven in the morning."], ["그리고 샤워해요.", "And I take a shower."], ["오전 아홉 시에 은행에 가요.", "I go to the bank at 9 a.m."], ["저녁 여섯 시에 집에 와요.", "I come home at six in the evening."], ["주말에 일 안 해요.", "I do not work at the weekend."], ["토요일에 친구를 만나요.", "On Saturday I meet a friend."], ["일요일에 쉬어요.", "On Sunday I rest."], ["밤 열한 시에 자요.", "I sleep at eleven at night."]]},
-    {"unit": 6, "title": "Saturday at the department store", "lines": [["오늘은 토요일이에요.", "Today is Saturday."], ["날씨가 좋아요.", "The weather is good."], ["저는 백화점에 가요.", "I am going to the department store."], ["백화점은 복잡해요.", "The department store is crowded."], ["이 가방은 좋지만 비싸요.", "This bag is good but expensive."], ["저 모자는 싸지만 안 좋아요.", "That hat is cheap but not good."], ["그럼 뭘 사요?", "Then what do I buy?"], ["우산을 사요.", "I buy an umbrella."], ["우산은 만 원이에요.", "The umbrella is 10,000 won."]]},
-    {"unit": 7, "title": "Yesterday", "lines": [["어제 친구를 만났어요.", "Yesterday I met a friend."], ["시청 앞에서 만났어요.", "We met in front of City Hall."], ["같이 극장에 갔어요.", "We went to the cinema together."], ["영화를 봤어요.", "We watched a film."], ["영화가 아주 재미있었어요.", "The film was very good."], ["그리고 커피숍에서 커피를 마셨어요.", "And we drank coffee at a coffee shop."], ["밤 열 시에 집에 왔어요.", "I came home at ten at night."]]},
-    {"unit": 7, "title": "Making plans", "lines": [["토요일에 시간이 있어요?", "Do you have time on Saturday?"], ["같이 점심을 먹을까요?", "Shall we have lunch together?"], ["열두 시에 학교 앞에서 만날까요?", "Shall we meet in front of the school at twelve?"], ["불고기를 먹을까요?", "Shall we eat bulgogi?"], ["그리고 도서관에 갈까요?", "And shall we go to the library?"], ["월요일에 시험이 있어요.", "There is an exam on Monday."], ["같이 공부할까요?", "Shall we study together?"]]},
-    {"unit": 7, "title": "My birthday", "lines": [["제 생일은 시월 십칠 일이에요.", "My birthday is October 17th."], ["목요일이에요.", "It is a Thursday."], ["생일에 파티를 해요.", "I have a party on my birthday."], ["친구가 우리 집에 와요.", "My friend comes to our house."], ["저녁 여섯 시에 만나요.", "We meet at six in the evening."], ["같이 피자하고 스파게티를 먹어요.", "We eat pizza and spaghetti together."], ["그리고 맥주를 마셔요.", "And we drink beer."]]},
-    {"unit": 8, "title": "My room", "lines": [["여기는 제 방이에요.", "This is my room."], ["방에 침대하고 책상이 있어요.", "There is a bed and a desk in the room."], ["책상은 침대 옆에 있어요.", "The desk is beside the bed."], ["컴퓨터가 책상 위에 있어요.", "The computer is on the desk."], ["가방은 의자 아래에 있어요.", "The bag is under the chair."], ["옷장 안에 코트가 있어요.", "There is a coat inside the wardrobe."], ["텔레비전은 없어요.", "There is no television."]]},
-    {"unit": 8, "title": "Asking the way", "lines": [["이 근처에 우체국이 있어요?", "Is there a post office around here?"], ["네, 있어요.", "Yes, there is."], ["이쪽으로 쭉 가세요.", "Go straight this way."], ["그럼 은행이 있어요.", "Then there is a bank."], ["우체국은 은행 옆에 있어요.", "The post office is beside the bank."], ["여기에서 우체국까지 오 분쯤 걸려요.", "It takes about five minutes from here to the post office."], ["고맙습니다.", "Thank you."]]},
-    {"unit": 8, "title": "Going to school", "lines": [["우리 집은 서울대학교 근처에 있어요.", "Our house is near Seoul National University."], ["저는 아침 여덟 시에 학교에 가요.", "I go to school at eight in the morning."], ["집에서 학교까지 삼십 분 걸려요.", "It takes thirty minutes from home to school."], ["교실은 삼 층에 있어요.", "The classroom is on the third floor."], ["화장실은 교실 옆에 있어요.", "The rest room is beside the classroom."], ["식당은 지하 일 층에 있어요.", "The cafeteria is on basement level one."], ["식당에서 점심을 먹어요.", "I eat lunch in the cafeteria."]]}];
+  // Reading passages (Jalyn asked for passage reading, then for it not to be static, 14 Dec 2026).
+  // Each passage is generated: one or two scenes, every scene a list of sentence patterns with random
+  // names, places, foods, times and things from Units 2-8, and some sentences left out at random.
+  // The patterns are Claude's, built only from the grammar of the units up to the scene's `unit`;
+  // nothing is quoted from the book. Particles are chosen by batchim in `pt`.
+  function bat(w) { var c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 > 0; }
+  var pt = {
+    top: function (w) { return w + (bat(w) ? '은' : '는'); }, sub: function (w) { return w + (bat(w) ? '이' : '가'); },
+    obj: function (w) { return w + (bat(w) ? '을' : '를'); }, be: function (w) { return w + (bat(w) ? '이에요' : '예요'); },
+    ro: function (w) { return w + roMark(w); }
+  };
+  var PG = {
+    name: [['애니', 'Annie'], ['재민', 'Jaemin'], ['미사코', 'Misako'], ['토니', 'Tony'], ['마이클', 'Michael']],
+    nat: [['캐나다', 'Canadian'], ['한국', 'Korean'], ['일본', 'Japanese'], ['미국', 'American'], ['영국', 'British'], ['중국', 'Chinese'], ['호주', 'Australian'], ['프랑스', 'French'], ['독일', 'German']],
+    job: [['학생', 'a student'], ['회사원', 'an office worker'], ['은행원', 'a bank clerk'], ['의사', 'a doctor'], ['요리사', 'a cook'], ['기자', 'a reporter'], ['선생님', 'a teacher'], ['연구원', 'a researcher']],
+    learn: [['한국어', 'Korean'], ['영어', 'English'], ['태권도', 'taekwondo']],
+    food: [['불고기', 'bulgogi'], ['비빔밥', 'bibimbap'], ['김밥', 'gimbap'], ['냉면', 'cold noodles'], ['라면', 'ramyeon'], ['햄버거', 'hamburgers', 'hamburger'], ['피자', 'pizza'], ['스파게티', 'spaghetti']],
+    drink: [['커피', 'coffee', '잔', 'cups'], ['녹차', 'green tea', '잔', 'cups'], ['홍차', 'black tea', '잔', 'cups'], ['주스', 'juice', '잔', 'glasses'], ['우유', 'milk', '잔', 'glasses'], ['콜라', 'cola', '병', 'bottles'], ['맥주', 'beer', '병', 'bottles']],
+    place: [['학교', 'school'], ['식당', 'the restaurant'], ['공원', 'the park'], ['시장', 'the market'], ['백화점', 'the department store'], ['도서관', 'the library'], ['극장', 'the cinema'], ['커피숍', 'the coffee shop'], ['책방', 'the bookshop'], ['은행', 'the bank'], ['우체국', 'the post office'], ['병원', 'the hospital']],
+    near: [['은행', 'bank'], ['우체국', 'post office'], ['약국', 'pharmacy'], ['세탁소', "dry cleaner's"], ['가게', 'shop'], ['호텔', 'hotel'], ['지하철역', 'subway station'], ['백화점', 'department store']],
+    item: [['가방', 'bag'], ['모자', 'hat'], ['우산', 'umbrella'], ['시계', 'watch'], ['치마', 'skirt'], ['사전', 'dictionary'], ['카메라', 'camera'], ['코트', 'coat']],
+    price: [['오천', '5,000'], ['팔천', '8,000'], ['만', '10,000'], ['만 오천', '15,000'], ['이만', '20,000'], ['삼만', '30,000'], ['오만', '50,000'], ['십만', '100,000']],
+    day: [['월요일', 'Monday'], ['화요일', 'Tuesday'], ['수요일', 'Wednesday'], ['목요일', 'Thursday'], ['금요일', 'Friday'], ['토요일', 'Saturday'], ['일요일', 'Sunday']],
+    hour: ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'],
+    month: ['', '일월', '이월', '삼월', '사월', '오월', '유월', '칠월', '팔월', '구월', '시월', '십일월', '십이월'],
+    monthEn: ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    did: [['도서관에서 공부했어요.', 'I studied at the library.'], ['공원에서 운동했어요.', 'I exercised in the park.'], ['집에서 청소했어요.', 'I cleaned at home.'], ['집에서 텔레비전을 봤어요.', 'I watched television at home.'],
+      ['백화점에서 옷을 샀어요.', 'I bought clothes at the department store.'], ['책방에서 책을 샀어요.', 'I bought a book at the bookshop.'], ['집에서 숙제했어요.', 'I did homework at home.'], ['집에서 쉬었어요.', 'I rested at home.']],
+    does: [['공부해요', 'study'], ['운동해요', 'exercise'], ['청소해요', 'clean'], ['빨래해요', 'do laundry'], ['친구를 만나요', 'meet a friend'], ['영화를 봐요', 'watch a film'], ['책을 읽어요', 'read a book'], ['수영해요', 'swim']],
+    shall: [['영화를 볼까요', 'watch a film'], ['공부할까요', 'study'], ['운동할까요', 'exercise'], ['커피를 마실까요', 'have coffee'], ['수영할까요', 'swim']],
+    take: [['오 분', 'five minutes'], ['십 분', 'ten minutes'], ['십오 분', 'fifteen minutes'], ['이십 분', 'twenty minutes'], ['삼십 분', 'thirty minutes'], ['한 시간', 'one hour']],
+    floor: [['일', 'first'], ['이', 'second'], ['삼', 'third'], ['사', 'fourth'], ['오', 'fifth']]
+  };
+  function two(a) { var x = pickOne(a), y, n = 0; do { y = pickOne(a); } while (y === x && ++n < 20); return [x, y]; }
+  // Each scene returns its lines as [Korean, English, optional?]; optional lines are dropped at random.
+  var SCENES = [
+    { unit: 5, title: 'About me', make: function () {
+      var n = pickOne(PG.name), c = pickOne(PG.nat), j = pickOne(PG.job), l = pickOne(PG.learn), f = pickOne(PG.food);
+      return [['저는 ' + pt.be(n[0]) + '.', 'I am ' + n[1] + '.'], [c[0] + ' 사람이에요.', 'I am ' + c[1] + '.'], [pt.be(j[0]) + '.', 'I am ' + j[1] + '.', 1],
+        ['요즘 ' + pt.obj(l[0]) + ' 배워요.', 'These days I am learning ' + l[1] + '.'], [pt.sub(l[0]) + ' 재미있어요.', l[1].charAt(0).toUpperCase() + l[1].slice(1) + ' is fun.', 1],
+        ['저는 ' + pt.obj(f[0]) + ' 좋아해요.', 'I like ' + f[1] + '.', 1], [pt.sub(f[0]) + ' 아주 맛있어요.', f[1].charAt(0).toUpperCase() + f[1].slice(1) + ' is very tasty.', 1]];
+    } },
+    { unit: 5, title: 'At the restaurant', make: function () {
+      var f = two(PG.food), d = pickOne(PG.drink), k = rand(2, 4), nat = ['', '한', '두', '세', '네'][k];
+      return [['오늘 친구를 만나요.', 'Today I am meeting a friend.', 1], ['같이 식당에 가요.', 'We go to a restaurant together.'],
+        ['저는 ' + pt.obj(f[0][0]) + ' 좋아해요.', 'I like ' + f[0][1] + '.'], ['친구는 ' + pt.obj(f[1][0]) + ' 좋아해요.', 'My friend likes ' + f[1][1] + '.'],
+        [f[0][0] + ' 하나하고 ' + f[1][0] + ' 하나 주세요.', 'One ' + (f[0][2] || f[0][1]) + ' and one ' + (f[1][2] || f[1][1]) + ', please.'],
+        ['그리고 ' + d[0] + ' ' + nat + ' ' + d[2] + ' 주세요.', 'And ' + k + ' ' + d[3] + ' of ' + d[1] + ', please.', 1],
+        ['이 식당은 싸요.', 'This restaurant is cheap.', 1], ['그리고 아주 맛있어요.', 'And it is very tasty.', 1]];
+    } },
+    { unit: 6, title: 'My week', make: function () {
+      var up = rand(6, 8), go = rand(9, 10), back = rand(5, 7), bed = rand(10, 12), p = pickOne(PG.place), d = two(PG.day.slice(0, 5)), a = two(PG.does);
+      return [['아침 ' + PG.hour[up] + ' 시에 일어나요.', 'I get up at ' + up + ' in the morning.'], ['그리고 샤워해요.', 'And I take a shower.', 1],
+        ['오전 ' + PG.hour[go] + ' 시에 ' + p[0] + '에 가요.', 'I go to ' + p[1] + ' at ' + go + ' a.m.'], ['저녁 ' + PG.hour[back] + ' 시에 집에 와요.', 'I come home at ' + back + ' in the evening.'],
+        [d[0][0] + '에 ' + a[0][0] + '.', 'On ' + d[0][1] + ' I ' + a[0][1] + '.'], [d[1][0] + '에 ' + a[1][0] + '.', 'On ' + d[1][1] + ' I ' + a[1][1] + '.', 1],
+        ['주말에 쉬어요.', 'At the weekend I rest.', 1], ['밤 ' + PG.hour[bed] + ' 시에 자요.', 'I go to sleep at ' + bed + ' at night.']];
+    } },
+    { unit: 6, title: 'Shopping', make: function () {
+      var d = pickOne(PG.day), sh = pickOne([['백화점', 'the department store'], ['시장', 'the market']]), it = shuffle(PG.item.slice()).slice(0, 3), pr = pickOne(PG.price);
+      return [['오늘은 ' + d[0] + '이에요.', 'Today is ' + d[1] + '.', 1], ['날씨가 좋아요.', 'The weather is good.', 1], ['저는 ' + sh[0] + '에 가요.', 'I am going to ' + sh[1] + '.'],
+        [pt.top(sh[0]) + ' 복잡해요.', sh[1].charAt(0).toUpperCase() + sh[1].slice(1) + ' is crowded.', 1],
+        ['이 ' + pt.top(it[0][0]) + ' 좋지만 비싸요.', 'This ' + it[0][1] + ' is good but expensive.'], ['저 ' + pt.top(it[1][0]) + ' 싸지만 안 좋아요.', 'That ' + it[1][1] + ' is cheap but not good.'],
+        ['그럼 ' + pt.obj(it[2][0]) + ' 사요.', 'Then I buy the ' + it[2][1] + '.'], [pt.top(it[2][0]) + ' ' + pr[0] + ' 원이에요.', 'The ' + it[2][1] + ' is ' + pr[1] + ' won.']];
+    } },
+    { unit: 7, title: 'Yesterday', make: function () {
+      var p = two(PG.place), f = pickOne(PG.food), d = pickOne(PG.drink.slice(0, 5)), h = rand(9, 11), did = pickOne(PG.did);
+      return [[did[0].replace(/^/, '어제 '), 'Yesterday ' + did[1], 1], ['그리고 친구를 만났어요.', 'And I met a friend.'],
+        [p[0][0] + ' 앞에서 만났어요.', 'We met in front of ' + p[0][1] + '.'], ['같이 ' + pt.obj(f[0]) + ' 먹었어요.', 'We ate ' + f[1] + ' together.'],
+        [pt.sub(f[0]) + ' 아주 맛있었어요.', 'It was very tasty.', 1], ['그리고 커피숍에서 ' + pt.obj(d[0]) + ' 마셨어요.', 'And we drank ' + d[1] + ' at a coffee shop.', 1],
+        ['밤 ' + PG.hour[h] + ' 시에 집에 왔어요.', 'I came home at ' + h + ' at night.']];
+    } },
+    { unit: 7, title: 'Making plans', make: function () {
+      var d = pickOne(PG.day), h = rand(11, 12) - (Math.random() < 0.5 ? 0 : 10), p = two(PG.place), f = pickOne(PG.food), s = pickOne(PG.shall), meal = h > 10 ? ['점심', 'lunch'] : ['저녁', 'dinner'];
+      if (h < 5) h += 5;
+      return [[d[0] + '에 시간이 있어요?', 'Do you have time on ' + d[1] + '?'], ['같이 ' + meal[0] + '을 먹을까요?', 'Shall we have ' + meal[1] + ' together?'],
+        [PG.hour[h] + ' 시에 ' + p[0][0] + ' 앞에서 만날까요?', 'Shall we meet in front of ' + p[0][1] + ' at ' + h + '?'], [pt.obj(f[0]) + ' 먹을까요?', 'Shall we eat ' + f[1] + '?', 1],
+        ['그리고 ' + p[1][0] + '에 갈까요?', 'And shall we go to ' + p[1][1] + '?', 1], ['같이 ' + s[0] + '?', 'Shall we ' + s[1] + ' together?', 1]];
+    } },
+    { unit: 7, title: 'My birthday', make: function () {
+      var m = rand(1, 12), day = rand(1, 28), wd = pickOne(PG.day), f = two(PG.food), d = pickOne(PG.drink), h = rand(6, 7);
+      return [['제 생일은 ' + PG.month[m] + ' ' + sino(day) + ' 일이에요.', 'My birthday is ' + PG.monthEn[m] + ' ' + day + '.'], [wd[0] + '이에요.', 'It is a ' + wd[1] + '.', 1],
+        ['생일에 파티를 해요.', 'I have a party on my birthday.'], ['친구가 우리 집에 와요.', 'My friend comes to our house.', 1], ['저녁 ' + PG.hour[h] + ' 시에 만나요.', 'We meet at ' + h + ' in the evening.', 1],
+        ['같이 ' + f[0][0] + '하고 ' + pt.obj(f[1][0]) + ' 먹어요.', 'We eat ' + f[0][1] + ' and ' + f[1][1] + ' together.'], ['그리고 ' + pt.obj(d[0]) + ' 마셔요.', 'And we drink ' + d[1] + '.', 1]];
+    } },
+    { unit: 8, title: 'My room', make: function () {
+      var th = shuffle(POS_THINGS.slice()).slice(0, 3), out = [['여기는 제 방이에요.', 'This is my room.'], ['방에 침대하고 책상이 있어요.', 'There is a bed and a desk in the room.']];
+      var none = pickOne([['소파', 'sofa'], ['텔레비전', 'television'], ['냉장고', 'refrigerator']]);
+      th.forEach(function (t, i) {
+        var p = pickOne(POS.slice(0, 6)), ref = pickOne((p[0] === '안' ? POS_BOXES.slice(0, 2) : POS_REFS.slice(0, 3)).filter(function (r) { return r[0] !== t[0]; }));
+        out.push([(i === 1 ? pt.top(t[0]) : pt.sub(t[0])) + ' ' + ref[0] + ' ' + p[0] + '에 있어요.', 'The ' + t[1] + ' is ' + p[1].split(' / ')[0] + ' the ' + ref[1] + '.', i === 2 ? 1 : 0]);
+      });
+      out.push([pt.top(none[0]) + ' 없어요.', 'There is no ' + none[1] + '.', 1]);
+      return out;
+    } },
+    { unit: 8, title: 'Asking the way', make: function () {
+      var p = two(PG.near), w = pickOne([['이쪽', 'this way'], ['왼쪽', 'to the left'], ['오른쪽', 'to the right'], ['앞', 'ahead']]), pos = pickOne([['옆', 'beside'], ['앞', 'in front of'], ['뒤', 'behind']]), t = pickOne(PG.take.slice(0, 4));
+      return [['이 근처에 ' + pt.sub(p[0][0]) + ' 있어요?', 'Is there a ' + p[0][1] + ' around here?'], ['네, 있어요.', 'Yes, there is.'], [pt.ro(w[0]) + ' 쭉 가세요.', 'Go straight ' + w[1] + '.'],
+        ['그럼 ' + pt.sub(p[1][0]) + ' 있어요.', 'Then there is a ' + p[1][1] + '.'], [pt.top(p[0][0]) + ' ' + p[1][0] + ' ' + pos[0] + '에 있어요.', 'The ' + p[0][1] + ' is ' + pos[1] + ' the ' + p[1][1] + '.'],
+        ['여기에서 ' + p[0][0] + '까지 ' + t[0] + '쯤 걸려요.', 'It takes about ' + t[1] + ' from here to the ' + p[0][1] + '.', 1], ['고맙습니다.', 'Thank you.', 1]];
+    } },
+    { unit: 8, title: 'Going to school', make: function () {
+      var n = pickOne(PG.near), t = pickOne(PG.take), fl = pickOne(PG.floor), fl2 = pickOne(PG.floor), pos = pickOne([['옆', 'beside'], ['앞', 'in front of']]), up = rand(7, 9);
+      return [['우리 집은 ' + n[0] + ' 근처에 있어요.', 'Our house is near the ' + n[1] + '.', 1], ['저는 아침 ' + PG.hour[up] + ' 시에 학교에 가요.', 'I go to school at ' + up + ' in the morning.'],
+        ['집에서 학교까지 ' + t[0] + ' 걸려요.', 'It takes ' + t[1] + ' from home to school.'], ['교실은 ' + fl[0] + ' 층에 있어요.', 'The classroom is on the ' + fl[1] + ' floor.'],
+        ['화장실은 교실 ' + pos[0] + '에 있어요.', 'The rest room is ' + pos[1] + ' the classroom.', 1], ['식당은 ' + fl2[0] + ' 층에 있어요.', 'The cafeteria is on the ' + fl2[1] + ' floor.'],
+        ['식당에서 점심을 먹어요.', 'I eat lunch in the cafeteria.', 1]];
+    } }
+  ];
+  function makePassage() {
+    var ok = SCENES.filter(function (s) { return unitActive(s.unit); });
+    if (!ok.length) return null;
+    // Favour the newest units: half the time pick from the two highest active ones.
+    var top = ok[ok.length - 1].unit, pool = Math.random() < 0.5 ? ok.filter(function (s) { return s.unit >= top - 1; }) : ok;
+    var sc = pickOne(pool), lines = sc.make().filter(function (l) { return !l[2] || Math.random() < 0.65; });
+    return { ko: lines.map(function (l) { return l[0]; }).join(' '), lines: lines, title: sc.title };
+  }
   var readDrill = { set: 'pass', q: null, queue: [], since: 0, shown: false, t0: 0, secs: 0, total: 0, smooth: 0, blocks: 0, time: 0 };
   function readPool() {
     var seen = {}, out = [];
@@ -1522,9 +1623,6 @@
       READ_NEW.forEach(function (w) { if (!known[w[0]]) out.push({ ko: w[0], en: w[1], sound: w[2] || null, extra: true }); });
       return out;
     }
-    if (readDrill.set === 'pass') return READ_PASSAGES.filter(function (P) { return unitActive(P.unit); }).map(function (P) {
-      return { ko: P.lines.map(function (l) { return l[0]; }).join(' '), lines: P.lines, title: P.title, unit: P.unit };
-    });
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
       if (readDrill.set === 'words') (L.vocab || []).forEach(function (v) { add(v.ko, String(v.en || '').replace(/ · .*$/, '')); });
@@ -1543,8 +1641,8 @@
     var d = readDrill;
     if (d.queue.length && d.since >= 2) { d.q = d.queue.shift(); d.since = 0; }
     else {
-      var pool = readPool(), prev = d.q && d.q.ko, n = 0;
-      do { d.q = pool.length ? pickOne(pool) : null; } while (d.q && d.q.ko === prev && ++n < 5);
+      var pool = d.set === 'pass' ? null : readPool(), prev = d.q && d.q.ko, n = 0;
+      do { d.q = pool ? (pool.length ? pickOne(pool) : null) : makePassage(); } while (d.q && d.q.ko === prev && ++n < 5);
       d.since++;
     }
     d.shown = false; d.t0 = Date.now();
@@ -1592,7 +1690,7 @@
       h('div', { class: 'k-section' },
         h('h2', null, 'How to use it'),
         h('ul', { class: 'k-numnotes' },
-          h('li', null, 'Passages are short texts written from the words and grammar of your units so far. They are not from the book. After you tap Done you can hear the whole thing or one sentence at a time.'),
+          h('li', null, 'Passages are put together fresh each time from the words and grammar of your units so far, so no two are the same. They are not from the book. After you tap Done you can hear the whole thing or one sentence at a time.'),
           h('li', null, 'New words are real words you have not learned: Unit 9 ones that are coming, and everyday words from outside your book. You cannot recall them, so you have to sound them out. They are never added to your review cards.'),
           h('li', null, 'A batchim followed by ㅇ slides over: 받아 is said 바다. The card shows "sounds like" when that happens.'),
           h('li', null, 'Watch the seconds per block. Around 1 second is sounding out; under half a second is reading.'),
