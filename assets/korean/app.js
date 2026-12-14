@@ -1350,34 +1350,163 @@
   // with nothing to lean on, then the device's voice to check against. Made-up words cannot be
   // recognised, so they force real decoding; the other sets are words and lines of the active units.
   // The time from showing the text to "Done" gives a pace in seconds per syllable block.
-  // Mostly plain consonants and simple vowels; a double consonant or a compound vowel now and then.
-  var RD_PLAIN = [0, 2, 3, 5, 6, 7, 9, 11, 12, 14, 15, 16, 17, 18];
-  var RD_INIT = RD_PLAIN.concat(RD_PLAIN, RD_PLAIN, [1, 4, 8, 10, 13]);
-  var RD_SIMPLE = [0, 4, 8, 13, 18, 20], RD_Y = [1, 5, 2, 6, 12, 17];
-  var RD_VOWEL = RD_SIMPLE.concat(RD_SIMPLE, RD_SIMPLE, RD_Y, RD_Y, [9, 14, 11, 16, 19]);
-  var RD_FINAL = [1, 4, 8, 16, 17, 21], RD_CARRY = { 1: 0, 4: 2, 8: 5, 16: 6, 17: 7 };
-  var readDrill = { set: 'made', q: null, queue: [], since: 0, shown: false, t0: 0, secs: 0, total: 0, smooth: 0, blocks: 0, time: 0 };
-  function madeWord() {
-    var n = rand(2, 3), out = [], said = [], prevF = 0;
-    for (var k = 0; k < n; k++) {
-      // After a batchim the next block starts with ㅇ half the time, so the batchim carries over.
-      var i = prevF && Math.random() < 0.5 ? 11 : pickOne(RD_INIT), v = pickOne(RD_VOWEL), f = Math.random() < 0.4 ? pickOne(RD_FINAL) : 0;
-      // Keep to changes Units 1-2 teach: a batchim before another consonant must be ㄴ, ㅁ or ㅇ, and never before ㄹ.
-      if (prevF && i !== 11 && ([4, 16, 21].indexOf(prevF) < 0 || i === 5)) i = 11;
-      out.push({ i: i, v: v, f: f }); prevF = f;
-    }
-    out.forEach(function (b, k) {
-      var next = out[k + 1], c = { i: b.i, v: b.v, f: b.f };
-      if (k && out[k - 1].f in RD_CARRY && b.i === 11) c.i = RD_CARRY[out[k - 1].f];
-      if (next && next.i === 11 && b.f in RD_CARRY) c.f = 0;
-      said.push(syll(c.i, c.v, c.f));
-    });
-    var ko = out.map(function (b) { return syll(b.i, b.v, b.f); }).join(''), sound = said.join('');
-    return { ko: ko, sound: sound !== ko ? sound : null, made: true };
-  }
+  // Real words Jalyn has not met (she asked for them, 14 Dec 2026, to seed vocabulary while she reads).
+  // Chosen by Claude, NOT from the book: everyday nouns, [word, meaning, how it sounds if that differs].
+  // Any that a lesson file teaches are dropped at run time. They never become flashcards.
+  var READ_NEW = [["김치", "kimchi"],
+    ["라면", "instant noodles"],
+    ["과일", "fruit"],
+    ["딸기", "strawberry"],
+    ["포도", "grapes"],
+    ["수박", "watermelon"],
+    ["감자", "potato"],
+    ["고구마", "sweet potato"],
+    ["양파", "onion"],
+    ["마늘", "garlic"],
+    ["두부", "tofu"],
+    ["소금", "salt"],
+    ["설탕", "sugar"],
+    ["국수", "noodles", "국쑤"],
+    ["떡", "rice cake"],
+    ["김밥", "gimbap (rice roll)", "김빱"],
+    ["비빔밥", "mixed rice", "비빔빱"],
+    ["불고기", "bulgogi (grilled beef)"],
+    ["만두", "dumpling"],
+    ["치킨", "fried chicken"],
+    ["피자", "pizza"],
+    ["햄버거", "hamburger"],
+    ["샌드위치", "sandwich"],
+    ["초콜릿", "chocolate", "초콜릳"],
+    ["케이크", "cake"],
+    ["녹차", "green tea"],
+    ["맥주", "beer", "맥쭈"],
+    ["도서관", "library"],
+    ["공항", "airport"],
+    ["시장", "market"],
+    ["편의점", "convenience store", "펴니점"],
+    ["서점", "bookstore"],
+    ["미용실", "hair salon"],
+    ["박물관", "museum", "방물관"],
+    ["영화관", "cinema"],
+    ["놀이터", "playground", "노리터"],
+    ["수영장", "swimming pool"],
+    ["주차장", "car park"],
+    ["정류장", "bus stop", "정뉴장"],
+    ["바다", "sea"],
+    ["강", "river"],
+    ["섬", "island"],
+    ["호수", "lake"],
+    ["하늘", "sky"],
+    ["나무", "tree"],
+    ["꽃", "flower", "꼳"],
+    ["바람", "wind"],
+    ["구름", "cloud"],
+    ["달", "moon"],
+    ["별", "star"],
+    ["가족", "family"],
+    ["아버지", "father"],
+    ["어머니", "mother"],
+    ["부모님", "parents"],
+    ["동생", "younger sibling"],
+    ["아기", "baby"],
+    ["아이", "child"],
+    ["할머니", "grandmother"],
+    ["할아버지", "grandfather", "하라버지"],
+    ["남자", "man"],
+    ["여자", "woman"],
+    ["손님", "guest / customer"],
+    ["의사", "doctor"],
+    ["경찰", "police"],
+    ["요리사", "cook"],
+    ["가수", "singer"],
+    ["배우", "actor"],
+    ["기자", "reporter"],
+    ["머리", "head"],
+    ["얼굴", "face"],
+    ["코", "nose"],
+    ["입", "mouth"],
+    ["귀", "ear"],
+    ["손", "hand"],
+    ["발", "foot"],
+    ["팔", "arm"],
+    ["어깨", "shoulder"],
+    ["목", "neck"],
+    ["허리", "waist"],
+    ["무릎", "knee", "무릅"],
+    ["열쇠", "key", "열쐬"],
+    ["지갑", "wallet"],
+    ["안경", "glasses"],
+    ["신발", "shoes"],
+    ["양말", "socks"],
+    ["바지", "trousers"],
+    ["치마", "skirt"],
+    ["구두", "dress shoes"],
+    ["장갑", "gloves"],
+    ["목도리", "scarf", "목또리"],
+    ["종이", "paper"],
+    ["연필", "pencil"],
+    ["지우개", "eraser"],
+    ["공책", "notebook"],
+    ["사전", "dictionary"],
+    ["신문", "newspaper"],
+    ["편지", "letter"],
+    ["사진", "photo"],
+    ["그림", "picture"],
+    ["음악", "music", "으막"],
+    ["창문", "window"],
+    ["문", "door"],
+    ["거울", "mirror"],
+    ["수건", "towel"],
+    ["비누", "soap"],
+    ["칫솔", "toothbrush", "칟쏠"],
+    ["치약", "toothpaste"],
+    ["접시", "plate", "접씨"],
+    ["숟가락", "spoon", "숟까락"],
+    ["젓가락", "chopsticks", "젇까락"],
+    ["컵", "cup"],
+    ["냄비", "pot"],
+    ["칼", "knife"],
+    ["고양이", "cat"],
+    ["강아지", "puppy"],
+    ["새", "bird"],
+    ["물고기", "fish (alive)", "물꼬기"],
+    ["토끼", "rabbit"],
+    ["호랑이", "tiger"],
+    ["곰", "bear"],
+    ["돼지", "pig"],
+    ["닭", "chicken (the bird)", "닥"],
+    ["오리", "duck"],
+    ["나비", "butterfly"],
+    ["기차", "train"],
+    ["비행기", "airplane"],
+    ["자전거", "bicycle"],
+    ["택시", "taxi", "택씨"],
+    ["자동차", "car"],
+    ["길", "road"],
+    ["신호등", "traffic light"],
+    ["빨간색", "red"],
+    ["파란색", "blue"],
+    ["노란색", "yellow"],
+    ["하얀색", "white"],
+    ["검은색", "black", "거믄색"],
+    ["색깔", "colour"],
+    ["봄", "spring"],
+    ["여름", "summer"],
+    ["가을", "autumn"],
+    ["겨울", "winter"],
+    ["날씨", "weather"]];
+  var readDrill = { set: 'new', q: null, queue: [], since: 0, shown: false, t0: 0, secs: 0, total: 0, smooth: 0, blocks: 0, time: 0 };
   function readPool() {
     var seen = {}, out = [];
     function add(ko, en) { ko = String(ko || ''); if (ko && !seen[ko] && !/[+:=→A-Za-z]/.test(ko)) { seen[ko] = true; out.push({ ko: ko, en: en, sound: soundOf[ko] || null }); } }
+    if (readDrill.set === 'new') {
+      var known = {};
+      lessons.forEach(function (L) { (L.vocab || []).forEach(function (v) { known[v.ko] = true; }); });
+      // The next unit's own words first in the mix, then the extra list.
+      lessons.forEach(function (L) { if (!isActive(L)) (L.vocab || []).forEach(function (v) { add(v.ko, String(v.en || '').replace(/ · .*$/, '')); out[out.length - 1].from = String(L.title).split(':')[0]; }); });
+      READ_NEW.forEach(function (w) { if (!known[w[0]]) out.push({ ko: w[0], en: w[1], sound: w[2] || null, extra: true }); });
+      return out;
+    }
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
       if (readDrill.set === 'words') (L.vocab || []).forEach(function (v) { add(v.ko, String(v.en || '').replace(/ · .*$/, '')); });
@@ -1396,8 +1525,8 @@
     var d = readDrill;
     if (d.queue.length && d.since >= 2) { d.q = d.queue.shift(); d.since = 0; }
     else {
-      var pool = d.set === 'made' ? null : readPool(), prev = d.q && d.q.ko, n = 0;
-      do { d.q = pool ? (pool.length ? pickOne(pool) : null) : madeWord(); } while (d.q && d.q.ko === prev && ++n < 5);
+      var pool = readPool(), prev = d.q && d.q.ko, n = 0;
+      do { d.q = pool.length ? pickOne(pool) : null; } while (d.q && d.q.ko === prev && ++n < 5);
       d.since++;
     }
     d.shown = false; d.t0 = Date.now();
@@ -1414,17 +1543,17 @@
       h('div', { class: 'k-section' },
         h('h2', null, 'Read aloud'),
         h('p', { class: 'k-muted' }, 'Sound it out loud, then tap Done and check yourself against the voice. Not part of daily review.'),
-        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['made', 'Made-up words'], ['words', 'Words'], ['sound', 'Sound changes'], ['lines', 'Sentences']].map(function (t) {
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['new', 'New words'], ['words', 'My words'], ['sound', 'Sound changes'], ['lines', 'Sentences']].map(function (t) {
           return h('button', { class: 'k-btn small' + (d.set === t[0] ? ' primary' : ''), onclick: function () { d.set = t[0]; d.q = null; d.queue = []; d.total = d.smooth = d.blocks = d.time = 0; render(); } }, t[1]);
         })),
         !q ? h('p', { class: 'k-muted' }, 'Nothing in this set yet.') : [
           h('div', { class: 'k-card k-listen' },
-            h('span', { class: 'k-card-tag' }, q.made ? 'Made-up word' : 'Read aloud'),
+            h('span', { class: 'k-card-tag' }, q.extra ? 'New word · not in your book' : q.from ? 'New word · ' + q.from : 'Read aloud'),
             d.shown ? speakBtn(q.ko) : null,
             h('div', { class: 'k-front k-read' + (blocks > 8 ? ' long' : ''), lang: 'ko' }, q.ko),
             d.shown ? h('div', { class: 'k-back' },
               q.sound ? [h('div', { class: 'k-note' }, 'sounds like'), h('div', { class: 'k-answer', lang: 'ko' }, q.sound)] : null,
-              q.en ? h('div', { class: 'k-note' }, q.en) : q.made ? h('div', { class: 'k-note' }, 'Not a real word. Only the sound matters.') : null,
+              q.en ? h('div', { class: 'k-note' }, q.en) : null,
               h('div', { class: 'k-note' }, 'You took ' + d.secs.toFixed(1) + ' s for ' + blocks + ' block' + (blocks === 1 ? '' : 's') + '.'),
               h('div', { class: 'k-row', style: 'justify-content:center;margin-top:8px' },
                 h('button', { class: 'k-btn small', onclick: function () { speak(q.ko); } }, '🔊 Again'),
@@ -1441,7 +1570,7 @@
       h('div', { class: 'k-section' },
         h('h2', null, 'How to use it'),
         h('ul', { class: 'k-numnotes' },
-          h('li', null, 'Made-up words cannot be guessed from memory, so they train pure sounding out. Start here.'),
+          h('li', null, 'New words are real words you have not learned: Unit 9 ones that are coming, and everyday words from outside your book. You cannot recall them, so you have to sound them out. They are never added to your review cards.'),
           h('li', null, 'A batchim followed by ㅇ slides over: 받아 is said 바다. The card shows "sounds like" when that happens.'),
           h('li', null, 'Watch the seconds per block. Around 1 second is sounding out; under half a second is reading.'),
           h('li', null, 'Stumbled cards come back after two others.'))));
