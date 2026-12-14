@@ -103,8 +103,9 @@ drill most-missed first, drillable as "My misses", and dropped after three right
 
 Read aloud (Jalyn asked for cold-reading practice) shows Korean to sound out, then plays it and
 gives the time taken; she marks it "Read it right" or "Stumbled" (back after two others). Sets:
-made-up words (`madeWord`: 2-3 random blocks, with batchim only where the sound stays as written or
-carries over to a following ㅇ, shown as "sounds like"), words, sound changes (everything with a
+new words (real words she has not met, at her request: the vocabulary of units not yet started, plus
+`READ_NEW` in `app.js`, about 140 everyday nouns chosen by Claude from outside the book and labelled
+so; they never become cards), her own words, sound changes (everything with a
 `sound`) and sentences of the active units.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
