@@ -85,7 +85,9 @@ The directions drill (Unit 8, Jalyn asked for it) is generated in `app.js` from 
 and three book patterns: "Where is it?" (위 아래 앞 뒤 옆 안 in "N이/가 N' 위에 있어요", read or
 filled in; 밖 is from Jalyn's class note), "Which way?" (앞으로 / 왼쪽으로 … (쭉) 가세요 / 오세요)
 and "로 or 으로", plus "Build it" (the default; Jalyn was struggling to form the sentences and with
-근처): the English is shown and the sentence is assembled from word tiles, one a wrong-particle decoy,
+근처): the English is shown and the sentence is assembled from tiles; each marker (이/가, 은/는, 에, (으)로,
+까지, 에서) is its own tile that sticks to the word before it, with rival markers as decoys (Jalyn asked
+for her markers to be tested inside the building),
 over seven frames (`makeBuild`: 이 근처에 … 있어요?, 어디에 있어요?, a position, a direction, the
 two-sentence answer, 까지 얼마나 걸려요? and its answer, and the supermarket of p.121: where a
 food is and the two-sentence reply, from `GOODS`). "Markers" (`makeDirMark`, Jalyn asked for it) blanks one particle
