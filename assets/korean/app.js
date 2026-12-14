@@ -1071,8 +1071,72 @@
   var RO_VERBS = [['가세요', 'Please go'], ['오세요', 'Please come'], ['가요', 'I am going'], ['갈까요?', 'Shall we go']];
   function subjMark(w) { return jamo(w.slice(-1)).f ? '이' : '가'; }
   function roMark(w) { var f = jamo(w.slice(-1)).f; return f && f !== 8 ? '으로' : '로'; }
-  var dirDrill = { mode: 'pos', q: null, queue: [], since: 0, picked: null, right: 0, total: 0 };
+  var dirDrill = { mode: 'build', built: [], q: null, queue: [], since: 0, picked: null, right: 0, total: 0 };
+  // "Build it" (Jalyn was struggling to form direction sentences and with 근처, 14 Dec 2026): the
+  // English is shown and the sentence is put together from word tiles, one of them a decoy with
+  // the wrong particle. The frames are the book's own Unit 8 lines with its places swapped in.
+  var NEAR_PLACES = [['세탁소', "dry cleaner's"], ['은행', 'bank'], ['우체국', 'post office'], ['약국', 'pharmacy'], ['백화점', 'department store'], ['가게', 'shop'], ['지하철역', 'subway station'], ['화장실', 'rest room']];
+  var TAKES = [['오 분', '5 minutes'], ['십 분', '10 minutes'], ['삼십 분', '30 minutes'], ['한 시간', 'one hour']];
+  function makeBuild() {
+    var pl = pickOne(NEAR_PLACES), sm = subjMark(pl[0]), k = rand(1, 7), o;
+    if (k === 1) o = { en: 'Is there a ' + pl[1] + ' around here?', tiles: ['이', '근처에', pl[0] + sm, '있어요?'], decoy: '근처로', alt: [pl[0] + sm + ' 이 근처에 있어요?'],
+      why: ['이 근처 is "this vicinity" (近處). It is a place, so it takes 에.', 'Then the thing with 이/가, then 있어요?'] };
+    else if (k === 2) o = { en: 'Where is the ' + pl[1] + '?', tiles: [pl[0] + sm, '어디에', '있어요?'], decoy: '어디로',
+      why: ['어디 sits where the place will go in the answer and keeps its 에.', '있어요 takes 에, not (으)로.'] };
+    else if (k === 3) {
+      var p = pickOne(POS.slice(0, 6)), ref = pickOne(p[0] === '안' ? POS_BOXES : POS_REFS), th = pickOne(POS_THINGS.filter(function (t) { return t[0] !== ref[0]; }));
+      o = { en: 'The ' + th[1] + ' is ' + p[1].split(' / ')[0] + ' the ' + ref[1] + '.', tiles: [th[0] + subjMark(th[0]), ref[0], p[0] + '에', '있어요.'], decoy: p[0] + roMark(p[0]),
+        alt: [ref[0] + ' ' + p[0] + '에 ' + th[0] + subjMark(th[0]) + ' 있어요.'],
+        why: ['Landmark first, position word second: ' + ref[0] + ' ' + p[0] + '.', '있어요 says where something is, so the position takes 에.'] };
+    } else if (k === 4) {
+      var w = pickOne(WAYS.slice(3).concat([['앞', 'ahead']])), v = pickOne(RO_VERBS.slice(0, 2));
+      o = { en: v[1] + ' straight ' + (w[0] === '앞' ? 'ahead' : w[1]) + '.', tiles: [w[0] + roMark(w[0]), '쭉', v[0] + '.'], decoy: w[0] + '에',
+        why: ['A direction with a verb of moving takes (으)로: ' + w[0] + roMark(w[0]) + '.', '쭉 (straight on) sits right before the verb.'] };
+    } else if (k === 5) {
+      var side = pickOne([['오른쪽', 'right'], ['왼쪽', 'left']]);
+      o = { en: 'Go straight this way. Then it is on the ' + side[1] + '.', tiles: ['이쪽으로', '쭉', '가세요.', '그럼', side[0] + '에', '있어요.'], decoy: side[0] + '으로',
+        why: ['이쪽으로 with 가세요: moving, so (으)로.', side[0] + '에 with 있어요: being there, so 에.', '그럼 (then) starts the second sentence.'] };
+    } else if (k === 6) o = { en: 'How long does it take to the ' + pl[1] + '?', tiles: [pl[0] + '까지', '얼마나', '걸려요?'], decoy: '얼마',
+      why: ['까지 marks where the trip ends.', '얼마나 asks how long with 걸려요. 얼마 on its own asks a price.'] };
+    else { var t = pickOne(TAKES), tw = t[0].split(' ');
+      o = { en: 'It takes ' + t[1] + ' to the ' + pl[1] + '.', tiles: [pl[0] + '까지', tw[0], tw[1], '걸려요.'], decoy: pl[0] + '에서',
+        why: ['까지 is "as far as". 에서 would be the starting point.', 'The time comes right before 걸려요.'] }; }
+    o.tag = 'Build it'; o.ko = o.tiles.join(' '); o.answer = o.ko; o.ok = [o.ko].concat(o.alt || []);
+    o.bank = shuffle(o.tiles.concat([o.decoy]));
+    return o;
+  }
+  function renderBuild(modes) {
+    var d = dirDrill, q = d.q, done = d.picked !== null, ok = done && q.ok.indexOf(d.picked) >= 0;
+    function tile(i, used) {
+      return h('button', { class: 'k-tile' + (used ? ' used' : ''), lang: 'ko', disabled: done || used, onclick: function () { d.built.push(i); render(); } }, q.bank[i].replace(/[.?]$/, ''));
+    }
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Directions drill'),
+        h('p', { class: 'k-muted' }, 'Put the sentence together from the tiles. One tile is a decoy. Not part of daily review.'),
+        modes,
+        h('div', { class: 'k-card k-listen' },
+          h('span', { class: 'k-card-tag' }, q.tag),
+          done ? speakBtn(q.ko) : null,
+          h('div', { class: 'k-note', style: 'font-size:17px' }, q.en),
+          h('div', { class: 'k-build-line' + (done ? (ok ? ' ok' : ' miss') : ''), lang: 'ko' }, d.built.length ? d.built.map(function (i, n) {
+            return h('button', { class: 'k-tile', disabled: done, title: 'Take back', onclick: function () { d.built.splice(n, 1); render(); } }, q.bank[i].replace(/[.?]$/, ''));
+          }) : h('span', { class: 'k-muted' }, 'Tap the words in order')),
+          done ? h('div', { class: 'k-back' },
+            ko('div', 'k-answer', q.ko),
+            ok ? null : h('div', { class: 'k-note k-marker-miss' }, 'You built "' + d.picked + '".'),
+            h('ul', { class: 'k-steps', lang: 'ko' }, q.why.map(function (t) { return h('li', null, t); })))
+            : h('div', { class: 'k-build-bank' }, q.bank.map(function (t, i) { return tile(i, d.built.indexOf(i) >= 0); }))),
+        done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { nextDir(); render(); } }, 'Next')
+          : h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', disabled: !d.built.length, onclick: function () {
+            d.picked = d.built.map(function (i) { return q.bank[i]; }).join(' '); d.total++;
+            if (q.ok.indexOf(d.picked) >= 0) d.right++; else { d.queue.push(q); d.since = 0; }
+            render();
+          } }, 'Check'),
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))));
+  }
   function makeDir(mode) {
+    if (mode === 'build') return makeBuild();
     if (mode === 'pos') {
       var p = pickOne(POS), ref = pickOne(p[0] === '안' || p[0] === '밖' ? POS_BOXES : POS_REFS), th = pickOne(POS_THINGS.filter(function (t) { return t[0] !== ref[0]; }));
       var pre = th[0] + subjMark(th[0]) + ' ' + ref[0] + ' ', post = '에 있어요.', ko = pre + p[0] + post;
@@ -1100,7 +1164,7 @@
     var d = dirDrill;
     if (d.queue.length && d.since >= 2) { d.q = d.queue.shift(); d.since = 0; }
     else { var prev = d.q && d.q.ko, n = 0; do { d.q = makeDir(d.mode); } while (d.q.ko === prev && ++n < 5); d.since++; }
-    d.picked = null;
+    d.picked = null; d.built = [];
   }
   function renderDirections() {
     var d = dirDrill, L8 = lessons.filter(function (L) { return /^08/.test(L.id); })[0];
@@ -1108,13 +1172,15 @@
       h('p', { class: 'k-muted' }, 'This drill starts with Unit 8' + (L8 && L8.date ? ' (' + String(L8.date).replace('T', ' ').slice(0, 16) + ')' : '') + '. To use it sooner, open Unit 8 in the Lessons tab and tap "Start this unit now".'));
     if (!d.q) nextDir();
     var q = d.q, done = d.picked !== null, ok = d.picked === q.answer;
+    var modes = h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['build', 'Build it'], ['pos', 'Where is it?'], ['way', 'Which way?'], ['ro', '로 or 으로']].map(function (t) {
+          return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''), onclick: function () { d.mode = t[0]; d.q = null; d.built = []; d.queue = []; d.right = d.total = 0; render(); } }, t[1]);
+        }));
+    if (d.mode === 'build') return renderBuild(modes);
     return h('div', null,
       h('div', { class: 'k-section' },
         h('h2', null, 'Directions drill'),
         h('p', { class: 'k-muted' }, 'Where things are and which way to go, built from Unit 8 words. Not part of daily review.'),
-        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['pos', 'Where is it?'], ['way', 'Which way?'], ['ro', '로 or 으로']].map(function (t) {
-          return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''), onclick: function () { d.mode = t[0]; d.q = null; d.queue = []; d.right = d.total = 0; render(); } }, t[1]);
-        })),
+        modes,
         h('div', { class: 'k-card k-listen' },
           h('span', { class: 'k-card-tag' }, q.tag),
           q.show || done ? speakBtn(q.ko) : null,

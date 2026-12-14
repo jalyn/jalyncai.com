@@ -214,3 +214,10 @@
 .k-bub.q { align-self: flex-start; background: var(--border); border-bottom-left-radius: 4px; }
 .k-bub.a { align-self: flex-end; background: color-mix(in srgb, var(--k-accent) 20%, transparent); border-bottom-right-radius: 4px; }
 .k-chat small { margin: 0 4px; }
+
+/* Directions drill: build the sentence from tiles */
+.k-build-line { min-height: 52px; border-bottom: 2px dashed var(--border); margin: 14px 0; padding-bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+.k-build-line.ok { border-color: var(--k-accent); } .k-build-line.miss { border-color: var(--k-again); }
+.k-build-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+.k-tile { font-size: 19px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--theme); color: var(--primary); cursor: pointer; }
+.k-tile.used { visibility: hidden; }
