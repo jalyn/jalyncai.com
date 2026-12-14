@@ -1077,8 +1077,26 @@
   // the wrong particle. The frames are the book's own Unit 8 lines with its places swapped in.
   var NEAR_PLACES = [['세탁소', "dry cleaner's"], ['은행', 'bank'], ['우체국', 'post office'], ['약국', 'pharmacy'], ['백화점', 'department store'], ['가게', 'shop'], ['지하철역', 'subway station'], ['화장실', 'rest room']];
   var TAKES = [['오 분', '5 minutes'], ['십 분', '10 minutes'], ['삼십 분', '30 minutes'], ['한 시간', 'one hour']];
+  // The supermarket of the book's Conversation 1 (p.121): its goods, and the two shops it uses as landmarks.
+  var GOODS = [['생선', 'fish'], ['고기', 'meat'], ['야채', 'vegetables'], ['과일', 'fruit'], ['술', 'liquor'], ['주스', 'juice'], ['우유', 'milk'], ['콜라', 'cola'], ['치즈', 'cheese'], ['아이스크림', 'ice cream']];
+  var GOOD_MARKS = GOODS.concat([['고기 가게', 'meat shop'], ['생선 가게', 'fish shop']]);
+  var SHOP_WAYS = [['왼쪽', 'to the left'], ['오른쪽', 'to the right'], ['앞', 'ahead']];
+  function isAre(g) { return g[1] === 'vegetables' ? ' are ' : ' is '; }
+  function topMark(w) { return jamo(w.slice(-1)).f ? '은' : '는'; }
+  function goodPair() { var g = pickOne(GOODS), m, n = 0; do { m = pickOne(GOOD_MARKS); } while (m[0].indexOf(g[0]) === 0 && ++n < 20); return [g, m]; }
   function makeBuild() {
-    var pl = pickOne(NEAR_PLACES), sm = subjMark(pl[0]), k = rand(1, 7), o;
+    var pl = pickOne(NEAR_PLACES), sm = subjMark(pl[0]), k = rand(1, 9), o;
+    if (k === 8) {
+      var gp = goodPair(), sw = pickOne(SHOP_WAYS);
+      return finishBuild({ en: 'Go straight ' + sw[1] + '. The ' + gp[0][1] + isAre(gp[0]) + 'next to the ' + gp[1][1] + '.',
+        tiles: [sw[0] + '으로', '쭉', '가세요.', gp[0][0] + topMark(gp[0][0])].concat(gp[1][0].split(' '), ['옆에', '있어요.']), decoy: '옆으로',
+        why: ['Moving: ' + sw[0] + '으로 with 가세요.', 'Being there: 옆에 with 있어요.', gp[0][0] + ' is already known from the question, so it takes 은/는.'] });
+    }
+    if (k === 9) {
+      var gd = pickOne(GOODS);
+      return finishBuild({ en: 'Where' + isAre(gd) + 'the ' + gd[1] + '? (in the supermarket)', tiles: [gd[0] + subjMark(gd[0]), '어디에', '있어요?'], decoy: '어디로', alt: [gd[0] + topMark(gd[0]) + ' 어디에 있어요?'],
+        why: ['어디 keeps the 에 the answer will have.', 'The book asks with 이/가 for the first thing and 은/는 for the next one.'] });
+    }
     if (k === 1) o = { en: 'Is there a ' + pl[1] + ' around here?', tiles: ['이', '근처에', pl[0] + sm, '있어요?'], decoy: '근처로', alt: [pl[0] + sm + ' 이 근처에 있어요?'],
       why: ['이 근처 is "this vicinity" (近處). It is a place, so it takes 에.', 'Then the thing with 이/가, then 있어요?'] };
     else if (k === 2) o = { en: 'Where is the ' + pl[1] + '?', tiles: [pl[0] + sm, '어디에', '있어요?'], decoy: '어디로',
@@ -1101,6 +1119,9 @@
     else { var t = pickOne(TAKES), tw = t[0].split(' ');
       o = { en: 'It takes ' + t[1] + ' to the ' + pl[1] + '.', tiles: [pl[0] + '까지', tw[0], tw[1], '걸려요.'], decoy: pl[0] + '에서',
         why: ['까지 is "as far as". 에서 would be the starting point.', 'The time comes right before 걸려요.'] }; }
+    return finishBuild(o);
+  }
+  function finishBuild(o) {
     o.tag = 'Build it'; o.ko = o.tiles.join(' '); o.answer = o.ko; o.ok = [o.ko].concat(o.alt || []);
     o.bank = shuffle(o.tiles.concat([o.decoy]));
     return o;
@@ -1594,6 +1615,14 @@
       return [['이 근처에 ' + pt.sub(p[0][0]) + ' 있어요?', 'Is there a ' + p[0][1] + ' around here?'], ['네, 있어요.', 'Yes, there is.'], [pt.ro(w[0]) + ' 쭉 가세요.', 'Go straight ' + w[1] + '.'],
         ['그럼 ' + pt.sub(p[1][0]) + ' 있어요.', 'Then there is a ' + p[1][1] + '.'], [pt.top(p[0][0]) + ' ' + p[1][0] + ' ' + pos[0] + '에 있어요.', 'The ' + p[0][1] + ' is ' + pos[1] + ' the ' + p[1][1] + '.'],
         ['여기에서 ' + p[0][0] + '까지 ' + t[0] + '쯤 걸려요.', 'It takes about ' + t[1] + ' from here to the ' + p[0][1] + '.', 1], ['고맙습니다.', 'Thank you.', 1]];
+    } },
+    { unit: 8, title: 'At the supermarket', make: function () {
+      var a = goodPair(), b, n = 0, w = two(SHOP_WAYS);
+      do { b = goodPair(); } while ((b[0][0] === a[0][0] || b[1][0] === a[0][0]) && ++n < 20);
+      return [[a[0][0] + subjMark(a[0][0]) + ' 어디에 있어요?', 'Where' + isAre(a[0]) + 'the ' + a[0][1] + '?'], [w[0][0] + '으로 쭉 가세요.', 'Go straight ' + w[0][1] + '.'],
+        [a[0][0] + topMark(a[0][0]) + ' ' + a[1][0] + ' 옆에 있어요.', 'The ' + a[0][1] + isAre(a[0]) + 'next to the ' + a[1][1] + '.'],
+        [b[0][0] + topMark(b[0][0]) + ' 어디에 있어요?', 'And where' + isAre(b[0]) + 'the ' + b[0][1] + '?'], [w[1][0] + '으로 쭉 가세요.', 'Go straight ' + w[1][1] + '.'],
+        [b[1][0] + ' 옆에 있어요.', (b[0][1] === 'vegetables' ? 'They are' : 'It is') + ' next to the ' + b[1][1] + '.'], ['고맙습니다.', 'Thank you.', 1]];
     } },
     { unit: 8, title: 'Going to school', make: function () {
       var n = pickOne(PG.near), t = pickOne(PG.take), fl = pickOne(PG.floor), fl2 = pickOne(PG.floor), pos = pickOne([['옆', 'beside'], ['앞', 'in front of']]), up = rand(7, 9);
