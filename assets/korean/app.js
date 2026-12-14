@@ -1159,7 +1159,7 @@
     return h('div', null,
       h('div', { class: 'k-section' },
         h('h2', null, 'Directions drill'),
-        h('p', { class: 'k-muted' }, 'Put the sentence together from the tiles, markers included: a green tile sticks to the word before it. Some tiles are decoys. Not part of daily review.'),
+        h('p', { class: 'k-muted' }, 'Put the sentence together from the tiles, markers included: a marker sticks to the word you put before it. Some tiles are decoys. Not part of daily review.'),
         modes,
         h('div', { class: 'k-card k-listen' },
           h('span', { class: 'k-card-tag' }, q.tag),
