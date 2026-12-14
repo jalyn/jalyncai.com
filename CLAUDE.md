@@ -118,6 +118,11 @@ The numbers drill is generated the same way (not in the lesson files): native 1�
 and, once Unit 6 is active, the clock and the days of the week (read from that unit's `vocab`). It stays inside what Units 3, 4 and 6 teach, so it
 has no native numbers above 12 (스물 and up are not in the book).
 
+In the Lessons tab a unit first shows "How the sentences fit together" when an idea in
+`insights.yaml` has `steps` and `units` is exactly that unit (Unit 8's `unit-8-map`; Jalyn could not
+work out the two-sentence direction answers from the folded Conversations). A step whose `a` is word
+for word a dialogue line or example with `parts` shows those chips. Each conversation also has a
+folded "How it is built".
 In the Lessons tab (Jalyn asked for it to be easier to take in) a unit opens on its Grammar as
 numbered cards: pattern, meaning, rule, forms as pills and two examples with the `blank` piece
 highlighted, the rest folded under "N more examples". Vocabulary, Verb chunks, Join sentences and
