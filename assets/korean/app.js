@@ -1346,12 +1346,112 @@
         } }, 'Clear the list')) : null));
   }
   var drillView = 'verbs';
+  // Read aloud (Jalyn asked for cold-reading practice, 14 Dec 2026): a piece of Korean to sound out
+  // with nothing to lean on, then the device's voice to check against. Made-up words cannot be
+  // recognised, so they force real decoding; the other sets are words and lines of the active units.
+  // The time from showing the text to "Done" gives a pace in seconds per syllable block.
+  // Mostly plain consonants and simple vowels; a double consonant or a compound vowel now and then.
+  var RD_PLAIN = [0, 2, 3, 5, 6, 7, 9, 11, 12, 14, 15, 16, 17, 18];
+  var RD_INIT = RD_PLAIN.concat(RD_PLAIN, RD_PLAIN, [1, 4, 8, 10, 13]);
+  var RD_SIMPLE = [0, 4, 8, 13, 18, 20], RD_Y = [1, 5, 2, 6, 12, 17];
+  var RD_VOWEL = RD_SIMPLE.concat(RD_SIMPLE, RD_SIMPLE, RD_Y, RD_Y, [9, 14, 11, 16, 19]);
+  var RD_FINAL = [1, 4, 8, 16, 17, 21], RD_CARRY = { 1: 0, 4: 2, 8: 5, 16: 6, 17: 7 };
+  var readDrill = { set: 'made', q: null, queue: [], since: 0, shown: false, t0: 0, secs: 0, total: 0, smooth: 0, blocks: 0, time: 0 };
+  function madeWord() {
+    var n = rand(2, 3), out = [], said = [], prevF = 0;
+    for (var k = 0; k < n; k++) {
+      // After a batchim the next block starts with ㅇ half the time, so the batchim carries over.
+      var i = prevF && Math.random() < 0.5 ? 11 : pickOne(RD_INIT), v = pickOne(RD_VOWEL), f = Math.random() < 0.4 ? pickOne(RD_FINAL) : 0;
+      // Keep to changes Units 1-2 teach: a batchim before another consonant must be ㄴ, ㅁ or ㅇ, and never before ㄹ.
+      if (prevF && i !== 11 && ([4, 16, 21].indexOf(prevF) < 0 || i === 5)) i = 11;
+      out.push({ i: i, v: v, f: f }); prevF = f;
+    }
+    out.forEach(function (b, k) {
+      var next = out[k + 1], c = { i: b.i, v: b.v, f: b.f };
+      if (k && out[k - 1].f in RD_CARRY && b.i === 11) c.i = RD_CARRY[out[k - 1].f];
+      if (next && next.i === 11 && b.f in RD_CARRY) c.f = 0;
+      said.push(syll(c.i, c.v, c.f));
+    });
+    var ko = out.map(function (b) { return syll(b.i, b.v, b.f); }).join(''), sound = said.join('');
+    return { ko: ko, sound: sound !== ko ? sound : null, made: true };
+  }
+  function readPool() {
+    var seen = {}, out = [];
+    function add(ko, en) { ko = String(ko || ''); if (ko && !seen[ko] && !/[+:=→A-Za-z]/.test(ko)) { seen[ko] = true; out.push({ ko: ko, en: en, sound: soundOf[ko] || null }); } }
+    lessons.forEach(function (L) {
+      if (!isActive(L)) return;
+      if (readDrill.set === 'words') (L.vocab || []).forEach(function (v) { add(v.ko, String(v.en || '').replace(/ · .*$/, '')); });
+      if (readDrill.set === 'lines') {
+        (L.dialogues || []).forEach(function (d) { add(d.q, String(d.en || '').split(' / ')[0]); add(d.a, String(d.en || '').split(' / ')[1]); });
+        (L.grammar || []).forEach(function (g) { (g.examples || []).forEach(function (ex) { add(ex.ko, ex.en); }); });
+      }
+      if (readDrill.set === 'sound') {
+        (L.vocab || []).concat(L.chunks || []).forEach(function (v) { if (v.sound) add(v.ko, v.en); });
+        (L.grammar || []).forEach(function (g) { (g.forms || []).forEach(function (f) { if (f.sound) add(f.to); if (f.from_sound) add(f.from); }); });
+      }
+    });
+    return out;
+  }
+  function nextRead() {
+    var d = readDrill;
+    if (d.queue.length && d.since >= 2) { d.q = d.queue.shift(); d.since = 0; }
+    else {
+      var pool = d.set === 'made' ? null : readPool(), prev = d.q && d.q.ko, n = 0;
+      do { d.q = pool ? (pool.length ? pickOne(pool) : null) : madeWord(); } while (d.q && d.q.ko === prev && ++n < 5);
+      d.since++;
+    }
+    d.shown = false; d.t0 = Date.now();
+  }
+  function renderRead() {
+    var d = readDrill;
+    if (!d.q) nextRead();
+    var q = d.q, blocks = q ? q.ko.replace(/[^가-힣]/g, '').length : 0;
+    function grade(ok) {
+      d.total++; if (ok) { d.smooth++; d.blocks += blocks; d.time += d.secs; } else { d.queue.push(q); d.since = 0; }
+      nextRead(); render();
+    }
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Read aloud'),
+        h('p', { class: 'k-muted' }, 'Sound it out loud, then tap Done and check yourself against the voice. Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['made', 'Made-up words'], ['words', 'Words'], ['sound', 'Sound changes'], ['lines', 'Sentences']].map(function (t) {
+          return h('button', { class: 'k-btn small' + (d.set === t[0] ? ' primary' : ''), onclick: function () { d.set = t[0]; d.q = null; d.queue = []; d.total = d.smooth = d.blocks = d.time = 0; render(); } }, t[1]);
+        })),
+        !q ? h('p', { class: 'k-muted' }, 'Nothing in this set yet.') : [
+          h('div', { class: 'k-card k-listen' },
+            h('span', { class: 'k-card-tag' }, q.made ? 'Made-up word' : 'Read aloud'),
+            d.shown ? speakBtn(q.ko) : null,
+            h('div', { class: 'k-front k-read' + (blocks > 8 ? ' long' : ''), lang: 'ko' }, q.ko),
+            d.shown ? h('div', { class: 'k-back' },
+              q.sound ? [h('div', { class: 'k-note' }, 'sounds like'), h('div', { class: 'k-answer', lang: 'ko' }, q.sound)] : null,
+              q.en ? h('div', { class: 'k-note' }, q.en) : q.made ? h('div', { class: 'k-note' }, 'Not a real word. Only the sound matters.') : null,
+              h('div', { class: 'k-note' }, 'You took ' + d.secs.toFixed(1) + ' s for ' + blocks + ' block' + (blocks === 1 ? '' : 's') + '.'),
+              h('div', { class: 'k-row', style: 'justify-content:center;margin-top:8px' },
+                h('button', { class: 'k-btn small', onclick: function () { speak(q.ko); } }, '🔊 Again'),
+                h('button', { class: 'k-btn small', onclick: function () { speak(q.ko, 0.55); } }, '🐢 Slowly')))
+              : h('div', { class: 'k-hint' }, 'Say it out loud before you tap.')),
+          d.shown ? h('div', { class: 'k-grades', style: 'grid-template-columns:1fr 1fr' },
+            h('button', { class: 'k-grade again', onclick: function () { grade(false); } }, 'Stumbled'),
+            h('button', { class: 'k-grade good', onclick: function () { grade(true); } }, 'Read it right'))
+            : h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () {
+              d.secs = (Date.now() - d.t0) / 1000; d.shown = true; speak(q.ko); render();
+            } }, 'Done, let me hear it')],
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' },
+          d.total ? d.smooth + ' of ' + d.total + ' right' + (d.blocks ? ' · ' + (d.time / d.blocks).toFixed(1) + ' s per block' : '') : ''))),
+      h('div', { class: 'k-section' },
+        h('h2', null, 'How to use it'),
+        h('ul', { class: 'k-numnotes' },
+          h('li', null, 'Made-up words cannot be guessed from memory, so they train pure sounding out. Start here.'),
+          h('li', null, 'A batchim followed by ㅇ slides over: 받아 is said 바다. The card shows "sounds like" when that happens.'),
+          h('li', null, 'Watch the seconds per block. Around 1 second is sounding out; under half a second is reading.'),
+          h('li', null, 'Stumbled cards come back after two others.'))));
+  }
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire'], ['read', 'Read aloud']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : drillView === 'read' ? renderRead() : renderNumbers());
   }
 
   // ---------- Questions ----------

@@ -29,7 +29,7 @@ Progress on a card that is no longer made stays in storage and returns if the se
 so on that device only, and included in the progress export). Cards are starred from its search
 box or with ☆ during any session; practising it grades cards into the normal schedule.
 
-The Drills tab holds seven free drills generated in `app.js`, none part of daily review.
+The Drills tab holds eight free drills generated in `app.js`, none part of daily review.
 
 The verb changer takes every form of the grammar point with `meaning_cards` and asks for the
 요 form, the dictionary form, the 안 form or the -지만 form, with the steps explained on the
@@ -100,6 +100,12 @@ verb or adjective is shown as its 요 form from the 아요/어요 list, never as
 form there (쓰다, and Unit 9's verbs until that unit starts) is left out of quick fire. Misses and timeouts are
 recorded in `qfMiss` in localStorage (that device only, in the progress export), listed under the
 drill most-missed first, drillable as "My misses", and dropped after three right in a row.
+
+Read aloud (Jalyn asked for cold-reading practice) shows Korean to sound out, then plays it and
+gives the time taken; she marks it "Read it right" or "Stumbled" (back after two others). Sets:
+made-up words (`madeWord`: 2-3 random blocks, with batchim only where the sound stays as written or
+carries over to a following ㅇ, shown as "sounds like"), words, sound changes (everything with a
+`sound`) and sentences of the active units.
 
 The numbers drill is generated the same way (not in the lesson files): native 1–12, Sino-Korean up to the 만 range, counters (개 병 잔), prices
 and, once Unit 6 is active, the clock and the days of the week (read from that unit's `vocab`). It stays inside what Units 3, 4 and 6 teach, so it
