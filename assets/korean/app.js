@@ -1788,12 +1788,120 @@
           h('li', null, 'Watch the seconds per block. Around 1 second is sounding out; under half a second is reading.'),
           h('li', null, 'Stumbled cards come back after two others.'))));
   }
+  // Sentence building for every unit (Jalyn asked for the directions drill's "Build it" on the other
+  // units, 14 Dec 2026). The sentences are the book's own: every dialogue line and grammar example of
+  // the active units that has `parts`. The parts say where the words and the markers are, so each
+  // marker becomes its own tile, and the bank adds markers that would be wrong there (the other half
+  // of the pair, or the wrong job). 은/는 and 이/가 are accepted for each other, as the book allows.
+  var SB_MARK = { '은': ['는', '을'], '는': ['은', '를'], '이': ['가', '을'], '가': ['이', '를'], '을': ['를', '이'], '를': ['을', '가'],
+    '에': ['에서'], '에서': ['에', '까지'], '로': ['으로', '에서'], '으로': ['로', '에서'], '까지': ['에서'], '하고': [] };
+  // 에 and (으)로 are not offered against each other: 시장에 가요 and 시장으로 가요 are both right.
+  var SB_ROLES = ['topic', 'subject', 'object', 'place', 'time', 'linker', 'other'];
+  function sbTokens(text, parts) {
+    if (!parts || !parts.length || !partsFit(text, parts)) return null;
+    var words = [], pos = 0; text = String(text);
+    parts.forEach(function (p) {
+      var gap = !words.length;
+      while (pos < text.length && !isLetter(text[pos])) { gap = true; pos++; }
+      pos += lettersOnly(p.w).length;
+      if (gap) words.push([]);
+      words[words.length - 1].push(p);
+    });
+    var out = [];
+    words.forEach(function (w) {
+      var last = w[w.length - 1];
+      if (w.length > 1 && SB_MARK[last.w] && SB_ROLES.indexOf(last.role) >= 0) {
+        out.push({ t: w.slice(0, -1).map(function (p) { return p.w; }).join('') }); out.push({ t: last.w, m: true });
+      } else out.push({ t: w.map(function (p) { return p.w; }).join('') });
+    });
+    return out;
+  }
+  var sbDrill = { unit: 'all', q: null, queue: [], since: 0, built: [], picked: null, right: 0, total: 0 };
+  function sbPool() {
+    var out = [], seen = {};
+    function add(L, ko, en, parts) {
+      if (!ko || !en || seen[ko] || /[+:=→]/.test(ko)) return;
+      var toks = sbTokens(ko, parts);
+      if (!toks || toks.length < 3 || toks.length > 11) return;
+      seen[ko] = true; out.push({ ko: ko, en: en, toks: toks, unit: String(L.title).split(':')[0] });
+    }
+    lessons.forEach(function (L) {
+      if (!isActive(L) || (sbDrill.unit !== 'all' && sbDrill.unit !== L.id)) return;
+      (L.dialogues || []).forEach(function (d) {
+        var en = String(d.en || '').split(' / ');
+        add(L, d.q, en[0], d.q_parts); if (en.length === 2) add(L, d.a, en[1], d.a_parts);
+      });
+      (L.grammar || []).forEach(function (g) { (g.examples || []).forEach(function (ex) { add(L, ex.ko, ex.en, ex.parts); }); });
+    });
+    return out;
+  }
+  function sbNext() {
+    var d = sbDrill;
+    if (d.queue.length && d.since >= 2) { d.q = d.queue.shift(); d.since = 0; }
+    else {
+      var pool = sbPool(), prev = d.q && d.q.ko, n = 0, s;
+      if (!pool.length) { d.q = null; return; }
+      do { s = pickOne(pool); } while (s.ko === prev && ++n < 5);
+      var used = {}, extra = [];
+      s.toks.forEach(function (t) { if (t.m) used[t.t] = true; });
+      Object.keys(used).forEach(function (k) { SB_MARK[k].forEach(function (x) { if (!used[x] && extra.indexOf(x) < 0) extra.push(x); }); });
+      // 은/는 and 이/가 swap freely, so neither is offered as a decoy for the other pair.
+      extra = extra.filter(function (x) { return !((used['은'] || used['는']) && (x === '이' || x === '가')) && !((used['이'] || used['가']) && (x === '은' || x === '는')) || SB_MARK[x] && used[SB_MARK[x][0]]; });
+      d.q = { ko: s.ko, en: s.en, unit: s.unit, toks: s.toks, bank: shuffle(s.toks.concat(shuffle(extra).slice(0, 3).map(function (x) { return { t: x, m: true }; }))) };
+      d.since++;
+    }
+    d.picked = null; d.built = [];
+  }
+  function sbKey(toks) {
+    return toks.map(function (t) { return t.m ? (t.t === '은' ? '이' : t.t === '는' ? '가' : t.t) : t.t; }).join('|');
+  }
+  function renderSentenceBuild() {
+    var d = sbDrill, units = lessons.filter(function (L) { return isActive(L) && ((L.dialogues || []).length || (L.grammar || []).length); });
+    if (!d.q) sbNext();
+    var q = d.q, done = d.picked !== null, ok = done && q && sbKey(d.picked) === sbKey(q.toks);
+    var exact = ok && d.picked.map(function (t) { return t.t; }).join('|') === q.toks.map(function (t) { return t.t; }).join('|');
+    function label(t) { return t.t; }
+    function shown(toks) { return toks.map(function (t, n) { return (n && !t.m ? ' ' : '') + t.t; }).join(''); }
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Build the sentence'),
+        h('p', { class: 'k-muted' }, 'Put the Korean together from the tiles, markers included: a marker sticks to the word you put before it. A few tiles are decoys. The sentences are from your units. Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' },
+          h('select', { class: 'k-select', onchange: function (e) { d.unit = e.target.value; d.q = null; d.queue = []; d.right = d.total = 0; render(); } },
+            [h('option', { value: 'all', selected: d.unit === 'all' }, 'All units')].concat(units.map(function (L) {
+              return h('option', { value: L.id, selected: d.unit === L.id }, String(L.title).split(':')[0]);
+            })))),
+        !q ? h('p', { class: 'k-muted' }, 'No sentences with a breakdown in this unit yet.') : [
+          h('div', { class: 'k-card k-listen' },
+            h('span', { class: 'k-card-tag' }, 'Build it · ' + q.unit),
+            done ? speakBtn(q.ko) : null,
+            h('div', { class: 'k-note', style: 'font-size:17px' }, q.en),
+            h('div', { class: 'k-build-line' + (done ? (ok ? ' ok' : ' miss') : ''), lang: 'ko' }, d.built.length ? d.built.map(function (i, n) {
+              return h('button', { class: 'k-tile' + (q.bank[i].m && n ? ' mk stuck' : ''), disabled: done, title: 'Take back', onclick: function () { d.built.splice(n, 1); render(); } }, label(q.bank[i]));
+            }) : h('span', { class: 'k-muted' }, 'Tap the words in order')),
+            done ? h('div', { class: 'k-back' },
+              ko('div', 'k-answer', q.ko),
+              ok ? (exact ? null : h('div', { class: 'k-note' }, 'Right. The book has it with the marker shown above; 은/는 and 이/가 both work here.'))
+                : h('div', { class: 'k-note k-marker-miss' }, 'You built "' + shown(d.picked) + '". The order follows the book\'s sentence.'),
+              null)
+              : h('div', { class: 'k-build-bank' }, q.bank.map(function (t, i) {
+                var used = d.built.indexOf(i) >= 0;
+                return h('button', { class: 'k-tile' + (used ? ' used' : ''), lang: 'ko', disabled: used, onclick: function () { d.built.push(i); render(); } }, label(t));
+              }))),
+          done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { sbNext(); render(); } }, 'Next')
+            : h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', disabled: !d.built.length, onclick: function () {
+              d.picked = d.built.map(function (i) { return q.bank[i]; }); d.total++;
+              if (sbKey(d.picked) === sbKey(q.toks)) d.right++; else { d.queue.push(q); d.since = 0; }
+              render();
+            } }, 'Check')],
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))));
+  }
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire'], ['read', 'Read aloud']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire'], ['read', 'Read aloud'], ['sbuild', 'Build sentences']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : drillView === 'read' ? renderRead() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : drillView === 'read' ? renderRead() : drillView === 'sbuild' ? renderSentenceBuild() : renderNumbers());
   }
 
   // ---------- Questions ----------

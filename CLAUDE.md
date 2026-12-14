@@ -29,7 +29,7 @@ Progress on a card that is no longer made stays in storage and returns if the se
 so on that device only, and included in the progress export). Cards are starred from its search
 box or with ☆ during any session; practising it grades cards into the normal schedule.
 
-The Drills tab holds eight free drills generated in `app.js`, none part of daily review.
+The Drills tab holds nine free drills generated in `app.js`, none part of daily review.
 
 The verb changer takes every form of the grammar point with `meaning_cards` and asks for the
 요 form, the dictionary form, the 안 form or the -지만 form, with the steps explained on the
@@ -93,6 +93,13 @@ two-sentence answer, 까지 얼마나 걸려요? and its answer, and the superma
 food is and the two-sentence reply, from `GOODS`). "Markers" (`makeDirMark`, Jalyn asked for it) blanks one particle
 of the same frames (에, (으)로, 까지, 에서, 이/가, 은/는) with the English shown and four choices. Its sentences are composed by the app from those patterns, not quoted from the
 book; the book's own Unit 8 conversations (pp.116-122) are in the lesson file's `dialogues`.
+
+Build sentences (Jalyn asked for the directions "Build it" on every unit) shows the English of a
+dialogue line or grammar example of the active units and has her assemble the Korean from tiles. It
+only uses sentences with `parts`: `sbTokens` groups the parts into words and makes a last segment
+that is a marker (은/는 이/가 을/를 에 에서 (으)로 까지 하고) its own tile, and the bank adds markers that
+are wrong there. 은/는 and 이/가 are accepted for each other; otherwise the book's order is required.
+A unit filter is at the top. So adding `parts` to a sentence also adds it to this drill.
 
 Quick fire (Jalyn asked for speed) shows or speaks one vocabulary word of the active units with
 four English choices and a 2-6 second clock (or, with "English → Korean", the English with four
