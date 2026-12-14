@@ -103,8 +103,10 @@ drill most-missed first, drillable as "My misses", and dropped after three right
 
 Read aloud (Jalyn asked for cold-reading practice) shows Korean to sound out, then plays it and
 gives the time taken; she marks it "Read it right" or "Stumbled" (back after two others). Sets:
-passages (the default; `READ_PASSAGES` in `app.js`: short texts composed by Claude from the words
-and grammar of the units up to each passage's `unit`, not quoted from the book, with a per-sentence
+passages (the default; Jalyn asked for them not to be static, so `makePassage` in `app.js` generates
+each one: a scene from `SCENES`, its sentence patterns filled with random words from `PG` and some
+sentences dropped; the patterns are Claude's, limited to the grammar of the units up to the scene's
+`unit`, not quoted from the book; particles are chosen by batchim in `pt`), with a per-sentence
 translation and audio after reading), sentences of the active units,
 new words (real words she has not met, at her request: the vocabulary of units not yet started, plus
 `READ_NEW` in `app.js`, about 140 everyday nouns chosen by Claude from outside the book and labelled
