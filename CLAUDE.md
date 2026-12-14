@@ -87,7 +87,8 @@ filled in; 밖 is from Jalyn's class note), "Which way?" (앞으로 / 왼쪽으�
 and "로 or 으로", plus "Build it" (the default; Jalyn was struggling to form the sentences and with
 근처): the English is shown and the sentence is assembled from word tiles, one a wrong-particle decoy,
 over seven frames (`makeBuild`: 이 근처에 … 있어요?, 어디에 있어요?, a position, a direction, the
-two-sentence answer, 까지 얼마나 걸려요? and its answer). Its sentences are composed by the app from those patterns, not quoted from the
+two-sentence answer, 까지 얼마나 걸려요? and its answer, and the supermarket of p.121: where a
+food is and the two-sentence reply, from `GOODS`). Its sentences are composed by the app from those patterns, not quoted from the
 book; the book's own Unit 8 conversations (pp.116-122) are in the lesson file's `dialogues`.
 
 Quick fire (Jalyn asked for speed) shows or speaks one vocabulary word of the active units with

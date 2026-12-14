@@ -12,7 +12,7 @@ vocab:
   - { ko: 우체국, en: "post office" }
   - { ko: 약국, en: "pharmacy" }
   - { ko: 세탁소, en: "dry cleaner's" }
-  - { ko: 가게, en: "store / shop" }
+  - { ko: 가게, en: "store / shop", note: "고기 가게 = meat shop, 생선 가게 = fish shop" }
   - { ko: 호텔, en: "hotel" }
   - { ko: 지하철역, en: "subway station" }
   - { ko: 서울대학교, en: "Seoul National University" }
