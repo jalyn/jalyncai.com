@@ -356,6 +356,15 @@
   title: Particles label each noun's job
   summary: 은/는, 이/가 and 을/를 tell you what each noun is doing. At this level, five sentence frames cover almost every case.
   units: [2, 4, 5, 6, 8]
+  steps:
+    - { title: "Look at the verb first", diagram: "pick", note: "Do not choose the marker from the noun. Read to the end of the sentence, look at the verb, then ask these three questions in order and stop at the first yes." }
+    - { title: "을/를: the verb does something to it", a: "애니 씨는 사과를 사요.", en: "Annie buys an apple.", mark: ["를"], new: "ask the verb “what?”", note: "Buys what? The apple, so 사과를. Eat, drink, buy, read, watch, meet, study, like: all of these have a “what?”. 좋아해요 counts too: 우유를 좋아해요." }
+    - { title: "No “what?”, no 을/를", a: "이 볼펜은 천팔백 원이에요.", en: "This ball-point pen is 1,800 won.", mark: ["은"], new: "is, exists, goes, is tasty: never 을/를", note: "Nothing happens to the pen, it is only described. 이에요 / 예요, 있어요 / 없어요, 가요 / 와요 and describing words (맛있어요, 비싸요, 복잡해요) cannot take 을/를 at all. The place you go to takes 에: 학교에 가요." }
+    - { title: "이/가: there is one, or it is like this", q: "시계가 있어요.", a: "김치가 맛있어요.", en: "There is a watch. The kimchi is tasty.", mark: ["가", "가"], new: "있어요 / 없어요 and describing words", note: "이/가 points a finger at the thing: this is what exists, this is what is tasty. Same for 어디에 있어요?: 은행이 어디에 있어요?" }
+    - { title: "은/는: as for …", q: "저는 애니예요.", a: "크리스 씨는 선생님이에요.", en: "I am Annie. Chris is a teacher.", mark: ["는", "는"], new: "who or what the sentence is about", note: "Read 은/는 as “as for …”: as for me, I am Annie. It goes on the person doing something (애니 씨는 사과를 사요) and on the X of “X is Y”. In Chinese terms it is the topic you set down first: 我呢, …" }
+    - { title: "Two markers in one sentence", a: "저는 시계가 있어요.", en: "I have a watch. (As for me, there is a watch.)", mark: ["는", "가"], note: "Korean says “have” with 있어요, so the owner is the topic (저는) and the thing that exists keeps 이/가 (시계가). It is never 시계를 있어요." }
+    - { title: "First time 이/가, next one 은/는", q: "은행이 어디에 있어요?", a: "화장실은 어디에 있어요?", en: "Where is the bank? And the toilet, where is that?", mark: ["이", "은"], new: "은/는 also means “and this one?”", note: "The first thing you ask about is new, so 이/가. Moving on to the next thing, or answering about a thing already named, switches to 은/는: 주스는 어디에 있어요?" }
+    - { title: "Which shape", diagram: "shapes", note: "The job picks the pair, the last letter picks the shape. After a batchim take the one that starts with a vowel sound (은, 이, 을); after a vowel take 는, 가, 를." }
   why:
     - English shows who did what by word order. Korean sticks a label on each noun instead and puts the verb last (저는 사과를 먹어요). Once the labels are on, the listener can tell the roles apart before the verb arrives.
     - Start with 을/를, because it is the easy one. If the noun is what the action lands on (the thing eaten, bought, read, met, studied), it takes 을/를. Ask the verb "what?" or "who?" and the answer is the 을/를 noun. Verbs like 가다 and 있다, and describing words like 싸다, have nothing to land on, so they never take 을/를.
