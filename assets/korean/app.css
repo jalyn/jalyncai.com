@@ -194,6 +194,15 @@
 .k-ways .up { grid-column: 2; grid-row: 1; } .k-ways .side { grid-column: 1; grid-row: 2; } .k-ways .right { grid-column: 3; grid-row: 2; } .k-ways .down { grid-column: 2; grid-row: 3; }
 .k-ways-me { grid-column: 2; grid-row: 2; font-size: 28px; }
 .k-ways .k-pos-c b { font-size: 15px; white-space: nowrap; }
+.k-dec-row { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.k-dec-q b { display: block; font-size: 15px; line-height: 1.4; }
+.k-dec-q span { display: block; word-break: keep-all; font-size: 14px; color: var(--secondary); margin-top: 3px; line-height: 1.5; }
+.k-dec-a { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.k-dec-a small { font-size: 13px; color: var(--secondary); margin: 0; }
+.k-dec-yes { font-size: 13px; font-weight: 700; color: var(--k-accent); }
+.k-dec-no { text-align: center; font-size: 13px; color: var(--secondary); padding: 3px 0; }
+.k-shapes { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px 10px; align-items: center; justify-items: start; margin: 4px 0 8px; }
+.k-shapes small { font-size: 12.5px; color: var(--secondary); margin: 0; }
 
 /* Lessons tab: folding sections, grammar cards, conversation bubbles */
 .k-sec { border-top: 1px solid var(--border); margin-top: 12px; }

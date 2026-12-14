@@ -713,6 +713,23 @@
     if (kind === 'ways') return h('div', { class: 'k-ways' },
       cell('up', '앞으로', '↑ forward'), cell('side', '왼쪽으로', '← left'), h('div', { class: 'k-ways-me' }, '🧍'),
       cell('right', '오른쪽으로', 'right →'), cell('down', '뒤로', '↓ back'));
+    function mk(role, t) { return h('span', { class: 'k-chip r-' + role }, h('b', { lang: 'ko' }, t)); }
+    function ask(n, qn, eg, role, t, job) {
+      return h('div', { class: 'k-dec-row' },
+        h('div', { class: 'k-dec-q' }, h('b', null, n + '. ' + qn), h('span', { lang: 'ko' }, eg)),
+        h('div', { class: 'k-dec-a' }, h('span', { class: 'k-dec-yes' }, 'yes →'), mk(role, t), h('small', null, job)));
+    }
+    if (kind === 'pick') return h('div', { class: 'k-dec' },
+      ask(1, 'Does the verb do something to this noun?', '먹어요 · 마셔요 · 사요 · 읽어요 · 봐요 · 만나요 · 공부해요 · 좋아해요', 'object', '을/를', 'the thing it lands on'),
+      h('div', { class: 'k-dec-no' }, 'no ↓'),
+      ask(2, 'Is the verb “there is / there isn’t” or a describing word, and this is the thing?', '있어요 · 없어요 · 맛있어요 · 비싸요 · 복잡해요', 'subject', '이/가', 'the thing that exists or is like that'),
+      h('div', { class: 'k-dec-no' }, 'no ↓'),
+      ask(3, 'Is it who or what the sentence is about?', '저는 … · 애니 씨는 … · 이거는 …예요', 'topic', '은/는', 'as for …'));
+    if (kind === 'shapes') return h('div', { class: 'k-shapes' },
+      h('span'), h('small', null, 'after a batchim'), h('small', null, 'after a vowel'),
+      h('small', null, 'as for …'), mk('topic', '볼펜은'), mk('topic', '저는'),
+      h('small', null, 'exists / is like'), mk('subject', '우산이'), mk('subject', '시계가'),
+      h('small', null, 'acted on'), mk('object', '밥을'), mk('object', '커피를'));
     return null;
   }
   // Word-by-word chips for a step's answer, when a lesson has that exact sentence broken down.
