@@ -1495,7 +1495,22 @@
     ["가을", "autumn"],
     ["겨울", "winter"],
     ["날씨", "weather"]];
-  var readDrill = { set: 'new', q: null, queue: [], since: 0, shown: false, t0: 0, secs: 0, total: 0, smooth: 0, blocks: 0, time: 0 };
+  // Short passages for reading aloud (Jalyn asked for sentence and passage reading, 14 Dec 2026).
+  // Composed by Claude, not quoted from the book, using only the words and grammar of the units up
+  // to `unit`; a passage shows once that unit is active.
+  var READ_PASSAGES = [
+    {"unit": 4, "title": "At the shop", "lines": [["여기는 가게예요.", "This is a shop."], ["가방하고 모자가 있어요.", "There are bags and hats."], ["이 가방은 얼마예요?", "How much is this bag?"], ["삼만 원이에요.", "It is 30,000 won."], ["저 모자는 얼마예요?", "How much is that hat over there?"], ["만 오천 원이에요.", "It is 15,000 won."], ["그럼 모자 주세요.", "Then the hat, please."]]},
+    {"unit": 5, "title": "Annie's day", "lines": [["저는 애니예요.", "I am Annie."], ["캐나다 사람이에요.", "I am Canadian."], ["요즘 한국어를 공부해요.", "These days I study Korean."], ["한국어가 재미있어요.", "Korean is fun."], ["오늘 친구를 만나요.", "Today I am meeting a friend."], ["같이 영화를 봐요.", "We watch a film together."], ["그리고 식당에 가요.", "And we go to a restaurant."], ["불고기를 먹어요.", "We eat bulgogi."], ["불고기가 아주 맛있어요.", "The bulgogi is very tasty."]]},
+    {"unit": 5, "title": "At the restaurant", "lines": [["여기는 식당이에요.", "This is a restaurant."], ["메뉴가 있어요.", "There is a menu."], ["저는 비빔밥을 좋아해요.", "I like bibimbap."], ["친구는 냉면을 좋아해요.", "My friend likes cold noodles."], ["비빔밥 하나하고 냉면 하나 주세요.", "One bibimbap and one cold noodles, please."], ["그리고 콜라 두 병 주세요.", "And two bottles of cola, please."], ["이 식당은 싸요.", "This restaurant is cheap."], ["그리고 아주 맛있어요.", "And it is very tasty."]]},
+    {"unit": 6, "title": "A bank clerk's week", "lines": [["저는 은행원이에요.", "I am a bank clerk."], ["아침 일곱 시에 일어나요.", "I get up at seven in the morning."], ["그리고 샤워해요.", "And I take a shower."], ["오전 아홉 시에 은행에 가요.", "I go to the bank at 9 a.m."], ["저녁 여섯 시에 집에 와요.", "I come home at six in the evening."], ["주말에 일 안 해요.", "I do not work at the weekend."], ["토요일에 친구를 만나요.", "On Saturday I meet a friend."], ["일요일에 쉬어요.", "On Sunday I rest."], ["밤 열한 시에 자요.", "I sleep at eleven at night."]]},
+    {"unit": 6, "title": "Saturday at the department store", "lines": [["오늘은 토요일이에요.", "Today is Saturday."], ["날씨가 좋아요.", "The weather is good."], ["저는 백화점에 가요.", "I am going to the department store."], ["백화점은 복잡해요.", "The department store is crowded."], ["이 가방은 좋지만 비싸요.", "This bag is good but expensive."], ["저 모자는 싸지만 안 좋아요.", "That hat is cheap but not good."], ["그럼 뭘 사요?", "Then what do I buy?"], ["우산을 사요.", "I buy an umbrella."], ["우산은 만 원이에요.", "The umbrella is 10,000 won."]]},
+    {"unit": 7, "title": "Yesterday", "lines": [["어제 친구를 만났어요.", "Yesterday I met a friend."], ["시청 앞에서 만났어요.", "We met in front of City Hall."], ["같이 극장에 갔어요.", "We went to the cinema together."], ["영화를 봤어요.", "We watched a film."], ["영화가 아주 재미있었어요.", "The film was very good."], ["그리고 커피숍에서 커피를 마셨어요.", "And we drank coffee at a coffee shop."], ["밤 열 시에 집에 왔어요.", "I came home at ten at night."]]},
+    {"unit": 7, "title": "Making plans", "lines": [["토요일에 시간이 있어요?", "Do you have time on Saturday?"], ["같이 점심을 먹을까요?", "Shall we have lunch together?"], ["열두 시에 학교 앞에서 만날까요?", "Shall we meet in front of the school at twelve?"], ["불고기를 먹을까요?", "Shall we eat bulgogi?"], ["그리고 도서관에 갈까요?", "And shall we go to the library?"], ["월요일에 시험이 있어요.", "There is an exam on Monday."], ["같이 공부할까요?", "Shall we study together?"]]},
+    {"unit": 7, "title": "My birthday", "lines": [["제 생일은 시월 십칠 일이에요.", "My birthday is October 17th."], ["목요일이에요.", "It is a Thursday."], ["생일에 파티를 해요.", "I have a party on my birthday."], ["친구가 우리 집에 와요.", "My friend comes to our house."], ["저녁 여섯 시에 만나요.", "We meet at six in the evening."], ["같이 피자하고 스파게티를 먹어요.", "We eat pizza and spaghetti together."], ["그리고 맥주를 마셔요.", "And we drink beer."]]},
+    {"unit": 8, "title": "My room", "lines": [["여기는 제 방이에요.", "This is my room."], ["방에 침대하고 책상이 있어요.", "There is a bed and a desk in the room."], ["책상은 침대 옆에 있어요.", "The desk is beside the bed."], ["컴퓨터가 책상 위에 있어요.", "The computer is on the desk."], ["가방은 의자 아래에 있어요.", "The bag is under the chair."], ["옷장 안에 코트가 있어요.", "There is a coat inside the wardrobe."], ["텔레비전은 없어요.", "There is no television."]]},
+    {"unit": 8, "title": "Asking the way", "lines": [["이 근처에 우체국이 있어요?", "Is there a post office around here?"], ["네, 있어요.", "Yes, there is."], ["이쪽으로 쭉 가세요.", "Go straight this way."], ["그럼 은행이 있어요.", "Then there is a bank."], ["우체국은 은행 옆에 있어요.", "The post office is beside the bank."], ["여기에서 우체국까지 오 분쯤 걸려요.", "It takes about five minutes from here to the post office."], ["고맙습니다.", "Thank you."]]},
+    {"unit": 8, "title": "Going to school", "lines": [["우리 집은 서울대학교 근처에 있어요.", "Our house is near Seoul National University."], ["저는 아침 여덟 시에 학교에 가요.", "I go to school at eight in the morning."], ["집에서 학교까지 삼십 분 걸려요.", "It takes thirty minutes from home to school."], ["교실은 삼 층에 있어요.", "The classroom is on the third floor."], ["화장실은 교실 옆에 있어요.", "The rest room is beside the classroom."], ["식당은 지하 일 층에 있어요.", "The cafeteria is on basement level one."], ["식당에서 점심을 먹어요.", "I eat lunch in the cafeteria."]]}];
+  var readDrill = { set: 'pass', q: null, queue: [], since: 0, shown: false, t0: 0, secs: 0, total: 0, smooth: 0, blocks: 0, time: 0 };
   function readPool() {
     var seen = {}, out = [];
     function add(ko, en) { ko = String(ko || ''); if (ko && !seen[ko] && !/[+:=→A-Za-z]/.test(ko)) { seen[ko] = true; out.push({ ko: ko, en: en, sound: soundOf[ko] || null }); } }
@@ -1507,6 +1522,9 @@
       READ_NEW.forEach(function (w) { if (!known[w[0]]) out.push({ ko: w[0], en: w[1], sound: w[2] || null, extra: true }); });
       return out;
     }
+    if (readDrill.set === 'pass') return READ_PASSAGES.filter(function (P) { return unitActive(P.unit); }).map(function (P) {
+      return { ko: P.lines.map(function (l) { return l[0]; }).join(' '), lines: P.lines, title: P.title, unit: P.unit };
+    });
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
       if (readDrill.set === 'words') (L.vocab || []).forEach(function (v) { add(v.ko, String(v.en || '').replace(/ · .*$/, '')); });
@@ -1543,17 +1561,21 @@
       h('div', { class: 'k-section' },
         h('h2', null, 'Read aloud'),
         h('p', { class: 'k-muted' }, 'Sound it out loud, then tap Done and check yourself against the voice. Not part of daily review.'),
-        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['new', 'New words'], ['words', 'My words'], ['sound', 'Sound changes'], ['lines', 'Sentences']].map(function (t) {
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['pass', 'Passages'], ['lines', 'Sentences'], ['new', 'New words'], ['words', 'My words'], ['sound', 'Sound changes']].map(function (t) {
           return h('button', { class: 'k-btn small' + (d.set === t[0] ? ' primary' : ''), onclick: function () { d.set = t[0]; d.q = null; d.queue = []; d.total = d.smooth = d.blocks = d.time = 0; render(); } }, t[1]);
         })),
         !q ? h('p', { class: 'k-muted' }, 'Nothing in this set yet.') : [
           h('div', { class: 'k-card k-listen' },
-            h('span', { class: 'k-card-tag' }, q.extra ? 'New word · not in your book' : q.from ? 'New word · ' + q.from : 'Read aloud'),
+            h('span', { class: 'k-card-tag' }, q.lines ? 'Passage' : q.extra ? 'New word · not in your book' : q.from ? 'New word · ' + q.from : 'Read aloud'),
             d.shown ? speakBtn(q.ko) : null,
-            h('div', { class: 'k-front k-read' + (blocks > 8 ? ' long' : ''), lang: 'ko' }, q.ko),
+            h('div', { class: 'k-front k-read' + (q.lines ? ' passage' : blocks > 8 ? ' long' : ''), lang: 'ko' }, q.ko),
             d.shown ? h('div', { class: 'k-back' },
               q.sound ? [h('div', { class: 'k-note' }, 'sounds like'), h('div', { class: 'k-answer', lang: 'ko' }, q.sound)] : null,
               q.en ? h('div', { class: 'k-note' }, q.en) : null,
+              q.lines ? h('div', { class: 'k-note' }, q.title) : null,
+              q.lines ? h('div', { class: 'k-examples k-read-lines' }, q.lines.map(function (l) {
+                return h('div', { class: 'k-ex' }, h('div', { class: 'k-ex-ko', lang: 'ko' }, l[0], speakBtn(l[0], 'k-speak inline')), h('small', null, l[1]));
+              })) : null,
               h('div', { class: 'k-note' }, 'You took ' + d.secs.toFixed(1) + ' s for ' + blocks + ' block' + (blocks === 1 ? '' : 's') + '.'),
               h('div', { class: 'k-row', style: 'justify-content:center;margin-top:8px' },
                 h('button', { class: 'k-btn small', onclick: function () { speak(q.ko); } }, '🔊 Again'),
@@ -1570,6 +1592,7 @@
       h('div', { class: 'k-section' },
         h('h2', null, 'How to use it'),
         h('ul', { class: 'k-numnotes' },
+          h('li', null, 'Passages are short texts written from the words and grammar of your units so far. They are not from the book. After you tap Done you can hear the whole thing or one sentence at a time.'),
           h('li', null, 'New words are real words you have not learned: Unit 9 ones that are coming, and everyday words from outside your book. You cannot recall them, so you have to sound them out. They are never added to your review cards.'),
           h('li', null, 'A batchim followed by ㅇ slides over: 받아 is said 바다. The card shows "sounds like" when that happens.'),
           h('li', null, 'Watch the seconds per block. Around 1 second is sounding out; under half a second is reading.'),

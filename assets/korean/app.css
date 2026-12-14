@@ -225,3 +225,5 @@
 /* Read aloud drill */
 .k-front.k-read { font-size: 44px; line-height: 1.35; margin: 18px 0 10px; word-break: keep-all; }
 .k-front.k-read.long { font-size: 28px; }
+.k-front.k-read.passage { font-size: 22px; line-height: 1.9; text-align: left; font-weight: 400; }
+.k-read-lines { text-align: left; }
