@@ -230,5 +230,4 @@
 
 .k-step-built { margin: 8px 0 2px; } .k-step-built .k-parts { justify-content: flex-start; }
 .k-chat-built { margin: 2px 4px 0; } .k-chat-built .k-parts { justify-content: flex-start; }
-.k-tile.mk { border-color: var(--k-accent); color: var(--k-accent); padding: 8px 9px; }
 .k-build-line .k-tile.mk.stuck { margin-left: -5px; border-top-left-radius: 2px; border-bottom-left-radius: 2px; }
