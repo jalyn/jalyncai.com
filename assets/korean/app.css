@@ -221,3 +221,7 @@
 .k-build-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
 .k-tile { font-size: 19px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--theme); color: var(--primary); cursor: pointer; }
 .k-tile.used { visibility: hidden; }
+
+/* Read aloud drill */
+.k-front.k-read { font-size: 44px; line-height: 1.35; margin: 18px 0 10px; word-break: keep-all; }
+.k-front.k-read.long { font-size: 28px; }
