@@ -50,6 +50,15 @@ vocab:
   # Jalyn's handwritten class notes on pp.115 and 118
   - { ko: 밖, en: "outside", note: "class note; the opposite of 안" }
   - { ko: 지하, en: "underground / basement", note: "class note. 地下, as in 지하철" }
+  # Additional Expressions: Giving directions (Jalyn's photos, 15 Dec 2026)
+  - { ko: "건너다", en: "to cross", note: "건너세요 = please cross" }
+  - { ko: "육교", en: "overpass", sound: "육꾜", note: "陸橋; 육교를 건너세요 = use the overpass" }
+  - { ko: "횡단보도", en: "crosswalk", note: "橫斷步道; 횡단보도를 건너세요" }
+  - { ko: "지하도", en: "underpass", note: "地下道; 지하도를 건너세요" }
+  - { ko: "사거리", en: "crossroad", note: "四 + 거리; 첫 번째 사거리에서 오른쪽으로 가세요 = turn right at the first crossroad" }
+  - { ko: "첫 번째", en: "first", sound: "첟 뻔째", note: "첫 번째 사거리 = the first crossroad" }
+  - { ko: "가다가", en: "go, and then", note: "쭉 가다가 왼쪽으로 가세요 = go straight and then turn left" }
+  - { ko: "건너편", en: "across from / the other side", note: "class note: 편 = side; 우체국은 병원 건너편에 있어요 = the post office is across from the hospital" }
 
 # Conversations from the unit's Key Dialogues, Practice and Conversation Drills pages
 # (pp.116-122). Lines marked "book" are the book's own; the rest fill the book's substitution

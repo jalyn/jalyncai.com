@@ -45,6 +45,25 @@ vocab:
   - { ko: 병, en: counter for bottles }
   - { ko: 잔, en: counter for cups and glasses }
   - { ko: 몇, en: how many }
+  # Additional Expressions: Food and tableware, with Jalyn's handwritten class notes (Jalyn's photos, 15 Dec 2026)
+  - { ko: "컵", en: "cup / glass", note: "the object; 잔 is the counter (class note)" }
+  - { ko: "접시", en: "plate", note: "class note: dish" }
+  - { ko: "그릇", en: "bowl", note: "class note" }
+  - { ko: "쟁반", en: "tray (big plate)", note: "class note" }
+  - { ko: "쌀", en: "rice (uncooked grains)", note: "class note; cooked rice is 밥" }
+  - { ko: "반찬", en: "side dishes", note: "飯饌" }
+  - { ko: "물고기", en: "fish (alive)", note: "class note; 생선 is fish as food" }
+  - { ko: "돼지고기", en: "pork", note: "돼지 pig + 고기 meat" }
+  - { ko: "쇠고기", en: "beef", note: "소 cow + 고기 meat" }
+  - { ko: "닭고기", en: "chicken (meat)", sound: "닥꼬기", note: "닭 chicken + 고기 meat" }
+  - { ko: "된장찌개", en: "bean paste stew" }
+  - { ko: "국", en: "soup / broth" }
+  - { ko: "간장", en: "soy sauce" }
+  - { ko: "고추장", en: "red pepper paste" }
+  - { ko: "소금", en: "salt" }
+  - { ko: "한식", en: "Korean food", note: "韓食" }
+  - { ko: "일식", en: "Japanese food", note: "日食" }
+  - { ko: "양식", en: "western food", note: "洋食" }
 
 grammar:
   - pattern: V-(으)세요
