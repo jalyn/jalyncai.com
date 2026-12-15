@@ -407,9 +407,30 @@
   var session = null; // { queue, done, total, label }
   var drill = { finals: false, syllable: null, revealed: false };
 
+  // The open tab lives in the address (#drills/quick, #grammar/units, #lessons), so a refresh or a
+  // bookmark comes back to it and the back button steps through tabs.
+  var DRILL_VIEWS = ['verbs', 'vlist', 'listen', 'markers', 'questions', 'numbers', 'dirs', 'quick', 'read', 'sbuild'];
+  function routeOf() {
+    var tab = view === 'numbers' ? 'drills' : view;
+    return view === 'review' ? '' : '#' + tab + (view === 'numbers' ? '/' + drillView : view === 'grammar' && grammarView !== 'ideas' ? '/' + grammarView : '');
+  }
+  function readRoute() {
+    var m = String(location.hash || '').replace(/^#/, '').split('/'), tab = m[0] === 'drills' ? 'numbers' : m[0];
+    if (['lessons', 'grammar', 'numbers', 'hangul'].indexOf(tab) < 0) { view = 'review'; return; }
+    view = tab;
+    if (tab === 'numbers' && DRILL_VIEWS.indexOf(m[1]) >= 0) drillView = m[1];
+    if (tab === 'grammar') grammarView = m[1] === 'units' ? 'units' : 'ideas';
+  }
+  window.addEventListener('hashchange', function () {
+    if (session || (location.hash || '') === routeOf()) return;
+    readRoute(); render(); window.scrollTo(0, 0);
+  });
   function render() {
     root.textContent = '';
     if (session) return append(root, renderSession());
+    if ((location.hash || '') !== routeOf()) {
+      try { if (routeOf()) location.hash = routeOf(); else history.pushState(null, '', location.pathname + location.search); } catch (e) {}
+    }
     var tabs = [['review', 'Review'], ['lessons', 'Lessons'], ['grammar', 'Grammar'], ['numbers', 'Drills'], ['hangul', 'Hangul']];
     append(root, h('div', { class: 'k-tabs', role: 'tablist' }, tabs.map(function (t) {
       return h('button', { class: 'k-tab', role: 'tab', 'aria-selected': String(view === t[0]),
@@ -2588,5 +2609,6 @@
       h('p', { class: 'k-muted' }, canSpeak ? 'Tap a letter to hear it (uses your device\'s Korean voice, if installed).' : ''));
   }
 
+  readRoute();
   render();
 })();
