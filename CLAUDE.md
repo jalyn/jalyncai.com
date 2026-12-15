@@ -25,6 +25,9 @@ Jalyn asked (10 Dec 2026) for no repeated cards, so the app makes one card per t
   word for word a line of one of the unit's dialogues.
 Progress on a card that is no longer made stays in storage and returns if the setting changes.
 
+The open tab is kept in the address (`#lessons`, `#grammar/units`, `#drills/quick`, `#hangul`; Review has none) so a refresh
+stays on it (Jalyn asked, 15 Dec 2026): `routeOf` / `readRoute` in `app.js`. A new drill view must be added to `DRILL_VIEWS`.
+
 "My list" on the Review tab is a hand-picked set of cards (ids in `picked` in localStorage,
 so on that device only, and included in the progress export). Cards are starred from its search
 box or with ☆ during any session; practising it grades cards into the normal schedule.
