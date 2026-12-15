@@ -1,6 +1,6 @@
-# Source: Active Korean 1 Grammar Reference pp.150-151. Vocabulary from the Glossary pp.158-162. Rules are paraphrased.
+# Source: Active Korean 1 Grammar Reference pp.150-151, Glossary pp.158-162 and Unit 9 pp.131-137 (Jalyn's photos, 15 Dec 2026). Rules are paraphrased.
 title: "Unit 9: Phone Call 전화"
-upcoming: true   # remove this line (or set `date:` to the first class) when the unit starts
+date: 2026-12-14          # first class (Jalyn: "that'll be Monday")
 
 vocab:
   - { ko: 전화하다, en: "to call" }
@@ -23,6 +23,24 @@ vocab:
   - { ko: 빨리, en: "quickly" }
   - { ko: 아직, en: "(not) yet / still" }
   - { ko: 가위바위보, en: "rock, paper, scissors" }
+  # Expressions (p.131) and Additional Expressions (p.137)
+  - { ko: 여보세요, en: "hello (on the phone)", note: "both the caller and the one answering say it" }
+  - { ko: 거기, en: "there (where you are)", note: "거기 애니 씨 집이지요? = Is that Annie's house?" }
+  - { ko: 그런데요, en: "yes, it is (on the phone)", note: "class note: 그래요 also works" }
+  - { ko: 실례지만, en: "excuse me, but", note: "失禮 + 지만 (but)" }
+  - { ko: "누구세요?", en: "who is this? (polite)" }
+  - { ko: 알겠습니다, en: "okay, I see", sound: "알겓씀니다", note: "formal; class note: 알겠어요 / 알았어요 are the softer versions" }
+  - { ko: 잠깐만, en: "just a moment", note: "잠깐만 기다리세요 = please wait a moment" }
+  - { ko: "전화 받으세요", en: "you've got a phone call", sound: "전화 바드세요", note: "word for word: please take the phone" }
+  - { ko: "안녕히 계세요", en: "goodbye (to the one staying)", note: "ends a phone call too" }
+  - { ko: 전화번호, en: "phone number", note: "電話番號" }
+  - { ko: 괜찮아요, en: "it's alright", sound: "괜차나요" }
+  # Jalyn's handwritten class note on p.131
+  - { ko: 그리워요, en: "I miss you", note: "class note, not a Unit 9 word" }
+
+chunks:
+  - { ko: "전화를 받다", en: "to answer the phone", lit: "phone-[acted on] receive" }
+  - { ko: "그림을 그리다", en: "to draw a picture", lit: "picture-[acted on] draw" }
 
 grammar:
   - pattern: N-(이)지요?
@@ -48,6 +66,57 @@ grammar:
         en: Flowers are expensive these days, aren't they?
       - ko: 커피를 좋아하지요?
         en: You like coffee, don't you?
+      # Key Dialogue and Practice, p.132
+      - ko: "거기 애니 씨 집이지요?"
+        en: "That is Annie's house, isn't it?"
+        blank: "이지요"
+        lit: "there Annie-[polite] house-is-right?"
+        parts:
+          - { w: "거기", role: "place", gloss: "there" }
+          - { w: "애니", role: "noun", gloss: "Annie" }
+          - { w: "씨", role: "other", gloss: "polite name tag" }
+          - { w: "집", role: "noun", gloss: "house" }
+          - { w: "이지요", role: "ending", gloss: "is, right?" }
+      - ko: "재민 씨는 학생이지요?"
+        en: "Jaemin is a student, isn't he?"
+        blank: "이지요"
+        lit: "Jaemin-[polite]-[topic] student-is-right?"
+        parts:
+          - { w: "재민", role: "noun", gloss: "Jaemin" }
+          - { w: "씨", role: "other", gloss: "polite name tag" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "학생", role: "noun", gloss: "student" }
+          - { w: "이지요", role: "ending", gloss: "is, right?" }
+      - ko: "저 사람이 애니 씨지요?"
+        en: "That person is Annie, isn't she?"
+        blank: "지요"
+        lit: "that person-[described] Annie-[polite]-is-right?"
+        parts:
+          - { w: "저", role: "other", gloss: "that (over there)" }
+          - { w: "사람", role: "noun", gloss: "person" }
+          - { w: "이", role: "subject", gloss: "described" }
+          - { w: "애니", role: "noun", gloss: "Annie" }
+          - { w: "씨", role: "other", gloss: "polite name tag" }
+          - { w: "지요", role: "ending", gloss: "is, right?" }
+      - ko: "내일은 수요일이지요?"
+        en: "Tomorrow is Wednesday, isn't it?"
+        blank: "이지요"
+        lit: "tomorrow-[topic] Wednesday-is-right?"
+        parts:
+          - { w: "내일", role: "time", gloss: "tomorrow" }
+          - { w: "은", role: "topic", gloss: "topic" }
+          - { w: "수요일", role: "noun", gloss: "Wednesday" }
+          - { w: "이지요", role: "ending", gloss: "is, right?" }
+      - ko: "안나 씨는 요리사지요?"
+        en: "Anna is a chef, isn't she?"
+        blank: "지요"
+        lit: "Anna-[polite]-[topic] chef-is-right?"
+        parts:
+          - { w: "안나", role: "noun", gloss: "Anna" }
+          - { w: "씨", role: "other", gloss: "polite name tag" }
+          - { w: "는", role: "topic", gloss: "topic" }
+          - { w: "요리사", role: "noun", gloss: "chef" }
+          - { w: "지요", role: "ending", gloss: "is, right?" }
 
   - pattern: V-아/어 주세요
     meaning: please do V for me (polite request for help)
@@ -62,17 +131,69 @@ grammar:
       - { from: 바꾸다, to: 바꿔 주세요 }
       - { from: 만들다, to: 만들어 주세요 }
       - { from: 열다, to: 열어 주세요 }
+      - { from: 가르치다, to: 가르쳐 주세요 }   # p.137
     examples:
       - ko: 오늘 저녁에 전화해 주세요.
         en: Please give me a call tonight.
       - ko: 마이클 씨 좀 바꿔 주세요.
         en: Can I talk to Michael, please?
+      # Practice p.133 and Additional Expressions p.137
+      - ko: "책을 사 주세요."
+        en: "Please buy me a book."
+        lit: "book-[acted on] buy-give-please."
+        parts:
+          - { w: "책", role: "noun", gloss: "book" }
+          - { w: "을", role: "object", gloss: "acted on" }
+          - { w: "사", role: "stem", gloss: "buy (사다 + 아)" }
+          - { w: "주세요", role: "ending", gloss: "please, for me" }
+      - ko: "케이크를 만들어 주세요."
+        en: "Please make me a cake."
+        blank: "어 주세요"
+        lit: "cake-[acted on] make-give-please."
+        parts:
+          - { w: "케이크", role: "noun", gloss: "cake" }
+          - { w: "를", role: "object", gloss: "acted on" }
+          - { w: "만들", role: "stem", gloss: "make (만들다)" }
+          - { w: "어", role: "linker", gloss: "어 link" }
+          - { w: "주세요", role: "ending", gloss: "please, for me" }
+      - ko: "내일 와 주세요."
+        en: "Please come tomorrow."
+        lit: "tomorrow come-give-please."
+        parts:
+          - { w: "내일", role: "time", gloss: "tomorrow" }
+          - { w: "와", role: "stem", gloss: "come (오다 + 아)" }
+          - { w: "주세요", role: "ending", gloss: "please, for me" }
+      - ko: "음식을 준비해 주세요."
+        en: "Please prepare the food."
+        blank: "해 주세요"
+        lit: "food-[acted on] preparation-do-give-please."
+        parts:
+          - { w: "음식", role: "noun", gloss: "food" }
+          - { w: "을", role: "object", gloss: "acted on" }
+          - { w: "준비", role: "noun", gloss: "preparation" }
+          - { w: "해", role: "stem", gloss: "do (하다 → 해)" }
+          - { w: "주세요", role: "ending", gloss: "please, for me" }
+      - ko: "전화번호 좀 가르쳐 주세요."
+        en: "Please tell me your phone number."
+        lit: "phone-number a-little teach-give-please."
+        parts:
+          - { w: "전화번호", role: "noun", gloss: "phone number" }
+          - { w: "좀", role: "adverb", gloss: "softener" }
+          - { w: "가르쳐", role: "stem", gloss: "teach, tell (가르치다 + 어)" }
+          - { w: "주세요", role: "ending", gloss: "please, for me" }
 
   - pattern: V-고 있다
     meaning: is doing V (action in progress)
     note: Add -고 있다 to the verb stem. To negate, put 안 in front (안 자고 있어요).
     forms:
       - { from: 자다, to: 자고 있어요 }
+      # Practice p.134 and Conversation 2 p.136
+      - { from: 먹다, to: 먹고 있어요, sound: "먹꼬 이써요" }
+      - { from: 읽다, to: 읽고 있어요, sound: "일꼬 이써요" }
+      - { from: 쉬다, to: 쉬고 있어요 }
+      - { from: 일하다, to: 일하고 있어요 }
+      - { from: 샤워하다, to: 샤워하고 있어요 }
+      - { from: 회의하다, to: 회의하고 있어요 }
     examples:
       - ko: 크리스 씨는 공부하고 있어요.
         en: Chris is studying.
@@ -82,3 +203,287 @@ grammar:
       - ko: 책을 읽고 있어요.
         en: I'm reading a book.
         blank: 고 있어요
+
+# Key Dialogues pp.132-134, Conversation Drills pp.135-136 (with the book's substitution items) and
+# Additional Expressions p.137. The second pair on p.135 is too blurry to read and is left out.
+dialogues:
+  - q: "여보세요. 거기 애니 씨 집이지요?"
+    cue: "yes; ask who is calling"
+    a: "네, 그런데요. 실례지만 누구세요?"
+    en: "Hello. This is Annie's house, isn't it? / Yes, it is. Excuse me, but may I ask who's calling?"
+    q_lit: "hello. there Annie-[polite] house-is-right?"
+    q_parts:
+      - { w: "여보세요", role: "other", gloss: "hello (phone)" }
+      - { w: "거기", role: "place", gloss: "there" }
+      - { w: "애니", role: "noun", gloss: "Annie" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "집", role: "noun", gloss: "house" }
+      - { w: "이지요", role: "ending", gloss: "is, right?" }
+    a_lit: "yes, that-is-so. excuse-but who-is-it?"
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "그런데요", role: "other", gloss: "that is so" }
+      - { w: "실례", role: "noun", gloss: "excuse me (失禮)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "누구", role: "question", gloss: "who" }
+      - { w: "세요", role: "ending", gloss: "is it (polite)" }
+  - q: "여보세요. 거기 소피아 씨 집이지요?"
+    cue: "yes; ask who is calling"
+    a: "네, 그런데요. 실례지만 누구세요?"
+    en: "Hello. This is Sophia's house, isn't it? / Yes, it is. Excuse me, but may I ask who's calling?"
+    q_lit: "hello. there Sophia-[polite] house-is-right?"
+    q_parts:
+      - { w: "여보세요", role: "other", gloss: "hello (phone)" }
+      - { w: "거기", role: "place", gloss: "there" }
+      - { w: "소피아", role: "noun", gloss: "Sophia" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "집", role: "noun", gloss: "house" }
+      - { w: "이지요", role: "ending", gloss: "is, right?" }
+    a_lit: "yes, that-is-so. excuse-but who-is-it?"
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "그런데요", role: "other", gloss: "that is so" }
+      - { w: "실례", role: "noun", gloss: "excuse me (失禮)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "누구", role: "question", gloss: "who" }
+      - { w: "세요", role: "ending", gloss: "is it (polite)" }
+  - q: "실례지만 누구세요?"
+    cue: "you are Seonwoo"
+    a: "저는 선우예요."
+    en: "Excuse me, but who is calling? / This is Seonwoo."
+    q_lit: "excuse-but who-is-it?"
+    q_parts:
+      - { w: "실례", role: "noun", gloss: "excuse me (失禮)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "누구", role: "question", gloss: "who" }
+      - { w: "세요", role: "ending", gloss: "is it (polite)" }
+    a_lit: "I-[topic] Seonwoo-am."
+    a_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "선우", role: "noun", gloss: "Seonwoo" }
+      - { w: "예요", role: "ending", gloss: "am" }
+  - q: "실례지만 누구세요?"
+    cue: "you are Annie"
+    a: "저는 애니예요."
+    en: "Excuse me, but who is calling? / This is Annie."
+    q_lit: "excuse-but who-is-it?"
+    q_parts:
+      - { w: "실례", role: "noun", gloss: "excuse me (失禮)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "누구", role: "question", gloss: "who" }
+      - { w: "세요", role: "ending", gloss: "is it (polite)" }
+    a_lit: "I-[topic] Annie-am."
+    a_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "애니", role: "noun", gloss: "Annie" }
+      - { w: "예요", role: "ending", gloss: "am" }
+  - q: "실례지만 누구세요?"
+    cue: "you are Michael"
+    a: "저는 마이클이에요."
+    en: "Excuse me, but who is calling? / This is Michael."
+    q_lit: "excuse-but who-is-it?"
+    q_parts:
+      - { w: "실례", role: "noun", gloss: "excuse me (失禮)" }
+      - { w: "지만", role: "linker", gloss: "but" }
+      - { w: "누구", role: "question", gloss: "who" }
+      - { w: "세요", role: "ending", gloss: "is it (polite)" }
+    a_lit: "I-[topic] Michael-am."
+    a_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "마이클", role: "noun", gloss: "Michael" }
+      - { w: "이에요", role: "ending", gloss: "am" }
+  - q: "애니 씨 좀 바꿔 주세요."
+    cue: "ask them to wait, then call Annie to the phone"
+    a: "네, 잠깐만 기다리세요. 애니 씨, 전화 받으세요."
+    en: "Can I talk to Annie, please? / Yes, just a moment. Annie, you've got a phone call."
+    q_lit: "Annie-[polite] a-little change-give-please."
+    q_parts:
+      - { w: "애니", role: "noun", gloss: "Annie" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "좀", role: "adverb", gloss: "softener" }
+      - { w: "바꿔", role: "stem", gloss: "change, put on (바꾸다 + 어)" }
+      - { w: "주세요", role: "ending", gloss: "please, for me" }
+    a_lit: "yes, a-moment wait-please. Annie-[polite], phone receive-please."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "잠깐만", role: "adverb", gloss: "just a moment" }
+      - { w: "기다리", role: "stem", gloss: "wait (기다리다)" }
+      - { w: "세요", role: "ending", gloss: "polite request" }
+      - { w: "애니", role: "noun", gloss: "Annie" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "전화", role: "noun", gloss: "phone" }
+      - { w: "받", role: "stem", gloss: "receive (받다)" }
+      - { w: "으세요", role: "ending", gloss: "polite request" }
+  - q: "저는 선우예요."
+    cue: "ask him to wait, then call Sophia to the phone"
+    a: "잠깐만 기다리세요. 소피아 씨, 전화 받으세요."
+    en: "This is Seonwoo. / Please wait a moment. Sophia, you've got a phone call."
+    q_lit: "I-[topic] Seonwoo-am."
+    q_parts:
+      - { w: "저", role: "noun", gloss: "I" }
+      - { w: "는", role: "topic", gloss: "topic" }
+      - { w: "선우", role: "noun", gloss: "Seonwoo" }
+      - { w: "예요", role: "ending", gloss: "am" }
+    a_lit: "a-moment wait-please. Sophia-[polite], phone receive-please."
+    a_parts:
+      - { w: "잠깐만", role: "adverb", gloss: "just a moment" }
+      - { w: "기다리", role: "stem", gloss: "wait (기다리다)" }
+      - { w: "세요", role: "ending", gloss: "polite request" }
+      - { w: "소피아", role: "noun", gloss: "Sophia" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "전화", role: "noun", gloss: "phone" }
+      - { w: "받", role: "stem", gloss: "receive (받다)" }
+      - { w: "으세요", role: "ending", gloss: "polite request" }
+  - q: "재민 씨 좀 바꿔 주세요."
+    cue: "he is sleeping now"
+    a: "지금 자고 있어요."
+    en: "Can I talk to Jaemin, please? / He is sleeping now."
+    q_lit: "Jaemin-[polite] a-little change-give-please."
+    q_parts:
+      - { w: "재민", role: "noun", gloss: "Jaemin" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "좀", role: "adverb", gloss: "softener" }
+      - { w: "바꿔", role: "stem", gloss: "change, put on (바꾸다 + 어)" }
+      - { w: "주세요", role: "ending", gloss: "please, for me" }
+    a_lit: "now sleep-ing is."
+    a_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "자", role: "stem", gloss: "sleep (자다)" }
+      - { w: "고", role: "linker", gloss: "and, -ing" }
+      - { w: "있", role: "stem", gloss: "be (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "지금 자고 있어요."
+    cue: "say you understand, then goodbye"
+    a: "네, 알겠습니다. 안녕히 계세요."
+    en: "He is sleeping now. / Okay, I see. Goodbye."
+    q_lit: "now sleep-ing is."
+    q_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "자", role: "stem", gloss: "sleep (자다)" }
+      - { w: "고", role: "linker", gloss: "and, -ing" }
+      - { w: "있", role: "stem", gloss: "be (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, understood. in-peace stay-please."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "알겠습니다", role: "other", gloss: "I understand" }
+      - { w: "안녕히", role: "adverb", gloss: "in peace" }
+      - { w: "계세요", role: "stem", gloss: "please stay (계시다 + 세요)" }
+  - q: "여보세요, 피터 씨 집이지요?"
+    cue: "yes, it is"
+    a: "네, 그런데요."
+    en: "Hello, is this Peter's house? / Yes, that's right."
+    q_lit: "hello, Peter-[polite] house-is-right?"
+    q_parts:
+      - { w: "여보세요", role: "other", gloss: "hello (phone)" }
+      - { w: "피터", role: "noun", gloss: "Peter" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "집", role: "noun", gloss: "house" }
+      - { w: "이지요", role: "ending", gloss: "is, right?" }
+    a_lit: "yes, that-is-so."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "그런데요", role: "other", gloss: "that is so" }
+  - q: "피터 씨 좀 바꿔 주세요."
+    cue: "he is taking a shower now"
+    a: "지금 샤워하고 있어요."
+    en: "May I talk to Peter, please? / He is taking a shower at the moment."
+    q_lit: "Peter-[polite] a-little change-give-please."
+    q_parts:
+      - { w: "피터", role: "noun", gloss: "Peter" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "좀", role: "adverb", gloss: "softener" }
+      - { w: "바꿔", role: "stem", gloss: "change, put on (바꾸다 + 어)" }
+      - { w: "주세요", role: "ending", gloss: "please, for me" }
+    a_lit: "now shower-do-ing is."
+    a_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "샤워", role: "noun", gloss: "shower" }
+      - { w: "하", role: "stem", gloss: "do (하다)" }
+      - { w: "고", role: "linker", gloss: "and, -ing" }
+      - { w: "있", role: "stem", gloss: "be (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "애니 씨 좀 바꿔 주세요."
+    cue: "she is sleeping now"
+    a: "지금 자고 있어요."
+    en: "May I talk to Annie, please? / She is sleeping now."
+    q_lit: "Annie-[polite] a-little change-give-please."
+    q_parts:
+      - { w: "애니", role: "noun", gloss: "Annie" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "좀", role: "adverb", gloss: "softener" }
+      - { w: "바꿔", role: "stem", gloss: "change, put on (바꾸다 + 어)" }
+      - { w: "주세요", role: "ending", gloss: "please, for me" }
+    a_lit: "now sleep-ing is."
+    a_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "자", role: "stem", gloss: "sleep (자다)" }
+      - { w: "고", role: "linker", gloss: "and, -ing" }
+      - { w: "있", role: "stem", gloss: "be (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "여보세요, 서울컴퓨터지요?"
+    cue: "yes, it is"
+    a: "네, 그런데요."
+    en: "Hello, is this Seoul Computer? / Yes, that's right."
+    q_lit: "hello, Seoul-Computer-is-right?"
+    q_parts:
+      - { w: "여보세요", role: "other", gloss: "hello (phone)" }
+      - { w: "서울컴퓨터", role: "noun", gloss: "Seoul Computer (a company)" }
+      - { w: "지요", role: "ending", gloss: "is, right?" }
+    a_lit: "yes, that-is-so."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "그런데요", role: "other", gloss: "that is so" }
+  - q: "재민 씨 좀 바꿔 주세요."
+    cue: "he is in a meeting now"
+    a: "지금 회의하고 있어요."
+    en: "May I talk to Jaemin, please? / He is in a meeting at the moment."
+    q_lit: "Jaemin-[polite] a-little change-give-please."
+    q_parts:
+      - { w: "재민", role: "noun", gloss: "Jaemin" }
+      - { w: "씨", role: "other", gloss: "polite name tag" }
+      - { w: "좀", role: "adverb", gloss: "softener" }
+      - { w: "바꿔", role: "stem", gloss: "change, put on (바꾸다 + 어)" }
+      - { w: "주세요", role: "ending", gloss: "please, for me" }
+    a_lit: "now meeting-do-ing is."
+    a_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "회의", role: "noun", gloss: "meeting (會議)" }
+      - { w: "하", role: "stem", gloss: "do (하다)" }
+      - { w: "고", role: "linker", gloss: "and, -ing" }
+      - { w: "있", role: "stem", gloss: "be (있다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
+  - q: "전화번호 좀 가르쳐 주세요."
+    cue: "823-5760"
+    a: "팔이삼의 오칠육공이에요."
+    en: "Please tell me your phone number. / It's 823-5760."
+    q_lit: "phone-number a-little teach-give-please."
+    q_parts:
+      - { w: "전화번호", role: "noun", gloss: "phone number" }
+      - { w: "좀", role: "adverb", gloss: "softener" }
+      - { w: "가르쳐", role: "stem", gloss: "teach, tell (가르치다 + 어)" }
+      - { w: "주세요", role: "ending", gloss: "please, for me" }
+    a_lit: "eight-two-three-of five-seven-six-zero-is."
+    a_parts:
+      - { w: "팔이삼", role: "noun", gloss: "8-2-3" }
+      - { w: "의", role: "other", gloss: "the dash, said 에" }
+      - { w: "오칠육공", role: "noun", gloss: "5-7-6-0 (공 = zero)" }
+      - { w: "이에요", role: "ending", gloss: "is" }
+  - q: "지금 전화 괜찮아요?"
+    cue: "yes, it is alright"
+    a: "네, 괜찮아요."
+    en: "Is it alright to talk on the phone now? / Yes, it's alright."
+    q_lit: "now phone is-alright?"
+    q_parts:
+      - { w: "지금", role: "time", gloss: "now" }
+      - { w: "전화", role: "noun", gloss: "phone" }
+      - { w: "괜찮", role: "stem", gloss: "be alright (괜찮다)" }
+      - { w: "아요", role: "ending", gloss: "polite present" }
+    a_lit: "yes, is-alright."
+    a_parts:
+      - { w: "네", role: "other", gloss: "yes" }
+      - { w: "괜찮", role: "stem", gloss: "be alright (괜찮다)" }
+      - { w: "아요", role: "ending", gloss: "polite present" }

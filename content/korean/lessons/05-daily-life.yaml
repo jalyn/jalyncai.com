@@ -861,6 +861,20 @@ grammar:
       - { from: 쉬다, to: 쉬어요 }
       - { from: 숙제하다, to: 숙제해요, neg: "숙제 안 해요" }
       - { from: 수영하다, to: 수영해요, neg: "수영 안 해요" }
+      # Unit 9 verbs (p.131), added when the unit started (15 Dec 2026). 바꿔, 만들어, 열어, 닫아 and
+      # the 해 forms are the book's own (아/어 주세요, pp.133 and 151); the rest follow the same rule.
+      # 열다 and 만들다 drop ㄹ before (으)세요 and (으)ㄹ까요, which the book has not taught.
+      - { from: 전화하다, to: 전화해요, neg: "전화 안 해요" }
+      - { from: 바꾸다, to: 바꿔요 }
+      - { from: 받다, to: 받아요, sound: "바다요", from_sound: "받따" }
+      - { from: 열다, to: 열어요, sound: "여러요", kka: false, seyo: false }
+      - { from: 닫다, to: 닫아요, sound: "다다요", from_sound: "닫따" }
+      - { from: 만들다, to: 만들어요, sound: "만드러요", kka: false, seyo: false }
+      - { from: 준비하다, to: 준비해요, neg: "준비 안 해요" }
+      - { from: 노래하다, to: 노래해요, neg: "노래 안 해요" }
+      - { from: 춤추다, to: 춤춰요, neg: false }
+      - { from: 그리다, to: 그려요 }
+      - { from: 회의하다, to: 회의해요, neg: "회의 안 해요" }
 
   - pattern: N을/를
     meaning: object marker (the thing the verb acts on)
