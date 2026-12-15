@@ -746,6 +746,12 @@
       ask(2, 'Is the verb “there is / there isn’t” or a describing word, and this is the thing?', '있어요 · 없어요 · 맛있어요 · 비싸요 · 복잡해요', 'subject', '이/가', 'the thing that exists or is like that'),
       h('div', { class: 'k-dec-no' }, 'no ↓'),
       ask(3, 'Is it who or what the sentence is about?', '저는 … · 애니 씨는 … · 이거는 …예요', 'topic', '은/는', 'as for …'));
+    if (kind === 'where') return h('div', { class: 'k-dec' },
+      ask(1, 'Is the verb “it is there”?', '있어요 · 없어요', 'place', '에', 'a pin: where it sits'),
+      h('div', { class: 'k-dec-no' }, 'no ↓'),
+      ask(2, 'Is the verb “move”, and the word a direction?', '가세요 · 오세요 + 왼쪽 · 오른쪽 · 앞 · 뒤 · 이쪽', 'place', '(으)로', 'an arrow: which way'),
+      h('div', { class: 'k-dec-no' }, 'no ↓'),
+      ask(3, 'Is the verb “go / come”, and the word a real place?', '가요 · 와요 + 학교 · 집 · 식당', 'place', '에', 'a pin: where you arrive'));
     if (kind === 'doors') {
       var door = function (n, name, ask, ends, eg) {
         return h('div', { class: 'k-dec-row k-door d' + n },
