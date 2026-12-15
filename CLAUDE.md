@@ -48,7 +48,7 @@ point wins if it differs). "Shall we" (Unit 7) and "Please do"
 form listed under that grammar point wins, and `kka: false` / `seyo: false` on a form in the
 아요/어요 list leaves a verb out (먹다, 자다, 있다 take a different honorific word). Every verb on
 the list is regular for these endings; before adding a ㄹ, ㅂ, ㄷ or 으 irregular, give it its
-forms explicitly. The "Verb list" view on the Drills tab (Jalyn asked for a plain list) shows every word with each form and how it is made, from the same code as the drill. The
+forms explicitly. Once Unit 9 is active there are two more: "-ing" (stem + 고 있어요, not 있다/없다) and "For me" (the 요 form with 요 swapped for 주세요; a form listed under the 아/어 주세요 point wins, a verb with `kka: false` is left out unless listed, and 주다, 자다, 쉬다 are skipped). A button at the top opens the big idea `three-attachments` ("a stem and three doors", Jalyn asked to go back to first principles on verbs). The "Verb list" view on the Drills tab (Jalyn asked for a plain list) shows every word with each form and how it is made, from the same code as the drill. The
 book has no future tense in Units 2-9, so there is no future exercise.
 
 The listening drill plays each distinct dialogue `q` and grammar example of the active units
@@ -149,7 +149,7 @@ check's `unit` is active.
 
 - An idea can have `steps` (Jalyn asked for something easier to take in than paragraphs): numbered
   cards `{ title, q?, a?, en?, mark?, diagram?, new?, note? }`. `mark` lists substrings to highlight
-  in `q`/`a`, in order; `diagram` is `"pos"` (position words round a box), `"pick"` (three questions that choose 을/를, 이/가 or 은/는), `"shapes"` (those markers after a batchim and a vowel) or `"ways"` (the four
+  in `q`/`a`, in order; `diagram` is `"pos"` (position words round a box), `"doors"` (the verb endings grouped by how they attach), `"pick"` (three questions that choose 을/를, 이/가 or 은/는), `"shapes"` (those markers after a batchim and a vowel) or `"ways"` (the four
   directions), both drawn in `app.js`. With `steps`, the `why` paragraphs fold under "The long version".
 - This file is Claude's own synthesis, so accuracy matters more than coverage. Only
   generalise over grammar the book's units 2–9 contain, use the book's own example words,

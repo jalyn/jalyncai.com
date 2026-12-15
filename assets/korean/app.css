@@ -200,6 +200,12 @@
 .k-dec-a { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .k-dec-a small { font-size: 13px; color: var(--secondary); margin: 0; }
 .k-dec-yes { font-size: 13px; font-weight: 700; color: var(--k-accent); }
+.k-door { margin-bottom: 8px; border-left: 4px solid rgb(var(--d)); }
+.k-door.d1 { --d: 13, 148, 136; } .k-door.d2 { --d: 217, 119, 6; } .k-door.d3 { --d: 79, 70, 229; }
+.k-door-ends { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.k-door-ends span { display: inline-flex; flex-direction: column; padding: 4px 9px; border-radius: 8px; background: rgba(var(--d), .14); border: 1px solid rgba(var(--d), .45); }
+.k-door-ends b { font-size: 16px; white-space: nowrap; } .k-door-ends small { font-size: 11.5px; color: var(--secondary); margin: 0; }
+.k-door-eg { margin-top: 8px; font-size: 17px; font-weight: 600; }
 .k-dec-no { text-align: center; font-size: 13px; color: var(--secondary); padding: 3px 0; }
 .k-shapes { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px 10px; align-items: center; justify-items: start; margin: 4px 0 8px; }
 .k-shapes small { font-size: 12.5px; color: var(--secondary); margin: 0; }

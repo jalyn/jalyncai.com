@@ -84,9 +84,19 @@
     - { unit: 8, q: "호텔 + (으)로", a: "호텔로", why: "ㄹ counts like a vowel before 로." }
 
 - id: three-attachments
-  title: Verb endings attach in only three ways
-  summary: Every verb ending in this book is one of three types. Know the type and you know how to attach it to any verb.
+  title: "Verbs from first principles: a stem and three doors"
+  summary: Every verb form in the book is a stem plus an ending, and an ending goes on in one of only three ways. Know which door an ending uses and you can make it for any verb.
   units: [3, 5, 6, 7, 9]
+  steps:
+    - { title: "A verb is a stem plus an ending", q: "읽다 · 가다 · 공부하다", a: "읽- · 가- · 공부하-", en: "to read · to go · to study", new: "drop 다 and you have the stem", note: "다 is only the dictionary label. Nobody says 읽다 in a sentence: the stem always gets a real ending, and the ending carries the meaning (now, past, please, shall we, but …)." }
+    - { title: "Eight endings, three doors", diagram: "doors", note: "These are the endings that go on a verb stem in Units 2-9. Before you conjugate, ask which door the ending uses. The book's spelling tells you: brackets round 으 mean door 2, a slash between 아 and 어 means door 3, neither means door 1." }
+    - { title: "Door 1: just stick it on", q: "읽고 있어요 · 읽지만 · 읽지요?", a: "가고 있어요 · 가지만 · 가지요?", en: "is reading · reads, but · reads, right?", mark: ["고 있어요", "지만", "지요?"], new: "no decision at all", note: "Stem + ending, nothing changes, for every verb. If you only remember one thing: these three never need 아 or 어." }
+    - { title: "Door 2: batchim or not?", q: "읽으세요 · 읽을까요?", a: "가세요 · 갈까요?", en: "please read · shall we read? / please go · shall we go?", mark: ["으세요", "을까요?"], new: "a batchim needs the helper 으", note: "Same idea as 은/는 and 이/가: a consonant cannot run into another consonant, so 으 goes in between. After a vowel there is no 으, and ㄹ tucks under the stem (가 + ㄹ까요 = 갈까요)." }
+    - { title: "Door 3: 아 or 어?", q: "가요 · 좋아요 · 봐요", a: "읽어요 · 먹어요 · 마셔요", en: "last vowel ㅏ or ㅗ takes 아 · anything else takes 어", new: "look at the stem's last vowel", note: "ㅏ and ㅗ take 아 (가요, 좋아요). Every other vowel takes 어 (읽어요, 먹어요). 하다 is the one special case: always 해요." }
+    - { title: "No batchim: the two vowels squeeze", q: "오 + 아 → 와요 · 마시 + 어 → 마셔요", a: "배우 + 어 → 배워요 · 가 + 아 → 가요", en: "come · drink · learn · go", new: "ㅗ+ㅏ=ㅘ · ㅣ+ㅓ=ㅕ · ㅜ+ㅓ=ㅝ · ㅏ+ㅏ=ㅏ", note: "With a batchim nothing can squeeze, so 아 / 어 stays whole (먹어요, 닫아요). This squeeze is the only reason 요 forms look different from their stems." }
+    - { title: "The 요 form is a base for two more", q: "가요 → 갔어요 → 가 주세요", a: "읽어요 → 읽었어요 → 읽어 주세요", en: "goes → went → please go for me / reads → read → please read it for me", mark: ["갔어요", "가 주세요"], new: "past: 요 → ㅆ어요 · request: 요 → 주세요", note: "The 아/어 choice and the squeeze are already done inside the 요 form, so door 3 is one decision that pays three times." }
+    - { title: "하다 verbs: learn one, know them all", q: "공부해요 · 공부했어요 · 공부해 주세요", a: "공부 안 해요", en: "studies · studied · please study / does not study", mark: ["해요", "했어요", "해 주세요"], new: "only the 하다 part changes", note: "공부하다 is 공부 + do. Doors 1 and 2 are still plain: 공부하고 있어요, 공부하세요, 공부할까요? And 안 goes right before the doing." }
+    - { title: "The trap: go back to the stem for doors 1 and 2", q: "마셔요 → 마시고 있어요", a: "봐요 → 보지만 · 와요 → 오세요", en: "drinks → is drinking · watches → watches, but · comes → please come", mark: ["마시"], new: "마셔, 봐, 와 only exist behind door 3", note: "If you start from a 요 form you heard, undo the squeeze first. Not 마셔고 있어요, not 봐지만: the stem is 마시-, 보-, 오-." }
   why:
     - Take the dictionary form, drop 다, and you have the stem. Every ending then asks one of three questions of that stem.
     - "Type 1 asks nothing and just sticks on: -지만, -고 있다, -지요?. Type 2 asks whether the stem ends in a batchim and adds the helper 으 if so: -(으)세요, -(으)ㄹ까요?. Type 3 asks what the stem's last vowel is and picks 아 or 어: -아요/어요, -았어요/었어요, -아/어 주세요."

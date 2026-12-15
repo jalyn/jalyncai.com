@@ -725,6 +725,18 @@
       ask(2, 'Is the verb “there is / there isn’t” or a describing word, and this is the thing?', '있어요 · 없어요 · 맛있어요 · 비싸요 · 복잡해요', 'subject', '이/가', 'the thing that exists or is like that'),
       h('div', { class: 'k-dec-no' }, 'no ↓'),
       ask(3, 'Is it who or what the sentence is about?', '저는 … · 애니 씨는 … · 이거는 …예요', 'topic', '은/는', 'as for …'));
+    if (kind === 'doors') {
+      var door = function (n, name, ask, ends, eg) {
+        return h('div', { class: 'k-dec-row k-door d' + n },
+          h('div', { class: 'k-dec-q' }, h('b', null, 'Door ' + n + ': ' + name), h('span', null, ask)),
+          h('div', { class: 'k-door-ends', lang: 'ko' }, ends.map(function (e) { return h('span', null, h('b', null, e[0]), h('small', null, e[1])); })),
+          h('div', { class: 'k-door-eg', lang: 'ko' }, eg));
+      };
+      return h('div', { class: 'k-dec' },
+        door(1, 'stick it on', 'Asks nothing.', [['-고 있어요', 'is …ing'], ['-지만', '… but'], ['-지요?', '…, right?']], '읽고 있어요 · 가고 있어요'),
+        door(2, 'batchim?', 'Batchim → add 으 first.', [['-(으)세요', 'please do'], ['-(으)ㄹ까요?', 'shall we?']], '읽으세요 · 가세요'),
+        door(3, '아 or 어?', 'Last vowel ㅏ / ㅗ → 아, else 어, 하다 → 해.', [['-아요/어요', 'now'], ['-았어요/었어요', 'past'], ['-아/어 주세요', 'please, for me']], '읽어요 · 가요'));
+    }
     if (kind === 'shapes') return h('div', { class: 'k-shapes' },
       h('span'), h('small', null, 'after a batchim'), h('small', null, 'after a vowel'),
       h('small', null, 'as for …'), mk('topic', '볼펜은'), mk('topic', '저는'),
@@ -738,6 +750,7 @@
     (L.dialogues || []).forEach(function (d) { if (d.q_parts) partsOf[d.q] = [d.q_parts, d.q_lit]; if (d.a_parts) partsOf[d.a] = [d.a_parts, d.a_lit]; });
     (L.grammar || []).forEach(function (g) { (g.examples || []).forEach(function (ex) { if (ex.parts) partsOf[ex.ko] = [ex.parts, ex.lit]; }); });
   });
+  var openIdea = null;
   function renderIdeaStep(st, i) {
     var built = st.a && partsOf[st.a];
     return h('div', { class: 'k-step' },
@@ -753,7 +766,7 @@
   function renderInsight(I, all) {
     var cards = all.filter(function (c) { return c.ideaId === I.id; });
     var ready = cards.filter(function (c) { return c.active; });
-    return h('details', { class: 'k-lesson k-idea' },
+    var box = h('details', { class: 'k-lesson k-idea' },
       h('summary', null, I.title, h('div', { class: 'k-idea-sum' }, I.summary)),
       h('div', { class: 'k-lesson-body' },
         (I.steps || []).length ? h('div', { class: 'k-steps-v' }, I.steps.map(renderIdeaStep)) : null,
@@ -772,7 +785,8 @@
           } }, '🔊 Drill these by ear') : null,
           h('span', { class: 'k-muted' }, 'Units ' + (I.units || []).join(', ') +
             (I.paused ? ' · on hold: not in daily review yet' : '') +
-            (ready.length < cards.length ? ' · ' + (cards.length - ready.length) + ' more cards unlock with later units' : '')))));
+            (ready.length < cards.length ? ' · ' + (cards.length - ready.length) + ' more cards unlock with later units' : '')))));    if (openIdea === I.id) { box.open = true; openIdea = null; }
+    return box;
   }
   function renderGrammarTab() {
     var list = h('div'), all = buildCards();
@@ -909,13 +923,30 @@
     return j.f ? stem + '을까요?' : stem.slice(0, -1) + syll(j.i, j.v, 8) + '까요?';
   });
   stemMode('seyo', 'Please do', 'please do… (-(으)세요)', '세요', function (stem, j) { return j.f ? stem + '으세요' : stem + '세요'; });
+  // Unit 9: -고 있어요 sticks onto the stem; -아/어 주세요 is the 요 form with 요 swapped for 주세요.
+  // A form listed under the unit's own grammar point wins.
+  VERB_MODES.ing = ['-ing', function (v) {
+    if (!v.u9On || v.kind !== 'verb' || v.from === '있다' || v.from === '없다') return null;
+    var out = v.ing || v.a.stem + '고 있어요', wrong = v.to.slice(0, -1) + '고 있어요';
+    return { front: v.from, ask: 'is doing it now (-고 있어요)', answer: out,
+      steps: ['Drop 다: the stem is ' + v.a.stem + '.', 'Door 1: 고 있어요 sticks straight on, no 아/어 and no batchim check: ' + v.a.stem + ' + 고 있어요 = ' + out + '.']
+        .concat(v.a.group === 'merge' && wrong !== out ? ['Not ' + wrong + ': ' + v.to.slice(0, -1) + ' only exists inside ' + v.to + '.'] : []) };
+  }];
+  VERB_MODES.juseyo = ['For me', function (v) {
+    if (!v.u9On || v.kind !== 'verb' || ['주다', '자다', '쉬다'].indexOf(v.from) >= 0) return null;   // odd things to ask someone to do for you
+    var rule = v.to.slice(0, -1) + ' 주세요', out = v.ju || (v.kka === false ? null : rule);
+    if (!out) return null;
+    return { front: v.to, ask: 'please do it for me (-아/어 주세요)', answer: out,
+      steps: out === rule ? ['Door 3, so start from the 요 form, ' + v.to + ': the 아/어 choice is already made in it.', 'Swap 요 for 주세요: ' + out + '.']
+        : ['Learn this one as it is: ' + v.from + ' → ' + out + '.'] };
+  }];
   var VERB_GROUPS = [['add', 'Batchim: just add'], ['merge', 'No batchim: merge'], ['hada', '하다 → 해요']];
   var verbDrill = { mode: 'en', focus: 'all', kind: 'all', noun: true, queue: [], q: null, revealed: false, typed: '', right: 0, total: 0 };
   function drillVerbs() {
     var en = {}, list = [];
     lessons.forEach(function (L) { (L.vocab || []).forEach(function (w) { if (!(w.ko in en)) en[w.ko] = w.en; }); });
     // Unit 7's own past and -(으)ㄹ까요 forms, once that unit is active.
-    var past = {}, kka = {}, seyo = {}, pastOn = false, kkaOn = false, seyoOn = false;
+    var past = {}, kka = {}, seyo = {}, pastOn = false, kkaOn = false, seyoOn = false, ing = {}, ju = {}, u9On = false;
     lessons.forEach(function (L) {
       if (!isActive(L)) return;
       (L.grammar || []).forEach(function (g) {
@@ -923,6 +954,8 @@
         if (isPast) pastOn = true;
         if (isKka) kkaOn = true;
         if (isSeyo) seyoOn = true;
+        if (/고 있다/.test(g.pattern)) { u9On = true; (g.forms || []).forEach(function (f) { ing[f.from] = f.to; }); return; }
+        if (/주세요/.test(g.pattern) && /아\/어/.test(g.pattern)) { (g.forms || []).forEach(function (f) { ju[f.from] = f.to; }); return; }
         (g.forms || []).forEach(function (f) { if (isPast) past[f.from] = f.to; else if (isKka) kka[f.from] = f.to; else if (isSeyo) seyo[f.from] = f.to; });
       });
     });
@@ -939,7 +972,7 @@
             });
           });
           list.push({ from: f.from, to: f.to, neg: f.neg, en: en[f.from], kind: /^(not )?to /.test(String(en[f.from] || 'to ')) ? 'verb' : 'adj', a: analyse(f.from, f.to), chunks: chunks,
-            pastOn: pastOn, past: past[f.from], kkaOn: kkaOn, kka: f.kka === false ? false : kka[f.from], seyoOn: seyoOn, seyo: f.seyo === false ? false : seyo[f.from] });
+            pastOn: pastOn, past: past[f.from], kkaOn: kkaOn, kka: f.kka === false ? false : kka[f.from], seyoOn: seyoOn, seyo: f.seyo === false ? false : seyo[f.from], u9On: u9On, ing: ing[f.from], ju: ju[f.from] });
         });
       });
     });
@@ -982,8 +1015,9 @@
       h('div', { class: 'k-section' },
         h('h2', null, 'Verb changer'),
         h('p', { class: 'k-muted' }, 'Say or type the changed form, then check. The back shows each step. A miss comes back a few verbs later. Not part of daily review.'),
+        h('p', null, h('button', { class: 'k-btn small', onclick: function () { view = 'grammar'; grammarView = 'ideas'; grammarQuery = ''; openIdea = 'three-attachments'; render(); var el = document.querySelector('details.k-idea[open]'); if (el) el.scrollIntoView(); } }, 'How verbs work: a stem and three doors →')),
         h('div', { class: 'k-row', style: 'margin-bottom:8px' }, Object.keys(VERB_MODES).filter(function (m) {
-          return (m !== 'en' || d.noun) && (m !== 'past' || verbs[0].pastOn) && (m !== 'kka' || verbs[0].kkaOn) && (m !== 'seyo' || verbs[0].seyoOn);
+          return (m !== 'en' || d.noun) && (m !== 'past' || verbs[0].pastOn) && (m !== 'kka' || verbs[0].kkaOn) && (m !== 'seyo' || verbs[0].seyoOn) && ((m !== 'ing' && m !== 'juseyo') || verbs[0].u9On);
         }).concat(['mix']).map(function (m) {
           return h('button', { class: 'k-btn small' + (d.mode === m ? ' primary' : ''), lang: 'ko',
             onclick: function () { d.mode = m; reset(); } }, m === 'mix' ? 'Mixed' : VERB_MODES[m][0]);
@@ -1045,7 +1079,7 @@
     var keep = verbDrill.kind; verbDrill.kind = 'all';
     var verbs = drillVerbs(); verbDrill.kind = keep;
     if (!verbs.length) return h('p', { class: 'k-muted' }, 'The verb list starts with Unit 5.');
-    var FORMS = [['yo', 'present'], ['past', 'past'], ['an', 'not'], ['jiman', 'but'], ['kka', 'shall we'], ['seyo', 'please do']];
+    var FORMS = [['yo', 'present'], ['past', 'past'], ['an', 'not'], ['jiman', 'but'], ['kka', 'shall we'], ['seyo', 'please do'], ['ing', '-ing'], ['juseyo', 'for me']];
     var needle = vlist.q.trim().toLowerCase();
     // One line per form: what is joined to what. The drill's cards give the longer reasoning.
     function shortHow(m, v, r) {
@@ -1057,6 +1091,8 @@
       if (m === 'jiman') return st + ' + 지만';
       if (m === 'kka') return st + (bat ? ' + 을까요? (batchim)' : ' + ㄹ까요? (vowel)');
       if (m === 'seyo') return st + (bat ? ' + 으세요 (batchim)' : ' + 세요 (vowel)');
+      if (m === 'ing') return st + ' + 고 있어요';
+      if (m === 'juseyo') return v.to + ': 요 → 주세요';
       return '';
     }
     function block(v) {
@@ -1065,7 +1101,7 @@
         FORMS.map(function (f) {
           if (!VERB_MODES[f[0]]) return null;
           var r = VERB_MODES[f[0]][1](v);
-          if (!r && (f[0] === 'past' && !v.pastOn || f[0] === 'kka' && !v.kkaOn || f[0] === 'seyo' && !v.seyoOn)) return null;
+          if (!r && (f[0] === 'past' && !v.pastOn || f[0] === 'kka' && !v.kkaOn || f[0] === 'seyo' && !v.seyoOn || (f[0] === 'ing' || f[0] === 'juseyo') && !v.u9On)) return null;
           var how = r ? shortHow(f[0], v, r) : '';
           return h('div', { class: 'k-vform' }, h('span', { class: 'k-muted k-vlabel' }, f[1]), ko('b', null, r ? r.answer : '–'),
             vlist.how && how ? ko('span', 'k-muted k-vhow', how) : null);
