@@ -30,7 +30,7 @@ vocab:
   # Claude supplied them. 오늘, 내일 and 지금 are in Unit 5; 점심 is in Unit 7. 저녁 was moved
   # here from Unit 9, where the glossary files it.
   - { ko: 어제, en: "yesterday", note: "no 에 after it, like 오늘 and 내일" }
-  - { ko: 그저께, en: "the day before yesterday", note: "no 에 after it; often shortened to 그제" }
+  - { ko: 그저께, en: "the day before yesterday", note: "no 에 after it; often shortened to 그제, which is how the book's time-words page prints it" }
   - { ko: 모레, en: "the day after tomorrow", note: "no 에 after it" }
   - { ko: 아침, en: "early morning / breakfast", note: "takes 에 as a time (아침에); 오전 is the a.m. half of the day" }
   - { ko: 낮, en: "daytime", sound: "낟", note: "takes 에 (낮에); twelve noon is 낮 열두 시" }

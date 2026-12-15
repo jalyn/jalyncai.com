@@ -47,6 +47,20 @@ vocab:
   - { ko: 만, en: "10,000" }
   - { ko: 원, en: won (Korean money) }
   - { ko: 얼마, en: how much }
+  # Additional Expressions: Counting units (native numbers: 한 장, 두 장 ...), with the example nouns Jalyn wrote in (Jalyn's photos, 15 Dec 2026)
+  - { ko: "장", en: "counter for sheets (paper, photos)", note: "張: 종이 한 장" }
+  - { ko: "권", en: "counter for books", note: "卷: 책 한 권" }
+  - { ko: "송이", en: "counter for flowers", note: "class note: stalks; 꽃 한 송이" }
+  - { ko: "마리", en: "counter for animals", note: "강아지 한 마리" }
+  - { ko: "벌", en: "counter for clothes", note: "와이셔츠 한 벌" }
+  - { ko: "켤레", en: "counter for pairs (socks, shoes)", note: "양말 한 켤레" }
+  - { ko: "대", en: "counter for cars and machines", note: "台: 차 한 대" }
+  - { ko: "종이", en: "paper", note: "class note" }
+  - { ko: "꽃", en: "flower", sound: "꼳", note: "class note" }
+  - { ko: "강아지", en: "puppy", note: "class note" }
+  - { ko: "와이셔츠", en: "dress shirt", note: "class note" }
+  - { ko: "양말", en: "socks", note: "class note" }
+  - { ko: "차", en: "car", note: "class note; 車" }
 
 grammar:
   - pattern: N이/가 있어요/없어요

@@ -35,6 +35,19 @@ vocab:
     en: "yes"
   - ko: 아니요
     en: "no"
+  # Additional Expressions: Occupations (Jalyn's photos, 15 Dec 2026)
+  - { ko: "사업가", en: "businessman", note: "事業家" }
+  - { ko: "소방관", en: "firefighter", note: "消防官" }
+  - { ko: "경찰", en: "police", note: "警察" }
+  - { ko: "배우", en: "actor / actress", note: "俳優" }
+  - { ko: "우체부", en: "mail carrier", note: "우체국 is the post office" }
+  - { ko: "미용사", en: "hairdresser", note: "美容師" }
+  - { ko: "과학자", en: "scientist", note: "科學者" }
+  - { ko: "기술자", en: "technician", note: "技術者" }
+  - { ko: "교수", en: "professor", note: "敎授" }
+  - { ko: "변호사", en: "lawyer", note: "辯護士" }
+  - { ko: "모델", en: "model" }
+  - { ko: "회계사", en: "accountant", note: "會計士" }
 
 grammar:
   - pattern: N은/는
