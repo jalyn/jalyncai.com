@@ -61,6 +61,12 @@ vocab:
   - { ko: 운동, en: "exercise / workout" }
   - { ko: 날씨, en: "weather" }
   - { ko: 질문, en: "question", note: "質問" }
+  # Additional Expressions: Daily life expressions (Jalyn's photos, 15 Dec 2026)
+  - { ko: "세수하다", en: "to wash one's face", note: "洗手" }
+  - { ko: "닦다", en: "to brush / to wipe", sound: "닥따", note: "이를 닦다 = to brush one's teeth" }
+  - { ko: "타다", en: "to ride / to take (a bus)", note: "버스를 타다" }
+  - { ko: "요리하다", en: "to cook", note: "料理; also 요리를 하다, 음식을 만들다" }
+  - { ko: "설거지하다", en: "to wash the dishes", note: "also 설거지를 하다" }
 
 # Verb chunks: each verb with a noun it goes with, taken from this unit's own sentences.
 # English on the front, say the Korean. Practised in sets of six from the Lessons tab.
@@ -293,6 +299,32 @@ chunks:
       - { w: "운동", role: "noun", gloss: "exercise" }
       - { w: "을", role: "object", gloss: "acted on" }
       - { w: "해요", role: "stem", gloss: "do (하다 becomes 해요)" }
+  # Additional Expressions: Daily life expressions (book gives the 다 form)
+  - ko: "이를 닦아요"
+    en: "brush one's teeth"
+    sound: "이를 다까요"
+    lit: "teeth-[acted on] brush"
+    parts:
+      - { w: "이", role: "noun", gloss: "tooth" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "닦", role: "stem", gloss: "brush (닦다)" }
+      - { w: "아요", role: "ending", gloss: "polite present" }
+  - ko: "버스를 타요"
+    en: "take a bus"
+    lit: "bus-[acted on] ride"
+    parts:
+      - { w: "버스", role: "noun", gloss: "bus" }
+      - { w: "를", role: "object", gloss: "acted on" }
+      - { w: "타요", role: "stem", gloss: "ride (타다 + 아요)" }
+  - ko: "음식을 만들어요"
+    en: "make food (cook)"
+    sound: "음시글 만드러요"
+    lit: "food-[acted on] make"
+    parts:
+      - { w: "음식", role: "noun", gloss: "food" }
+      - { w: "을", role: "object", gloss: "acted on" }
+      - { w: "만들", role: "stem", gloss: "make (만들다)" }
+      - { w: "어요", role: "ending", gloss: "polite present" }
 
 # Conversations from the unit's Key Dialogues and Conversation Drills (pp.76-82), with the
 # book's own substitution items. Each becomes a "Reply" card: read or hear `q`, answer aloud.
@@ -875,6 +907,13 @@ grammar:
       - { from: 춤추다, to: 춤춰요, neg: false }
       - { from: 그리다, to: 그려요 }
       - { from: 회의하다, to: 회의해요, neg: "회의 안 해요" }
+      # Verbs of the Additional Expressions pages (Units 5 and 8), by the same rule.
+      - { from: 세수하다, to: 세수해요, neg: "세수 안 해요" }
+      - { from: 닦다, to: 닦아요, sound: "다까요", from_sound: "닥따" }
+      - { from: 타다, to: 타요 }
+      - { from: 요리하다, to: 요리해요, neg: "요리 안 해요" }
+      - { from: 설거지하다, to: 설거지해요, neg: "설거지 안 해요" }
+      - { from: 건너다, to: 건너요 }
 
   - pattern: N을/를
     meaning: object marker (the thing the verb acts on)

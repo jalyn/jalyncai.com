@@ -36,6 +36,11 @@ vocab:
   - { ko: 시간, en: "time", note: "시간이 있어요 / 없어요: to have / not have time" }
   - { ko: 약속, en: "appointment / plans", note: "약속이 있어요: I have plans" }
   - { ko: 어때요, en: "how about…?", note: "for a follow-up suggestion: 그럼 N은/는 어때요?" }
+  # Additional Expressions: Places (Jalyn's photos, 15 Dec 2026)
+  - { ko: "서점", en: "bookstore (書店)", note: "same thing as 책방" }
+  - { ko: "노래방", en: "singing room (karaoke)", note: "노래 song + 방 room" }
+  - { ko: "PC방", en: "internet cafe", sound: "피시방" }
+  - { ko: "미장원", en: "beauty shop", note: "美粧院" }
 
 # Conversations from the unit's Key Dialogues, Practice and Conversation Drills pages
 # (pp.104-109). Lines marked "book" are the book's own; the rest fill the book's substitution
