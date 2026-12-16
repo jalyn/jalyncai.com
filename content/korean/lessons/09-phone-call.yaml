@@ -27,7 +27,7 @@ vocab:
   - { ko: 여보세요, en: "hello (on the phone)", note: "both the caller and the one answering say it" }
   - { ko: 거기, en: "there (where you are)", note: "거기 애니 씨 집이지요? = Is that Annie's house?" }
   - { ko: 그런데요, en: "yes, it is (on the phone)", note: "class note: 그래요 also works" }
-  - { ko: 실례지만, en: "excuse me, but", note: "失禮 + 지만 (but)" }
+  - { ko: 실례지만, en: "excuse me, but", note: "失禮; learn it as a fixed phrase. 실례 is a noun, so this is noun + (이)지만 with the 이 dropped after a vowel, which the book does not teach. Not the same build as 미안하지만" }
   - { ko: "누구세요?", en: "who is this? (polite)" }
   - { ko: 알겠습니다, en: "okay, I see", sound: "알겓씀니다", note: "formal; class note: 알겠어요 / 알았어요 are the softer versions" }
   - { ko: 잠깐만, en: "just a moment", note: "잠깐만 기다리세요 = please wait a moment" }
@@ -37,7 +37,7 @@ vocab:
   - { ko: 괜찮아요, en: "it's alright", sound: "괜차나요" }
   # Jalyn's handwritten class note on p.131
   - { ko: 그리워요, en: "I miss you", note: "class note, not a Unit 9 word" }
-  - { ko: 미안하지만, en: "I'm sorry, but", note: "class note; 미안 (未安) + 하다 + 지만, built like 실례지만. Said before telling a caller the person cannot come to the phone" }
+  - { ko: 미안하지만, en: "I'm sorry, but", note: "class note; 미안하다 (to be sorry, 未安) with 지만 on its stem: 미안하 + 지만. Never 미안지만: 미안 alone is a noun, and 지만 needs a stem. Said before telling a caller the person cannot come to the phone" }
 
 chunks:
   - { ko: "전화를 받다", en: "to answer the phone", lit: "phone-[acted on] receive" }
