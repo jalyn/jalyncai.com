@@ -205,6 +205,41 @@ grammar:
         en: I'm reading a book.
         blank: 고 있어요
 
+  # Jalyn asked (16 Dec 2026) for the phone-number question in the lesson. The question and the 823-5760
+  # answer are the book's (Conversations below); the other numbers are made up by Claude for practice.
+  - pattern: "전화번호: 823-5760 → 팔이삼의 오칠육공이에요"
+    meaning: saying a phone number
+    note: "Asked with 전화번호 좀 가르쳐 주세요. Read it one digit at a time in Sino-Korean, with 공 for 0. The dash is 의, said 에. Finish with 예요 if the last digit ends in a vowel (이 사 오 구), 이에요 if it ends in a batchim (일 삼 육 칠 팔 공)."
+    examples:
+      - ko: "전화번호 좀 가르쳐 주세요."
+        en: "Please tell me your phone number."
+      - ko: "팔이삼의 오칠육공이에요."
+        en: "It's 823-5760."
+        lit: "eight-two-three-of five-seven-six-zero-is."
+        parts:
+          - { w: "팔이삼", role: "noun", gloss: "8-2-3" }
+          - { w: "의", role: "other", gloss: "the dash, said 에" }
+          - { w: "오칠육공", role: "noun", gloss: "5-7-6-0 (공 = zero)" }
+          - { w: "이에요", role: "ending", gloss: "is (after a batchim)" }
+      - ko: "삼사오의 육칠팔구예요."
+        en: "It's 345-6789. (made-up number)"
+        blank: 예요
+        lit: "three-four-five-of six-seven-eight-nine-is."
+        parts:
+          - { w: "삼사오", role: "noun", gloss: "3-4-5" }
+          - { w: "의", role: "other", gloss: "the dash, said 에" }
+          - { w: "육칠팔구", role: "noun", gloss: "6-7-8-9" }
+          - { w: "예요", role: "ending", gloss: "is (after a vowel)" }
+      - ko: "이일공의 구사삼일이에요."
+        en: "It's 210-9431. (made-up number)"
+        blank: 이에요
+        lit: "two-one-zero-of nine-four-three-one-is."
+        parts:
+          - { w: "이일공", role: "noun", gloss: "2-1-0 (공 = zero)" }
+          - { w: "의", role: "other", gloss: "the dash, said 에" }
+          - { w: "구사삼일", role: "noun", gloss: "9-4-3-1" }
+          - { w: "이에요", role: "ending", gloss: "is (after a batchim)" }
+
 # Key Dialogues pp.132-134, Conversation Drills pp.135-136 (with the book's substitution items) and
 # Additional Expressions p.137. The second pair on p.135 is too blurry to read and is left out.
 dialogues:
