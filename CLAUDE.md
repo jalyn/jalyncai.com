@@ -39,8 +39,10 @@ test of 17 Dec 2026, typed into `TEST_PREP` in `app.js` from Jalyn's photo: the 
 ("Write it", with an optional typed answer, and "Listen"), four questions with the teacher's sample
 answers ("Answer it") and six fill-ins. Items with `mine: true` and all the fill-in answers were left
 blank on the board and supplied by Claude; the cards say so. "Oral" is the second board (`TP_ORAL`): the
-teacher's nine questions in order with the model answers; the date cards add today's real answer and the
-phone card makes up a number each time (the board's numbers were classmates', so never commit them).
+teacher's nine questions in order, heard with the text hidden; the circled part of each answer (date, day,
+hour, position word, minutes) is drawn at random each round and shown as a cue (Jalyn said she is really bad at
+oral), the back highlights it and says which question word it replaced, and
+the phone card makes up a number each time (the board's numbers were classmates', so never commit them).
 Remove or replace it after the test.
 
 The verb changer takes every form of the grammar point with `meaning_cards` and asks for the

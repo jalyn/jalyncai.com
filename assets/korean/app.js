@@ -2041,21 +2041,52 @@
     ['전화번호 좀 가르쳐 주세요.', '', 'Please tell me your phone number. · It\'s …', 'phone']];
   var TP_DIG = ['공', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
   function tpSino(n) { return (n >= 20 ? TP_DIG[Math.floor(n / 10)] : '') + (n >= 10 ? '십' : '') + (n % 10 ? TP_DIG[n % 10] : ''); }
-  function tpOral() {
+  var TP_HOUR = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
+  var TP_MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var TP_DAY = [['일', 'Sunday'], ['월', 'Monday'], ['화', 'Tuesday'], ['수', 'Wednesday'], ['목', 'Thursday'], ['금', 'Friday'], ['토', 'Saturday']];
+  var TP_POS = [['안', 'inside'], ['앞', 'in front of'], ['옆', 'beside'], ['뒤', 'behind']];
+  // board = true gives the board's own answers; otherwise the circled part of each answer is drawn at
+  // random and shown as a cue, the way the teacher's pictures give it (Jalyn: "really bad at oral").
+  function tpOral(board) {
     var now = new Date();
     function rd(t) { return t.split('').map(function (c) { return TP_DIG[+c]; }).join(''); }
-    return TP_ORAL.map(function (o) {
-      var x = { q: o[0], ko: o[1], en: o[2], ref: 'the teacher asks', note: o[4] || '' };
-      if (o[3] === 'date') x.note = 'For real today: 오늘은 ' + (now.getMonth() === 5 ? '유' : now.getMonth() === 9 ? '시' : tpSino(now.getMonth() + 1)) + '월 ' + tpSino(now.getDate()) + '일이에요.';
-      if (o[3] === 'day') x.note = 'For real today: 오늘은 ' + '일월화수목금토'[now.getDay()] + '요일이에요.';
-      if (o[3] === 'phone') {
-        var a = '', b = '', i, d;
-        for (i = 0; i < 8; i++) { d = Math.floor(Math.random() * 10); if (i < 4) a += d; else b += d; }
+    function rnd(n) { return Math.floor(Math.random() * n); }
+    function month(m) { return (m === 6 ? '유' : m === 10 ? '시' : tpSino(m)) + '월'; }
+    return TP_ORAL.map(function (o, n) {
+      var x = { q: o[0], ko: o[1], en: o[2], ref: 'the teacher asks', note: o[4] || '', kind: o[3] || '' }, q = o[2].split(' · ')[0], v, w;
+      if (n === 0) {
+        v = board ? 5 : 1 + rnd(12); w = board ? 25 : 1 + rnd(28);
+        x.key = month(v) + ' ' + tpSino(w) + '일'; x.swap = '며칠'; x.cue = '📅 ' + w + ' ' + TP_MONTH[v - 1];
+        x.ko = '오늘은 ' + x.key + '이에요.'; x.en = q + ' · Today is ' + w + ' ' + TP_MONTH[v - 1] + '.';
+        x.note = 'Month and day are Sino-Korean; 6월 is 유월 and 10월 is 시월. For real today: ' + month(now.getMonth() + 1) + ' ' + tpSino(now.getDate()) + '일.';
+      } else if (n === 1) {
+        v = TP_DAY[board ? 3 : rnd(7)];
+        x.key = v[0] + '요일'; x.swap = '무슨 요일'; x.cue = '📅 ' + v[1]; x.ko = '오늘은 ' + x.key + '이에요.'; x.en = q + ' · Today is ' + v[1] + '.';
+        x.note = 'For real today: ' + TP_DAY[now.getDay()][0] + '요일.';
+      } else if (n === 2) { x.key = '친구를 만나요'; x.swap = '뭐 해요'; x.cue = '👫 meet a friend'; }
+      else if (n === 3) {
+        v = board ? 3 : 1 + rnd(12);
+        x.key = TP_HOUR[v] + ' 시'; x.swap = '몇 시'; x.cue = '🕒 ' + v + ':00'; x.ko = x.key + '에 친구를 만나요.'; x.en = q + ' · I\'m meeting my friend at ' + v + '.';
+        x.note = 'Hours are native numbers: 한 두 세 네 다섯 여섯 일곱 여덟 아홉 열 열한 열두 + 시.';
+      } else if (n === 4) { x.cue = '👍 say yes'; x.note = 'Nothing to swap: agree with 네, 좋아요.'; }
+      else if (n === 5) { x.key = '커피숍'; x.swap = '어디'; x.cue = '☕ the coffee shop'; x.note = 'Meeting happens AT a place, so 에서.'; }
+      else if (n === 6) {
+        v = TP_POS[board ? 0 : rnd(4)];
+        x.key = '명동 백화점 ' + v[0]; x.swap = '어디'; x.cue = '🏬 ' + v[1] + ' Myeongdong Department Store'; x.ko = x.key + '에 있어요.';
+        x.en = q + ' · It is ' + v[1] + ' Myeongdong Department Store.'; x.note = 'Place + position word + 에 있어요. 안 inside, 앞 in front, 옆 beside, 뒤 behind.';
+      } else if (n === 7) {
+        v = board ? 5 : [5, 10, 15, 20, 30][rnd(5)];
+        x.key = tpSino(v) + ' 분'; x.swap = '얼마나'; x.cue = '⏱ ' + v + ' minutes'; x.ko = x.key + ' 걸려요.'; x.en = q + ' · It takes ' + v + ' minutes.';
+        x.note = 'Minutes are Sino-Korean: 오 분, 십 분, 이십 분.';
+      } else {
+        var a = '', b = '', i;
+        for (i = 0; i < 8; i++) { if (i < 4) a += rnd(10); else b += rnd(10); }
         var end = '2459'.indexOf(b[3]) >= 0 ? '예요' : '이에요';
-        x.ko = rd(a) + '의 ' + rd(b) + end + '.';
+        x.cue = '☎ ' + a + '-' + b; x.ko = rd(a) + '의 ' + rd(b) + end + '.';
         x.en = 'Please tell me your phone number. · It\'s ' + a + '-' + b + '.';
-        x.note = 'A made-up number; practise with your own. One digit at a time, Sino-Korean, 0 = 공, and the dash is 의 (said 에). ' + end + ' because ' + TP_DIG[+b[3]] + (end === '예요' ? ' ends in a vowel.' : ' ends in a batchim.');
+        x.note = 'A made-up number; practise your own too. One digit at a time, Sino-Korean, 0 = 공, and the dash is 의 (said 에). ' + end + ' because ' + TP_DIG[+b[3]] + (end === '예요' ? ' ends in a vowel.' : ' ends in a batchim.');
       }
+      if (x.swap) x.note = 'Echo the question: put ' + x.key + ' where ' + x.swap + ' was, ' + ['keep the rest', 'keep the rest', 'keep 내일', 'keep the rest', '', 'keep 에서; 만날까요 becomes 만나요', 'keep 에 있어요', 'drop the from-to part'][n] + '. ' + x.note;
       return x;
     });
   }
@@ -2077,6 +2108,7 @@
     if (!d.deck || !d.deck.length) { d.deck = d.mode === 'oral' ? tpItems('oral') : shuffle(tpItems(d.mode)); d.done = d.missed = 0; d.size = d.deck.length; }
     d.q = d.deck.shift(); d.shown = false; d.typed = ''; d.picked = null;
     if (d.mode === 'ear' && d.q) speak(d.q.ko);
+    d.seeQ = false;
     if (d.mode === 'oral' && d.q) speak(d.q.q);
   }
   function tpSame(a, b) { function n(s) { return String(s).replace(/[^가-힣0-9]/g, ''); } return n(a) === n(b); }
@@ -2119,17 +2151,21 @@
         h('span', { class: 'k-card-tag' }, d.mode === 'ear' ? 'Listen' : qa ? (d.mode === 'oral' ? 'Oral · ' : 'Answer it · ') + q.ref : q.mine ? 'Say it · Korean not on the board' : 'Say it'),
         d.shown || qa ? speakBtn(qa && !d.shown ? q.q : q.ko) : null,
         d.mode === 'ear' ? (d.shown ? null : h('div', { class: 'k-front', style: 'font-size:22px' }, h('button', { class: 'k-btn', onclick: function () { speak(q.ko); } }, '🔊 Play again'), ' ', h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.55); } }, '🐢')))
+          : d.mode === 'oral' ? [
+            d.shown || d.seeQ ? ko('div', 'k-front k-read long', q.q)
+              : h('div', { class: 'k-front', style: 'font-size:22px' }, h('button', { class: 'k-btn', onclick: function () { speak(q.q); } }, '🔊 Again'), ' ', h('button', { class: 'k-btn', onclick: function () { speak(q.q, 0.55); } }, '🐢'), ' ', h('button', { class: 'k-btn', onclick: function () { d.seeQ = true; render(); } }, 'See it')),
+            q.cue ? h('div', { class: 'k-tp-cue' }, q.cue) : null]
           : qa ? ko('div', 'k-front k-read long', q.q)
             : h('div', { class: 'k-front', style: 'font-size:20px' }, q.en),
         d.shown ? h('div', { class: 'k-back' },
-          ko('div', 'k-answer', q.ko),
+          d.mode === 'oral' && q.key ? h('div', { class: 'k-answer', lang: 'ko' }, markText(q.ko, [q.key])) : ko('div', 'k-answer', q.ko),
           d.mode === 'say' && q.alts.length > 1 ? h('div', { class: 'k-note', lang: 'ko' }, 'also: ' + q.alts.slice(1).join(' · ')) : null,
           d.mode === 'say' ? null : h('div', { class: 'k-note' }, q.en),
           d.mode === 'ans' ? h('div', { class: 'k-note' }, 'The teacher\'s sample answer. Yours can be anything true that fits.') : null,
           d.mode === 'oral' && q.note ? h('div', { class: 'k-note', lang: 'ko' }, q.note) : null,
           q.mine ? h('div', { class: 'k-note' }, 'The board had only the English. This Korean is from your units, not the teacher\'s hand.') : null,
           typed ? h('div', { class: 'k-note' + (match ? '' : ' k-marker-miss'), lang: 'ko' }, match ? 'You wrote it right: ' + typed : 'You wrote: ' + typed) : null)
-          : h('div', { class: 'k-hint' }, d.mode === 'ear' ? 'What does it mean?' : qa ? 'Answer out loud in Korean.' : 'Say it or write it in Korean.')),
+          : h('div', { class: 'k-hint' }, d.mode === 'ear' ? 'What does it mean?' : d.mode === 'oral' ? 'Listen, then answer out loud using the picture.' : qa ? 'Answer out loud in Korean.' : 'Say it or write it in Korean.')),
         input,
         d.shown ? h('div', { class: 'k-grades', style: 'grid-template-columns:1fr 1fr' },
           h('button', { class: 'k-grade again', onclick: function () { grade(false); } }, 'Missed it'),
@@ -2140,7 +2176,7 @@
     return h('div', null,
       h('div', { class: 'k-section' },
         h('h2', null, 'Test prep'),
-        h('p', { class: 'k-muted' }, 'Everything on the teacher\'s review boards for the written, listening and oral test. Oral runs in the board\'s order, like the conversation. Each round goes through the whole board once; a miss comes back two cards later.'),
+        h('p', { class: 'k-muted' }, 'Everything on the teacher\'s review boards for the written, listening and oral test. Oral runs in the board\'s order, like the conversation: you hear the question, the picture gives the part that changes, and it is different every round. Each round goes through the whole board once; a miss comes back two cards later.'),
         h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['say', 'Write it'], ['ear', 'Listen'], ['ans', 'Answer it'], ['fill', 'Fill in'], ['oral', '🗣 Oral']].map(function (t) {
           return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''), onclick: function () { d.finished = false; setMode(t[0]); } }, t[1]);
         })),
@@ -2155,7 +2191,7 @@
           tpItems('ans').map(function (x) {
             return h('div', { class: 'k-ex' }, h('div', { class: 'k-ex-ko', lang: 'ko' }, x.q + ' → ' + x.ko, speakBtn(x.q + ' ' + x.ko, 'k-speak inline')), h('small', null, x.en + ' (' + x.ref + ', sample answer)'));
           }),
-          tpOral().slice(0, 8).map(function (x) {
+          tpOral(true).slice(0, 8).map(function (x) {
             return h('div', { class: 'k-ex' }, h('div', { class: 'k-ex-ko', lang: 'ko' }, x.q + ' → ' + x.ko, speakBtn(x.q + ' ' + x.ko, 'k-speak inline')), h('small', null, x.en + ' (oral)'));
           }),
           tpItems('fill').map(function (x) {
