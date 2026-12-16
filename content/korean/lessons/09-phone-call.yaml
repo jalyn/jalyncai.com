@@ -37,6 +37,7 @@ vocab:
   - { ko: 괜찮아요, en: "it's alright", sound: "괜차나요" }
   # Jalyn's handwritten class note on p.131
   - { ko: 그리워요, en: "I miss you", note: "class note, not a Unit 9 word" }
+  - { ko: 미안하지만, en: "I'm sorry, but", note: "class note; 미안 (未安) + 하다 + 지만, built like 실례지만. Said before telling a caller the person cannot come to the phone" }
 
 chunks:
   - { ko: "전화를 받다", en: "to answer the phone", lit: "phone-[acted on] receive" }
@@ -339,8 +340,8 @@ dialogues:
       - { w: "으세요", role: "ending", gloss: "polite request" }
   - q: "재민 씨 좀 바꿔 주세요."
     cue: "he is sleeping now"
-    a: "지금 자고 있어요."
-    en: "Can I talk to Jaemin, please? / He is sleeping now."
+    a: "미안하지만 지금 자고 있어요."   # 미안하지만 is from class (Jalyn, 16 Dec 2026); the book prints the line without it
+    en: "Can I talk to Jaemin, please? / I'm sorry, but he is sleeping now."
     q_lit: "Jaemin-[polite] a-little change-give-please."
     q_parts:
       - { w: "재민", role: "noun", gloss: "Jaemin" }
@@ -348,8 +349,11 @@ dialogues:
       - { w: "좀", role: "adverb", gloss: "softener" }
       - { w: "바꿔", role: "stem", gloss: "change, put on (바꾸다 + 어)" }
       - { w: "주세요", role: "ending", gloss: "please, for me" }
-    a_lit: "now sleep-ing is."
+    a_lit: "sorry-do-but now sleep-ing is."
     a_parts:
+      - { w: "미안", role: "noun", gloss: "sorry (未安)" }
+      - { w: "하", role: "stem", gloss: "do (하다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
       - { w: "지금", role: "time", gloss: "now" }
       - { w: "자", role: "stem", gloss: "sleep (자다)" }
       - { w: "고", role: "linker", gloss: "and, -ing" }
@@ -389,8 +393,8 @@ dialogues:
       - { w: "그런데요", role: "other", gloss: "that is so" }
   - q: "피터 씨 좀 바꿔 주세요."
     cue: "he is taking a shower now"
-    a: "지금 샤워하고 있어요."
-    en: "May I talk to Peter, please? / He is taking a shower at the moment."
+    a: "미안하지만 지금 샤워하고 있어요."   # 미안하지만 is from class (Jalyn, 16 Dec 2026); the book prints the line without it
+    en: "May I talk to Peter, please? / I'm sorry, but he is taking a shower at the moment."
     q_lit: "Peter-[polite] a-little change-give-please."
     q_parts:
       - { w: "피터", role: "noun", gloss: "Peter" }
@@ -398,8 +402,11 @@ dialogues:
       - { w: "좀", role: "adverb", gloss: "softener" }
       - { w: "바꿔", role: "stem", gloss: "change, put on (바꾸다 + 어)" }
       - { w: "주세요", role: "ending", gloss: "please, for me" }
-    a_lit: "now shower-do-ing is."
+    a_lit: "sorry-do-but now shower-do-ing is."
     a_parts:
+      - { w: "미안", role: "noun", gloss: "sorry (未安)" }
+      - { w: "하", role: "stem", gloss: "do (하다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
       - { w: "지금", role: "time", gloss: "now" }
       - { w: "샤워", role: "noun", gloss: "shower" }
       - { w: "하", role: "stem", gloss: "do (하다)" }
@@ -408,8 +415,8 @@ dialogues:
       - { w: "어요", role: "ending", gloss: "polite present" }
   - q: "애니 씨 좀 바꿔 주세요."
     cue: "she is sleeping now"
-    a: "지금 자고 있어요."
-    en: "May I talk to Annie, please? / She is sleeping now."
+    a: "미안하지만 지금 자고 있어요."   # 미안하지만 is from class (Jalyn, 16 Dec 2026); the book prints the line without it
+    en: "May I talk to Annie, please? / I'm sorry, but she is sleeping now."
     q_lit: "Annie-[polite] a-little change-give-please."
     q_parts:
       - { w: "애니", role: "noun", gloss: "Annie" }
@@ -417,8 +424,11 @@ dialogues:
       - { w: "좀", role: "adverb", gloss: "softener" }
       - { w: "바꿔", role: "stem", gloss: "change, put on (바꾸다 + 어)" }
       - { w: "주세요", role: "ending", gloss: "please, for me" }
-    a_lit: "now sleep-ing is."
+    a_lit: "sorry-do-but now sleep-ing is."
     a_parts:
+      - { w: "미안", role: "noun", gloss: "sorry (未安)" }
+      - { w: "하", role: "stem", gloss: "do (하다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
       - { w: "지금", role: "time", gloss: "now" }
       - { w: "자", role: "stem", gloss: "sleep (자다)" }
       - { w: "고", role: "linker", gloss: "and, -ing" }
@@ -439,8 +449,8 @@ dialogues:
       - { w: "그런데요", role: "other", gloss: "that is so" }
   - q: "재민 씨 좀 바꿔 주세요."
     cue: "he is in a meeting now"
-    a: "지금 회의하고 있어요."
-    en: "May I talk to Jaemin, please? / He is in a meeting at the moment."
+    a: "미안하지만 지금 회의하고 있어요."   # 미안하지만 is from class (Jalyn, 16 Dec 2026); the book prints the line without it
+    en: "May I talk to Jaemin, please? / I'm sorry, but he is in a meeting at the moment."
     q_lit: "Jaemin-[polite] a-little change-give-please."
     q_parts:
       - { w: "재민", role: "noun", gloss: "Jaemin" }
@@ -448,8 +458,11 @@ dialogues:
       - { w: "좀", role: "adverb", gloss: "softener" }
       - { w: "바꿔", role: "stem", gloss: "change, put on (바꾸다 + 어)" }
       - { w: "주세요", role: "ending", gloss: "please, for me" }
-    a_lit: "now meeting-do-ing is."
+    a_lit: "sorry-do-but now meeting-do-ing is."
     a_parts:
+      - { w: "미안", role: "noun", gloss: "sorry (未安)" }
+      - { w: "하", role: "stem", gloss: "do (하다)" }
+      - { w: "지만", role: "linker", gloss: "but" }
       - { w: "지금", role: "time", gloss: "now" }
       - { w: "회의", role: "noun", gloss: "meeting (會議)" }
       - { w: "하", role: "stem", gloss: "do (하다)" }
