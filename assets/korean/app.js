@@ -2105,7 +2105,7 @@
   }
   function tpNext() {
     var d = tp;
-    if (!d.deck || !d.deck.length) { d.deck = d.mode === 'oral' ? tpItems('oral') : shuffle(tpItems(d.mode)); d.done = d.missed = 0; d.size = d.deck.length; }
+    if (!d.deck || !d.deck.length) { d.deck = d.mode === 'oral' && !d.mix ? tpItems('oral') : shuffle(tpItems(d.mode)); d.done = d.missed = 0; d.size = d.deck.length; }
     d.q = d.deck.shift(); d.shown = false; d.typed = ''; d.picked = null;
     if (d.mode === 'ear' && d.q) speak(d.q.ko);
     d.seeQ = false;
@@ -2180,6 +2180,9 @@
         h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['say', 'Write it'], ['ear', 'Listen'], ['ans', 'Answer it'], ['fill', 'Fill in'], ['oral', '🗣 Oral']].map(function (t) {
           return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''), onclick: function () { d.finished = false; setMode(t[0]); } }, t[1]);
         })),
+        d.mode === 'oral' ? h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [[false, 'In the board\'s order'], [true, 'Mixed up']].map(function (t) {
+          return h('button', { class: 'k-btn small' + (!!d.mix === t[0] ? ' primary' : ''), onclick: function () { d.mix = t[0]; d.finished = false; setMode('oral'); } }, t[1]);
+        })) : null,
         card,
         d.finished ? null : h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.done + ' of ' + d.size + ' done' + (d.missed ? ' · ' + d.missed + ' missed' : '')))),
       h('details', { class: 'k-section' },

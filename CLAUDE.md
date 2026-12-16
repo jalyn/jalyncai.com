@@ -42,7 +42,7 @@ blank on the board and supplied by Claude; the cards say so. "Oral" is the secon
 teacher's nine questions in order, heard with the text hidden; the circled part of each answer (date, day,
 hour, position word, minutes) is drawn at random each round and shown as a cue (Jalyn said she is really bad at
 oral), the back highlights it and says which question word it replaced, and
-the phone card makes up a number each time (the board's numbers were classmates', so never commit them).
+the phone card makes up a number each time; "Mixed up" shuffles the nine questions (Jalyn asked) (the board's numbers were classmates', so never commit them).
 Remove or replace it after the test.
 
 The verb changer takes every form of the grammar point with `meaning_cards` and asks for the
