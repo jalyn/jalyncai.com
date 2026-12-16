@@ -41,6 +41,8 @@ vocab:
   - { ko: "노래방", en: "singing room (karaoke)", note: "노래 song + 방 room" }
   - { ko: "PC방", en: "internet cafe", sound: "피시방" }
   - { ko: "미장원", en: "beauty shop", note: "美粧院" }
+  # Jalyn's handwritten class note on the months page (16 Dec 2026)
+  - { ko: "뭐 원해요?", en: "what do you want?", note: "class note, not a Unit 7 word. 원하다 (to want, 願) is a 하다 verb, so 원해요. In full: 뭐를 / 뭘 원해요?" }
 
 # Conversations from the unit's Key Dialogues, Practice and Conversation Drills pages
 # (pp.104-109). Lines marked "book" are the book's own; the rest fill the book's substitution
