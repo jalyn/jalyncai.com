@@ -209,10 +209,16 @@ grammar:
   # answer are the book's (Conversations below); the other numbers are made up by Claude for practice.
   - pattern: "전화번호: 823-5760 → 팔이삼의 오칠육공이에요"
     meaning: saying a phone number
-    note: "Asked with 전화번호 좀 가르쳐 주세요. Read it one digit at a time in Sino-Korean, with 공 for 0. The dash is 의, said 에. Finish with 예요 if the last digit ends in a vowel (이 사 오 구), 이에요 if it ends in a batchim (일 삼 육 칠 팔 공)."
+    note: "The question is three pieces. 전화번호 = the thing asked for. 좀 = a softener with no meaning of its own. 가르쳐 주세요 = please tell me: 가르치다 (to teach) is also how you ask to be told a fact, and 가르치 + 어 squeezes to 가르쳐 before 주세요. No 을/를 and no 뭐: it is a request, not a question, so the voice does not rise. Hear 전화번호 and you know what is wanted. The answer: read it one digit at a time in Sino-Korean, with 공 for 0. The dash is 의, said 에. Finish with 예요 if the last digit ends in a vowel (이 사 오 구), 이에요 if it ends in a batchim (일 삼 육 칠 팔 공)."
     examples:
       - ko: "전화번호 좀 가르쳐 주세요."
         en: "Please tell me your phone number."
+        lit: "phone-number a-little teach-give-please."
+        parts:
+          - { w: "전화번호", role: "noun", gloss: "phone number (電話 phone + 番號 number)" }
+          - { w: "좀", role: "adverb", gloss: "softener, makes it polite" }
+          - { w: "가르쳐", role: "stem", gloss: "teach, tell (가르치다 + 어)" }
+          - { w: "주세요", role: "ending", gloss: "please, for me" }
       - ko: "팔이삼의 오칠육공이에요."
         en: "It's 823-5760."
         lit: "eight-two-three-of five-seven-six-zero-is."
