@@ -11,6 +11,7 @@ vocab:
   - { ko: 언제, en: "when" }
   - { ko: 무슨, en: "what kind of" }
   - { ko: 쯤, en: "about / around" }
+  - { ko: 부터, en: "from (a time)", note: "class note, not a Unit 6 word. Pairs with 까지: 수요일부터 목요일까지 = from Wednesday to Thursday" }
   - { ko: 나, en: "I (plain)" }
   - { ko: 일어나다, en: "to get up" }
   - { ko: 자다, en: "to sleep" }
