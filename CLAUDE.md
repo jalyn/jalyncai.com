@@ -34,6 +34,12 @@ box or with ☆ during any session; practising it grades cards into the normal s
 
 The Drills tab holds nine free drills generated in `app.js`, none part of daily review.
 
+"Test prep" (first on the Drills tab) is the teacher's review whiteboard for the written and listening
+test of 17 Dec 2026, typed into `TEST_PREP` in `app.js` from Jalyn's photo: the English → Korean list
+("Write it", with an optional typed answer, and "Listen"), four questions with the teacher's sample
+answers ("Answer it") and six fill-ins. Items with `mine: true` and all the fill-in answers were left
+blank on the board and supplied by Claude; the cards say so. Remove or replace it after the test.
+
 The verb changer takes every form of the grammar point with `meaning_cards` and asks for the
 요 form, the dictionary form, the 안 form or the -지만 form, with the steps explained on the
 back. Answers come from the lesson file (`to`, `from`, and `neg` for the 안 form: a string

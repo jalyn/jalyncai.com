@@ -409,7 +409,7 @@
 
   // The open tab lives in the address (#drills/quick, #grammar/units, #lessons), so a refresh or a
   // bookmark comes back to it and the back button steps through tabs.
-  var DRILL_VIEWS = ['verbs', 'vlist', 'listen', 'markers', 'questions', 'numbers', 'dirs', 'quick', 'read', 'sbuild'];
+  var DRILL_VIEWS = ['verbs', 'vlist', 'listen', 'markers', 'questions', 'numbers', 'dirs', 'quick', 'read', 'sbuild', 'test'];
   function routeOf() {
     var tab = view === 'numbers' ? 'drills' : view;
     return view === 'review' ? '' : '#' + tab + (view === 'numbers' ? '/' + drillView : view === 'grammar' && grammarView !== 'ideas' ? '/' + grammarView : '');
@@ -1976,12 +1976,158 @@
             } }, 'Check')],
         h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))));
   }
+  // Test prep (Jalyn sent the teacher's whiteboard for the written and listening test of 17 Dec 2026).
+  // `say` is the board's English → Korean list, `ans` its four questions with the sample answers the
+  // teacher boxed, `fill` its two fill-in boxes. `mine: true` marks Korean the board left blank and
+  // Claude supplied from the units; the card says so. [english, korean, other accepted spellings...]
+  var TEST_PREP = {
+    say: [
+      ['What are you doing?', '뭐 해요?'],
+      ['What do you want?', '뭐 원해요?'],
+      ['Where are you going?', '어디에 가요?'],
+      ['I\'m going to the park.', '공원에 가요.'],
+      ['I exercise from Wednesday to Thursday.', '수요일부터 목요일까지 운동해요.'],
+      ['On Wednesdays I go to school.', '수요일에는 학교에 가요.'],
+      ['I go to school on Wednesdays but not on Thursdays.', '수요일에는 학교에 가지만 목요일에는 학교에 안 가요.'],
+      ['What time shall we meet?', '몇 시에 만날까요?'],
+      ['Shall we watch a movie tomorrow?', '내일 영화 볼까요?', '내일 영화를 볼까요?'],
+      ['Then how about Saturday?', '그럼 토요일은 어때요?'],
+      ['How about Sunday?', '일요일은 어때요?'],
+      ['How about Monday?', '월요일은 어때요?'],
+      ['How long does it take?', '얼마나 걸려요?'],
+      ['It takes about 10 minutes.', '십 분쯤 걸려요.', '10분쯤 걸려요.'],
+      ['What floor is the restaurant on?', '식당이 몇 층에 있어요?', '식당은 몇 층에 있어요?'],
+      ['Go straight forward.', '앞으로 쭉 가세요.'],
+      ['Hello? (on the phone)', '여보세요.'],
+      ['Excuse me. (to get attention)', '저기요.'],
+      ['Okay. (two ways)', '좋아요. 괜찮아요.', '좋아요', '괜찮아요'],
+      ['Wait a minute, please.', '잠깐만 기다리세요.'],
+      ['May I ask who\'s calling?', '실례지만 누구세요?'],
+      ['What did you do yesterday?', '어제 뭐 했어요?'],
+      ['What do you do at weekends?', '주말에는 뭐 해요?'],
+      ['What day is it today?', '오늘은 무슨 요일이에요?', '오늘이 무슨 요일이에요?'],
+      ['Where shall we meet?', '어디에서 만날까요?'],
+      ['What time is it now?', '지금 몇 시예요?'],
+      ['It\'s 1:10 a.m.', '오전 한 시 십 분이에요.', { mine: true }],
+      ['It\'s 11:20 p.m.', '오후 열한 시 이십 분이에요.', { mine: true }],
+      ['It\'s 1:20 p.m.', '오후 한 시 이십 분이에요.', { mine: true }],
+      ['Where is the bank?', '은행이 어디에 있어요?', '은행은 어디에 있어요?', { mine: true }],
+      ['Thank you.', '고맙습니다.', '감사합니다.', { mine: true }]],
+    ans: [
+      ['오늘 뭐 해요?', '오늘 친구를 만나요.', 'What are you doing today? · I\'m meeting a friend today.', 'book p.76'],
+      ['오늘 학교에 가요?', '아니요, 안 가요.', 'Are you going to school today? · No, I\'m not.', 'book p.81'],
+      ['지금 몇 시예요?', '한 시 이십 분이에요.', 'What time is it now? · It\'s 1:20.', 'book p.90'],
+      ['오늘이 며칠이에요?', '오늘은 사월 십팔일이에요.', 'What is the date today? · Today is 18 April.', 'book p.105']],
+    fill: [
+      ['키산 씨는 지금 학교', ' 가요.', '에', ['에', '을', '가'], 'Kisan is going to school now. A place you go to takes 에.'],
+      ['애니 씨는 오늘 옷', ' 사요.', '을', ['을', '를', '이'], 'Annie is buying clothes today. What she buys takes 을/를; 옷 ends in a batchim, so 을.'],
+      ['김치', ' 맛있어요.', '가', ['가', '이', '를'], 'Kimchi is tasty. 맛있어요 describes, so there is no object: 가 after a vowel. 김치는 is also right.'],
+      ['오늘은 ', ' 요일이에요?', '무슨', ['몇', '무슨', '뭐'], 'What day is it today? 무슨 + noun = which / what kind of.'],
+      ['지금 ', ' 시예요?', '몇', ['몇', '무슨', '뭐'], 'What time is it now? 몇 asks for a number: 몇 시, 몇 층, 몇 개.'],
+      ['이름이 ', '예요?', '뭐', ['몇', '무슨', '뭐'], 'What is your name? 뭐 stands alone as "what".']]
+  };
+  var tp = { mode: 'say', deck: null, q: null, shown: false, typed: '', picked: null, done: 0, missed: 0 };
+  function tpItems(mode) {
+    var T = TEST_PREP;
+    if (mode === 'fill') return T.fill.map(function (f) { return { pre: f[0], post: f[1], answer: f[2], choices: f[3], why: f[4], ko: f[0] + f[2] + f[1] }; });
+    if (mode === 'ans') return T.ans.map(function (a) { return { q: a[0], ko: a[1], en: a[2], ref: a[3] }; });
+    var out = T.say.map(function (s) {
+      var alts = s.slice(1).filter(function (x) { return typeof x === 'string'; });
+      return { en: s[0], ko: s[1], alts: alts, mine: typeof s[s.length - 1] === 'object' };
+    });
+    if (mode === 'ear') T.ans.forEach(function (a) { var e = a[2].split(' · '); out.push({ en: e[1], ko: a[1], alts: [a[1]] }); if (!out.some(function (o) { return o.ko === a[0]; })) out.push({ en: e[0], ko: a[0], alts: [a[0]] }); });
+    return out;
+  }
+  function tpNext() {
+    var d = tp;
+    if (!d.deck || !d.deck.length) { d.deck = shuffle(tpItems(d.mode)); d.done = d.missed = 0; d.size = d.deck.length; }
+    d.q = d.deck.shift(); d.shown = false; d.typed = ''; d.picked = null;
+    if (d.mode === 'ear' && d.q) speak(d.q.ko);
+  }
+  function tpSame(a, b) { function n(s) { return String(s).replace(/[^가-힣0-9]/g, ''); } return n(a) === n(b); }
+  function renderTestPrep() {
+    var d = tp;
+    if (!d.q && !d.finished) tpNext();
+    var q = d.q || {}, typed = d.typed.trim(), match = typed && q.alts && q.alts.some(function (a) { return tpSame(typed, a); });
+    function setMode(m) { d.mode = m; d.deck = null; d.q = null; render(); }
+    function grade(ok) {
+      if (ok) d.done++; else { d.missed++; d.deck.splice(Math.min(2, d.deck.length), 0, q); }
+      if (!d.deck.length) { d.q = null; d.finished = true; d.deck = null; render(); return; }
+      tpNext(); render();
+    }
+    function reveal() { if (!d.shown) { d.shown = true; if (d.mode !== 'ear') speak(q.ko); render(); } }
+    var input = d.mode === 'say' && !d.shown ? h('input', { class: 'k-search k-type', type: 'text', lang: 'ko', placeholder: 'Write it (optional), then Check', value: d.typed,
+      autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Your answer',
+      oninput: function (e) { d.typed = e.target.value; },
+      onkeydown: function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); reveal(); } } }) : null;
+    var card;
+    if (d.finished) {
+      card = h('div', { class: 'k-card k-listen' }, h('div', { class: 'k-front', style: 'font-size:22px' }, 'Whole board done'),
+        h('div', { class: 'k-note' }, d.missed ? d.missed + ' needed a second go.' : 'Every one right first time.'),
+        h('button', { class: 'k-btn primary', style: 'margin-top:10px', onclick: function () { d.finished = false; tpNext(); render(); } }, 'Go again'));
+    } else if (d.mode === 'fill') {
+      var done = d.picked !== null, ok = done && d.picked === q.answer;
+      card = [h('div', { class: 'k-card k-listen' },
+        h('span', { class: 'k-card-tag' }, 'Fill in · answer not on the board'),
+        done ? speakBtn(q.ko) : null,
+        h('div', { class: 'k-front k-marker', lang: 'ko' }, q.pre, h('span', { class: 'k-gap wide' + (done ? (ok ? ' ok' : ' miss') : '') }, done ? q.answer : ' '), q.post),
+        done ? h('div', { class: 'k-back' },
+          ok ? null : h('div', { class: 'k-note k-marker-miss' }, 'You picked "' + d.picked + '". It is "' + q.answer + '".'),
+          h('div', { class: 'k-note' }, q.why)) : h('div', { class: 'k-hint' }, 'Which one goes in the gap?')),
+        done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { grade(ok); } }, 'Next')
+          : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:repeat(3,1fr)' }, q.choices.map(function (c) {
+            return h('button', { class: 'k-grade', lang: 'ko', onclick: function () { d.picked = c; render(); } }, c);
+          }))];
+    } else {
+      card = [h('div', { class: 'k-card k-listen' },
+        h('span', { class: 'k-card-tag' }, d.mode === 'ear' ? 'Listen' : d.mode === 'ans' ? 'Answer it · ' + q.ref : q.mine ? 'Say it · Korean not on the board' : 'Say it'),
+        d.shown || d.mode === 'ans' ? speakBtn(d.mode === 'ans' && !d.shown ? q.q : q.ko) : null,
+        d.mode === 'ear' ? (d.shown ? null : h('div', { class: 'k-front', style: 'font-size:22px' }, h('button', { class: 'k-btn', onclick: function () { speak(q.ko); } }, '🔊 Play again'), ' ', h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.55); } }, '🐢')))
+          : d.mode === 'ans' ? ko('div', 'k-front k-read long', q.q)
+            : h('div', { class: 'k-front', style: 'font-size:20px' }, q.en),
+        d.shown ? h('div', { class: 'k-back' },
+          ko('div', 'k-answer', q.ko),
+          d.mode === 'say' && q.alts.length > 1 ? h('div', { class: 'k-note', lang: 'ko' }, 'also: ' + q.alts.slice(1).join(' · ')) : null,
+          d.mode === 'say' ? null : h('div', { class: 'k-note' }, q.en),
+          d.mode === 'ans' ? h('div', { class: 'k-note' }, 'The teacher\'s sample answer. Yours can be anything true that fits.') : null,
+          q.mine ? h('div', { class: 'k-note' }, 'The board had only the English. This Korean is from your units, not the teacher\'s hand.') : null,
+          typed ? h('div', { class: 'k-note' + (match ? '' : ' k-marker-miss'), lang: 'ko' }, match ? 'You wrote it right: ' + typed : 'You wrote: ' + typed) : null)
+          : h('div', { class: 'k-hint' }, d.mode === 'ear' ? 'What does it mean?' : d.mode === 'ans' ? 'Answer out loud in Korean.' : 'Say it or write it in Korean.')),
+        input,
+        d.shown ? h('div', { class: 'k-grades', style: 'grid-template-columns:1fr 1fr' },
+          h('button', { class: 'k-grade again', onclick: function () { grade(false); } }, 'Missed it'),
+          h('button', { class: 'k-grade good', onclick: function () { grade(true); } }, 'Got it'))
+          : h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: reveal }, d.mode === 'ear' ? 'Show it' : 'Check')];
+    }
+    var all = tpItems('say');
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Test prep'),
+        h('p', { class: 'k-muted' }, 'Everything on the teacher\'s review board for the written and listening test. Each round goes through the whole board once; a miss comes back two cards later.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [['say', 'Write it'], ['ear', 'Listen'], ['ans', 'Answer it'], ['fill', 'Fill in']].map(function (t) {
+          return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''), onclick: function () { d.finished = false; setMode(t[0]); } }, t[1]);
+        })),
+        card,
+        d.finished ? null : h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.done + ' of ' + d.size + ' done' + (d.missed ? ' · ' + d.missed + ' missed' : '')))),
+      h('details', { class: 'k-section' },
+        h('summary', null, 'The whole board, with answers'),
+        h('div', { class: 'k-examples k-read-lines' },
+          all.map(function (x) {
+            return h('div', { class: 'k-ex' }, h('div', { class: 'k-ex-ko', lang: 'ko' }, x.ko, speakBtn(x.ko, 'k-speak inline')), h('small', null, x.en + (x.mine ? ' · Korean not on the board' : '')));
+          }),
+          tpItems('ans').map(function (x) {
+            return h('div', { class: 'k-ex' }, h('div', { class: 'k-ex-ko', lang: 'ko' }, x.q + ' → ' + x.ko, speakBtn(x.q + ' ' + x.ko, 'k-speak inline')), h('small', null, x.en + ' (' + x.ref + ', sample answer)'));
+          }),
+          tpItems('fill').map(function (x) {
+            return h('div', { class: 'k-ex' }, h('div', { class: 'k-ex-ko', lang: 'ko' }, x.pre + ' ( ' + x.answer + ' ) ' + x.post), h('small', null, x.why + ' (answer not on the board)'));
+          }))));
+  }
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire'], ['read', 'Read aloud'], ['sbuild', 'Build sentences']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['test', '📝 Test prep'], ['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire'], ['read', 'Read aloud'], ['sbuild', 'Build sentences']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : drillView === 'read' ? renderRead() : drillView === 'sbuild' ? renderSentenceBuild() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : drillView === 'read' ? renderRead() : drillView === 'sbuild' ? renderSentenceBuild() : drillView === 'test' ? renderTestPrep() : renderNumbers());
   }
 
   // ---------- Questions ----------
