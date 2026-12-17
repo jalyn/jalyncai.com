@@ -416,7 +416,7 @@
   }
   function readRoute() {
     var m = String(location.hash || '').replace(/^#/, '').split('/'), tab = m[0] === 'drills' ? 'numbers' : m[0];
-    if (['lessons', 'grammar', 'numbers', 'hangul'].indexOf(tab) < 0) { view = 'review'; return; }
+    if (['lessons', 'grammar', 'numbers', 'hangul', 'travel'].indexOf(tab) < 0) { view = 'review'; return; }
     view = tab;
     if (tab === 'numbers' && DRILL_VIEWS.indexOf(m[1]) >= 0) drillView = m[1];
     if (tab === 'grammar') grammarView = m[1] === 'units' ? 'units' : 'ideas';
@@ -431,12 +431,12 @@
     if ((location.hash || '') !== routeOf()) {
       try { if (routeOf()) location.hash = routeOf(); else history.pushState(null, '', location.pathname + location.search); } catch (e) {}
     }
-    var tabs = [['review', 'Review'], ['lessons', 'Lessons'], ['grammar', 'Grammar'], ['numbers', 'Drills'], ['hangul', 'Hangul']];
+    var tabs = [['review', 'Review'], ['lessons', 'Lessons'], ['grammar', 'Grammar'], ['numbers', 'Drills'], ['hangul', 'Hangul'], ['travel', 'Travel']];
     append(root, h('div', { class: 'k-tabs', role: 'tablist' }, tabs.map(function (t) {
       return h('button', { class: 'k-tab', role: 'tab', 'aria-selected': String(view === t[0]),
         onclick: function () { view = t[0]; render(); } }, t[1]);
     })));
-    append(root, { review: renderHome, lessons: renderLessons, grammar: renderGrammarTab, numbers: renderDrills, hangul: renderHangul }[view]());
+    append(root, { review: renderHome, lessons: renderLessons, grammar: renderGrammarTab, numbers: renderDrills, hangul: renderHangul, travel: renderTravel }[view]());
   }
 
   function startSession(cards, label) {
@@ -2200,6 +2200,32 @@
           tpItems('fill').map(function (x) {
             return h('div', { class: 'k-ex' }, h('div', { class: 'k-ex-ko', lang: 'ko' }, x.pre + ' ( ' + x.answer + ' ) ' + x.post), h('small', null, x.why + ' (answer not on the board)'));
           }))));
+  }
+  // Travel tab (Jalyn asked, 17 Dec 2026, before a month in Seoul): a phrasebook from
+  // content/korean/travel.yaml. "Test me" hides the Korean until a phrase is tapped.
+  var travel = { hide: false, open: {} };
+  function renderTravel() {
+    var list = window.KOREAN_TRAVEL || [], t = travel;
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Travel phrases'),
+        h('p', { class: 'k-muted' }, 'Phrases for the trip, picked by you. They are not from the textbook, so each one says what is new in it. Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [[false, 'Phrasebook'], [true, 'Test me']].map(function (m) {
+          return h('button', { class: 'k-btn small' + (t.hide === m[0] ? ' primary' : ''), onclick: function () { t.hide = m[0]; t.open = {}; render(); } }, m[1]);
+        })),
+        !list.length ? h('p', { class: 'k-muted' }, 'No phrases yet.') : list.map(function (x, i) {
+          var shown = !t.hide || t.open[i];
+          return h('div', { class: 'k-card k-travel' },
+            h('div', { class: 'k-note', style: 'font-size:17px' }, x.en),
+            shown ? [
+              h('div', { class: 'k-answer', lang: 'ko' }, x.ko),
+              h('div', { class: 'k-row', style: 'justify-content:center;margin:6px 0' },
+                h('button', { class: 'k-btn small', onclick: function () { speak(x.ko); } }, '🔊 Hear it'),
+                h('button', { class: 'k-btn small', onclick: function () { speak(x.ko, 0.55); } }, '🐢 Slowly')),
+              breakdown(x.ko, x.parts, x.lit),
+              x.note ? h('div', { class: 'k-note', lang: 'ko' }, x.note) : null]
+              : h('button', { class: 'k-btn', style: 'margin-top:8px', onclick: function () { t.open[i] = true; speak(x.ko); render(); } }, 'Say it, then tap to check'));
+        })));
   }
   function renderDrills() {
     return h('div', null,
