@@ -249,3 +249,4 @@
 
 .k-tp-cue { display: inline-block; margin: 6px auto 2px; padding: 8px 16px; border-radius: 999px; background: var(--k-chip, rgba(127,127,127,.14)); font-size: 18px; font-weight: 600; }
 .k-travel { margin-bottom: 12px; text-align: center; } .k-travel .k-parts { justify-content: center; }
+.k-travel-h { margin: 22px 0 10px; font-size: 18px; }

@@ -1,7 +1,10 @@
-# Phrases for travelling in Korea, shown on the Travel tab. Jalyn picks them (first three, 17 Dec 2026);
-# they are not from the textbook, so each note says which piece is new. Not part of daily review.
-# { ko, en, note?, lit?, parts? } with the same `parts` rules as the lesson files.
-- ko: "한국어 아직 초보예요."
+# Phrases for travelling in Korea, shown on the Travel tab. The first three were Jalyn's picks (17 Dec 2026);
+# the rest were chosen and written by Claude at her request, favouring patterns from Book 1. None is from
+# the textbook, so each note says which piece is new. Not part of daily review.
+# { group, ko, en, note?, lit?, parts? } with the same `parts` rules as the lesson files; a heading is
+# printed where `group` changes, so keep a group's phrases together.
+- group: "When you get stuck"
+  ko: "한국어 아직 초보예요."
   en: "I'm still a beginner at Korean."
   note: "아직 (still, yet) and 초보 (beginner, 初步) are new words; 예요 is the same 'is' you know, after a vowel. 한국어 has no marker: it is dropped in speech."
   lit: "Korean still beginner-am."
@@ -10,7 +13,8 @@
     - { w: "아직", role: "adverb", gloss: "still, yet" }
     - { w: "초보", role: "noun", gloss: "beginner (初步)" }
     - { w: "예요", role: "ending", gloss: "am (after a vowel)" }
-- ko: "천천히 말해 주세요."
+- group: "When you get stuck"
+  ko: "천천히 말해 주세요."
   en: "Please speak slowly."
   note: "Your Unit 9 pattern: 말하다 (to speak) → 말해 주세요, please speak for me. 천천히 (slowly) is the only new word."
   lit: "slowly speech-do-give-please."
@@ -19,7 +23,8 @@
     - { w: "말", role: "noun", gloss: "speech, words" }
     - { w: "해", role: "stem", gloss: "do (하다 → 해)" }
     - { w: "주세요", role: "ending", gloss: "please, for me" }
-- ko: "영어로 말해도 돼요?"
+- group: "When you get stuck"
+  ko: "영어로 말해도 돼요?"
   en: "May I speak in English?"
   note: "Two new pieces. 영어로: (으)로 also means 'by means of', so 'in English' (한국어로 = in Korean). 말해도 돼요?: the 요 form minus 요, plus 도 돼요? asks 'is it okay if I ...?'. This ending is not in Book 1; learn the phrase whole for now."
   lit: "English-by speech-do-even okay-is?"
@@ -29,3 +34,235 @@
     - { w: "말", role: "noun", gloss: "speech, words" }
     - { w: "해도", role: "stem", gloss: "even if (I) do (하다 → 해 + 도)" }
     - { w: "돼요", role: "stem", gloss: "is okay (되다 + 어요)" }
+- group: "When you get stuck"
+  ko: "다시 한번 말해 주세요."
+  en: "Please say that once more."
+  note: "말해 주세요 again, with 다시 (again) and 한번 (once) in front."
+  lit: "again once speech-do-give-please."
+  parts:
+    - { w: "다시", role: "adverb", gloss: "again" }
+    - { w: "한번", role: "adverb", gloss: "once" }
+    - { w: "말", role: "noun", gloss: "speech, words" }
+    - { w: "해", role: "stem", gloss: "do (하다 → 해)" }
+    - { w: "주세요", role: "ending", gloss: "please, for me" }
+- group: "When you get stuck"
+  ko: "잘 모르겠어요."
+  en: "I'm not sure. / I don't really understand."
+  note: "A fixed phrase: 모르다 (to not know) with an ending that is not in Book 1. 잘 = well."
+  lit: "well not-know."
+  parts:
+    - { w: "잘", role: "adverb", gloss: "well" }
+    - { w: "모르겠어요", role: "stem", gloss: "don't know (모르다 + 겠어요)" }
+- group: "When you get stuck"
+  ko: "이거 한국어로 뭐예요?"
+  en: "What is this in Korean?"
+  note: "Point at the thing. 이거 = this thing (이것 in speech); 한국어로 = in Korean, the same 로 as 영어로; 뭐예요 you know."
+  lit: "this-thing Korean-by what-is?"
+  parts:
+    - { w: "이거", role: "noun", gloss: "this thing" }
+    - { w: "한국어", role: "noun", gloss: "Korean (language)" }
+    - { w: "로", role: "other", gloss: "by means of, in" }
+    - { w: "뭐", role: "question", gloss: "what" }
+    - { w: "예요", role: "ending", gloss: "is" }
+- group: "Cafés and restaurants"
+  ko: "두 명이에요."
+  en: "There are two of us."
+  note: "The answer to 몇 분이세요? (how many people?) at the door. 명 counts people with native numbers: 한 명, 두 명, 세 명."
+  lit: "two people-is."
+  parts:
+    - { w: "두", role: "other", gloss: "two (native)" }
+    - { w: "명", role: "other", gloss: "counter for people" }
+    - { w: "이에요", role: "ending", gloss: "is" }
+- group: "Cafés and restaurants"
+  ko: "이거 주세요."
+  en: "This one, please."
+  note: "Unit 3: N 주세요. Pointing at the menu and saying this is completely normal."
+  lit: "this-thing give-please."
+  parts:
+    - { w: "이거", role: "noun", gloss: "this thing" }
+    - { w: "주세요", role: "ending", gloss: "please give" }
+- group: "Cafés and restaurants"
+  ko: "아이스 아메리카노 한 잔 주세요."
+  en: "One iced americano, please."
+  note: "Unit 4 order: thing + native number + counter + 주세요. 잔 counts cups and glasses."
+  lit: "ice americano one cup give-please."
+  parts:
+    - { w: "아이스", role: "noun", gloss: "iced" }
+    - { w: "아메리카노", role: "noun", gloss: "americano" }
+    - { w: "한", role: "other", gloss: "one (native)" }
+    - { w: "잔", role: "other", gloss: "counter for cups" }
+    - { w: "주세요", role: "ending", gloss: "please give" }
+- group: "Cafés and restaurants"
+  ko: "안 맵게 해 주세요."
+  en: "Please make it not spicy."
+  note: "맵다 = to be spicy; 맵게 = \"spicily\", an ending that is not in Book 1. 안 and 해 주세요 you know. 덜 맵게 해 주세요 = less spicy."
+  lit: "not spicily do-give-please."
+  parts:
+    - { w: "안", role: "negation", gloss: "not" }
+    - { w: "맵게", role: "adverb", gloss: "spicy-ly (맵다 + 게)" }
+    - { w: "해", role: "stem", gloss: "do (하다 → 해)" }
+    - { w: "주세요", role: "ending", gloss: "please, for me" }
+- group: "Cafés and restaurants"
+  ko: "포장해 주세요."
+  en: "To take away, please."
+  note: "포장하다 (to wrap, 包裝) in your Unit 9 pattern. For \"eating here\": 먹고 갈게요, a fixed phrase."
+  lit: "wrapping-do-give-please."
+  parts:
+    - { w: "포장", role: "noun", gloss: "wrapping (包裝)" }
+    - { w: "해", role: "stem", gloss: "do (하다 → 해)" }
+    - { w: "주세요", role: "ending", gloss: "please, for me" }
+- group: "Cafés and restaurants"
+  ko: "계산해 주세요."
+  en: "The bill, please."
+  note: "계산하다 (to calculate, 計算) + 해 주세요. In most places you pay at the counter on the way out."
+  lit: "calculation-do-give-please."
+  parts:
+    - { w: "계산", role: "noun", gloss: "calculation (計算)" }
+    - { w: "해", role: "stem", gloss: "do (하다 → 해)" }
+    - { w: "주세요", role: "ending", gloss: "please, for me" }
+- group: "Cafés and restaurants"
+  ko: "카드 돼요?"
+  en: "Can I pay by card?"
+  note: "돼요 = it works, it is okay (the same word as in 말해도 돼요?). N 돼요? asks whether N is possible."
+  lit: "card works?"
+  parts:
+    - { w: "카드", role: "noun", gloss: "card" }
+    - { w: "돼요", role: "stem", gloss: "works, is okay (되다 + 어요)" }
+- group: "Cafés and restaurants"
+  ko: "잘 먹었습니다."
+  en: "Thank you for the meal."
+  note: "Said as you leave: literally \"I ate well\". 먹었 is your past tense; 습니다 is the formal ending you know from 고맙습니다."
+  lit: "well ate."
+  parts:
+    - { w: "잘", role: "adverb", gloss: "well" }
+    - { w: "먹었습니다", role: "stem", gloss: "ate (먹다 + 었 + 습니다)" }
+- group: "Shopping"
+  ko: "이거 얼마예요?"
+  en: "How much is this?"
+  note: "Unit 4, with 이거 in front."
+  lit: "this-thing how-much-is?"
+  parts:
+    - { w: "이거", role: "noun", gloss: "this thing" }
+    - { w: "얼마", role: "question", gloss: "how much" }
+    - { w: "예요", role: "ending", gloss: "is" }
+- group: "Shopping"
+  ko: "다른 색 있어요?"
+  en: "Do you have another colour?"
+  note: "다른 = another, different; 색 = colour (色). 다른 사이즈 있어요? asks for another size."
+  lit: "other colour exists?"
+  parts:
+    - { w: "다른", role: "other", gloss: "another, different" }
+    - { w: "색", role: "noun", gloss: "colour (色)" }
+    - { w: "있", role: "stem", gloss: "exist, have (있다)" }
+    - { w: "어요", role: "ending", gloss: "polite present" }
+- group: "Shopping"
+  ko: "입어 봐도 돼요?"
+  en: "May I try it on?"
+  note: "The same \"is it okay if I ...?\" as 말해도 돼요?. 입다 = to wear; 입어 보다 = to try wearing, a pattern that is not in Book 1."
+  lit: "wear try-even okay-is?"
+  parts:
+    - { w: "입어", role: "stem", gloss: "wear (입다 + 어)" }
+    - { w: "봐도", role: "stem", gloss: "even if (I) try (보다 + 아도)" }
+    - { w: "돼요", role: "stem", gloss: "is okay (되다 + 어요)" }
+- group: "Shopping"
+  ko: "봉투 필요 없어요."
+  en: "I don't need a bag."
+  note: "봉투 = bag, envelope (封套); 필요 = need (必要); 없어요 you know. 영수증 필요 없어요 = no receipt needed."
+  lit: "bag need not-exist."
+  parts:
+    - { w: "봉투", role: "noun", gloss: "bag (封套)" }
+    - { w: "필요", role: "noun", gloss: "need (必要)" }
+    - { w: "없", role: "stem", gloss: "not exist (없다)" }
+    - { w: "어요", role: "ending", gloss: "polite present" }
+- group: "Getting around"
+  ko: "여기로 가 주세요."
+  en: "Please take me here."
+  note: "For a taxi, showing the map. 여기 = here; 로 = towards (Unit 8); 가 주세요 = please go for me."
+  lit: "here-towards go-give-please."
+  parts:
+    - { w: "여기", role: "noun", gloss: "here" }
+    - { w: "로", role: "place", gloss: "towards" }
+    - { w: "가", role: "stem", gloss: "go (가다 + 아)" }
+    - { w: "주세요", role: "ending", gloss: "please, for me" }
+- group: "Getting around"
+  ko: "여기에서 내려 주세요."
+  en: "Please let me off here."
+  note: "내리다 = to get off, to let off; 내려 주세요 is your Unit 9 pattern."
+  lit: "here-at let-off-give-please."
+  parts:
+    - { w: "여기", role: "noun", gloss: "here" }
+    - { w: "에서", role: "place", gloss: "at" }
+    - { w: "내려", role: "stem", gloss: "let off (내리다 + 어)" }
+    - { w: "주세요", role: "ending", gloss: "please, for me" }
+- group: "Getting around"
+  ko: "화장실이 어디에 있어요?"
+  en: "Where is the toilet?"
+  note: "Straight from Unit 8. In speech: 화장실 어디예요?"
+  lit: "toilet-[subject] where-at exists?"
+  parts:
+    - { w: "화장실", role: "noun", gloss: "toilet" }
+    - { w: "이", role: "subject", gloss: "subject" }
+    - { w: "어디", role: "question", gloss: "where" }
+    - { w: "에", role: "place", gloss: "at" }
+    - { w: "있", role: "stem", gloss: "exist (있다)" }
+    - { w: "어요", role: "ending", gloss: "polite present" }
+- group: "Getting around"
+  ko: "이 근처에 편의점 있어요?"
+  en: "Is there a convenience store near here?"
+  note: "Your Unit 8 frame, 이 근처에 … 있어요?, with 편의점 (convenience store, 便宜店)."
+  lit: "this vicinity-at convenience-store exists?"
+  parts:
+    - { w: "이", role: "other", gloss: "this" }
+    - { w: "근처", role: "noun", gloss: "vicinity" }
+    - { w: "에", role: "place", gloss: "at" }
+    - { w: "편의점", role: "noun", gloss: "convenience store (便宜店)" }
+    - { w: "있", role: "stem", gloss: "exist (있다)" }
+    - { w: "어요", role: "ending", gloss: "polite present" }
+- group: "Getting around"
+  ko: "이거 명동에 가요?"
+  en: "Does this go to Myeongdong?"
+  note: "For a bus or train: 이거 + place + 에 가요? Swap in any place name."
+  lit: "this-thing Myeongdong-to goes?"
+  parts:
+    - { w: "이거", role: "noun", gloss: "this thing" }
+    - { w: "명동", role: "noun", gloss: "Myeongdong" }
+    - { w: "에", role: "place", gloss: "to" }
+    - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+- group: "Getting around"
+  ko: "사진 좀 찍어 주세요."
+  en: "Could you take a photo for me?"
+  note: "찍다 = to take (a photo); 찍어 주세요 with 좀 to soften it, like 전화번호 좀 가르쳐 주세요."
+  lit: "photo a-little take-give-please."
+  parts:
+    - { w: "사진", role: "noun", gloss: "photo (寫眞)" }
+    - { w: "좀", role: "adverb", gloss: "softener" }
+    - { w: "찍어", role: "stem", gloss: "take (찍다 + 어)" }
+    - { w: "주세요", role: "ending", gloss: "please, for me" }
+- group: "Small courtesies"
+  ko: "잠시만요."
+  en: "Just a moment. / Excuse me, coming through."
+  note: "A fixed phrase. Use it to squeeze past people on the subway, or to ask someone to wait."
+  lit: "moment-only."
+  parts:
+    - { w: "잠시만요", role: "other", gloss: "just a moment (set phrase)" }
+- group: "Small courtesies"
+  ko: "죄송합니다."
+  en: "I'm sorry."
+  note: "A fixed phrase, more formal than 미안해요; the safe one with strangers."
+  lit: "sorry."
+  parts:
+    - { w: "죄송합니다", role: "other", gloss: "I am sorry (set phrase)" }
+- group: "Small courtesies"
+  ko: "괜찮아요."
+  en: "It's okay. / No, thank you."
+  note: "You know it from Unit 9. It also politely turns down an offer, like a bag or a refill."
+  lit: "is-alright."
+  parts:
+    - { w: "괜찮아요", role: "stem", gloss: "is alright (괜찮다 + 아요)" }
+- group: "Small courtesies"
+  ko: "수고하세요."
+  en: "Goodbye (to someone who is working)."
+  note: "A fixed phrase said when leaving a shop or a taxi: roughly \"keep up the good work\"."
+  lit: "effort-do-please."
+  parts:
+    - { w: "수고하세요", role: "other", gloss: "keep up the good work (set phrase)" }
