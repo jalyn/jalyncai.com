@@ -2209,13 +2209,13 @@
     return h('div', null,
       h('div', { class: 'k-section' },
         h('h2', null, 'Travel phrases'),
-        h('p', { class: 'k-muted' }, 'Phrases for the trip, picked by you. They are not from the textbook, so each one says what is new in it. Not part of daily review.'),
+        h('p', { class: 'k-muted' }, 'Phrases for the trip. They are not from the textbook, so each one says what is new in it and which pattern you already know. Not part of daily review.'),
         h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [[false, 'Phrasebook'], [true, 'Test me']].map(function (m) {
           return h('button', { class: 'k-btn small' + (t.hide === m[0] ? ' primary' : ''), onclick: function () { t.hide = m[0]; t.open = {}; render(); } }, m[1]);
         })),
         !list.length ? h('p', { class: 'k-muted' }, 'No phrases yet.') : list.map(function (x, i) {
-          var shown = !t.hide || t.open[i];
-          return h('div', { class: 'k-card k-travel' },
+          var shown = !t.hide || t.open[i], head = x.group && (!i || list[i - 1].group !== x.group) ? h('h3', { class: 'k-travel-h' }, x.group) : null;
+          return [head, h('div', { class: 'k-card k-travel' },
             h('div', { class: 'k-note', style: 'font-size:17px' }, x.en),
             shown ? [
               h('div', { class: 'k-answer', lang: 'ko' }, x.ko),
@@ -2224,7 +2224,7 @@
                 h('button', { class: 'k-btn small', onclick: function () { speak(x.ko, 0.55); } }, '🐢 Slowly')),
               breakdown(x.ko, x.parts, x.lit),
               x.note ? h('div', { class: 'k-note', lang: 'ko' }, x.note) : null]
-              : h('button', { class: 'k-btn', style: 'margin-top:8px', onclick: function () { t.open[i] = true; speak(x.ko); render(); } }, 'Say it, then tap to check'));
+              : h('button', { class: 'k-btn', style: 'margin-top:8px', onclick: function () { t.open[i] = true; speak(x.ko); render(); } }, 'Say it, then tap to check'))];
         })));
   }
   function renderDrills() {

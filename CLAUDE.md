@@ -34,8 +34,9 @@ box or with ☆ during any session; practising it grades cards into the normal s
 
 The Travel tab (`#travel`; Jalyn asked for it, 17 Dec 2026, before a month in Seoul) is a phrasebook read from
 `content/korean/travel.yaml` (`{ ko, en, note?, lit?, parts? }`): each phrase with audio, its breakdown and a note
-saying which piece is outside the book. "Test me" hides the Korean until tapped. The phrases are Jalyn's own
-picks, not the textbook's, and never become review cards. Append new ones as she sends them.
+saying which piece is outside the book. "Test me" hides the Korean until tapped. The first three phrases are Jalyn's
+picks; the rest Claude chose and wrote at her request ("pull up helpful phrases"), so they are outside the book and
+labelled so. A heading is printed where `group` changes. They never become review cards. Add new ones inside their group.
 
 The Drills tab holds nine free drills generated in `app.js`, none part of daily review.
 
