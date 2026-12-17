@@ -117,7 +117,7 @@
 
 .k-tabs { overflow-x: auto; scrollbar-width: none; } .k-tabs::-webkit-scrollbar { display: none; }
 .k-tab { white-space: nowrap; }
-@media (max-width: 480px) { .k-tabs { gap: 0; justify-content: space-between; } .korean .k-tabs .k-tab { padding: 8px 5px; font-size: 14.5px; } }
+@media (max-width: 480px) { .k-tabs { gap: 0; justify-content: space-between; } .korean .k-tabs .k-tab { padding: 8px 3px; font-size: 13.5px; } }
 .k-front.k-num, .k-answer.k-num { font-size: 44px; font-variant-numeric: tabular-nums; }
 .k-numtable td { font-size: 18px; } .k-numtable td:first-child { width: 2.5em; }
 .k-numtable td.k-muted { font-size: 14px; }
@@ -248,3 +248,4 @@
 .k-build-line .k-tile.mk.stuck { margin-left: -5px; border-top-left-radius: 2px; border-bottom-left-radius: 2px; }
 
 .k-tp-cue { display: inline-block; margin: 6px auto 2px; padding: 8px 16px; border-radius: 999px; background: var(--k-chip, rgba(127,127,127,.14)); font-size: 18px; font-weight: 600; }
+.k-travel { margin-bottom: 12px; text-align: center; } .k-travel .k-parts { justify-content: center; }

@@ -32,6 +32,11 @@ stays on it (Jalyn asked, 15 Dec 2026): `routeOf` / `readRoute` in `app.js`. A n
 so on that device only, and included in the progress export). Cards are starred from its search
 box or with ☆ during any session; practising it grades cards into the normal schedule.
 
+The Travel tab (`#travel`; Jalyn asked for it, 17 Dec 2026, before a month in Seoul) is a phrasebook read from
+`content/korean/travel.yaml` (`{ ko, en, note?, lit?, parts? }`): each phrase with audio, its breakdown and a note
+saying which piece is outside the book. "Test me" hides the Korean until tapped. The phrases are Jalyn's own
+picks, not the textbook's, and never become review cards. Append new ones as she sends them.
+
 The Drills tab holds nine free drills generated in `app.js`, none part of daily review.
 
 "Test prep" (first on the Drills tab) is the teacher's review whiteboard for the written and listening
