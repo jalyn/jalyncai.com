@@ -1,0 +1,31 @@
+# Phrases for travelling in Korea, shown on the Travel tab. Jalyn picks them (first three, 17 Dec 2026);
+# they are not from the textbook, so each note says which piece is new. Not part of daily review.
+# { ko, en, note?, lit?, parts? } with the same `parts` rules as the lesson files.
+- ko: "한국어 아직 초보예요."
+  en: "I'm still a beginner at Korean."
+  note: "아직 (still, yet) and 초보 (beginner, 初步) are new words; 예요 is the same 'is' you know, after a vowel. 한국어 has no marker: it is dropped in speech."
+  lit: "Korean still beginner-am."
+  parts:
+    - { w: "한국어", role: "noun", gloss: "Korean (language)" }
+    - { w: "아직", role: "adverb", gloss: "still, yet" }
+    - { w: "초보", role: "noun", gloss: "beginner (初步)" }
+    - { w: "예요", role: "ending", gloss: "am (after a vowel)" }
+- ko: "천천히 말해 주세요."
+  en: "Please speak slowly."
+  note: "Your Unit 9 pattern: 말하다 (to speak) → 말해 주세요, please speak for me. 천천히 (slowly) is the only new word."
+  lit: "slowly speech-do-give-please."
+  parts:
+    - { w: "천천히", role: "adverb", gloss: "slowly" }
+    - { w: "말", role: "noun", gloss: "speech, words" }
+    - { w: "해", role: "stem", gloss: "do (하다 → 해)" }
+    - { w: "주세요", role: "ending", gloss: "please, for me" }
+- ko: "영어로 말해도 돼요?"
+  en: "May I speak in English?"
+  note: "Two new pieces. 영어로: (으)로 also means 'by means of', so 'in English' (한국어로 = in Korean). 말해도 돼요?: the 요 form minus 요, plus 도 돼요? asks 'is it okay if I ...?'. This ending is not in Book 1; learn the phrase whole for now."
+  lit: "English-by speech-do-even okay-is?"
+  parts:
+    - { w: "영어", role: "noun", gloss: "English" }
+    - { w: "로", role: "other", gloss: "by means of, in" }
+    - { w: "말", role: "noun", gloss: "speech, words" }
+    - { w: "해도", role: "stem", gloss: "even if (I) do (하다 → 해 + 도)" }
+    - { w: "돼요", role: "stem", gloss: "is okay (되다 + 어요)" }
