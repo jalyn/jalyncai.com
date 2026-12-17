@@ -103,6 +103,15 @@
     - { w: "해", role: "stem", gloss: "do (하다 → 해)" }
     - { w: "주세요", role: "ending", gloss: "please, for me" }
 - group: "Cafés and restaurants"
+  ko: "파 빼 주세요."
+  en: "No spring onions, please."
+  note: "Jalyn asked for this one. 파 = spring onion; 빼다 = to take out, leave out, and 빼 주세요 is your Unit 9 pattern. Swap the first word for anything: 양파 (onion), 오이 (cucumber), 고수 (coriander), 얼음 (ice)."
+  lit: "spring-onion take-out-give-please."
+  parts:
+    - { w: "파", role: "noun", gloss: "spring onion" }
+    - { w: "빼", role: "stem", gloss: "leave out (빼다 + 어)" }
+    - { w: "주세요", role: "ending", gloss: "please, for me" }
+- group: "Cafés and restaurants"
   ko: "포장해 주세요."
   en: "To take away, please."
   note: "포장하다 (to wrap, 包裝) in your Unit 9 pattern. For \"eating here\": 먹고 갈게요, a fixed phrase."
