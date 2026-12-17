@@ -247,6 +247,41 @@
     - { w: "좀", role: "adverb", gloss: "softener" }
     - { w: "찍어", role: "stem", gloss: "take (찍다 + 어)" }
     - { w: "주세요", role: "ending", gloss: "please, for me" }
+- group: "Calling people"
+  ko: "저기요."
+  en: "Excuse me. (to get someone's attention)"
+  note: "Jalyn asked how to say excuse me. This one stops a stranger or calls staff; literally 'over there'. For squeezing past people use 잠시만요, and for bumping into someone 죄송합니다, both below."
+  lit: "over-there."
+  parts:
+    - { w: "저기요", role: "other", gloss: "excuse me (set phrase)" }
+- group: "Calling people"
+  ko: "여기요."
+  en: "Over here, please. (calling staff)"
+  note: "What everyone calls out in a restaurant to get served; it is not rude. 여기 = here."
+  lit: "here."
+  parts:
+    - { w: "여기요", role: "other", gloss: "over here (set phrase)" }
+- group: "Calling people"
+  ko: "사장님, 이거 하나 주세요."
+  en: "Boss, one of these, please."
+  note: "사장님 (owner, 社長 + the polite 님) is the safe word for anyone running a stall or shop, man or woman, any age. 하나 is native 'one' on its own, for when you don't know the counter."
+  lit: "boss, this-thing one give-please."
+  parts:
+    - { w: "사장님", role: "noun", gloss: "owner, boss (社長 + 님)" }
+    - { w: "이거", role: "noun", gloss: "this thing" }
+    - { w: "하나", role: "other", gloss: "one (native)" }
+    - { w: "주세요", role: "ending", gloss: "please give" }
+- group: "Calling people"
+  ko: "이모, 여기 물 좀 주세요."
+  en: "Auntie, some water here, please."
+  note: "이모 (mother's sister, 姨母) is the friendly 'auntie' for a middle-aged woman running a homey eatery or a market stall. Avoid 아줌마, which can sound rude. For a man, 사장님 is better than 아저씨."
+  lit: "auntie, here water a-little give-please."
+  parts:
+    - { w: "이모", role: "noun", gloss: "auntie (姨母)" }
+    - { w: "여기", role: "noun", gloss: "here" }
+    - { w: "물", role: "noun", gloss: "water" }
+    - { w: "좀", role: "adverb", gloss: "softener" }
+    - { w: "주세요", role: "ending", gloss: "please give" }
 - group: "Small courtesies"
   ko: "잠시만요."
   en: "Just a moment. / Excuse me, coming through."
