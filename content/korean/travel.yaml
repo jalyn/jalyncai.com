@@ -247,6 +247,23 @@
     - { w: "좀", role: "adverb", gloss: "softener" }
     - { w: "찍어", role: "stem", gloss: "take (찍다 + 어)" }
     - { w: "주세요", role: "ending", gloss: "please, for me" }
+- group: "Where you are staying"
+  ko: "체크인 전에 짐을 몇 시간 맡길 수 있어요?"
+  en: "Can I leave my luggage for a few hours before check-in?"
+  note: "Jalyn's phrase. Three new pieces. N 전에 = before N (前), so 체크인 전에; after check-out is 체크아웃 후에 (後). 맡기다 = to leave something in someone's care. 맡길 수 있어요? = can I leave it?: stem + (으)ㄹ 수 있어요 is 'can', which Book 1 does not teach. 몇 시간 inside a yes/no question means 'a few hours', not 'how many hours'. 짐을 is the thing being left, so 을."
+  lit: "check-in before-at luggage-[acted on] few hours leave-way exists?"
+  parts:
+    - { w: "체크인", role: "noun", gloss: "check-in" }
+    - { w: "전", role: "noun", gloss: "before (前)" }
+    - { w: "에", role: "time", gloss: "at (a time)" }
+    - { w: "짐", role: "noun", gloss: "luggage" }
+    - { w: "을", role: "object", gloss: "acted on" }
+    - { w: "몇", role: "other", gloss: "a few (in a question: how many)" }
+    - { w: "시간", role: "noun", gloss: "hours (時間)" }
+    - { w: "맡길", role: "stem", gloss: "leave in care (맡기다 + ㄹ)" }
+    - { w: "수", role: "other", gloss: "way, possibility" }
+    - { w: "있", role: "stem", gloss: "exist (있다)" }
+    - { w: "어요", role: "ending", gloss: "polite present" }
 - group: "Calling people"
   ko: "저기요."
   en: "Excuse me. (to get someone's attention)"
