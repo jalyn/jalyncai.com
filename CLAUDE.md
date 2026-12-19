@@ -49,6 +49,12 @@ what staff ask, with short answers to give; "Test me" plays the question with th
 `travel-signs.yaml`, `{ group, ko, en, hanja?, note?, book? }`): words on kiosks, doors, stations and menus, with the
 hanja as a hook (Jalyn reads Chinese); "Test me" hides the meaning.
 
+Every Travel view has "How it's built" chips (Jalyn asked for the explainers on all of them, 19 Dec 2026). The phrases
+carry their own `parts`; the till questions and answers, the verbs' lines, the Endings sentences and the signs take
+theirs from `content/korean/travel-built.yaml`, a map from the exact sentence to its `parts` (a sign with hanja is split
+syllable by syllable, glossed with the character). Editing a sentence there or in `EAR_ENDINGS` means updating its key;
+the console warns when parts do not spell their sentence.
+
 The Drills tab holds nine free drills generated in `app.js`, none part of daily review.
 
 "Endings" (the Travel tab's third view, `#travel/endings`, moved there from Drills at Jalyn's request; she asked for it, 19 Dec 2026, to hear suffixes by ear in Seoul) plays a sentence

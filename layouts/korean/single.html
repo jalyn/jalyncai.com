@@ -31,9 +31,11 @@
 {{- with .Resources.GetMatch "travel-verbs.yaml" }}{{ $tverbs = . | transform.Unmarshal }}{{ end }}
 {{- $ttill := slice }}
 {{- with .Resources.GetMatch "travel-till.yaml" }}{{ $ttill = . | transform.Unmarshal }}{{ end }}
+{{- $tbuilt := dict }}
+{{- with .Resources.GetMatch "travel-built.yaml" }}{{ $tbuilt = . | transform.Unmarshal }}{{ end }}
 {{- $tsigns := slice }}
 {{- with .Resources.GetMatch "travel-signs.yaml" }}{{ $tsigns = . | transform.Unmarshal }}{{ end }}
-<script>window.KOREAN_LESSONS = {{ $lessons | jsonify | safeJS }};window.KOREAN_INSIGHTS = {{ $insights | jsonify | safeJS }};window.KOREAN_TRAVEL = {{ $travel | jsonify | safeJS }};window.KOREAN_TRAVEL_VERBS = {{ $tverbs | jsonify | safeJS }};window.KOREAN_TRAVEL_TILL = {{ $ttill | jsonify | safeJS }};window.KOREAN_TRAVEL_SIGNS = {{ $tsigns | jsonify | safeJS }};</script>
+<script>window.KOREAN_LESSONS = {{ $lessons | jsonify | safeJS }};window.KOREAN_INSIGHTS = {{ $insights | jsonify | safeJS }};window.KOREAN_TRAVEL = {{ $travel | jsonify | safeJS }};window.KOREAN_TRAVEL_VERBS = {{ $tverbs | jsonify | safeJS }};window.KOREAN_TRAVEL_TILL = {{ $ttill | jsonify | safeJS }};window.KOREAN_TRAVEL_SIGNS = {{ $tsigns | jsonify | safeJS }};window.KOREAN_TRAVEL_BUILT = {{ $tbuilt | jsonify | safeJS }};</script>
 {{- $js := resources.Get "korean/app.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
 {{- end }}
