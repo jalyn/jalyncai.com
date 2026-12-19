@@ -1,0 +1,56 @@
+# "Signs" on the Travel tab (Jalyn asked, 19 Dec 2026): words to read on kiosks, doors, stations and menus.
+# Chosen by Claude, outside the textbook unless `book: true`. `hanja` is the Chinese-character origin, as a
+# memory hook (Jalyn reads Chinese). Never review cards. { group, ko, en, hanja?, note?, book? }
+- { group: "Ordering kiosks", ko: "매장", en: "eat in", hanja: "賣場", note: "Literally 'the shop': the eat-in button." }
+- { group: "Ordering kiosks", ko: "포장", en: "take out", hanja: "包裝" }
+- { group: "Ordering kiosks", ko: "주문", en: "order", hanja: "注文" }
+- { group: "Ordering kiosks", ko: "선택", en: "select", hanja: "選擇" }
+- { group: "Ordering kiosks", ko: "수량", en: "quantity", hanja: "數量" }
+- { group: "Ordering kiosks", ko: "추가", en: "add, extra", hanja: "追加" }
+- { group: "Ordering kiosks", ko: "장바구니", en: "basket" }
+- { group: "Ordering kiosks", ko: "이전", en: "back", hanja: "以前" }
+- { group: "Ordering kiosks", ko: "다음", en: "next" }
+- { group: "Ordering kiosks", ko: "확인", en: "confirm", hanja: "確認" }
+- { group: "Ordering kiosks", ko: "취소", en: "cancel", hanja: "取消" }
+- { group: "Ordering kiosks", ko: "결제", en: "payment", hanja: "決濟" }
+- { group: "Ordering kiosks", ko: "카드", en: "card" }
+- { group: "Ordering kiosks", ko: "현금", en: "cash", hanja: "現金" }
+- { group: "Ordering kiosks", ko: "품절", en: "sold out", hanja: "品切" }
+- { group: "Ordering kiosks", ko: "처음으로", en: "start over", note: "'To the beginning'." }
+- { group: "Doors and shops", ko: "미세요", en: "push", note: "밀다 (to push) + 세요." }
+- { group: "Doors and shops", ko: "당기세요", en: "pull", note: "당기다 (to pull) + 세요." }
+- { group: "Doors and shops", ko: "입구", en: "entrance", hanja: "入口" }
+- { group: "Doors and shops", ko: "출구", en: "exit", hanja: "出口" }
+- { group: "Doors and shops", ko: "비상구", en: "emergency exit", hanja: "非常口" }
+- { group: "Doors and shops", ko: "영업 중", en: "open for business", hanja: "營業中" }
+- { group: "Doors and shops", ko: "준비 중", en: "not open yet, getting ready", hanja: "準備中" }
+- { group: "Doors and shops", ko: "휴무", en: "closed today", hanja: "休務" }
+- { group: "Doors and shops", ko: "사용 중", en: "occupied, in use", hanja: "使用中" }
+- { group: "Doors and shops", ko: "고장", en: "out of order", hanja: "故障" }
+- { group: "Doors and shops", ko: "금연", en: "no smoking", hanja: "禁煙" }
+- { group: "Doors and shops", ko: "출입 금지", en: "no entry", hanja: "出入禁止" }
+- { group: "Doors and shops", ko: "주의", en: "caution", hanja: "注意" }
+- { group: "Doors and shops", ko: "화장실", en: "toilet", hanja: "化粧室", book: true }
+- { group: "Doors and shops", ko: "남 / 여", en: "men / women", hanja: "男 / 女" }
+- { group: "Doors and shops", ko: "계산대", en: "till, checkout", hanja: "計算臺" }
+- { group: "Doors and shops", ko: "무료", en: "free of charge", hanja: "無料" }
+- { group: "Doors and shops", ko: "할인", en: "discount", hanja: "割引" }
+- { group: "Subway and bus", ko: "타는 곳", en: "platform (where you board)", note: "타다 (to ride) + 곳 (place)." }
+- { group: "Subway and bus", ko: "나가는 곳", en: "way out", note: "나가다 (to go out) + 곳 (place)." }
+- { group: "Subway and bus", ko: "갈아타는 곳", en: "transfer (where you change)", note: "갈아타다 (to transfer) + 곳 (place)." }
+- { group: "Subway and bus", ko: "환승", en: "transfer", hanja: "換乘" }
+- { group: "Subway and bus", ko: "방면", en: "bound for, direction", hanja: "方面" }
+- { group: "Subway and bus", ko: "승강장", en: "platform", hanja: "乘降場" }
+- { group: "Subway and bus", ko: "교통카드", en: "transit card", hanja: "交通 + card" }
+- { group: "Subway and bus", ko: "충전", en: "top up, charge", hanja: "充塡" }
+- { group: "Menus", ko: "메뉴", en: "menu" }
+- { group: "Menus", ko: "세트", en: "set meal" }
+- { group: "Menus", ko: "1인분", en: "a portion for one", hanja: "一人分", note: "Read 일 인분. Grills often need 2인분 as a minimum order." }
+- { group: "Menus", ko: "소 / 중 / 대", en: "small / medium / large", hanja: "小 / 中 / 大" }
+- { group: "Menus", ko: "매운맛", en: "spicy", note: "'Spicy flavour'." }
+- { group: "Menus", ko: "순한맛", en: "mild", note: "'Gentle flavour'." }
+- { group: "Menus", ko: "공기밥", en: "a bowl of rice" }
+- { group: "Menus", ko: "선불", en: "pay first", hanja: "先拂" }
+- { group: "Menus", ko: "후불", en: "pay afterwards", hanja: "後拂" }
+- { group: "Menus", ko: "물은 셀프", en: "water is self-service", note: "셀프 is 'self': fetch it yourself." }
+- { group: "Menus", ko: "포장 가능", en: "take-out available", hanja: "包裝可能" }

@@ -1,0 +1,23 @@
+# "At the till" on the Travel tab (Jalyn asked, 19 Dec 2026): what staff ask and a short answer to give.
+# Chosen and written by Claude, outside the textbook. Never review cards.
+# { group, ko, en, say?: [{ ko, en }], note? }; quote every string.
+- { group: "Ordering", ko: "주문하시겠어요?", en: "Would you like to order?", say: [{ ko: "이거 하나 주세요.", en: "One of these, please." }] }
+- { group: "Ordering", ko: "드시고 가세요?", en: "Are you eating here?", say: [{ ko: "네, 먹고 갈게요.", en: "Yes, I'll eat here." }, { ko: "아니요, 포장이요.", en: "No, to go." }], note: "Also heard as 매장에서 드세요? (eating in the shop?)." }
+- { group: "Ordering", ko: "따뜻한 거요, 아이스요?", en: "Hot or iced?", say: [{ ko: "아이스요.", en: "Iced." }, { ko: "따뜻한 거요.", en: "The hot one." }] }
+- { group: "Ordering", ko: "사이즈는 어떻게 드릴까요?", en: "What size would you like?", say: [{ ko: "작은 거요.", en: "The small one." }, { ko: "큰 거요.", en: "The large one." }] }
+- { group: "Ordering", ko: "맵기는 어떻게 해 드릴까요?", en: "How spicy shall I make it?", say: [{ ko: "안 맵게 해 주세요.", en: "Not spicy, please." }, { ko: "보통이요.", en: "Medium." }] }
+- { group: "Ordering", ko: "더 필요한 거 없으세요?", en: "Anything else you need?", say: [{ ko: "네, 없어요.", en: "No, that's all." }], note: "The answer is 네 because you are agreeing that there is nothing: Korean says yes to 'nothing else?'." }
+- { group: "Ordering", ko: "진동벨 울리면 오세요.", en: "Come when the buzzer goes off.", say: [{ ko: "네.", en: "OK." }] }
+- { group: "Paying", ko: "결제 도와드리겠습니다.", en: "I'll take your payment.", note: "No answer needed: hold out your card." }
+- { group: "Paying", ko: "카드 꽂아 주세요.", en: "Please insert your card.", note: "No answer needed. 찍어 주세요 means tap it instead." }
+- { group: "Paying", ko: "봉투 필요하세요?", en: "Do you need a bag?", say: [{ ko: "네, 주세요.", en: "Yes, please." }, { ko: "아니요, 괜찮아요.", en: "No, I'm fine." }], note: "Bags cost a little, which is why they always ask." }
+- { group: "Paying", ko: "영수증 드릴까요?", en: "Shall I give you the receipt?", say: [{ ko: "네, 주세요.", en: "Yes, please." }, { ko: "아니요, 괜찮아요.", en: "No, I'm fine." }] }
+- { group: "Paying", ko: "적립하세요?", en: "Are you collecting points?", say: [{ ko: "아니요, 괜찮아요.", en: "No, I'm fine." }], note: "Points go on a membership you will not have, so the answer is always no. Also heard as 포인트 있으세요?" }
+- { group: "Paying", ko: "현금영수증 필요하세요?", en: "Do you need a cash receipt?", say: [{ ko: "아니요, 괜찮아요.", en: "No, I'm fine." }], note: "A tax receipt for residents, asked when you pay cash." }
+- { group: "Paying", ko: "일시불로 해 드릴까요?", en: "Shall I charge it in one payment?", say: [{ ko: "네, 일시불이요.", en: "Yes, in one payment." }], note: "Asked on bigger card purchases, because Korean cards can split a bill over months." }
+- { group: "Paying", ko: "서명해 주세요.", en: "Please sign.", note: "No answer needed. Also 사인해 주세요." }
+- { group: "Convenience stores and restaurants", ko: "몇 분이세요?", en: "How many of you?", say: [{ ko: "한 명이에요.", en: "One." }, { ko: "두 명이에요.", en: "Two." }], note: "분 is the respectful counter for people; about yourselves you say 명." }
+- { group: "Convenience stores and restaurants", ko: "편하신 데 앉으세요.", en: "Sit wherever you like.", say: [{ ko: "네.", en: "OK." }] }
+- { group: "Convenience stores and restaurants", ko: "데워 드릴까요?", en: "Shall I heat it up for you?", say: [{ ko: "네, 데워 주세요.", en: "Yes, please heat it." }, { ko: "아니요, 괜찮아요.", en: "No, I'm fine." }] }
+- { group: "Convenience stores and restaurants", ko: "젓가락 필요하세요?", en: "Do you need chopsticks?", say: [{ ko: "네, 주세요.", en: "Yes, please." }] }
+- { group: "Convenience stores and restaurants", ko: "맛있게 드세요.", en: "Enjoy your meal.", say: [{ ko: "감사합니다.", en: "Thank you." }] }

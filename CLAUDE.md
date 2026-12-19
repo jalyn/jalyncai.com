@@ -43,6 +43,12 @@ and describing words from `content/korean/travel-verbs.yaml` (`{ group, ko, dict
 `ko` being the 요 form): each with audio, its dictionary form and a line it turns up in. "Test me" hides everything
 but the audio. Claude chose and wrote them; `book: true` marks a word that is in a unit's vocabulary. Never review cards.
 
+Two more Travel views (Jalyn asked, 19 Dec 2026, for what would help over a month there), both written by Claude, outside
+the book and never review cards: "At the till" (`#travel/till`, `travel-till.yaml`, `{ group, ko, en, say?: [{ ko, en }], note? }`):
+what staff ask, with short answers to give; "Test me" plays the question with the words hidden. "Signs" (`#travel/signs`,
+`travel-signs.yaml`, `{ group, ko, en, hanja?, note?, book? }`): words on kiosks, doors, stations and menus, with the
+hanja as a hook (Jalyn reads Chinese); "Test me" hides the meaning.
+
 The Drills tab holds nine free drills generated in `app.js`, none part of daily review.
 
 "Endings" (the Travel tab's third view, `#travel/endings`, moved there from Drills at Jalyn's request; she asked for it, 19 Dec 2026, to hear suffixes by ear in Seoul) plays a sentence
