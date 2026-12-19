@@ -2239,7 +2239,7 @@
     { id: 'if', g: 'joins', form: '-(으)면', means: 'If…', tip: 'A verb ending in 면 with more after it: if, when.', x: ['no'],
       s: [['시간 있으면 같이 가요.', 'If you have time, let\'s go together.', '있으면'], ['비가 오면 안 가요.', 'If it rains, I\'m not going.', '오면'], ['오른쪽으로 가면 은행이 있어요.', 'If you go right, there is a bank.', '가면']] },
     { id: 'but', g: 'joins', form: '-는데 / -(으)ㄴ데', means: '…but… (a lead-in)', tip: '는데 / 은데 sets the scene, and something that contrasts or follows comes next.', x: [],
-      s: [['맛있는데 좀 매워요.', 'It\'s tasty but a bit spicy.', '맛있는데'], ['가고 싶은데 시간이 없어요.', 'I want to go, but I have no time.', '싶은데']] }];
+      s: [['맛있는데 좀 매워요.', 'It\'s tasty but a bit spicy.', '맛있는데'], ['비싼데 맛있어요.', 'It\'s expensive but tasty.', '비싼데']] }];
   var EAR_GROUPS = [['all', 'All'], ['staff', 'Staff talk'], ['rules', 'Yes, no, must'], ['plans', 'Plans'], ['joins', 'Joins']];
   var ee = { g: 'all', q: null, queue: [], since: 0, picked: null, right: 0, total: 0 };
   function eeNext() {
@@ -2274,7 +2274,7 @@
             h('div', { class: 'k-note' }, q.en),
             ok ? null : h('div', { class: 'k-note k-marker-miss' }, 'You picked "' + EAR_ENDINGS.filter(function (E) { return E.id === d.picked; })[0].means + '".'),
             h('div', { class: 'k-answer', lang: 'ko', style: 'font-size:22px' }, q.E.form),
-            h('div', { class: 'k-note' }, q.E.means + '. ' + q.E.tip))
+            h('div', { class: 'k-note' }, q.E.means.replace(/…$/, '') + '. ' + q.E.tip))
             : h('div', { class: 'k-hint' }, 'What is the ending doing?')),
         done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { eeNext(); render(); } }, 'Next')
           : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:1fr 1fr' }, q.choices.map(function (c) {
@@ -2285,7 +2285,7 @@
         h('summary', null, 'All ' + EAR_ENDINGS.length + ' endings'),
         h('div', { class: 'k-examples k-read-lines' }, EAR_ENDINGS.map(function (E) {
           return h('div', { class: 'k-ex' },
-            h('div', { class: 'k-ex-ko', lang: 'ko' }, h('b', null, E.form)), h('small', null, E.means + '. ' + E.tip),
+            h('div', { class: 'k-ex-ko', lang: 'ko' }, h('b', null, E.form)), h('small', null, E.means.replace(/…$/, '') + '. ' + E.tip),
             E.s.map(function (s) { return h('div', { class: 'k-ex-ko', lang: 'ko', style: 'margin-top:4px' }, markText(s[0], [s[2]]), speakBtn(s[0], 'k-speak inline'), h('small', { style: 'display:block' }, s[1])); }));
         }))));
   }
