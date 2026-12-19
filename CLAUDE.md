@@ -38,7 +38,14 @@ saying which piece is outside the book. "Test me" hides the Korean until tapped.
 picks; the rest Claude chose and wrote at her request ("pull up helpful phrases"), so they are outside the book and
 labelled so. A heading is printed where `group` changes. They never become review cards. Add new ones inside their group.
 
-The Drills tab holds nine free drills generated in `app.js`, none part of daily review.
+The Drills tab holds ten free drills generated in `app.js`, none part of daily review.
+
+"Endings" (`#drills/endings`; Jalyn asked for it, 19 Dec 2026, to hear suffixes by ear in Seoul) plays a sentence
+with the text hidden and asks what its ending is doing, from four choices. `EAR_ENDINGS` in `app.js` holds 17
+endings that Book 1 does NOT teach (formal -습니다, honorific questions, 드릴까요 / 드릴게요, permission and
+prohibition, can / can't, have to, don't, future, want to, and the joins 고, 아/어서, (으)면, 는데), each with two or
+three sentences written by Claude and a tip; `x` lists endings too close in meaning to offer as wrong choices. It
+is for recognition only: do not turn these into review cards or teach them as rules until Book 2 covers them.
 
 "Test prep" (first on the Drills tab) is the teacher's review whiteboard for the written and listening
 test of 17 Dec 2026, typed into `TEST_PREP` in `app.js` from Jalyn's photo: the English → Korean list

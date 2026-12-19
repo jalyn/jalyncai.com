@@ -409,7 +409,7 @@
 
   // The open tab lives in the address (#drills/quick, #grammar/units, #lessons), so a refresh or a
   // bookmark comes back to it and the back button steps through tabs.
-  var DRILL_VIEWS = ['verbs', 'vlist', 'listen', 'markers', 'questions', 'numbers', 'dirs', 'quick', 'read', 'sbuild', 'test'];
+  var DRILL_VIEWS = ['verbs', 'vlist', 'listen', 'markers', 'questions', 'numbers', 'dirs', 'quick', 'read', 'sbuild', 'test', 'endings'];
   function routeOf() {
     var tab = view === 'numbers' ? 'drills' : view;
     return view === 'review' ? '' : '#' + tab + (view === 'numbers' ? '/' + drillView : view === 'grammar' && grammarView !== 'ideas' ? '/' + grammarView : '');
@@ -2201,6 +2201,94 @@
             return h('div', { class: 'k-ex' }, h('div', { class: 'k-ex-ko', lang: 'ko' }, x.pre + ' ( ' + x.answer + ' ) ' + x.post), h('small', null, x.why + ' (answer not on the board)'));
           }))));
   }
+  // Endings by ear (Jalyn asked, 19 Dec 2026, before a month in Seoul): a sentence is spoken with the
+  // text hidden and she says what its ending is doing. These endings are NOT in Book 1 and the
+  // sentences are Claude's, written for recognising by ear, not for producing. `x` lists endings too
+  // close in meaning to be offered as wrong choices. [korean, english, the part to highlight]
+  var EAR_ENDINGS = [
+    { id: 'formal', g: 'staff', form: '-습니다 / -ㅂ니다', means: 'A formal statement', tip: 'Ends in "-mnida". Announcements, shop staff, the news.', x: [],
+      s: [['감사합니다.', 'Thank you.', '니다'], ['이번 역은 명동입니다.', 'This stop is Myeongdong.', '니다'], ['문이 닫힙니다.', 'The doors are closing.', '니다']] },
+    { id: 'hon', g: 'staff', form: '-(으)세요? / -(으)시-', means: 'A polite question about you', tip: 'The 시 / 세 is respect for you, so the sentence is about what you do, want or need.', x: ['offer'],
+      s: [['봉투 필요하세요?', 'Do you need a bag?', '세요'], ['어디 가세요?', 'Where are you going?', '세요'], ['몇 분이세요?', 'How many people are you?', '세요']] },
+    { id: 'offer', g: 'staff', form: '-아/어 드릴까요?', means: 'Shall I do it for you?', tip: '드리다 is the humble "give": the speaker does the action for you. 까요? makes it an offer.', x: ['hon', 'foryou'],
+      s: [['포장해 드릴까요?', 'Shall I pack it to go?', '드릴까요'], ['사진 찍어 드릴까요?', 'Shall I take a photo for you?', '드릴까요'], ['데워 드릴까요?', 'Shall I heat it up for you?', '드릴까요']] },
+    { id: 'foryou', g: 'staff', form: '-아/어 드릴게요', means: 'I\'ll do it for you', tip: '드릴 again, so it is done for you; 게요 is a promise.', x: ['offer', 'illdo', 'will'],
+      s: [['바로 해 드릴게요.', 'I\'ll do it right away.', '드릴게요'], ['봉투에 넣어 드릴게요.', 'I\'ll put it in a bag for you.', '드릴게요'], ['금방 갖다 드릴게요.', 'I\'ll bring it right over.', '드릴게요']] },
+    { id: 'may', g: 'rules', form: '-아/어도 돼요', means: 'It\'s allowed', tip: '도 돼요: "even if you do it, it works". With a rising voice it asks permission.', x: ['can'],
+      s: [['여기 앉아도 돼요.', 'You can sit here.', '도 돼요'], ['사진 찍어도 돼요.', 'You may take photos.', '도 돼요'], ['들어가도 돼요.', 'You may go in.', '도 돼요']] },
+    { id: 'no', g: 'rules', form: '-(으)면 안 돼요 / 안 돼요', means: 'It\'s not allowed', tip: '안 돼요 is the "no" you will hear most. With 면 before it: "if you do that, it won\'t do".', x: ['cant', 'dont', 'if'],
+      s: [['여기에서 사진 찍으면 안 돼요.', 'You mustn\'t take photos here.', '면 안 돼요'], ['들어가면 안 돼요.', 'You can\'t go in.', '면 안 돼요'], ['지금은 안 돼요.', 'Not right now.', '안 돼요']] },
+    { id: 'can', g: 'rules', form: '-(으)ㄹ 수 있어요', means: 'Can', tip: 'Listen for "-l su isseoyo": there is a way to do it.', x: ['may', 'cant'],
+      s: [['카드로 계산할 수 있어요.', 'You can pay by card.', '수 있어요'], ['짐을 맡길 수 있어요.', 'You can leave your luggage.', '수 있어요'], ['한국어를 조금 할 수 있어요.', 'I can speak a little Korean.', '수 있어요']] },
+    { id: 'cant', g: 'rules', form: '-(으)ㄹ 수 없어요 / 못', means: 'Can\'t', tip: '수 없어요, or the short 못 right before the verb.', x: ['no', 'can', 'dont'],
+      s: [['지금은 들어갈 수 없어요.', 'You can\'t go in now.', '수 없어요'], ['매운 음식을 못 먹어요.', 'I can\'t eat spicy food.', '못'], ['오늘은 못 가요.', 'I can\'t go today.', '못']] },
+    { id: 'must', g: 'rules', form: '-아/어야 돼요', means: 'Have to', tip: '야 돼요 (or 야 해요): it only works if you do it.', x: [],
+      s: [['여기에서 갈아타야 돼요.', 'You have to transfer here.', '야 돼요'], ['신발을 벗어야 돼요.', 'You have to take off your shoes.', '야 돼요'], ['십 분 기다려야 돼요.', 'You have to wait ten minutes.', '야 돼요']] },
+    { id: 'dont', g: 'rules', form: '-지 마세요', means: 'Please don\'t', tip: '지 마세요 on the stem: the opposite of -(으)세요.', x: ['no', 'cant'],
+      s: [['여기에 앉지 마세요.', 'Please don\'t sit here.', '지 마세요'], ['만지지 마세요.', 'Please don\'t touch.', '지 마세요'], ['걱정하지 마세요.', 'Don\'t worry.', '지 마세요']] },
+    { id: 'will', g: 'plans', form: '-(으)ㄹ 거예요', means: 'Will / going to', tip: 'Said "-l kkeoyeyo". The future tense Book 1 leaves out.', x: ['illdo', 'foryou'],
+      s: [['내일 명동에 갈 거예요.', 'I\'m going to Myeongdong tomorrow.', '거예요'], ['곧 올 거예요.', 'It will come soon.', '거예요'], ['주말에 친구를 만날 거예요.', 'I\'m going to meet a friend at the weekend.', '거예요']] },
+    { id: 'illdo', g: 'plans', form: '-(으)ㄹ게요', means: 'I\'ll… (a promise)', tip: 'Said "-l kkeyo". Only about the speaker: I\'ll do it, then.', x: ['will', 'foryou'],
+      s: [['제가 할게요.', 'I\'ll do it.', '게요'], ['먹고 갈게요.', 'I\'ll eat here. (eat, then go)', '게요'], ['나중에 전화할게요.', 'I\'ll call later.', '게요']] },
+    { id: 'want', g: 'plans', form: '-고 싶어요', means: 'Want to', tip: '고 싶어요 on the stem, door 1 like 고 있어요.', x: [],
+      s: [['이거 먹고 싶어요.', 'I want to eat this.', '고 싶어요'], ['명동에 가고 싶어요.', 'I want to go to Myeongdong.', '고 싶어요'], ['좀 쉬고 싶어요.', 'I want to rest a bit.', '고 싶어요']] },
+    { id: 'and', g: 'joins', form: '-고', means: '…and…', tip: 'A verb ending in 고 with more sentence after it: and, and then.', x: [],
+      s: [['밥을 먹고 커피를 마셔요.', 'I eat and then drink coffee.', '먹고'], ['이건 싸고 맛있어요.', 'This is cheap and tasty.', '싸고']] },
+    { id: 'so', g: 'joins', form: '-아/어서 / -(으)니까', means: '…so… (because)', tip: 'The first half is the reason. 서 after the 아/어 shape, or 니까.', x: [],
+      s: [['배가 고파서 식당에 가요.', 'I\'m hungry, so I\'m going to a restaurant.', '고파서'], ['비싸서 안 사요.', 'It\'s expensive, so I\'m not buying it.', '비싸서'], ['추우니까 안으로 들어오세요.', 'It\'s cold, so come inside.', '추우니까']] },
+    { id: 'if', g: 'joins', form: '-(으)면', means: 'If…', tip: 'A verb ending in 면 with more after it: if, when.', x: ['no'],
+      s: [['시간 있으면 같이 가요.', 'If you have time, let\'s go together.', '있으면'], ['비가 오면 안 가요.', 'If it rains, I\'m not going.', '오면'], ['오른쪽으로 가면 은행이 있어요.', 'If you go right, there is a bank.', '가면']] },
+    { id: 'but', g: 'joins', form: '-는데 / -(으)ㄴ데', means: '…but… (a lead-in)', tip: '는데 / 은데 sets the scene, and something that contrasts or follows comes next.', x: [],
+      s: [['맛있는데 좀 매워요.', 'It\'s tasty but a bit spicy.', '맛있는데'], ['가고 싶은데 시간이 없어요.', 'I want to go, but I have no time.', '싶은데']] }];
+  var EAR_GROUPS = [['all', 'All'], ['staff', 'Staff talk'], ['rules', 'Yes, no, must'], ['plans', 'Plans'], ['joins', 'Joins']];
+  var ee = { g: 'all', q: null, queue: [], since: 0, picked: null, right: 0, total: 0 };
+  function eeNext() {
+    var d = ee;
+    if (d.queue.length && d.since >= 2) { d.q = d.queue.shift(); d.since = 0; }
+    else {
+      var pool = EAR_ENDINGS.filter(function (E) { return d.g === 'all' || E.g === d.g; }), prev = d.q && d.q.ko, E, s, n = 0;
+      do { E = pickOne(pool); s = pickOne(E.s); } while (s[0] === prev && ++n < 6);
+      var wrong = shuffle(EAR_ENDINGS.filter(function (o) { return o.id !== E.id && E.x.indexOf(o.id) < 0; })).slice(0, 3);
+      d.q = { E: E, ko: s[0], en: s[1], mark: s[2], choices: shuffle([E].concat(wrong)) };
+      d.since++;
+    }
+    d.picked = null; speak(d.q.ko);
+  }
+  function renderEndings() {
+    var d = ee;
+    if (!d.q) eeNext();
+    var q = d.q, done = d.picked !== null, ok = done && d.picked === q.E.id;
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Endings by ear'),
+        h('p', { class: 'k-muted' }, 'A sentence is spoken with the words hidden. Say what its ending is doing. These endings are not in Book 1 and the sentences are not from your book: this is for recognising them in Seoul, not for making them yet. Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, EAR_GROUPS.map(function (t) {
+          return h('button', { class: 'k-btn small' + (d.g === t[0] ? ' primary' : ''), onclick: function () { d.g = t[0]; d.q = null; d.queue = []; d.right = d.total = 0; render(); } }, t[1]);
+        })),
+        h('div', { class: 'k-card k-listen' },
+          h('span', { class: 'k-card-tag' }, 'Endings by ear'),
+          done ? speakBtn(q.ko) : null,
+          done ? h('div', { class: 'k-front k-read long', lang: 'ko' }, markText(q.ko, [q.mark]))
+            : h('div', { class: 'k-front', style: 'font-size:22px' }, h('button', { class: 'k-btn', onclick: function () { speak(q.ko); } }, '🔊 Again'), ' ', h('button', { class: 'k-btn', onclick: function () { speak(q.ko, 0.55); } }, '🐢 Slowly')),
+          done ? h('div', { class: 'k-back' },
+            h('div', { class: 'k-note' }, q.en),
+            ok ? null : h('div', { class: 'k-note k-marker-miss' }, 'You picked "' + EAR_ENDINGS.filter(function (E) { return E.id === d.picked; })[0].means + '".'),
+            h('div', { class: 'k-answer', lang: 'ko', style: 'font-size:22px' }, q.E.form),
+            h('div', { class: 'k-note' }, q.E.means + '. ' + q.E.tip))
+            : h('div', { class: 'k-hint' }, 'What is the ending doing?')),
+        done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { eeNext(); render(); } }, 'Next')
+          : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:1fr 1fr' }, q.choices.map(function (c) {
+            return h('button', { class: 'k-grade', onclick: function () { d.picked = c.id; d.total++; if (c.id === q.E.id) d.right++; else { d.queue.push(q); d.since = 0; } render(); } }, c.means);
+          })),
+        h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : ''))),
+      h('details', { class: 'k-section' },
+        h('summary', null, 'All ' + EAR_ENDINGS.length + ' endings'),
+        h('div', { class: 'k-examples k-read-lines' }, EAR_ENDINGS.map(function (E) {
+          return h('div', { class: 'k-ex' },
+            h('div', { class: 'k-ex-ko', lang: 'ko' }, h('b', null, E.form)), h('small', null, E.means + '. ' + E.tip),
+            E.s.map(function (s) { return h('div', { class: 'k-ex-ko', lang: 'ko', style: 'margin-top:4px' }, markText(s[0], [s[2]]), speakBtn(s[0], 'k-speak inline'), h('small', { style: 'display:block' }, s[1])); }));
+        }))));
+  }
   // Travel tab (Jalyn asked, 17 Dec 2026, before a month in Seoul): a phrasebook from
   // content/korean/travel.yaml. "Test me" hides the Korean until a phrase is tapped.
   var travel = { hide: false, open: {} };
@@ -2229,10 +2317,10 @@
   }
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['test', '📝 Test prep'], ['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire'], ['read', 'Read aloud'], ['sbuild', 'Build sentences']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['test', '📝 Test prep'], ['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['endings', '👂 Endings'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire'], ['read', 'Read aloud'], ['sbuild', 'Build sentences']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : drillView === 'read' ? renderRead() : drillView === 'sbuild' ? renderSentenceBuild() : drillView === 'test' ? renderTestPrep() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : drillView === 'read' ? renderRead() : drillView === 'sbuild' ? renderSentenceBuild() : drillView === 'test' ? renderTestPrep() : drillView === 'endings' ? renderEndings() : renderNumbers());
   }
 
   // ---------- Questions ----------
