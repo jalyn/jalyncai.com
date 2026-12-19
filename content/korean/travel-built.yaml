@@ -1,0 +1,726 @@
+# Word-by-word breakdowns for the Travel tab (Jalyn asked for the explainers on every view, 19 Dec 2026), keyed by the
+# exact sentence: the till questions and answers, the verbs' example lines, the Endings drill's sentences and the signs
+# (a sign with hanja is split syllable by syllable). Same `parts` rules as the lesson files. Written by Claude.
+"주문하시겠어요?":
+  - { w: "주문", role: "noun", gloss: "order (注文)" }
+  - { w: "하", role: "stem", gloss: "do (하다)" }
+  - { w: "시", role: "ending", gloss: "respect for you" }
+  - { w: "겠어요", role: "ending", gloss: "would you" }
+"이거 하나 주세요.":
+  - { w: "이거", role: "noun", gloss: "this thing" }
+  - { w: "하나", role: "noun", gloss: "one" }
+  - { w: "주", role: "stem", gloss: "give (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"드시고 가세요?":
+  - { w: "드시", role: "stem", gloss: "eat, respectful (드시다)" }
+  - { w: "고", role: "linker", gloss: "and then" }
+  - { w: "가", role: "stem", gloss: "go (가다)" }
+  - { w: "세요", role: "ending", gloss: "respectful question" }
+"네, 먹고 갈게요.":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+  - { w: "고", role: "linker", gloss: "and then" }
+  - { w: "갈게요", role: "stem", gloss: "I will go (가다 + ㄹ게요)" }
+"아니요, 포장이요.":
+  - { w: "아니요", role: "other", gloss: "no" }
+  - { w: "포장", role: "noun", gloss: "take-out (包裝)" }
+  - { w: "이요", role: "ending", gloss: "polite tag (after a batchim)" }
+"따뜻한 거요, 아이스요?":
+  - { w: "따뜻한", role: "other", gloss: "warm (따뜻하다 + ㄴ)" }
+  - { w: "거", role: "noun", gloss: "thing, one" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+  - { w: "아이스", role: "noun", gloss: "iced" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+"아이스요.":
+  - { w: "아이스", role: "noun", gloss: "iced" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+"따뜻한 거요.":
+  - { w: "따뜻한", role: "other", gloss: "warm (따뜻하다 + ㄴ)" }
+  - { w: "거", role: "noun", gloss: "thing, one" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+"사이즈는 어떻게 드릴까요?":
+  - { w: "사이즈", role: "noun", gloss: "size" }
+  - { w: "는", role: "topic", gloss: "as for" }
+  - { w: "어떻게", role: "question", gloss: "how" }
+  - { w: "드릴까요", role: "stem", gloss: "shall I give (드리다 + ㄹ까요)" }
+"작은 거요.":
+  - { w: "작은", role: "other", gloss: "small (작다 + 은)" }
+  - { w: "거", role: "noun", gloss: "thing, one" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+"큰 거요.":
+  - { w: "큰", role: "other", gloss: "big (크다 + ㄴ)" }
+  - { w: "거", role: "noun", gloss: "thing, one" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+"맵기는 어떻게 해 드릴까요?":
+  - { w: "맵기", role: "noun", gloss: "spiciness (맵다 + 기)" }
+  - { w: "는", role: "topic", gloss: "as for" }
+  - { w: "어떻게", role: "question", gloss: "how" }
+  - { w: "해", role: "stem", gloss: "do (하다)" }
+  - { w: "드릴까요", role: "stem", gloss: "shall I, for you (드리다 + ㄹ까요)" }
+"안 맵게 해 주세요.":
+  - { w: "안", role: "negation", gloss: "not" }
+  - { w: "맵게", role: "adverb", gloss: "spicy (맵다 + 게)" }
+  - { w: "해", role: "stem", gloss: "do (하다)" }
+  - { w: "주", role: "stem", gloss: "give = for me (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"보통이요.":
+  - { w: "보통", role: "noun", gloss: "medium, normal (普通)" }
+  - { w: "이요", role: "ending", gloss: "polite tag (after a batchim)" }
+"더 필요한 거 없으세요?":
+  - { w: "더", role: "adverb", gloss: "more" }
+  - { w: "필요한", role: "other", gloss: "needed (필요하다 + ㄴ)" }
+  - { w: "거", role: "noun", gloss: "thing, one" }
+  - { w: "없", role: "stem", gloss: "not have (없다)" }
+  - { w: "으세요", role: "ending", gloss: "respectful question" }
+"네, 없어요.":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "없", role: "stem", gloss: "not have (없다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"진동벨 울리면 오세요.":
+  - { w: "진동벨", role: "noun", gloss: "buzzer (振動 + bell)" }
+  - { w: "울리", role: "stem", gloss: "ring (울리다)" }
+  - { w: "면", role: "linker", gloss: "if, when" }
+  - { w: "오", role: "stem", gloss: "come (오다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"결제 도와드리겠습니다.":
+  - { w: "결제", role: "noun", gloss: "payment (決濟)" }
+  - { w: "도와", role: "stem", gloss: "help (돕다 + 아)" }
+  - { w: "드리", role: "stem", gloss: "give, humble = for you" }
+  - { w: "겠습니다", role: "ending", gloss: "I will (formal)" }
+"카드 꽂아 주세요.":
+  - { w: "카드", role: "noun", gloss: "card" }
+  - { w: "꽂아", role: "stem", gloss: "insert (꽂다 + 아)" }
+  - { w: "주", role: "stem", gloss: "give = for me (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"봉투 필요하세요?":
+  - { w: "봉투", role: "noun", gloss: "bag (封套)" }
+  - { w: "필요", role: "noun", gloss: "need (必要)" }
+  - { w: "하세요", role: "stem", gloss: "do you (하다 + 세요)" }
+"네, 주세요.":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "주", role: "stem", gloss: "give (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"아니요, 괜찮아요.":
+  - { w: "아니요", role: "other", gloss: "no" }
+  - { w: "괜찮", role: "stem", gloss: "be fine (괜찮다)" }
+  - { w: "아요", role: "ending", gloss: "polite present" }
+"영수증 드릴까요?":
+  - { w: "영수증", role: "noun", gloss: "receipt (領收證)" }
+  - { w: "드릴까요", role: "stem", gloss: "shall I give (드리다 + ㄹ까요)" }
+"적립하세요?":
+  - { w: "적립", role: "noun", gloss: "saving up points (積立)" }
+  - { w: "하세요", role: "stem", gloss: "do you (하다 + 세요)" }
+"현금영수증 필요하세요?":
+  - { w: "현금", role: "noun", gloss: "cash (現金)" }
+  - { w: "영수증", role: "noun", gloss: "receipt (領收證)" }
+  - { w: "필요", role: "noun", gloss: "need (必要)" }
+  - { w: "하세요", role: "stem", gloss: "do you (하다 + 세요)" }
+"일시불로 해 드릴까요?":
+  - { w: "일시불", role: "noun", gloss: "single payment (一時拂)" }
+  - { w: "로", role: "other", gloss: "by, as" }
+  - { w: "해", role: "stem", gloss: "do (하다)" }
+  - { w: "드릴까요", role: "stem", gloss: "shall I, for you (드리다 + ㄹ까요)" }
+"네, 일시불이요.":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "일시불", role: "noun", gloss: "single payment (一時拂)" }
+  - { w: "이요", role: "ending", gloss: "polite tag (after a batchim)" }
+"서명해 주세요.":
+  - { w: "서명", role: "noun", gloss: "signature (署名)" }
+  - { w: "해", role: "stem", gloss: "do (하다)" }
+  - { w: "주", role: "stem", gloss: "give = for me (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"몇 분이세요?":
+  - { w: "몇", role: "question", gloss: "how many" }
+  - { w: "분", role: "noun", gloss: "people (respectful counter)" }
+  - { w: "이세요", role: "ending", gloss: "are you (이다 + 세요)" }
+"한 명이에요.":
+  - { w: "한", role: "noun", gloss: "one (하나 before a counter)" }
+  - { w: "명", role: "noun", gloss: "people (counter)" }
+  - { w: "이에요", role: "ending", gloss: "am, are" }
+"두 명이에요.":
+  - { w: "두", role: "noun", gloss: "two (둘 before a counter)" }
+  - { w: "명", role: "noun", gloss: "people (counter)" }
+  - { w: "이에요", role: "ending", gloss: "am, are" }
+"편하신 데 앉으세요.":
+  - { w: "편하신", role: "other", gloss: "comfortable for you (편하다 + 시 + ㄴ)" }
+  - { w: "데", role: "noun", gloss: "place" }
+  - { w: "앉", role: "stem", gloss: "sit (앉다)" }
+  - { w: "으세요", role: "ending", gloss: "please" }
+"데워 드릴까요?":
+  - { w: "데워", role: "stem", gloss: "heat (데우다 + 어)" }
+  - { w: "드릴까요", role: "stem", gloss: "shall I, for you (드리다 + ㄹ까요)" }
+"네, 데워 주세요.":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "데워", role: "stem", gloss: "heat (데우다 + 어)" }
+  - { w: "주", role: "stem", gloss: "give = for me (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"젓가락 필요하세요?":
+  - { w: "젓가락", role: "noun", gloss: "chopsticks" }
+  - { w: "필요", role: "noun", gloss: "need (必要)" }
+  - { w: "하세요", role: "stem", gloss: "do you (하다 + 세요)" }
+"맛있게 드세요.":
+  - { w: "맛있게", role: "adverb", gloss: "tastily (맛있다 + 게)" }
+  - { w: "드세요", role: "stem", gloss: "please eat (드시다 + 세요)" }
+"감사합니다.":
+  - { w: "감사", role: "noun", gloss: "thanks (感謝)" }
+  - { w: "합니다", role: "stem", gloss: "do (하다 + ㅂ니다, formal)" }
+"가져가세요?":
+  - { w: "가져가", role: "stem", gloss: "take away (가져가다)" }
+  - { w: "세요", role: "ending", gloss: "respectful question" }
+"뭐 찾으세요?":
+  - { w: "뭐", role: "question", gloss: "what" }
+  - { w: "찾", role: "stem", gloss: "look for (찾다)" }
+  - { w: "으세요", role: "ending", gloss: "respectful question" }
+"잠시만 기다려 주세요.":
+  - { w: "잠시만", role: "time", gloss: "just a moment" }
+  - { w: "기다려", role: "stem", gloss: "wait (기다리다 + 어)" }
+  - { w: "주", role: "stem", gloss: "give = for me (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"여기 앉으세요.":
+  - { w: "여기", role: "place", gloss: "here" }
+  - { w: "앉", role: "stem", gloss: "sit (앉다)" }
+  - { w: "으세요", role: "ending", gloss: "please" }
+"카드 찍어 주세요.":
+  - { w: "카드", role: "noun", gloss: "card" }
+  - { w: "찍어", role: "stem", gloss: "tap (찍다 + 어)" }
+  - { w: "주", role: "stem", gloss: "give = for me (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"봉투에 넣어 드릴까요?":
+  - { w: "봉투", role: "noun", gloss: "bag (封套)" }
+  - { w: "에", role: "place", gloss: "into" }
+  - { w: "넣어", role: "stem", gloss: "put in (넣다 + 어)" }
+  - { w: "드릴까요", role: "stem", gloss: "shall I, for you (드리다 + ㄹ까요)" }
+"음료 나왔습니다.":
+  - { w: "음료", role: "noun", gloss: "drink (飮料)" }
+  - { w: "나왔습니다", role: "stem", gloss: "has come out (나오다 + 았습니다, formal)" }
+"안 돼요.":
+  - { w: "안", role: "negation", gloss: "not" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"지하철을 타세요.":
+  - { w: "지하철", role: "noun", gloss: "subway (地下鐵)" }
+  - { w: "을", role: "object", gloss: "acted on" }
+  - { w: "타", role: "stem", gloss: "ride (타다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"이번 역에서 내리세요.":
+  - { w: "이번", role: "other", gloss: "this (coming)" }
+  - { w: "역", role: "noun", gloss: "station (驛)" }
+  - { w: "에서", role: "place", gloss: "at" }
+  - { w: "내리", role: "stem", gloss: "get off (내리다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"2호선으로 갈아타세요.":
+  - { w: "2호선", role: "noun", gloss: "line 2 (二號線)" }
+  - { w: "으로", role: "place", gloss: "to, onto" }
+  - { w: "갈아타", role: "stem", gloss: "transfer (갈아타다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"몇 시에 열어요?":
+  - { w: "몇", role: "question", gloss: "what (number)" }
+  - { w: "시", role: "noun", gloss: "o'clock" }
+  - { w: "에", role: "time", gloss: "at" }
+  - { w: "열", role: "stem", gloss: "open (열다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"출입문 닫습니다.":
+  - { w: "출입문", role: "noun", gloss: "doors (出入門)" }
+  - { w: "닫", role: "stem", gloss: "close (닫다)" }
+  - { w: "습니다", role: "ending", gloss: "formal present" }
+"곧 도착합니다.":
+  - { w: "곧", role: "adverb", gloss: "soon" }
+  - { w: "도착", role: "noun", gloss: "arrival (到着)" }
+  - { w: "합니다", role: "stem", gloss: "do (하다 + ㅂ니다, formal)" }
+"곧 출발합니다.":
+  - { w: "곧", role: "adverb", gloss: "soon" }
+  - { w: "출발", role: "noun", gloss: "departure (出發)" }
+  - { w: "합니다", role: "stem", gloss: "do (하다 + ㅂ니다, formal)" }
+"네, 알아요.":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "알", role: "stem", gloss: "know (알다)" }
+  - { w: "아요", role: "ending", gloss: "polite present" }
+"잘 몰라요.":
+  - { w: "잘", role: "adverb", gloss: "well" }
+  - { w: "몰라요", role: "stem", gloss: "do not know (모르다 + 아요)" }
+"뭐 시킬까요?":
+  - { w: "뭐", role: "question", gloss: "what" }
+  - { w: "시킬까요", role: "stem", gloss: "shall we order (시키다 + ㄹ까요)" }
+"이거 바꿔 주세요.":
+  - { w: "이거", role: "noun", gloss: "this thing" }
+  - { w: "바꿔", role: "stem", gloss: "change (바꾸다 + 어)" }
+  - { w: "주", role: "stem", gloss: "give = for me (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"이거 써도 돼요?":
+  - { w: "이거", role: "noun", gloss: "this thing" }
+  - { w: "써", role: "stem", gloss: "use (쓰다 + 어)" }
+  - { w: "도", role: "linker", gloss: "even if" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"제가 낼게요.":
+  - { w: "제", role: "noun", gloss: "I (humble)" }
+  - { w: "가", role: "subject", gloss: "doer" }
+  - { w: "낼게요", role: "stem", gloss: "I will pay (내다 + ㄹ게요)" }
+"우산 팔아요?":
+  - { w: "우산", role: "noun", gloss: "umbrella (雨傘)" }
+  - { w: "팔", role: "stem", gloss: "sell (팔다)" }
+  - { w: "아요", role: "ending", gloss: "polite present" }
+"입어 봐도 돼요?":
+  - { w: "입어", role: "stem", gloss: "wear (입다 + 어)" }
+  - { w: "봐", role: "stem", gloss: "try (보다 + 아)" }
+  - { w: "도", role: "linker", gloss: "even if" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"신어 봐도 돼요?":
+  - { w: "신어", role: "stem", gloss: "put on shoes (신다 + 어)" }
+  - { w: "봐", role: "stem", gloss: "try (보다 + 아)" }
+  - { w: "도", role: "linker", gloss: "even if" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"좀 도와주세요.":
+  - { w: "좀", role: "adverb", gloss: "a bit (softener)" }
+  - { w: "도와주", role: "stem", gloss: "help (도와주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"뭐 좀 물어봐도 돼요?":
+  - { w: "뭐", role: "noun", gloss: "something" }
+  - { w: "좀", role: "adverb", gloss: "a bit (softener)" }
+  - { w: "물어봐", role: "stem", gloss: "ask (물어보다 + 아)" }
+  - { w: "도", role: "linker", gloss: "even if" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"이거 매워요?":
+  - { w: "이거", role: "noun", gloss: "this thing" }
+  - { w: "매워요", role: "stem", gloss: "is spicy (맵다 + 어요)" }
+"뜨거워요, 조심하세요.":
+  - { w: "뜨거워요", role: "stem", gloss: "is hot (뜨겁다 + 어요)" }
+  - { w: "조심", role: "noun", gloss: "care (操心)" }
+  - { w: "하세요", role: "stem", gloss: "please do (하다 + 세요)" }
+"오늘 너무 추워요.":
+  - { w: "오늘", role: "time", gloss: "today" }
+  - { w: "너무", role: "adverb", gloss: "so, too" }
+  - { w: "추워요", role: "stem", gloss: "is cold (춥다 + 어요)" }
+"괜찮아요?":
+  - { w: "괜찮", role: "stem", gloss: "be fine (괜찮다)" }
+  - { w: "아요", role: "ending", gloss: "polite present" }
+"너무 배고파요.":
+  - { w: "너무", role: "adverb", gloss: "so, too" }
+  - { w: "배고파요", role: "stem", gloss: "am hungry (배고프다 + 아요)" }
+"좀 피곤해요.":
+  - { w: "좀", role: "adverb", gloss: "a bit" }
+  - { w: "피곤", role: "noun", gloss: "tiredness (疲困)" }
+  - { w: "해요", role: "stem", gloss: "am (하다 + 여요)" }
+"여기가 아파요.":
+  - { w: "여기", role: "place", gloss: "here" }
+  - { w: "가", role: "subject", gloss: "the thing that hurts" }
+  - { w: "아파요", role: "stem", gloss: "hurts (아프다 + 아요)" }
+"이번 역은 명동입니다.":
+  - { w: "이번", role: "other", gloss: "this (coming)" }
+  - { w: "역", role: "noun", gloss: "station (驛)" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "명동", role: "noun", gloss: "Myeongdong" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"문이 닫힙니다.":
+  - { w: "문", role: "noun", gloss: "door (門)" }
+  - { w: "이", role: "subject", gloss: "doer" }
+  - { w: "닫힙니다", role: "stem", gloss: "is closing (닫히다 + ㅂ니다, formal)" }
+"어디 가세요?":
+  - { w: "어디", role: "question", gloss: "where" }
+  - { w: "가", role: "stem", gloss: "go (가다)" }
+  - { w: "세요", role: "ending", gloss: "respectful question" }
+"포장해 드릴까요?":
+  - { w: "포장", role: "noun", gloss: "packing to go (包裝)" }
+  - { w: "해", role: "stem", gloss: "do (하다)" }
+  - { w: "드릴까요", role: "stem", gloss: "shall I, for you (드리다 + ㄹ까요)" }
+"사진 찍어 드릴까요?":
+  - { w: "사진", role: "noun", gloss: "photo (寫眞)" }
+  - { w: "찍어", role: "stem", gloss: "take (찍다 + 어)" }
+  - { w: "드릴까요", role: "stem", gloss: "shall I, for you (드리다 + ㄹ까요)" }
+"바로 해 드릴게요.":
+  - { w: "바로", role: "adverb", gloss: "right away" }
+  - { w: "해", role: "stem", gloss: "do (하다)" }
+  - { w: "드릴게요", role: "stem", gloss: "I will, for you (드리다 + ㄹ게요)" }
+"봉투에 넣어 드릴게요.":
+  - { w: "봉투", role: "noun", gloss: "bag (封套)" }
+  - { w: "에", role: "place", gloss: "into" }
+  - { w: "넣어", role: "stem", gloss: "put in (넣다 + 어)" }
+  - { w: "드릴게요", role: "stem", gloss: "I will, for you (드리다 + ㄹ게요)" }
+"금방 갖다 드릴게요.":
+  - { w: "금방", role: "adverb", gloss: "in a moment" }
+  - { w: "갖다", role: "stem", gloss: "bring (가져다, shortened)" }
+  - { w: "드릴게요", role: "stem", gloss: "I will, for you (드리다 + ㄹ게요)" }
+"여기 앉아도 돼요.":
+  - { w: "여기", role: "place", gloss: "here" }
+  - { w: "앉아", role: "stem", gloss: "sit (앉다 + 아)" }
+  - { w: "도", role: "linker", gloss: "even if" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"사진 찍어도 돼요.":
+  - { w: "사진", role: "noun", gloss: "photo (寫眞)" }
+  - { w: "찍어", role: "stem", gloss: "take (찍다 + 어)" }
+  - { w: "도", role: "linker", gloss: "even if" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"들어가도 돼요.":
+  - { w: "들어가", role: "stem", gloss: "go in (들어가다)" }
+  - { w: "도", role: "linker", gloss: "even if" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"여기에서 사진 찍으면 안 돼요.":
+  - { w: "여기", role: "place", gloss: "here" }
+  - { w: "에서", role: "place", gloss: "at" }
+  - { w: "사진", role: "noun", gloss: "photo (寫眞)" }
+  - { w: "찍", role: "stem", gloss: "take (찍다)" }
+  - { w: "으면", role: "linker", gloss: "if" }
+  - { w: "안", role: "negation", gloss: "not" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"들어가면 안 돼요.":
+  - { w: "들어가", role: "stem", gloss: "go in (들어가다)" }
+  - { w: "면", role: "linker", gloss: "if" }
+  - { w: "안", role: "negation", gloss: "not" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"지금은 안 돼요.":
+  - { w: "지금", role: "time", gloss: "now" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "안", role: "negation", gloss: "not" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"카드로 계산할 수 있어요.":
+  - { w: "카드", role: "noun", gloss: "card" }
+  - { w: "로", role: "other", gloss: "by" }
+  - { w: "계산", role: "noun", gloss: "paying (計算)" }
+  - { w: "할", role: "stem", gloss: "to do (하다 + ㄹ)" }
+  - { w: "수", role: "noun", gloss: "way, means" }
+  - { w: "있", role: "stem", gloss: "exist, have (있다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"짐을 맡길 수 있어요.":
+  - { w: "짐", role: "noun", gloss: "luggage" }
+  - { w: "을", role: "object", gloss: "acted on" }
+  - { w: "맡길", role: "stem", gloss: "to leave with someone (맡기다 + ㄹ)" }
+  - { w: "수", role: "noun", gloss: "way, means" }
+  - { w: "있", role: "stem", gloss: "exist, have (있다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"한국어를 조금 할 수 있어요.":
+  - { w: "한국어", role: "noun", gloss: "Korean" }
+  - { w: "를", role: "object", gloss: "acted on" }
+  - { w: "조금", role: "adverb", gloss: "a little" }
+  - { w: "할", role: "stem", gloss: "to do (하다 + ㄹ)" }
+  - { w: "수", role: "noun", gloss: "way, means" }
+  - { w: "있", role: "stem", gloss: "exist, have (있다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"지금은 들어갈 수 없어요.":
+  - { w: "지금", role: "time", gloss: "now" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "들어갈", role: "stem", gloss: "to go in (들어가다 + ㄹ)" }
+  - { w: "수", role: "noun", gloss: "way, means" }
+  - { w: "없", role: "stem", gloss: "not exist (없다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"매운 음식을 못 먹어요.":
+  - { w: "매운", role: "other", gloss: "spicy (맵다 + 은)" }
+  - { w: "음식", role: "noun", gloss: "food (飮食)" }
+  - { w: "을", role: "object", gloss: "acted on" }
+  - { w: "못", role: "negation", gloss: "cannot" }
+  - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"오늘은 못 가요.":
+  - { w: "오늘", role: "time", gloss: "today" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "못", role: "negation", gloss: "cannot" }
+  - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+"여기에서 갈아타야 돼요.":
+  - { w: "여기", role: "place", gloss: "here" }
+  - { w: "에서", role: "place", gloss: "at" }
+  - { w: "갈아타", role: "stem", gloss: "transfer (갈아타다 + 아)" }
+  - { w: "야", role: "linker", gloss: "only if" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"신발을 벗어야 돼요.":
+  - { w: "신발", role: "noun", gloss: "shoes" }
+  - { w: "을", role: "object", gloss: "acted on" }
+  - { w: "벗어", role: "stem", gloss: "take off (벗다 + 어)" }
+  - { w: "야", role: "linker", gloss: "only if" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"십 분 기다려야 돼요.":
+  - { w: "십", role: "noun", gloss: "ten" }
+  - { w: "분", role: "noun", gloss: "minutes" }
+  - { w: "기다려", role: "stem", gloss: "wait (기다리다 + 어)" }
+  - { w: "야", role: "linker", gloss: "only if" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"여기에 앉지 마세요.":
+  - { w: "여기", role: "place", gloss: "here" }
+  - { w: "에", role: "place", gloss: "at" }
+  - { w: "앉", role: "stem", gloss: "sit (앉다)" }
+  - { w: "지", role: "linker", gloss: "(joins to 마세요)" }
+  - { w: "마세요", role: "stem", gloss: "please do not (말다 + 세요)" }
+"만지지 마세요.":
+  - { w: "만지", role: "stem", gloss: "touch (만지다)" }
+  - { w: "지", role: "linker", gloss: "(joins to 마세요)" }
+  - { w: "마세요", role: "stem", gloss: "please do not (말다 + 세요)" }
+"걱정하지 마세요.":
+  - { w: "걱정", role: "noun", gloss: "worry" }
+  - { w: "하", role: "stem", gloss: "do (하다)" }
+  - { w: "지", role: "linker", gloss: "(joins to 마세요)" }
+  - { w: "마세요", role: "stem", gloss: "please do not (말다 + 세요)" }
+"내일 명동에 갈 거예요.":
+  - { w: "내일", role: "time", gloss: "tomorrow" }
+  - { w: "명동", role: "noun", gloss: "Myeongdong" }
+  - { w: "에", role: "place", gloss: "to" }
+  - { w: "갈", role: "stem", gloss: "to go (가다 + ㄹ)" }
+  - { w: "거", role: "noun", gloss: "thing" }
+  - { w: "예요", role: "ending", gloss: "is" }
+"곧 올 거예요.":
+  - { w: "곧", role: "adverb", gloss: "soon" }
+  - { w: "올", role: "stem", gloss: "to come (오다 + ㄹ)" }
+  - { w: "거", role: "noun", gloss: "thing" }
+  - { w: "예요", role: "ending", gloss: "is" }
+"주말에 친구를 만날 거예요.":
+  - { w: "주말", role: "time", gloss: "weekend" }
+  - { w: "에", role: "time", gloss: "at" }
+  - { w: "친구", role: "noun", gloss: "friend" }
+  - { w: "를", role: "object", gloss: "acted on" }
+  - { w: "만날", role: "stem", gloss: "to meet (만나다 + ㄹ)" }
+  - { w: "거", role: "noun", gloss: "thing" }
+  - { w: "예요", role: "ending", gloss: "is" }
+"제가 할게요.":
+  - { w: "제", role: "noun", gloss: "I (humble)" }
+  - { w: "가", role: "subject", gloss: "doer" }
+  - { w: "할게요", role: "stem", gloss: "I will do (하다 + ㄹ게요)" }
+"먹고 갈게요.":
+  - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+  - { w: "고", role: "linker", gloss: "and then" }
+  - { w: "갈게요", role: "stem", gloss: "I will go (가다 + ㄹ게요)" }
+"나중에 전화할게요.":
+  - { w: "나중", role: "time", gloss: "later" }
+  - { w: "에", role: "time", gloss: "at" }
+  - { w: "전화", role: "noun", gloss: "phone call" }
+  - { w: "할게요", role: "stem", gloss: "I will do (하다 + ㄹ게요)" }
+"이거 먹고 싶어요.":
+  - { w: "이거", role: "noun", gloss: "this thing" }
+  - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+  - { w: "고", role: "linker", gloss: "(joins to 싶어요)" }
+  - { w: "싶", role: "stem", gloss: "want (싶다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"명동에 가고 싶어요.":
+  - { w: "명동", role: "noun", gloss: "Myeongdong" }
+  - { w: "에", role: "place", gloss: "to" }
+  - { w: "가", role: "stem", gloss: "go (가다)" }
+  - { w: "고", role: "linker", gloss: "(joins to 싶어요)" }
+  - { w: "싶", role: "stem", gloss: "want (싶다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"좀 쉬고 싶어요.":
+  - { w: "좀", role: "adverb", gloss: "a bit" }
+  - { w: "쉬", role: "stem", gloss: "rest (쉬다)" }
+  - { w: "고", role: "linker", gloss: "(joins to 싶어요)" }
+  - { w: "싶", role: "stem", gloss: "want (싶다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"밥을 먹고 커피를 마셔요.":
+  - { w: "밥", role: "noun", gloss: "meal" }
+  - { w: "을", role: "object", gloss: "acted on" }
+  - { w: "먹", role: "stem", gloss: "eat (먹다)" }
+  - { w: "고", role: "linker", gloss: "and then" }
+  - { w: "커피", role: "noun", gloss: "coffee" }
+  - { w: "를", role: "object", gloss: "acted on" }
+  - { w: "마셔요", role: "stem", gloss: "drink (마시다 + 어요)" }
+"이건 싸고 맛있어요.":
+  - { w: "이건", role: "noun", gloss: "this (이것은)" }
+  - { w: "싸", role: "stem", gloss: "be cheap (싸다)" }
+  - { w: "고", role: "linker", gloss: "and" }
+  - { w: "맛있", role: "stem", gloss: "be tasty (맛있다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"배가 고파서 식당에 가요.":
+  - { w: "배", role: "noun", gloss: "stomach" }
+  - { w: "가", role: "subject", gloss: "doer" }
+  - { w: "고파서", role: "stem", gloss: "hungry, so (고프다 + 아서)" }
+  - { w: "식당", role: "noun", gloss: "restaurant" }
+  - { w: "에", role: "place", gloss: "to" }
+  - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+"비싸서 안 사요.":
+  - { w: "비싸서", role: "stem", gloss: "expensive, so (비싸다 + 아서)" }
+  - { w: "안", role: "negation", gloss: "not" }
+  - { w: "사요", role: "stem", gloss: "buy (사다 + 아요)" }
+"추우니까 안으로 들어오세요.":
+  - { w: "추우니까", role: "stem", gloss: "cold, so (춥다 + 으니까)" }
+  - { w: "안", role: "noun", gloss: "inside" }
+  - { w: "으로", role: "place", gloss: "toward" }
+  - { w: "들어오", role: "stem", gloss: "come in (들어오다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"시간 있으면 같이 가요.":
+  - { w: "시간", role: "noun", gloss: "time" }
+  - { w: "있", role: "stem", gloss: "have (있다)" }
+  - { w: "으면", role: "linker", gloss: "if" }
+  - { w: "같이", role: "adverb", gloss: "together" }
+  - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+"비가 오면 안 가요.":
+  - { w: "비", role: "noun", gloss: "rain" }
+  - { w: "가", role: "subject", gloss: "doer" }
+  - { w: "오", role: "stem", gloss: "come (오다)" }
+  - { w: "면", role: "linker", gloss: "if" }
+  - { w: "안", role: "negation", gloss: "not" }
+  - { w: "가요", role: "stem", gloss: "go (가다 + 아요)" }
+"오른쪽으로 가면 은행이 있어요.":
+  - { w: "오른쪽", role: "noun", gloss: "right side" }
+  - { w: "으로", role: "place", gloss: "toward" }
+  - { w: "가", role: "stem", gloss: "go (가다)" }
+  - { w: "면", role: "linker", gloss: "if" }
+  - { w: "은행", role: "noun", gloss: "bank" }
+  - { w: "이", role: "subject", gloss: "doer" }
+  - { w: "있", role: "stem", gloss: "exist, have (있다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"맛있는데 좀 매워요.":
+  - { w: "맛있", role: "stem", gloss: "be tasty (맛있다)" }
+  - { w: "는데", role: "linker", gloss: "but" }
+  - { w: "좀", role: "adverb", gloss: "a bit" }
+  - { w: "매워요", role: "stem", gloss: "is spicy (맵다 + 어요)" }
+"비싼데 맛있어요.":
+  - { w: "비싼데", role: "stem", gloss: "expensive, but (비싸다 + ㄴ데)" }
+  - { w: "맛있", role: "stem", gloss: "be tasty (맛있다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"미세요":
+  - { w: "미", role: "stem", gloss: "push (밀다, ㄹ drops)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"당기세요":
+  - { w: "당기", role: "stem", gloss: "pull (당기다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"처음으로":
+  - { w: "처음", role: "noun", gloss: "beginning" }
+  - { w: "으로", role: "place", gloss: "to" }
+"장바구니":
+  - { w: "장", role: "noun", gloss: "market" }
+  - { w: "바구니", role: "noun", gloss: "basket" }
+"타는 곳":
+  - { w: "타", role: "stem", gloss: "ride (타다)" }
+  - { w: "는", role: "other", gloss: "where one does" }
+  - { w: "곳", role: "noun", gloss: "place" }
+"나가는 곳":
+  - { w: "나가", role: "stem", gloss: "go out (나가다)" }
+  - { w: "는", role: "other", gloss: "where one does" }
+  - { w: "곳", role: "noun", gloss: "place" }
+"갈아타는 곳":
+  - { w: "갈아타", role: "stem", gloss: "transfer (갈아타다)" }
+  - { w: "는", role: "other", gloss: "where one does" }
+  - { w: "곳", role: "noun", gloss: "place" }
+"교통카드":
+  - { w: "교", role: "noun", gloss: "交 cross" }
+  - { w: "통", role: "noun", gloss: "通 pass through" }
+  - { w: "카드", role: "noun", gloss: "card" }
+"1인분":
+  - { w: "1", role: "noun", gloss: "一 one" }
+  - { w: "인", role: "noun", gloss: "人 person" }
+  - { w: "분", role: "noun", gloss: "分 portion" }
+"매운맛":
+  - { w: "매운", role: "other", gloss: "spicy (맵다 + 은)" }
+  - { w: "맛", role: "noun", gloss: "flavour" }
+"순한맛":
+  - { w: "순한", role: "other", gloss: "mild (순하다 + ㄴ)" }
+  - { w: "맛", role: "noun", gloss: "flavour" }
+"공기밥":
+  - { w: "공기", role: "noun", gloss: "bowl" }
+  - { w: "밥", role: "noun", gloss: "rice" }
+"물은 셀프":
+  - { w: "물", role: "noun", gloss: "water" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "셀프", role: "noun", gloss: "self" }
+"매장":
+  - { w: "매", role: "noun", gloss: "賣 sell" }
+  - { w: "장", role: "noun", gloss: "場 place" }
+"포장":
+  - { w: "포", role: "noun", gloss: "包 wrap" }
+  - { w: "장", role: "noun", gloss: "裝 pack" }
+"주문":
+  - { w: "주", role: "noun", gloss: "注 focus on" }
+  - { w: "문", role: "noun", gloss: "文 writing" }
+"선택":
+  - { w: "선", role: "noun", gloss: "選 choose" }
+  - { w: "택", role: "noun", gloss: "擇 pick" }
+"수량":
+  - { w: "수", role: "noun", gloss: "數 number" }
+  - { w: "량", role: "noun", gloss: "量 amount" }
+"추가":
+  - { w: "추", role: "noun", gloss: "追 follow on" }
+  - { w: "가", role: "noun", gloss: "加 add" }
+"이전":
+  - { w: "이", role: "noun", gloss: "以 from" }
+  - { w: "전", role: "noun", gloss: "前 before" }
+"확인":
+  - { w: "확", role: "noun", gloss: "確 firm" }
+  - { w: "인", role: "noun", gloss: "認 recognise" }
+"취소":
+  - { w: "취", role: "noun", gloss: "取 take" }
+  - { w: "소", role: "noun", gloss: "消 erase" }
+"결제":
+  - { w: "결", role: "noun", gloss: "決 settle" }
+  - { w: "제", role: "noun", gloss: "濟 complete" }
+"현금":
+  - { w: "현", role: "noun", gloss: "現 present" }
+  - { w: "금", role: "noun", gloss: "金 money" }
+"품절":
+  - { w: "품", role: "noun", gloss: "品 goods" }
+  - { w: "절", role: "noun", gloss: "切 cut off" }
+"입구":
+  - { w: "입", role: "noun", gloss: "入 enter" }
+  - { w: "구", role: "noun", gloss: "口 opening" }
+"출구":
+  - { w: "출", role: "noun", gloss: "出 go out" }
+  - { w: "구", role: "noun", gloss: "口 opening" }
+"비상구":
+  - { w: "비", role: "noun", gloss: "非 not" }
+  - { w: "상", role: "noun", gloss: "常 usual" }
+  - { w: "구", role: "noun", gloss: "口 opening" }
+"영업 중":
+  - { w: "영", role: "noun", gloss: "營 run" }
+  - { w: "업", role: "noun", gloss: "業 business" }
+  - { w: "중", role: "noun", gloss: "中 in the middle of" }
+"준비 중":
+  - { w: "준", role: "noun", gloss: "準 prepare" }
+  - { w: "비", role: "noun", gloss: "備 make ready" }
+  - { w: "중", role: "noun", gloss: "中 in the middle of" }
+"휴무":
+  - { w: "휴", role: "noun", gloss: "休 rest" }
+  - { w: "무", role: "noun", gloss: "務 duty" }
+"사용 중":
+  - { w: "사", role: "noun", gloss: "使 use" }
+  - { w: "용", role: "noun", gloss: "用 use" }
+  - { w: "중", role: "noun", gloss: "中 in the middle of" }
+"고장":
+  - { w: "고", role: "noun", gloss: "故 mishap" }
+  - { w: "장", role: "noun", gloss: "障 hindrance" }
+"금연":
+  - { w: "금", role: "noun", gloss: "禁 forbid" }
+  - { w: "연", role: "noun", gloss: "煙 smoke" }
+"출입 금지":
+  - { w: "출", role: "noun", gloss: "出 go out" }
+  - { w: "입", role: "noun", gloss: "入 enter" }
+  - { w: "금", role: "noun", gloss: "禁 forbid" }
+  - { w: "지", role: "noun", gloss: "止 stop" }
+"주의":
+  - { w: "주", role: "noun", gloss: "注 focus on" }
+  - { w: "의", role: "noun", gloss: "意 mind" }
+"화장실":
+  - { w: "화", role: "noun", gloss: "化 transform" }
+  - { w: "장", role: "noun", gloss: "粧 adorn" }
+  - { w: "실", role: "noun", gloss: "室 room" }
+"남 / 여":
+  - { w: "남", role: "noun", gloss: "男 man" }
+  - { w: "여", role: "noun", gloss: "女 woman" }
+"계산대":
+  - { w: "계", role: "noun", gloss: "計 count" }
+  - { w: "산", role: "noun", gloss: "算 calculate" }
+  - { w: "대", role: "noun", gloss: "臺 counter" }
+"무료":
+  - { w: "무", role: "noun", gloss: "無 without" }
+  - { w: "료", role: "noun", gloss: "料 fee" }
+"할인":
+  - { w: "할", role: "noun", gloss: "割 cut" }
+  - { w: "인", role: "noun", gloss: "引 pull" }
+"환승":
+  - { w: "환", role: "noun", gloss: "換 change" }
+  - { w: "승", role: "noun", gloss: "乘 ride" }
+"방면":
+  - { w: "방", role: "noun", gloss: "方 direction" }
+  - { w: "면", role: "noun", gloss: "面 side" }
+"승강장":
+  - { w: "승", role: "noun", gloss: "乘 ride" }
+  - { w: "강", role: "noun", gloss: "降 get down" }
+  - { w: "장", role: "noun", gloss: "場 place" }
+"충전":
+  - { w: "충", role: "noun", gloss: "充 fill" }
+  - { w: "전", role: "noun", gloss: "塡 fill in" }
+"소 / 중 / 대":
+  - { w: "소", role: "noun", gloss: "小 small" }
+  - { w: "중", role: "noun", gloss: "中 in the middle of" }
+  - { w: "대", role: "noun", gloss: "大 big" }
+"선불":
+  - { w: "선", role: "noun", gloss: "先 first" }
+  - { w: "불", role: "noun", gloss: "拂 pay" }
+"후불":
+  - { w: "후", role: "noun", gloss: "後 after" }
+  - { w: "불", role: "noun", gloss: "拂 pay" }
+"포장 가능":
+  - { w: "포", role: "noun", gloss: "包 wrap" }
+  - { w: "장", role: "noun", gloss: "裝 pack" }
+  - { w: "가", role: "noun", gloss: "可 can" }
+  - { w: "능", role: "noun", gloss: "能 able" }

@@ -354,6 +354,8 @@
       (L.joins || []).forEach(function (j) { check(L.id, j.from, j.from_parts); check(L.id, j.to, j.to_parts); });
       (L.grammar || []).forEach(function (g) { (g.examples || []).forEach(function (ex) { check(L.id, ex.ko, ex.parts); }); });
     });
+    var tb = window.KOREAN_TRAVEL_BUILT || {};
+    Object.keys(tb).forEach(function (k) { check('travel-built', k, tb[k]); });
   })();
 
   var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -2278,7 +2280,8 @@
             h('div', { class: 'k-note' }, q.en),
             ok ? null : h('div', { class: 'k-note k-marker-miss' }, 'You picked "' + EAR_ENDINGS.filter(function (E) { return E.id === d.picked; })[0].means + '".'),
             h('div', { class: 'k-answer', lang: 'ko', style: 'font-size:22px' }, q.E.form),
-            h('div', { class: 'k-note' }, q.E.means.replace(/…$/, '').replace(/([^?])$/, '$1.') + ' ' + q.E.tip))
+            h('div', { class: 'k-note' }, q.E.means.replace(/…$/, '').replace(/([^?])$/, '$1.') + ' ' + q.E.tip),
+            breakdown(q.ko, tBuilt(q.ko)))
             : h('div', { class: 'k-hint' }, 'What is the ending doing?')),
         done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { eeNext(); render(); } }, 'Next')
           : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:1fr 1fr' }, q.choices.map(function (c) {
@@ -2290,11 +2293,14 @@
         h('div', { class: 'k-examples k-read-lines' }, EAR_ENDINGS.map(function (E) {
           return h('div', { class: 'k-ex' },
             h('div', { class: 'k-ex-ko', lang: 'ko' }, h('b', null, E.form)), h('small', null, E.means.replace(/…$/, '').replace(/([^?])$/, '$1.') + ' ' + E.tip),
-            E.s.map(function (s) { return h('div', { class: 'k-ex-ko', lang: 'ko', style: 'margin-top:4px' }, markText(s[0], [s[2]]), speakBtn(s[0], 'k-speak inline'), h('small', { style: 'display:block' }, s[1])); }));
+            E.s.map(function (s) { return h('div', { class: 'k-ex-ko', lang: 'ko', style: 'margin-top:4px' }, markText(s[0], [s[2]]), speakBtn(s[0], 'k-speak inline'), h('small', { style: 'display:block' }, s[1])); }),
+            builtToggle(E.s.map(function (s) { return { label: s[0], ko: s[0], parts: tBuilt(s[0]) }; })));
         }))));
   }
   // Travel tab (Jalyn asked, 17 Dec 2026, before a month in Seoul): a phrasebook from
   // content/korean/travel.yaml. "Test me" hides the Korean until a phrase is tapped.
+  // Breakdowns for the Travel tab's sentences, keyed by the sentence (content/korean/travel-built.yaml).
+  function tBuilt(ko) { return (window.KOREAN_TRAVEL_BUILT || {})[ko] || null; }
   function renderTravel() {
     var t = travel, verbs = t.view === 'verbs', till = t.view === 'till', signs = t.view === 'signs',
       list = (verbs ? window.KOREAN_TRAVEL_VERBS : till ? window.KOREAN_TRAVEL_TILL : signs ? window.KOREAN_TRAVEL_SIGNS : window.KOREAN_TRAVEL) || [];
@@ -2326,6 +2332,7 @@
               x.say ? h('div', { class: 'k-tverb-line' },
                 h('div', { class: 'k-muted', style: 'font-size:13px' }, 'You say'),
                 x.say.map(function (a) { return h('div', { style: 'margin-top:2px' }, h('span', { class: 'k-ex-ko k-new', lang: 'ko' }, a.ko), speakBtn(a.ko, 'k-speak inline'), h('small', { style: 'margin-left:4px' }, a.en)); })) : null,
+              builtToggle([{ label: 'They say', ko: x.ko, parts: tBuilt(x.ko) }].concat((x.say || []).map(function (a) { return { label: 'You say', ko: a.ko, parts: tBuilt(a.ko) }; }))),
               x.note ? h('div', { class: 'k-note', lang: 'ko' }, x.note) : null]
               : h('div', { class: 'k-row', style: 'justify-content:space-between;align-items:center' },
                 h('button', { class: 'k-btn small', onclick: function () { speak(x.ko); } }, '🔊 Hear it'),
@@ -2337,6 +2344,7 @@
               h('span', { class: 'k-tverb-ko', lang: 'ko' }, x.ko), speakBtn(x.ko.replace(/\s*\/\s*/g, ', '), 'k-speak inline'),
               shown ? h('span', { class: 'k-tverb-en' }, x.en) : h('span', { class: 'k-tverb-en k-muted' }, 'tap to check')),
             shown && (x.hanja || x.book) ? h('div', { class: 'k-muted', style: 'font-size:14px' }, [x.hanja, x.book ? 'in the book' : null].filter(Boolean).join(' · ')) : null,
+            shown ? breakdown(x.ko, tBuilt(x.ko)) : null,
             shown && x.note ? h('div', { class: 'k-note', lang: 'ko', style: 'margin-top:4px' }, x.note) : null)];
         }) : verbs ? list.map(function (x, i) {
           var shown = !t.hide || t.open[i];
@@ -2349,6 +2357,7 @@
               x.line ? h('div', { class: 'k-tverb-line' },
                 h('span', { class: 'k-ex-ko', lang: 'ko' }, markText(x.line, tvMark(x) ? [tvMark(x)] : [])), speakBtn(x.line, 'k-speak inline'),
                 h('small', { style: 'display:block' }, x.line_en)) : null,
+              x.line ? builtToggle([{ ko: x.line, parts: tBuilt(x.line) }]) : null,
               x.note ? h('div', { class: 'k-note', lang: 'ko' }, x.note) : null]
               : h('div', { class: 'k-row', style: 'justify-content:space-between;align-items:center' },
                 h('button', { class: 'k-btn small', onclick: function () { speak(x.ko); } }, '🔊 Hear it'),
