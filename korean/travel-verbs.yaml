@@ -1,0 +1,40 @@
+# "Verbs you'll hear" on the Travel tab (Jalyn asked, 19 Dec 2026): everyday verbs and describing words for
+# Seoul, chosen and written by Claude. Outside the textbook unless `book: true` (the word is in a unit's
+# vocabulary). Never review cards. { group, ko (the 요 form), dict, en, line?, line_en?, note?, sound?, book? }
+- { group: "Said to you in shops and cafés", ko: "드세요", dict: "드시다", en: "to eat / drink (respectful)", line: "드시고 가세요?", line_en: "Are you eating here?", note: "The respectful stand-in for 먹다 and 마시다 when staff talk about you. About yourself you still say 먹어요." }
+- { group: "Said to you in shops and cafés", ko: "가져가요", dict: "가져가다", en: "to take away", line: "가져가세요?", line_en: "Is it to go?" }
+- { group: "Said to you in shops and cafés", ko: "찾아요", dict: "찾다", en: "to look for", sound: "차자요", line: "뭐 찾으세요?", line_en: "What are you looking for?" }
+- { group: "Said to you in shops and cafés", ko: "필요해요", dict: "필요하다", en: "to need", sound: "피료해요", line: "봉투 필요하세요?", line_en: "Do you need a bag?" }
+- { group: "Said to you in shops and cafés", ko: "기다려요", dict: "기다리다", en: "to wait", book: true, line: "잠시만 기다려 주세요.", line_en: "Please wait a moment." }
+- { group: "Said to you in shops and cafés", ko: "앉아요", dict: "앉다", en: "to sit down", sound: "안자요", book: true, line: "여기 앉으세요.", line_en: "Please sit here." }
+- { group: "Said to you in shops and cafés", ko: "꽂아요", dict: "꽂다", en: "to insert", sound: "꼬자요", line: "카드 꽂아 주세요.", line_en: "Please insert your card." }
+- { group: "Said to you in shops and cafés", ko: "찍어요", dict: "찍다", en: "to tap (a card), to take (a photo)", sound: "찌거요", line: "카드 찍어 주세요.", line_en: "Please tap your card." }
+- { group: "Said to you in shops and cafés", ko: "데워요", dict: "데우다", en: "to heat up", line: "데워 드릴까요?", line_en: "Shall I heat it up for you?", note: "The convenience-store question." }
+- { group: "Said to you in shops and cafés", ko: "넣어요", dict: "넣다", en: "to put in", sound: "너어요", line: "봉투에 넣어 드릴까요?", line_en: "Shall I put it in a bag for you?" }
+- { group: "Said to you in shops and cafés", ko: "나와요", dict: "나오다", en: "to come out", line: "음료 나왔습니다.", line_en: "Your drink is ready.", note: "Literally 'the drink has come out', in the formal -습니다 style." }
+- { group: "Said to you in shops and cafés", ko: "돼요", dict: "되다", en: "to work, to be OK", line: "안 돼요.", line_en: "It can't be done. / Not allowed." }
+- { group: "Getting around", ko: "타요", dict: "타다", en: "to get on, to ride", book: true, line: "지하철을 타세요.", line_en: "Take the subway." }
+- { group: "Getting around", ko: "내려요", dict: "내리다", en: "to get off", line: "이번 역에서 내리세요.", line_en: "Get off at this station." }
+- { group: "Getting around", ko: "갈아타요", dict: "갈아타다", en: "to transfer", sound: "가라타요", line: "2호선으로 갈아타세요.", line_en: "Transfer to line 2." }
+- { group: "Getting around", ko: "열어요", dict: "열다", en: "to open", sound: "여러요", line: "몇 시에 열어요?", line_en: "What time do you open?" }
+- { group: "Getting around", ko: "닫아요", dict: "닫다", en: "to close", sound: "다다요", line: "출입문 닫습니다.", line_en: "The doors are closing.", note: "The subway announcement, in the formal style." }
+- { group: "Getting around", ko: "도착해요", dict: "도착하다", en: "to arrive", sound: "도차캐요", line: "곧 도착합니다.", line_en: "Arriving soon." }
+- { group: "Getting around", ko: "출발해요", dict: "출발하다", en: "to depart", line: "곧 출발합니다.", line_en: "Departing soon." }
+- { group: "Ones you will say yourself", ko: "알아요", dict: "알다", en: "to know", sound: "아라요", line: "네, 알아요.", line_en: "Yes, I know." }
+- { group: "Ones you will say yourself", ko: "몰라요", dict: "모르다", en: "to not know", line: "잘 몰라요.", line_en: "I don't really know.", note: "Irregular: 모르다 becomes 몰라요. Learn it as a whole word for now." }
+- { group: "Ones you will say yourself", ko: "시켜요", dict: "시키다", en: "to order (food)", line: "뭐 시킬까요?", line_en: "What shall we order?" }
+- { group: "Ones you will say yourself", ko: "바꿔요", dict: "바꾸다", en: "to change, to exchange", book: true, line: "이거 바꿔 주세요.", line_en: "Please change this for me." }
+- { group: "Ones you will say yourself", ko: "써요", dict: "쓰다", en: "to use", line: "이거 써도 돼요?", line_en: "May I use this?", note: "The book has 쓰다 only as 'to write'. Same word, same forms." }
+- { group: "Ones you will say yourself", ko: "내요", dict: "내다", en: "to pay", line: "제가 낼게요.", line_en: "I'll pay." }
+- { group: "Ones you will say yourself", ko: "팔아요", dict: "팔다", en: "to sell", sound: "파라요", line: "우산 팔아요?", line_en: "Do you sell umbrellas?" }
+- { group: "Ones you will say yourself", ko: "입어요", dict: "입다", en: "to wear (clothes)", sound: "이버요", book: true, line: "입어 봐도 돼요?", line_en: "May I try it on?" }
+- { group: "Ones you will say yourself", ko: "신어요", dict: "신다", en: "to wear (shoes)", sound: "시너요", line: "신어 봐도 돼요?", line_en: "May I try them on?" }
+- { group: "Ones you will say yourself", ko: "도와줘요", dict: "도와주다", en: "to help", line: "좀 도와주세요.", line_en: "Please help me." }
+- { group: "Ones you will say yourself", ko: "물어봐요", dict: "물어보다", en: "to ask", sound: "무러봐요", line: "뭐 좀 물어봐도 돼요?", line_en: "May I ask you something?" }
+- { group: "Describing words", ko: "매워요", dict: "맵다", en: "to be spicy", line: "이거 매워요?", line_en: "Is this spicy?", note: "Irregular: the ㅂ of 맵다 turns into 우, so 매워요. 추워요 and 뜨거워요 do the same." }
+- { group: "Describing words", ko: "뜨거워요", dict: "뜨겁다", en: "to be hot (to touch)", line: "뜨거워요, 조심하세요.", line_en: "It's hot, be careful." }
+- { group: "Describing words", ko: "추워요", dict: "춥다", en: "to be cold (weather)", line: "오늘 너무 추워요.", line_en: "It's so cold today." }
+- { group: "Describing words", ko: "괜찮아요", dict: "괜찮다", en: "to be fine, OK", sound: "괜차나요", line: "괜찮아요?", line_en: "Are you OK? / Is it OK?" }
+- { group: "Describing words", ko: "배고파요", dict: "배고프다", en: "to be hungry", line: "너무 배고파요.", line_en: "I'm so hungry." }
+- { group: "Describing words", ko: "피곤해요", dict: "피곤하다", en: "to be tired", line: "좀 피곤해요.", line_en: "I'm a bit tired." }
+- { group: "Describing words", ko: "아파요", dict: "아프다", en: "to hurt, to be sick", line: "여기가 아파요.", line_en: "It hurts here." }
