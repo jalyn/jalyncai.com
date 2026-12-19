@@ -2274,7 +2274,7 @@
             h('div', { class: 'k-note' }, q.en),
             ok ? null : h('div', { class: 'k-note k-marker-miss' }, 'You picked "' + EAR_ENDINGS.filter(function (E) { return E.id === d.picked; })[0].means + '".'),
             h('div', { class: 'k-answer', lang: 'ko', style: 'font-size:22px' }, q.E.form),
-            h('div', { class: 'k-note' }, q.E.means.replace(/…$/, '') + '. ' + q.E.tip))
+            h('div', { class: 'k-note' }, q.E.means.replace(/…$/, '').replace(/([^?])$/, '$1.') + ' ' + q.E.tip))
             : h('div', { class: 'k-hint' }, 'What is the ending doing?')),
         done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { eeNext(); render(); } }, 'Next')
           : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:1fr 1fr' }, q.choices.map(function (c) {
@@ -2285,7 +2285,7 @@
         h('summary', null, 'All ' + EAR_ENDINGS.length + ' endings'),
         h('div', { class: 'k-examples k-read-lines' }, EAR_ENDINGS.map(function (E) {
           return h('div', { class: 'k-ex' },
-            h('div', { class: 'k-ex-ko', lang: 'ko' }, h('b', null, E.form)), h('small', null, E.means.replace(/…$/, '') + '. ' + E.tip),
+            h('div', { class: 'k-ex-ko', lang: 'ko' }, h('b', null, E.form)), h('small', null, E.means.replace(/…$/, '').replace(/([^?])$/, '$1.') + ' ' + E.tip),
             E.s.map(function (s) { return h('div', { class: 'k-ex-ko', lang: 'ko', style: 'margin-top:4px' }, markText(s[0], [s[2]]), speakBtn(s[0], 'k-speak inline'), h('small', { style: 'display:block' }, s[1])); }));
         }))));
   }
