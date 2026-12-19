@@ -409,19 +409,21 @@
 
   // The open tab lives in the address (#drills/quick, #grammar/units, #lessons), so a refresh or a
   // bookmark comes back to it and the back button steps through tabs.
-  var DRILL_VIEWS = ['verbs', 'vlist', 'listen', 'markers', 'questions', 'numbers', 'dirs', 'quick', 'read', 'sbuild', 'test', 'endings'];
+  var DRILL_VIEWS = ['verbs', 'vlist', 'listen', 'markers', 'questions', 'numbers', 'dirs', 'quick', 'read', 'sbuild', 'test'];
   var travel = { view: 'phrases', hide: false, open: {} };
   function routeOf() {
     var tab = view === 'numbers' ? 'drills' : view;
     return view === 'review' ? '' : '#' + tab + (view === 'numbers' ? '/' + drillView : view === 'grammar' && grammarView !== 'ideas' ? '/' + grammarView : view === 'travel' && travel.view !== 'phrases' ? '/' + travel.view : '');
   }
   function readRoute() {
-    var m = String(location.hash || '').replace(/^#/, '').split('/'), tab = m[0] === 'drills' ? 'numbers' : m[0];
+    var m = String(location.hash || '').replace(/^#/, '').split('/');
+    if (m[0] === 'drills' && m[1] === 'endings') m[0] = 'travel';   // the drill's address before it moved to Travel
+    var tab = m[0] === 'drills' ? 'numbers' : m[0];
     if (['lessons', 'grammar', 'numbers', 'hangul', 'travel'].indexOf(tab) < 0) { view = 'review'; return; }
     view = tab;
     if (tab === 'numbers' && DRILL_VIEWS.indexOf(m[1]) >= 0) drillView = m[1];
     if (tab === 'grammar') grammarView = m[1] === 'units' ? 'units' : 'ideas';
-    if (tab === 'travel') travel.view = m[1] === 'verbs' ? 'verbs' : 'phrases';
+    if (tab === 'travel') travel.view = m[1] === 'verbs' || m[1] === 'endings' ? m[1] : 'phrases';
   }
   window.addEventListener('hashchange', function () {
     if (session || (location.hash || '') === routeOf()) return;
@@ -2296,11 +2298,13 @@
   function renderTravel() {
     var t = travel, verbs = t.view === 'verbs', list = (verbs ? window.KOREAN_TRAVEL_VERBS : window.KOREAN_TRAVEL) || [];
     function heading(x, i) { return x.group && (!i || list[i - 1].group !== x.group) ? h('h3', { class: 'k-travel-h' }, x.group) : null; }
+    var switcher = h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['verbs', 'Verbs you’ll hear'], ['endings', '👂 Endings']].map(function (m) {
+      return h('button', { class: 'k-btn small' + (t.view === m[0] ? ' primary' : ''), onclick: function () { t.view = m[0]; t.open = {}; render(); } }, m[1]);
+    }));
+    if (t.view === 'endings') return h('div', null, switcher, renderEndings());
     return h('div', null,
       h('div', { class: 'k-section' },
-        h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['verbs', 'Verbs you’ll hear']].map(function (m) {
-          return h('button', { class: 'k-btn' + (t.view === m[0] ? ' primary' : ''), onclick: function () { t.view = m[0]; t.open = {}; render(); } }, m[1]);
-        })),
+        switcher,
         h('h2', null, verbs ? 'Verbs you’ll hear' : 'Travel phrases'),
         h('p', { class: 'k-muted' }, verbs
           ? 'Everyday verbs in the form you will hear, each with a line it turns up in. Most are not in the textbook; the ones that are say so. Not part of daily review.'
@@ -2348,10 +2352,10 @@
   }
   function renderDrills() {
     return h('div', null,
-      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['test', '📝 Test prep'], ['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['endings', '👂 Endings'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire'], ['read', 'Read aloud'], ['sbuild', 'Build sentences']].map(function (t) {
+      h('div', { class: 'k-row', style: 'margin-bottom:16px' }, [['test', '📝 Test prep'], ['verbs', 'Verbs'], ['vlist', 'Verb list'], ['listen', 'Listening'], ['markers', 'Markers'], ['questions', 'Questions'], ['numbers', 'Numbers'], ['dirs', 'Directions'], ['quick', '⚡ Quick fire'], ['read', 'Read aloud'], ['sbuild', 'Build sentences']].map(function (t) {
         return h('button', { class: 'k-btn small' + (drillView === t[0] ? ' primary' : ''), onclick: function () { drillView = t[0]; render(); } }, t[1]);
       })),
-      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : drillView === 'read' ? renderRead() : drillView === 'sbuild' ? renderSentenceBuild() : drillView === 'test' ? renderTestPrep() : drillView === 'endings' ? renderEndings() : renderNumbers());
+      drillView === 'verbs' ? renderVerbDrill() : drillView === 'vlist' ? renderVerbList() : drillView === 'listen' ? renderListen() : drillView === 'markers' ? renderMarkers() : drillView === 'questions' ? renderQuestions() : drillView === 'dirs' ? renderDirections() : drillView === 'quick' ? renderQuick() : drillView === 'read' ? renderRead() : drillView === 'sbuild' ? renderSentenceBuild() : drillView === 'test' ? renderTestPrep() : renderNumbers());
   }
 
   // ---------- Questions ----------

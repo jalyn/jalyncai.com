@@ -43,9 +43,9 @@ and describing words from `content/korean/travel-verbs.yaml` (`{ group, ko, dict
 `ko` being the 요 form): each with audio, its dictionary form and a line it turns up in. "Test me" hides everything
 but the audio. Claude chose and wrote them; `book: true` marks a word that is in a unit's vocabulary. Never review cards.
 
-The Drills tab holds ten free drills generated in `app.js`, none part of daily review.
+The Drills tab holds nine free drills generated in `app.js`, none part of daily review.
 
-"Endings" (`#drills/endings`; Jalyn asked for it, 19 Dec 2026, to hear suffixes by ear in Seoul) plays a sentence
+"Endings" (the Travel tab's third view, `#travel/endings`, moved there from Drills at Jalyn's request; she asked for it, 19 Dec 2026, to hear suffixes by ear in Seoul) plays a sentence
 with the text hidden and asks what its ending is doing, from four choices. `EAR_ENDINGS` in `app.js` holds 17
 endings that Book 1 does NOT teach (formal -습니다, honorific questions, 드릴까요 / 드릴게요, permission and
 prohibition, can / can't, have to, don't, future, want to, and the joins 고, 아/어서, (으)면, 는데), each with two or
