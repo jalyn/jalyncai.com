@@ -38,6 +38,11 @@ saying which piece is outside the book. "Test me" hides the Korean until tapped.
 picks; the rest Claude chose and wrote at her request ("pull up helpful phrases"), so they are outside the book and
 labelled so. A heading is printed where `group` changes. They never become review cards. Add new ones inside their group.
 
+The Travel tab's second view, "Verbs you'll hear" (`#travel/verbs`; Jalyn asked, 19 Dec 2026), lists everyday verbs
+and describing words from `content/korean/travel-verbs.yaml` (`{ group, ko, dict, en, line?, line_en?, note?, sound?, book? }`,
+`ko` being the 요 form): each with audio, its dictionary form and a line it turns up in. "Test me" hides everything
+but the audio. Claude chose and wrote them; `book: true` marks a word that is in a unit's vocabulary. Never review cards.
+
 The Drills tab holds ten free drills generated in `app.js`, none part of daily review.
 
 "Endings" (`#drills/endings`; Jalyn asked for it, 19 Dec 2026, to hear suffixes by ear in Seoul) plays a sentence
