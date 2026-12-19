@@ -410,9 +410,10 @@
   // The open tab lives in the address (#drills/quick, #grammar/units, #lessons), so a refresh or a
   // bookmark comes back to it and the back button steps through tabs.
   var DRILL_VIEWS = ['verbs', 'vlist', 'listen', 'markers', 'questions', 'numbers', 'dirs', 'quick', 'read', 'sbuild', 'test', 'endings'];
+  var travel = { view: 'phrases', hide: false, open: {} };
   function routeOf() {
     var tab = view === 'numbers' ? 'drills' : view;
-    return view === 'review' ? '' : '#' + tab + (view === 'numbers' ? '/' + drillView : view === 'grammar' && grammarView !== 'ideas' ? '/' + grammarView : '');
+    return view === 'review' ? '' : '#' + tab + (view === 'numbers' ? '/' + drillView : view === 'grammar' && grammarView !== 'ideas' ? '/' + grammarView : view === 'travel' && travel.view !== 'phrases' ? '/' + travel.view : '');
   }
   function readRoute() {
     var m = String(location.hash || '').replace(/^#/, '').split('/'), tab = m[0] === 'drills' ? 'numbers' : m[0];
@@ -420,6 +421,7 @@
     view = tab;
     if (tab === 'numbers' && DRILL_VIEWS.indexOf(m[1]) >= 0) drillView = m[1];
     if (tab === 'grammar') grammarView = m[1] === 'units' ? 'units' : 'ideas';
+    if (tab === 'travel') travel.view = m[1] === 'verbs' ? 'verbs' : 'phrases';
   }
   window.addEventListener('hashchange', function () {
     if (session || (location.hash || '') === routeOf()) return;
@@ -2291,19 +2293,39 @@
   }
   // Travel tab (Jalyn asked, 17 Dec 2026, before a month in Seoul): a phrasebook from
   // content/korean/travel.yaml. "Test me" hides the Korean until a phrase is tapped.
-  var travel = { hide: false, open: {} };
   function renderTravel() {
-    var list = window.KOREAN_TRAVEL || [], t = travel;
+    var t = travel, verbs = t.view === 'verbs', list = (verbs ? window.KOREAN_TRAVEL_VERBS : window.KOREAN_TRAVEL) || [];
+    function heading(x, i) { return x.group && (!i || list[i - 1].group !== x.group) ? h('h3', { class: 'k-travel-h' }, x.group) : null; }
     return h('div', null,
       h('div', { class: 'k-section' },
-        h('h2', null, 'Travel phrases'),
-        h('p', { class: 'k-muted' }, 'Phrases for the trip. They are not from the textbook, so each one says what is new in it and which pattern you already know. Not part of daily review.'),
-        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [[false, 'Phrasebook'], [true, 'Test me']].map(function (m) {
+        h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['verbs', 'Verbs you’ll hear']].map(function (m) {
+          return h('button', { class: 'k-btn' + (t.view === m[0] ? ' primary' : ''), onclick: function () { t.view = m[0]; t.open = {}; render(); } }, m[1]);
+        })),
+        h('h2', null, verbs ? 'Verbs you’ll hear' : 'Travel phrases'),
+        h('p', { class: 'k-muted' }, verbs
+          ? 'Everyday verbs in the form you will hear, each with a line it turns up in. Most are not in the textbook; the ones that are say so. Not part of daily review.'
+          : 'Phrases for the trip. They are not from the textbook, so each one says what is new in it and which pattern you already know. Not part of daily review.'),
+        h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [[false, verbs ? 'List' : 'Phrasebook'], [true, 'Test me']].map(function (m) {
           return h('button', { class: 'k-btn small' + (t.hide === m[0] ? ' primary' : ''), onclick: function () { t.hide = m[0]; t.open = {}; render(); } }, m[1]);
         })),
-        !list.length ? h('p', { class: 'k-muted' }, 'No phrases yet.') : list.map(function (x, i) {
-          var shown = !t.hide || t.open[i], head = x.group && (!i || list[i - 1].group !== x.group) ? h('h3', { class: 'k-travel-h' }, x.group) : null;
-          return [head, h('div', { class: 'k-card k-travel' },
+        !list.length ? h('p', { class: 'k-muted' }, 'Nothing here yet.') : verbs ? list.map(function (x, i) {
+          var shown = !t.hide || t.open[i];
+          return [heading(x, i), h('div', { class: 'k-card k-tverb' },
+            shown ? [
+              h('div', { class: 'k-tverb-top' },
+                h('span', { class: 'k-tverb-ko', lang: 'ko' }, x.ko), speakBtn(x.ko, 'k-speak inline'),
+                h('span', { class: 'k-tverb-en' }, x.en.replace(/^to /, ''))),
+              h('div', { class: 'k-muted', lang: 'ko', style: 'font-size:14px' }, 'from ' + x.dict + (x.sound ? ' · sounds like ' + x.sound : '') + (x.book ? ' · in the book' : '')),
+              x.line ? h('div', { class: 'k-tverb-line' },
+                h('span', { class: 'k-ex-ko', lang: 'ko' }, markText(x.line, tvMark(x) ? [tvMark(x)] : [])), speakBtn(x.line, 'k-speak inline'),
+                h('small', { style: 'display:block' }, x.line_en)) : null,
+              x.note ? h('div', { class: 'k-note', lang: 'ko' }, x.note) : null]
+              : h('div', { class: 'k-row', style: 'justify-content:space-between;align-items:center' },
+                h('button', { class: 'k-btn small', onclick: function () { speak(x.ko); } }, '🔊 Hear it'),
+                h('button', { class: 'k-btn small', onclick: function () { t.open[i] = true; render(); } }, 'What does it mean?')))];
+        }) : list.map(function (x, i) {
+          var shown = !t.hide || t.open[i];
+          return [heading(x, i), h('div', { class: 'k-card k-travel' },
             h('div', { class: 'k-note', style: 'font-size:17px' }, x.en),
             shown ? [
               h('div', { class: 'k-answer', lang: 'ko' }, x.ko),
@@ -2314,6 +2336,15 @@
               x.note ? h('div', { class: 'k-note', lang: 'ko' }, x.note) : null]
               : h('button', { class: 'k-btn', style: 'margin-top:8px', onclick: function () { t.open[i] = true; speak(x.ko); render(); } }, 'Say it, then tap to check'))];
         })));
+  }
+  // The piece of a travel verb's example line to highlight: the longest start of the 요 form (or of the
+  // dictionary stem) that the line contains, so 찾으세요 lights up 찾 and 나왔습니다 lights up 나.
+  function tvMark(x) {
+    var best = '';
+    [x.ko.replace(/요$/, ''), x.dict.replace(/다$/, '')].forEach(function (w) {
+      for (var n = w.length; n > best.length; n--) if (x.line.indexOf(w.slice(0, n)) >= 0) { best = w.slice(0, n); break; }
+    });
+    return best;
   }
   function renderDrills() {
     return h('div', null,

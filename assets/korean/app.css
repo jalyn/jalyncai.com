@@ -250,3 +250,7 @@
 .k-tp-cue { display: inline-block; margin: 6px auto 2px; padding: 8px 16px; border-radius: 999px; background: var(--k-chip, rgba(127,127,127,.14)); font-size: 18px; font-weight: 600; }
 .k-travel { margin-bottom: 12px; text-align: center; } .k-travel .k-parts { justify-content: center; }
 .k-travel-h { margin: 22px 0 10px; font-size: 18px; }
+.k-tverb { margin-bottom: 10px; padding: 12px 14px; min-height: 0; display: block; text-align: left; cursor: default; }
+.k-tverb-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.k-tverb-ko { font-size: 24px; font-weight: 700; } .k-tverb-en { margin-left: auto; font-size: 16px; text-align: right; }
+.k-tverb-line { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(128, 128, 128, .25); }
