@@ -425,7 +425,7 @@
     view = tab;
     if (tab === 'numbers' && DRILL_VIEWS.indexOf(m[1]) >= 0) drillView = m[1];
     if (tab === 'grammar') grammarView = m[1] === 'units' ? 'units' : 'ideas';
-    if (tab === 'travel') travel.view = ['verbs', 'till', 'signs', 'endings'].indexOf(m[1]) >= 0 ? m[1] : 'phrases';
+    if (tab === 'travel') travel.view = ['verbs', 'till', 'signs', 'endings', 'addr'].indexOf(m[1]) >= 0 ? m[1] : 'phrases';
   }
   window.addEventListener('hashchange', function () {
     if (session || (location.hash || '') === routeOf()) return;
@@ -2299,16 +2299,104 @@
   }
   // Travel tab (Jalyn asked, 17 Dec 2026, before a month in Seoul): a phrasebook from
   // content/korean/travel.yaml. "Test me" hides the Korean until a phrase is tapped.
+  // Addresses (Jalyn asked, 20 Dec 2026, to decode addresses given in English): an address is made up from
+  // real place names with a random number, shown romanised as the map apps give it, then decoded piece by piece.
+  var ADDR_LEVELS = [['-do', '도', '道', 'province'], ['-si', '시', '市', 'city'], ['-gun', '군', '郡', 'rural county'], ['-gu', '구', '區', 'district of a city'],
+    ['-eup', '읍', '邑', 'town in the countryside'], ['-myeon', '면', '面', 'township, smaller than an eup'], ['-dong', '동', '洞', 'neighbourhood'],
+    ['-ri', '리', '里', 'village'], ['-ga', '가', '街', 'numbered section of a neighbourhood']];
+  var ADDR_ROADS = [['-daero', '대로', '大路', 'boulevard'], ['-ro', '로', '路', 'road'], ['-gil', '길', '', 'street or lane']];
+  var ADDR_GLOSS = { '도': '道 province', '시': '市 city', '군': '郡 county', '구': '區 district', '읍': '邑 town', '면': '面 township', '동': '洞 neighbourhood', '리': '里 village', '가': '街 section', '대로': '大路 boulevard', '로': '路 road', '길': 'street, lane' };
+  // pre: the levels above the last one; end: neighbourhoods or villages (lot-number style); road: roads (road-name style).
+  var ADDR_AREAS = [
+    { pre: [['서울', 'Seoul'], ['마포구', 'Mapo-gu']], end: [['서교동', 'Seogyo-dong'], ['합정동', 'Hapjeong-dong'], ['연남동', 'Yeonnam-dong']], road: [['양화로', 'Yanghwa-ro'], ['와우산로', 'Wausan-ro'], ['동교로', 'Donggyo-ro']] },
+    { pre: [['서울', 'Seoul'], ['종로구', 'Jongno-gu']], end: [['삼청동', 'Samcheong-dong'], ['익선동', 'Ikseon-dong'], ['혜화동', 'Hyehwa-dong'], ['종로3가', 'Jongno 3-ga']], road: [['삼청로', 'Samcheong-ro'], ['율곡로', 'Yulgok-ro'], ['자하문로', 'Jahamun-ro']] },
+    { pre: [['서울', 'Seoul'], ['중구', 'Jung-gu']], end: [['명동2가', 'Myeong-dong 2-ga'], ['을지로3가', 'Euljiro 3-ga']], road: [['퇴계로', 'Toegye-ro'], ['세종대로', 'Sejong-daero'], ['명동길', 'Myeongdong-gil']] },
+    { pre: [['서울', 'Seoul'], ['용산구', 'Yongsan-gu']], end: [['이태원동', 'Itaewon-dong'], ['한남동', 'Hannam-dong']], road: [['이태원로', 'Itaewon-ro'], ['한강대로', 'Hangang-daero']] },
+    { pre: [['서울', 'Seoul'], ['강남구', 'Gangnam-gu']], end: [['역삼동', 'Yeoksam-dong'], ['신사동', 'Sinsa-dong'], ['청담동', 'Cheongdam-dong']], road: [['테헤란로', 'Teheran-ro'], ['강남대로', 'Gangnam-daero'], ['도산대로', 'Dosan-daero']] },
+    { pre: [['서울', 'Seoul'], ['송파구', 'Songpa-gu']], end: [['잠실동', 'Jamsil-dong'], ['방이동', 'Bangi-dong']], road: [['올림픽로', 'Olympic-ro'], ['백제고분로', 'Baekjegobun-ro']] },
+    { pre: [['서울', 'Seoul'], ['성동구', 'Seongdong-gu']], end: [['성수동1가', 'Seongsu-dong 1-ga'], ['성수동2가', 'Seongsu-dong 2-ga']], road: [['연무장길', 'Yeonmujang-gil'], ['왕십리로', 'Wangsimni-ro'], ['서울숲길', 'Seoulsup-gil']] },
+    { pre: [['부산', 'Busan'], ['해운대구', 'Haeundae-gu']], end: [['우동', 'U-dong'], ['중동', 'Jung-dong']], road: [['해운대해변로', 'Haeundaehaebyeon-ro'], ['달맞이길', 'Dalmaji-gil']] },
+    { pre: [['경기도', 'Gyeonggi-do'], ['용인시', 'Yongin-si'], ['처인구', 'Cheoin-gu'], ['포곡읍', 'Pogok-eup']], end: [['삼계리', 'Samgye-ri'], ['전대리', 'Jeondae-ri']], road: [['에버랜드로', 'Everland-ro'], ['포곡로', 'Pogok-ro']] },
+    { pre: [['경기도', 'Gyeonggi-do'], ['수원시', 'Suwon-si'], ['팔달구', 'Paldal-gu']], end: [['인계동', 'Ingye-dong'], ['매향동', 'Maehyang-dong']], road: [['정조로', 'Jeongjo-ro'], ['화서문로', 'Hwaseomun-ro']] },
+    { pre: [['경기도', 'Gyeonggi-do'], ['가평군', 'Gapyeong-gun'], ['가평읍', 'Gapyeong-eup']], end: [['읍내리', 'Eumnae-ri'], ['달전리', 'Daljeon-ri']], road: [['가화로', 'Gahwa-ro']] },
+    { pre: [['강원도', 'Gangwon-do'], ['평창군', 'Pyeongchang-gun'], ['대관령면', 'Daegwallyeong-myeon']], end: [['횡계리', 'Hoenggye-ri'], ['용산리', 'Yongsan-ri']], road: [['올림픽로', 'Olympic-ro'], ['솔봉로', 'Solbong-ro']] },
+    { pre: [['강원도', 'Gangwon-do'], ['강릉시', 'Gangneung-si']], end: [['교동', 'Gyo-dong'], ['초당동', 'Chodang-dong']], road: [['경강로', 'Gyeonggang-ro'], ['창해로', 'Changhae-ro']] },
+    { pre: [['제주도', 'Jeju-do'], ['제주시', 'Jeju-si'], ['애월읍', 'Aewol-eup']], end: [['애월리', 'Aewol-ri'], ['곽지리', 'Gwakji-ri']], road: [['애월해안로', 'Aewolhaean-ro']] }];
+  var addr = { q: null, open: false, last: -1 };
+  function addrGloss(ko) {
+    if (ko === '서울' || ko === '부산') return 'city (no suffix)';
+    var m = /(\d)가$/.exec(ko);
+    if (m) return '街 section ' + m[1];
+    return ADDR_GLOSS[/대로$/.test(ko) ? '대로' : ko.slice(-1)] || '';
+  }
+  function addrNext() {
+    var i; do { i = rand(0, ADDR_AREAS.length - 1); } while (i === addr.last && ADDR_AREAS.length > 1);
+    addr.last = i;
+    var A = ADDR_AREAS[i], lot = Math.random() < 0.5, pcs = A.pre.slice(), parts, num, why, outside = /도$/.test(A.pre[0][0]);
+    parts = pcs.map(function (p) { return { w: p[0], role: 'place', gloss: addrGloss(p[0]) }; });
+    var koBits = pcs.map(function (p) { return p[0]; }), enBits = pcs.map(function (p) { return p[1]; });
+    if (lot) {
+      var e = pickOne(A.end), sub = Math.random() < 0.5 ? rand(1, 30) : 0, main = rand(1, 700);
+      num = main + (sub ? '-' + sub : '');
+      koBits.push(e[0], num); enBits.push(e[1], num);
+      parts.push({ w: e[0], role: 'place', gloss: addrGloss(e[0]) }, { w: num, role: 'other', gloss: sub ? 'lot ' + main + ', part ' + sub : 'lot number' });
+      why = 'It ends in a ' + (/리$/.test(e[0]) ? 'village' : 'neighbourhood') + ' and a number, so it is the older lot-number style.' + (sub ? ' The dash is said 다시: ' + main + ' 다시 ' + sub + ', in Sino-Korean numbers.' : '');
+    } else {
+      var r = pickOne(A.road), lane = /로$/.test(r[0]) && Math.random() < 0.45 ? rand(1, 40) : 0;
+      num = String(rand(1, lane ? 40 : 300));
+      parts.push({ w: r[0], role: 'place', gloss: addrGloss(r[0]) });
+      if (lane) parts.push({ w: lane + '길', role: 'place', gloss: 'lane ' + lane + ' off it' });
+      parts.push({ w: num, role: 'other', gloss: 'building number' });
+      koBits.push(r[0] + (lane ? lane + '길' : ''), num); enBits.push(r[1] + (lane ? ' ' + lane + '-gil' : ''), num);
+      why = 'It ends in a road and a number, so it is the newer road-name style: building ' + num + (lane ? ' on lane ' + lane + ', which branches off ' + r[1] + '.' : ' on ' + r[1] + '.');
+    }
+    addr.q = { ko: koBits.join(' '), en: enBits.join(' '), parts: parts, why: why,
+      where: outside ? 'It starts with a province (도), so it is outside Seoul' + (A.pre.some(function (p) { return /[읍면]$/.test(p[0]); }) ? ', and the 읍 / 면 says countryside: check how you get there.' : '.') : 'It starts with ' + A.pre[0][1] + ' itself, with no province in front.' };
+    addr.open = false;
+  }
+  function renderAddr() {
+    var d = addr;
+    if (!d.q) addrNext();
+    var q = d.q;
+    function rows(list) {
+      return h('table', { class: 'k-itable' }, h('tbody', null, list.map(function (r) {
+        return h('tr', null, h('td', { style: 'white-space:nowrap' }, r[0]), h('td', { lang: 'ko', style: 'font-size:19px;white-space:nowrap' }, r[1], r[2] ? h('small', { class: 'k-muted' }, ' ' + r[2]) : null), h('td', null, r[3]));
+      })));
+    }
+    return h('div', null,
+      h('div', { class: 'k-section' },
+        h('h2', null, 'Addresses'),
+        h('p', { class: 'k-muted' }, 'A Korean address runs from big to small, and the ending of each piece says what level it is. Read the one below as the map app gives it, work out each piece, then decode it. The place names are real; the numbers are made up. Not from the textbook and not part of daily review.'),
+        h('div', { class: 'k-card k-tverb' },
+          h('div', { style: 'font-size:19px;font-weight:600;line-height:1.5' }, q.en),
+          d.open ? [
+            h('div', { style: 'margin-top:8px' }, h('span', { class: 'k-ex-ko', lang: 'ko', style: 'font-weight:700' }, q.ko), speakBtn(q.ko, 'k-speak inline')),
+            breakdown(q.ko, q.parts),
+            h('div', { class: 'k-note', lang: 'ko', style: 'margin-top:6px' }, q.where + ' ' + q.why)] : null),
+        d.open ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { addrNext(); render(); } }, 'Another address')
+          : h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { d.open = true; render(); } }, 'Decode it')),
+      h('div', { class: 'k-section' },
+        h('h3', { class: 'k-travel-h' }, 'The levels, big to small'), rows(ADDR_LEVELS),
+        h('p', { class: 'k-muted', style: 'margin-top:8px' }, 'Seoul and Busan are cities on the level of a province, so they come first with no suffix. After the last level comes the lot number: in 63-1, lot 63, part 1.'),
+        h('h3', { class: 'k-travel-h' }, 'Road-name addresses'), rows(ADDR_ROADS),
+        h('p', { class: 'k-muted', style: 'margin-top:8px' }, 'These end in a road and a building number instead of a neighbourhood and a lot. "Wausan-ro 21-gil 15" is building 15 on lane 21, which branches off Wausan-ro. Odd numbers are on the left of the road, even on the right.'),
+        h('h3', { class: 'k-travel-h' }, 'From the English back to Hangul'),
+        h('table', { class: 'k-itable' }, h('tbody', null, [['eo', 'ㅓ', 'Cheoin = 처인'], ['eu', 'ㅡ', 'Pogok-eup = 포곡읍'], ['ae', 'ㅐ', 'Haeundae = 해운대'], ['o / u', 'ㅗ / ㅜ', 'Songpa = 송파, Suwon = 수원'], ['ng', 'ㅇ at the end of a syllable', 'Bangi = 방이']].map(function (r) {
+          return h('tr', null, h('td', { style: 'white-space:nowrap' }, r[0]), h('td', { lang: 'ko' }, r[1]), h('td', { lang: 'ko' }, r[2]));
+        }))),
+        h('p', { class: 'k-muted', style: 'margin-top:8px' }, 'The hyphen only marks off the suffix; Korean does not write it. Taxi drivers and Naver Map want the Korean, so show the Hangul address, or say the last two pieces and 가 주세요: 송파구 방이동으로 가 주세요.')));
+  }
   // Breakdowns for the Travel tab's sentences, keyed by the sentence (content/korean/travel-built.yaml).
   function tBuilt(ko) { return (window.KOREAN_TRAVEL_BUILT || {})[ko] || null; }
   function renderTravel() {
     var t = travel, verbs = t.view === 'verbs', till = t.view === 'till', signs = t.view === 'signs',
       list = (verbs ? window.KOREAN_TRAVEL_VERBS : till ? window.KOREAN_TRAVEL_TILL : signs ? window.KOREAN_TRAVEL_SIGNS : window.KOREAN_TRAVEL) || [];
     function heading(x, i) { return x.group && (!i || list[i - 1].group !== x.group) ? h('h3', { class: 'k-travel-h' }, x.group) : null; }
-    var switcher = h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['till', 'At the till'], ['verbs', 'Verbs you’ll hear'], ['signs', 'Signs'], ['endings', '👂 Endings']].map(function (m) {
+    var switcher = h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['till', 'At the till'], ['verbs', 'Verbs you’ll hear'], ['signs', 'Signs'], ['addr', 'Addresses'], ['endings', '👂 Endings']].map(function (m) {
       return h('button', { class: 'k-btn small' + (t.view === m[0] ? ' primary' : ''), onclick: function () { t.view = m[0]; t.open = {}; render(); } }, m[1]);
     }));
     if (t.view === 'endings') return h('div', null, switcher, renderEndings());
+    if (t.view === 'addr') return h('div', null, switcher, renderAddr());
     return h('div', null,
       h('div', { class: 'k-section' },
         switcher,

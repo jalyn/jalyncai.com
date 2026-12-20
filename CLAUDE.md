@@ -49,6 +49,12 @@ what staff ask, with short answers to give; "Test me" plays the question with th
 `travel-signs.yaml`, `{ group, ko, en, hanja?, note?, book? }`): words on kiosks, doors, stations and menus, with the
 hanja as a hook (Jalyn reads Chinese); "Test me" hides the meaning.
 
+"Addresses" (`#travel/addr`; Jalyn asked, 20 Dec 2026, to decode addresses given in English) is generated in `app.js`:
+`ADDR_AREAS` holds real place names (Hangul and the map apps' romanisation) and `addrNext` adds a made-up lot or
+building number, shows the romanised address, then decodes it into chips (도 시 군 구 읍 면 동 리 가, 대로 로 길). Below it
+are the level tables and the romanisation hints. Jalyn's own examples may be where she is staying, so never commit
+an address she sends; use public place names with made-up numbers.
+
 Every Travel view has "How it's built" chips (Jalyn asked for the explainers on all of them, 19 Dec 2026). The phrases
 carry their own `parts`; the till questions and answers, the verbs' lines, the Endings sentences and the signs take
 theirs from `content/korean/travel-built.yaml`, a map from the exact sentence to its `parts` (a sign with hanja is split
