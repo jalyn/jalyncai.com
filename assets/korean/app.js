@@ -425,7 +425,7 @@
     view = tab;
     if (tab === 'numbers' && DRILL_VIEWS.indexOf(m[1]) >= 0) drillView = m[1];
     if (tab === 'grammar') grammarView = m[1] === 'units' ? 'units' : 'ideas';
-    if (tab === 'travel') travel.view = ['verbs', 'till', 'signs', 'endings', 'addr'].indexOf(m[1]) >= 0 ? m[1] : 'phrases';
+    if (tab === 'travel') travel.view = ['verbs', 'till', 'signs', 'labels', 'endings', 'addr'].indexOf(m[1]) >= 0 ? m[1] : 'phrases';
   }
   window.addEventListener('hashchange', function () {
     if (session || (location.hash || '') === routeOf()) return;
@@ -2389,10 +2389,10 @@
   // Breakdowns for the Travel tab's sentences, keyed by the sentence (content/korean/travel-built.yaml).
   function tBuilt(ko) { return (window.KOREAN_TRAVEL_BUILT || {})[ko] || null; }
   function renderTravel() {
-    var t = travel, verbs = t.view === 'verbs', till = t.view === 'till', signs = t.view === 'signs',
-      list = (verbs ? window.KOREAN_TRAVEL_VERBS : till ? window.KOREAN_TRAVEL_TILL : signs ? window.KOREAN_TRAVEL_SIGNS : window.KOREAN_TRAVEL) || [];
+    var t = travel, verbs = t.view === 'verbs', till = t.view === 'till', labels = t.view === 'labels', signs = t.view === 'signs' || labels,
+      list = (verbs ? window.KOREAN_TRAVEL_VERBS : till ? window.KOREAN_TRAVEL_TILL : labels ? window.KOREAN_TRAVEL_LABELS : signs ? window.KOREAN_TRAVEL_SIGNS : window.KOREAN_TRAVEL) || [];
     function heading(x, i) { return x.group && (!i || list[i - 1].group !== x.group) ? h('h3', { class: 'k-travel-h' }, x.group) : null; }
-    var switcher = h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['till', 'At the till'], ['verbs', 'Verbs you’ll hear'], ['signs', 'Signs'], ['addr', 'Addresses'], ['endings', '👂 Endings']].map(function (m) {
+    var switcher = h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['till', 'At the till'], ['verbs', 'Verbs you’ll hear'], ['signs', 'Signs'], ['labels', 'Food labels'], ['addr', 'Addresses'], ['endings', '👂 Endings']].map(function (m) {
       return h('button', { class: 'k-btn small' + (t.view === m[0] ? ' primary' : ''), onclick: function () { t.view = m[0]; t.open = {}; render(); } }, m[1]);
     }));
     if (t.view === 'endings') return h('div', null, switcher, renderEndings());
@@ -2400,9 +2400,10 @@
     return h('div', null,
       h('div', { class: 'k-section' },
         switcher,
-        h('h2', null, verbs ? 'Verbs you’ll hear' : till ? 'At the till' : signs ? 'Signs to read' : 'Travel phrases'),
+        h('h2', null, verbs ? 'Verbs you’ll hear' : till ? 'At the till' : labels ? 'Food labels' : signs ? 'Signs to read' : 'Travel phrases'),
         h('p', { class: 'k-muted' }, till
           ? 'What staff ask, and a short answer to give. A noun plus 요 (포장이요, 아이스요) is a complete polite answer; that is outside the book, like everything here. Test me plays the question with the words hidden. Not part of daily review.'
+          : labels ? 'The words on a Korean nutrition panel in the order they are printed, then front-of-pack claims, ingredients and allergens, and dates. Before comparing numbers, find what they are for: 총 내용량 (the whole pack), 1회 제공량 (one serving) or 100 g당 (per 100 g). Test me hides the meaning. Not from the textbook and not part of daily review.'
           : signs ? 'Words on kiosks, doors, stations and menus, with the Chinese characters they come from where there are any. Test me hides the meaning. Not in the textbook unless it says so, and not part of daily review.'
           : verbs
           ? 'Everyday verbs in the form you will hear, each with a line it turns up in. Most are not in the textbook; the ones that are say so. Not part of daily review.'
