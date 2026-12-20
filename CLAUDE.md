@@ -49,6 +49,10 @@ what staff ask, with short answers to give; "Test me" plays the question with th
 `travel-signs.yaml`, `{ group, ko, en, hanja?, note?, book? }`): words on kiosks, doors, stations and menus, with the
 hanja as a hook (Jalyn reads Chinese); "Test me" hides the meaning.
 
+"Food labels" (`#travel/labels`, `travel-labels.yaml`, the same shape and renderer as Signs; Jalyn asked, 20 Dec 2026, calling it
+very important): the nutrition panel in printed order, front-of-pack claims, ingredients and allergens, dates and storage.
+Chosen by Claude, outside the book, never review cards. It is a reading aid, not allergy or medical advice.
+
 "Addresses" (`#travel/addr`; Jalyn asked, 20 Dec 2026, to decode addresses given in English) is generated in `app.js`:
 `ADDR_AREAS` holds real place names (Hangul and the map apps' romanisation) and `addrNext` adds a made-up lot or
 building number, shows the romanised address, then decodes it into chips (도 시 군 구 읍 면 동 리 가, 대로 로 길). Below it

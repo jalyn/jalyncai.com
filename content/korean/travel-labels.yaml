@@ -1,0 +1,54 @@
+# "Food labels" on the Travel tab (Jalyn asked, 20 Dec 2026: nutrition label vocabulary, very important to her).
+# Chosen by Claude, outside the textbook. Same shape as travel-signs.yaml; breakdowns are in travel-built.yaml.
+- { group: "The nutrition panel, top to bottom", ko: "영양정보", en: "nutrition facts", hanja: "營養情報", note: "The title of the panel. Older packs say 영양성분." }
+- { group: "The nutrition panel, top to bottom", ko: "총 내용량", en: "total contents", hanja: "總內容量", note: "The whole pack. Check whether the numbers below are for this or for one serving." }
+- { group: "The nutrition panel, top to bottom", ko: "1회 제공량", en: "one serving", hanja: "一回提供量", note: "Read 일 회 제공량." }
+- { group: "The nutrition panel, top to bottom", ko: "당", en: "per", hanja: "當", note: "Stuck on the end of an amount: 100 g당 is per 100 g, 1개당 per piece, 1봉지당 per bag." }
+- { group: "The nutrition panel, top to bottom", ko: "열량", en: "calories", hanja: "熱量", note: "The kcal figure. Also written 칼로리." }
+- { group: "The nutrition panel, top to bottom", ko: "나트륨", en: "sodium", note: "From the German Natrium. Listed first on Korean labels." }
+- { group: "The nutrition panel, top to bottom", ko: "탄수화물", en: "carbohydrate", hanja: "炭水化物" }
+- { group: "The nutrition panel, top to bottom", ko: "당류", en: "sugars", hanja: "糖類", note: "Indented under 탄수화물 because it is part of it." }
+- { group: "The nutrition panel, top to bottom", ko: "식이섬유", en: "dietary fibre", hanja: "食餌纖維", note: "Not on every label." }
+- { group: "The nutrition panel, top to bottom", ko: "지방", en: "fat", hanja: "脂肪" }
+- { group: "The nutrition panel, top to bottom", ko: "트랜스지방", en: "trans fat", note: "트랜스 is 'trans'." }
+- { group: "The nutrition panel, top to bottom", ko: "포화지방", en: "saturated fat", hanja: "飽和脂肪" }
+- { group: "The nutrition panel, top to bottom", ko: "콜레스테롤", en: "cholesterol" }
+- { group: "The nutrition panel, top to bottom", ko: "단백질", en: "protein", hanja: "蛋白質", note: "Literally 'egg-white matter'." }
+- { group: "The nutrition panel, top to bottom", ko: "칼슘", en: "calcium" }
+- { group: "The nutrition panel, top to bottom", ko: "기준치", en: "daily reference value", hanja: "基準値", note: "The % column is headed 1일 영양성분 기준치에 대한 비율: the share of one day's reference amount." }
+- { group: "Claims on the front", ko: "제로", en: "zero", note: "As in 제로 슈거 (zero sugar), 제로 칼로리." }
+- { group: "Claims on the front", ko: "무설탕", en: "no sugar", note: "설탕 is table sugar." }
+- { group: "Claims on the front", ko: "무가당", en: "no added sugar", hanja: "無加糖", note: "It can still contain natural sugars: check 당류." }
+- { group: "Claims on the front", ko: "저당", en: "low sugar", hanja: "低糖" }
+- { group: "Claims on the front", ko: "무지방", en: "fat free", hanja: "無脂肪" }
+- { group: "Claims on the front", ko: "저지방", en: "low fat", hanja: "低脂肪" }
+- { group: "Claims on the front", ko: "고단백", en: "high protein", hanja: "高蛋白" }
+- { group: "Claims on the front", ko: "저염", en: "low salt", hanja: "低鹽" }
+- { group: "Claims on the front", ko: "고카페인", en: "high caffeine", note: "카페인 is caffeine. A legally required warning on strong coffee and energy drinks." }
+- { group: "Ingredients and allergens", ko: "원재료명", en: "ingredients", hanja: "原材料名", note: "The ingredient list, biggest first." }
+- { group: "Ingredients and allergens", ko: "함유", en: "contains", hanja: "含有", note: "Allergens are listed as 우유, 대두, 밀 함유 (contains milk, soy, wheat)." }
+- { group: "Ingredients and allergens", ko: "알레르기", en: "allergy" }
+- { group: "Ingredients and allergens", ko: "우유", en: "milk", hanja: "牛乳" }
+- { group: "Ingredients and allergens", ko: "대두", en: "soy", hanja: "大豆" }
+- { group: "Ingredients and allergens", ko: "밀", en: "wheat" }
+- { group: "Ingredients and allergens", ko: "메밀", en: "buckwheat" }
+- { group: "Ingredients and allergens", ko: "계란", en: "egg", hanja: "鷄卵", note: "Also 달걀, or 난류 (卵類) in allergen lists." }
+- { group: "Ingredients and allergens", ko: "땅콩", en: "peanut", note: "'Ground bean'." }
+- { group: "Ingredients and allergens", ko: "견과류", en: "nuts", hanja: "堅果類", note: "Often named one by one: 호두 (walnut), 아몬드, 잣 (pine nut)." }
+- { group: "Ingredients and allergens", ko: "새우", en: "shrimp" }
+- { group: "Ingredients and allergens", ko: "게", en: "crab" }
+- { group: "Ingredients and allergens", ko: "조개류", en: "shellfish", note: "조개 is clam." }
+- { group: "Ingredients and allergens", ko: "돼지고기", en: "pork", note: "고기 is meat." }
+- { group: "Ingredients and allergens", ko: "쇠고기", en: "beef", note: "Also written 소고기." }
+- { group: "Ingredients and allergens", ko: "닭고기", en: "chicken" }
+- { group: "Ingredients and allergens", ko: "설탕", en: "sugar" }
+- { group: "Ingredients and allergens", ko: "소금", en: "salt" }
+- { group: "Ingredients and allergens", ko: "원산지", en: "country of origin", hanja: "原産地" }
+- { group: "Ingredients and allergens", ko: "국산", en: "Korean-grown", hanja: "國産" }
+- { group: "Dates and storage", ko: "소비기한", en: "use-by date", hanja: "消費期限", note: "Followed by a date as year.month.day and 까지 (until)." }
+- { group: "Dates and storage", ko: "유통기한", en: "sell-by date", hanja: "流通期限", note: "The older label; food is usually fine a little past it." }
+- { group: "Dates and storage", ko: "제조일", en: "date made", hanja: "製造日" }
+- { group: "Dates and storage", ko: "냉장 보관", en: "keep refrigerated", hanja: "冷藏保管" }
+- { group: "Dates and storage", ko: "냉동 보관", en: "keep frozen", hanja: "冷凍保管" }
+- { group: "Dates and storage", ko: "실온 보관", en: "keep at room temperature", hanja: "室溫保管" }
+- { group: "Dates and storage", ko: "개봉 후", en: "after opening", hanja: "開封後", note: "Usually followed by 냉장 보관: refrigerate once opened." }

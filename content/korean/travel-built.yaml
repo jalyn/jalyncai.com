@@ -724,3 +724,162 @@
   - { w: "장", role: "noun", gloss: "裝 pack" }
   - { w: "가", role: "noun", gloss: "可 can" }
   - { w: "능", role: "noun", gloss: "能 able" }
+# Food labels
+"영양정보":
+  - { w: "영", role: "noun", gloss: "營 nourish" }
+  - { w: "양", role: "noun", gloss: "養 feed" }
+  - { w: "정", role: "noun", gloss: "情 state" }
+  - { w: "보", role: "noun", gloss: "報 report" }
+"총 내용량":
+  - { w: "총", role: "noun", gloss: "總 total" }
+  - { w: "내", role: "noun", gloss: "內 inside" }
+  - { w: "용", role: "noun", gloss: "容 hold" }
+  - { w: "량", role: "noun", gloss: "量 amount" }
+"1회 제공량":
+  - { w: "1", role: "noun", gloss: "一 one" }
+  - { w: "회", role: "noun", gloss: "回 time" }
+  - { w: "제", role: "noun", gloss: "提 offer" }
+  - { w: "공", role: "noun", gloss: "供 supply" }
+  - { w: "량", role: "noun", gloss: "量 amount" }
+"당":
+  - { w: "당", role: "noun", gloss: "當 per" }
+"열량":
+  - { w: "열", role: "noun", gloss: "熱 heat" }
+  - { w: "량", role: "noun", gloss: "量 amount" }
+"탄수화물":
+  - { w: "탄", role: "noun", gloss: "炭 carbon" }
+  - { w: "수", role: "noun", gloss: "水 water" }
+  - { w: "화", role: "noun", gloss: "化 become" }
+  - { w: "물", role: "noun", gloss: "物 thing" }
+"당류":
+  - { w: "당", role: "noun", gloss: "糖 sugar" }
+  - { w: "류", role: "noun", gloss: "類 kind" }
+"식이섬유":
+  - { w: "식", role: "noun", gloss: "食 eat" }
+  - { w: "이", role: "noun", gloss: "餌 food" }
+  - { w: "섬", role: "noun", gloss: "纖 fine" }
+  - { w: "유", role: "noun", gloss: "維 fibre" }
+"지방":
+  - { w: "지", role: "noun", gloss: "脂 grease" }
+  - { w: "방", role: "noun", gloss: "肪 fat" }
+"트랜스지방":
+  - { w: "트랜스", role: "noun", gloss: "trans" }
+  - { w: "지", role: "noun", gloss: "脂 grease" }
+  - { w: "방", role: "noun", gloss: "肪 fat" }
+"포화지방":
+  - { w: "포", role: "noun", gloss: "飽 full" }
+  - { w: "화", role: "noun", gloss: "和 blend" }
+  - { w: "지", role: "noun", gloss: "脂 grease" }
+  - { w: "방", role: "noun", gloss: "肪 fat" }
+"단백질":
+  - { w: "단", role: "noun", gloss: "蛋 egg" }
+  - { w: "백", role: "noun", gloss: "白 white" }
+  - { w: "질", role: "noun", gloss: "質 matter" }
+"기준치":
+  - { w: "기", role: "noun", gloss: "基 base" }
+  - { w: "준", role: "noun", gloss: "準 standard" }
+  - { w: "치", role: "noun", gloss: "値 value" }
+"무설탕":
+  - { w: "무", role: "noun", gloss: "無 without" }
+  - { w: "설탕", role: "noun", gloss: "sugar" }
+"무가당":
+  - { w: "무", role: "noun", gloss: "無 without" }
+  - { w: "가", role: "noun", gloss: "加 add" }
+  - { w: "당", role: "noun", gloss: "糖 sugar" }
+"저당":
+  - { w: "저", role: "noun", gloss: "低 low" }
+  - { w: "당", role: "noun", gloss: "糖 sugar" }
+"무지방":
+  - { w: "무", role: "noun", gloss: "無 without" }
+  - { w: "지", role: "noun", gloss: "脂 grease" }
+  - { w: "방", role: "noun", gloss: "肪 fat" }
+"저지방":
+  - { w: "저", role: "noun", gloss: "低 low" }
+  - { w: "지", role: "noun", gloss: "脂 grease" }
+  - { w: "방", role: "noun", gloss: "肪 fat" }
+"고단백":
+  - { w: "고", role: "noun", gloss: "高 high" }
+  - { w: "단", role: "noun", gloss: "蛋 egg" }
+  - { w: "백", role: "noun", gloss: "白 white" }
+"저염":
+  - { w: "저", role: "noun", gloss: "低 low" }
+  - { w: "염", role: "noun", gloss: "鹽 salt" }
+"고카페인":
+  - { w: "고", role: "noun", gloss: "高 high" }
+  - { w: "카페인", role: "noun", gloss: "caffeine" }
+"원재료명":
+  - { w: "원", role: "noun", gloss: "原 original" }
+  - { w: "재", role: "noun", gloss: "材 material" }
+  - { w: "료", role: "noun", gloss: "料 stuff" }
+  - { w: "명", role: "noun", gloss: "名 name" }
+"함유":
+  - { w: "함", role: "noun", gloss: "含 hold" }
+  - { w: "유", role: "noun", gloss: "有 have" }
+"우유":
+  - { w: "우", role: "noun", gloss: "牛 cow" }
+  - { w: "유", role: "noun", gloss: "乳 milk" }
+"대두":
+  - { w: "대", role: "noun", gloss: "大 big" }
+  - { w: "두", role: "noun", gloss: "豆 bean" }
+"계란":
+  - { w: "계", role: "noun", gloss: "鷄 chicken" }
+  - { w: "란", role: "noun", gloss: "卵 egg" }
+"땅콩":
+  - { w: "땅", role: "noun", gloss: "ground" }
+  - { w: "콩", role: "noun", gloss: "bean" }
+"견과류":
+  - { w: "견", role: "noun", gloss: "堅 hard" }
+  - { w: "과", role: "noun", gloss: "果 fruit" }
+  - { w: "류", role: "noun", gloss: "類 kind" }
+"조개류":
+  - { w: "조개", role: "noun", gloss: "clam" }
+  - { w: "류", role: "noun", gloss: "類 kind" }
+"돼지고기":
+  - { w: "돼지", role: "noun", gloss: "pig" }
+  - { w: "고기", role: "noun", gloss: "meat" }
+"쇠고기":
+  - { w: "쇠", role: "noun", gloss: "cow's" }
+  - { w: "고기", role: "noun", gloss: "meat" }
+"닭고기":
+  - { w: "닭", role: "noun", gloss: "chicken" }
+  - { w: "고기", role: "noun", gloss: "meat" }
+"원산지":
+  - { w: "원", role: "noun", gloss: "原 original" }
+  - { w: "산", role: "noun", gloss: "産 produce" }
+  - { w: "지", role: "noun", gloss: "地 place" }
+"국산":
+  - { w: "국", role: "noun", gloss: "國 country" }
+  - { w: "산", role: "noun", gloss: "産 produce" }
+"소비기한":
+  - { w: "소", role: "noun", gloss: "消 use up" }
+  - { w: "비", role: "noun", gloss: "費 spend" }
+  - { w: "기", role: "noun", gloss: "期 period" }
+  - { w: "한", role: "noun", gloss: "限 limit" }
+"유통기한":
+  - { w: "유", role: "noun", gloss: "流 flow" }
+  - { w: "통", role: "noun", gloss: "通 pass" }
+  - { w: "기", role: "noun", gloss: "期 period" }
+  - { w: "한", role: "noun", gloss: "限 limit" }
+"제조일":
+  - { w: "제", role: "noun", gloss: "製 make" }
+  - { w: "조", role: "noun", gloss: "造 build" }
+  - { w: "일", role: "noun", gloss: "日 day" }
+"냉장 보관":
+  - { w: "냉", role: "noun", gloss: "冷 cold" }
+  - { w: "장", role: "noun", gloss: "藏 store" }
+  - { w: "보", role: "noun", gloss: "保 keep" }
+  - { w: "관", role: "noun", gloss: "管 manage" }
+"냉동 보관":
+  - { w: "냉", role: "noun", gloss: "冷 cold" }
+  - { w: "동", role: "noun", gloss: "凍 freeze" }
+  - { w: "보", role: "noun", gloss: "保 keep" }
+  - { w: "관", role: "noun", gloss: "管 manage" }
+"실온 보관":
+  - { w: "실", role: "noun", gloss: "室 room" }
+  - { w: "온", role: "noun", gloss: "溫 warm" }
+  - { w: "보", role: "noun", gloss: "保 keep" }
+  - { w: "관", role: "noun", gloss: "管 manage" }
+"개봉 후":
+  - { w: "개", role: "noun", gloss: "開 open" }
+  - { w: "봉", role: "noun", gloss: "封 seal" }
+  - { w: "후", role: "noun", gloss: "後 after" }
