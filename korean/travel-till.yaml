@@ -8,14 +8,31 @@
 - { group: "Ordering", ko: "맵기는 어떻게 해 드릴까요?", en: "How spicy shall I make it?", say: [{ ko: "안 맵게 해 주세요.", en: "Not spicy, please." }, { ko: "보통이요.", en: "Medium." }] }
 - { group: "Ordering", ko: "더 필요한 거 없으세요?", en: "Anything else you need?", say: [{ ko: "네, 없어요.", en: "No, that's all." }], note: "The answer is 네 because you are agreeing that there is nothing: Korean says yes to 'nothing else?'." }
 - { group: "Ordering", ko: "진동벨 울리면 오세요.", en: "Come when the buzzer goes off.", say: [{ ko: "네.", en: "OK." }] }
-- { group: "Paying", ko: "결제 도와드리겠습니다.", en: "I'll take your payment.", note: "No answer needed: hold out your card." }
-- { group: "Paying", ko: "카드 꽂아 주세요.", en: "Please insert your card.", note: "No answer needed. 찍어 주세요 means tap it instead." }
-- { group: "Paying", ko: "봉투 필요하세요?", en: "Do you need a bag?", say: [{ ko: "네, 주세요.", en: "Yes, please." }, { ko: "아니요, 괜찮아요.", en: "No, I'm fine." }], note: "Bags cost a little, which is why they always ask." }
-- { group: "Paying", ko: "영수증 드릴까요?", en: "Shall I give you the receipt?", say: [{ ko: "네, 주세요.", en: "Yes, please." }, { ko: "아니요, 괜찮아요.", en: "No, I'm fine." }] }
-- { group: "Paying", ko: "적립하세요?", en: "Are you collecting points?", say: [{ ko: "아니요, 괜찮아요.", en: "No, I'm fine." }], note: "Points go on a membership you will not have, so the answer is always no. Also heard as 포인트 있으세요?" }
-- { group: "Paying", ko: "현금영수증 필요하세요?", en: "Do you need a cash receipt?", say: [{ ko: "아니요, 괜찮아요.", en: "No, I'm fine." }], note: "A tax receipt for residents, asked when you pay cash." }
-- { group: "Paying", ko: "일시불로 해 드릴까요?", en: "Shall I charge it in one payment?", say: [{ ko: "네, 일시불이요.", en: "Yes, in one payment." }], note: "Asked on bigger card purchases, because Korean cards can split a bill over months." }
-- { group: "Paying", ko: "서명해 주세요.", en: "Please sign.", note: "No answer needed. Also 사인해 주세요." }
+- { group: "Paying: when and how much", ko: "계산은 나가실 때 하시면 돼요.", en: "You can pay on your way out.", say: [{ ko: "네.", en: "OK." }], note: "Nobody brings the bill: you pay at the counter by the door, and there is no tipping." }
+- { group: "Paying: when and how much", ko: "계산은 카운터에서 해 주세요.", en: "Please pay at the counter.", say: [{ ko: "네.", en: "OK." }] }
+- { group: "Paying: when and how much", ko: "선불이에요.", en: "You pay first.", say: [{ ko: "네.", en: "OK." }], note: "Also heard as 먼저 계산해 주세요 (please pay first)." }
+- { group: "Paying: when and how much", ko: "결제 도와드리겠습니다.", en: "I'll take your payment.", note: "No answer needed: hold out your card." }
+- { group: "Paying: when and how much", ko: "총 만 이천 원입니다.", en: "The total is 12,000 won.", note: "총 means total. The number before 원 is what matters." }
+- { group: "Paying: when and how much", ko: "다 해서 만 이천 원이에요.", en: "All together it is 12,000 won.", note: "다 해서 and 모두 also mean 'in total'." }
+- { group: "Paying: together, card or cash", ko: "같이 계산하세요?", en: "Are you paying together?", say: [{ ko: "네, 같이요.", en: "Yes, together." }, { ko: "아니요, 따로요.", en: "No, separately." }] }
+- { group: "Paying: together, card or cash", ko: "따로 계산하세요?", en: "Are you paying separately?", say: [{ ko: "네, 따로요.", en: "Yes, separately." }, { ko: "아니요, 같이요.", en: "No, together." }], note: "Also 따로따로 해 드릴까요?" }
+- { group: "Paying: together, card or cash", ko: "결제는 어떻게 하시겠어요?", en: "How would you like to pay?", say: [{ ko: "카드요.", en: "By card." }, { ko: "현금이요.", en: "In cash." }] }
+- { group: "Paying: together, card or cash", ko: "카드세요, 현금이세요?", en: "Card or cash?", say: [{ ko: "카드요.", en: "Card." }, { ko: "현금이요.", en: "Cash." }] }
+- { group: "Paying: together, card or cash", ko: "일시불로 해 드릴까요?", en: "Shall I charge it in one payment?", say: [{ ko: "네, 일시불이요.", en: "Yes, in one payment." }], note: "Asked on bigger card purchases, because Korean cards can split a bill over months." }
+- { group: "Paying: the card", ko: "카드 꽂아 주세요.", en: "Please insert your card.", note: "No answer needed. 찍어 주세요 means tap it instead." }
+- { group: "Paying: the card", ko: "카드 주시겠어요?", en: "May I have your card?", note: "No answer needed: hand it over." }
+- { group: "Paying: the card", ko: "서명해 주세요.", en: "Please sign.", note: "No answer needed. Also 사인해 주세요." }
+- { group: "Paying: the card", ko: "서명 부탁드립니다.", en: "Your signature, please.", note: "The more formal way to say 서명해 주세요." }
+- { group: "Paying: the card", ko: "결제됐습니다.", en: "The payment has gone through.", say: [{ ko: "감사합니다.", en: "Thank you." }], note: "Also 결제 완료됐습니다." }
+- { group: "Paying: the card", ko: "다른 카드 있으세요?", en: "Do you have another card?", say: [{ ko: "네, 잠시만요.", en: "Yes, one moment." }, { ko: "현금으로 할게요.", en: "I'll pay cash." }], note: "This means the card did not work. You may hear 카드가 안 돼요 first." }
+- { group: "Paying: receipt, bag and points", ko: "영수증 드릴까요?", en: "Shall I give you the receipt?", say: [{ ko: "네, 주세요.", en: "Yes, please." }, { ko: "아니요, 괜찮아요.", en: "No, I'm fine." }] }
+- { group: "Paying: receipt, bag and points", ko: "영수증 버려 드릴까요?", en: "Shall I throw the receipt away for you?", say: [{ ko: "네, 버려 주세요.", en: "Yes, please throw it away." }, { ko: "아니요, 주세요.", en: "No, give it to me." }], note: "The trap: the question is flipped, so 네 means you do not get the receipt. Listen for 버려 after 영수증." }
+- { group: "Paying: receipt, bag and points", ko: "영수증 여기 있습니다.", en: "Here is your receipt.", say: [{ ko: "감사합니다.", en: "Thank you." }] }
+- { group: "Paying: receipt, bag and points", ko: "봉투 필요하세요?", en: "Do you need a bag?", say: [{ ko: "네, 주세요.", en: "Yes, please." }, { ko: "아니요, 괜찮아요.", en: "No, I'm fine." }], note: "Bags cost a little, which is why they always ask." }
+- { group: "Paying: receipt, bag and points", ko: "적립하세요?", en: "Are you collecting points?", say: [{ ko: "아니요, 괜찮아요.", en: "No, I'm fine." }], note: "Points go on a membership you will not have, so the answer is always no. Also heard as 포인트 있으세요?" }
+- { group: "Paying: cash", ko: "만 원 받았습니다.", en: "I have received 10,000 won.", note: "Said as they take your note, before counting out the change." }
+- { group: "Paying: cash", ko: "거스름돈 삼천 원입니다.", en: "Your change is 3,000 won.", say: [{ ko: "감사합니다.", en: "Thank you." }], note: "Change is also called 잔돈." }
+- { group: "Paying: cash", ko: "현금영수증 필요하세요?", en: "Do you need a cash receipt?", say: [{ ko: "아니요, 괜찮아요.", en: "No, I'm fine." }], note: "A tax receipt for residents, asked when you pay cash." }
 - { group: "Convenience stores and restaurants", ko: "몇 분이세요?", en: "How many of you?", say: [{ ko: "한 명이에요.", en: "One." }, { ko: "두 명이에요.", en: "Two." }], note: "분 is the respectful counter for people; about yourselves you say 명." }
 - { group: "Convenience stores and restaurants", ko: "편하신 데 앉으세요.", en: "Sit wherever you like.", say: [{ ko: "네.", en: "OK." }] }
 - { group: "Convenience stores and restaurants", ko: "데워 드릴까요?", en: "Shall I heat it up for you?", say: [{ ko: "네, 데워 주세요.", en: "Yes, please heat it." }, { ko: "아니요, 괜찮아요.", en: "No, I'm fine." }] }

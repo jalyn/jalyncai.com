@@ -883,3 +883,127 @@
   - { w: "개", role: "noun", gloss: "開 open" }
   - { w: "봉", role: "noun", gloss: "封 seal" }
   - { w: "후", role: "noun", gloss: "後 after" }
+# More of the till: paying
+"계산은 나가실 때 하시면 돼요.":
+  - { w: "계산", role: "noun", gloss: "paying (計算)" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "나가실", role: "stem", gloss: "go out (나가다 + 시 + ㄹ)" }
+  - { w: "때", role: "time", gloss: "when" }
+  - { w: "하시면", role: "stem", gloss: "if you do (하다 + 시 + 면)" }
+  - { w: "돼요", role: "stem", gloss: "it works, is OK (되다 + 어요)" }
+"계산은 카운터에서 해 주세요.":
+  - { w: "계산", role: "noun", gloss: "paying (計算)" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "카운터", role: "noun", gloss: "counter" }
+  - { w: "에서", role: "place", gloss: "at" }
+  - { w: "해", role: "stem", gloss: "do (하다)" }
+  - { w: "주", role: "stem", gloss: "give = for me (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"선불이에요.":
+  - { w: "선불", role: "noun", gloss: "paying first (先拂)" }
+  - { w: "이에요", role: "ending", gloss: "is" }
+"총 만 이천 원입니다.":
+  - { w: "총", role: "other", gloss: "total (總)" }
+  - { w: "만", role: "noun", gloss: "10,000" }
+  - { w: "이천", role: "noun", gloss: "2,000" }
+  - { w: "원", role: "noun", gloss: "won" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"다 해서 만 이천 원이에요.":
+  - { w: "다", role: "adverb", gloss: "all" }
+  - { w: "해서", role: "stem", gloss: "adding up (하다 + 여서)" }
+  - { w: "만", role: "noun", gloss: "10,000" }
+  - { w: "이천", role: "noun", gloss: "2,000" }
+  - { w: "원", role: "noun", gloss: "won" }
+  - { w: "이에요", role: "ending", gloss: "is" }
+"같이 계산하세요?":
+  - { w: "같이", role: "adverb", gloss: "together" }
+  - { w: "계산", role: "noun", gloss: "paying (計算)" }
+  - { w: "하세요", role: "stem", gloss: "do you (하다 + 세요)" }
+"네, 같이요.":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "같이", role: "adverb", gloss: "together" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+"아니요, 따로요.":
+  - { w: "아니요", role: "other", gloss: "no" }
+  - { w: "따로", role: "adverb", gloss: "separately" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+"따로 계산하세요?":
+  - { w: "따로", role: "adverb", gloss: "separately" }
+  - { w: "계산", role: "noun", gloss: "paying (計算)" }
+  - { w: "하세요", role: "stem", gloss: "do you (하다 + 세요)" }
+"네, 따로요.":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "따로", role: "adverb", gloss: "separately" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+"아니요, 같이요.":
+  - { w: "아니요", role: "other", gloss: "no" }
+  - { w: "같이", role: "adverb", gloss: "together" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+"결제는 어떻게 하시겠어요?":
+  - { w: "결제", role: "noun", gloss: "payment (決濟)" }
+  - { w: "는", role: "topic", gloss: "as for" }
+  - { w: "어떻게", role: "question", gloss: "how" }
+  - { w: "하", role: "stem", gloss: "do (하다)" }
+  - { w: "시", role: "ending", gloss: "respect for you" }
+  - { w: "겠어요", role: "ending", gloss: "would you" }
+"카드요.":
+  - { w: "카드", role: "noun", gloss: "card" }
+  - { w: "요", role: "ending", gloss: "polite tag" }
+"현금이요.":
+  - { w: "현금", role: "noun", gloss: "cash (現金)" }
+  - { w: "이요", role: "ending", gloss: "polite tag (after a batchim)" }
+"카드세요, 현금이세요?":
+  - { w: "카드", role: "noun", gloss: "card" }
+  - { w: "세요", role: "ending", gloss: "is it (이다 + 세요)" }
+  - { w: "현금", role: "noun", gloss: "cash (現金)" }
+  - { w: "이세요", role: "ending", gloss: "is it (이다 + 세요)" }
+"카드 주시겠어요?":
+  - { w: "카드", role: "noun", gloss: "card" }
+  - { w: "주", role: "stem", gloss: "give (주다)" }
+  - { w: "시", role: "ending", gloss: "respect for you" }
+  - { w: "겠어요", role: "ending", gloss: "would you" }
+"서명 부탁드립니다.":
+  - { w: "서명", role: "noun", gloss: "signature (署名)" }
+  - { w: "부탁", role: "noun", gloss: "request (付託)" }
+  - { w: "드립니다", role: "stem", gloss: "I give, humbly (드리다 + ㅂ니다)" }
+"결제됐습니다.":
+  - { w: "결제", role: "noun", gloss: "payment (決濟)" }
+  - { w: "됐습니다", role: "stem", gloss: "has been done (되다 + 었습니다, formal)" }
+"다른 카드 있으세요?":
+  - { w: "다른", role: "other", gloss: "another, different" }
+  - { w: "카드", role: "noun", gloss: "card" }
+  - { w: "있", role: "stem", gloss: "have (있다)" }
+  - { w: "으세요", role: "ending", gloss: "respectful question" }
+"네, 잠시만요.":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "잠시만요", role: "time", gloss: "just a moment" }
+"현금으로 할게요.":
+  - { w: "현금", role: "noun", gloss: "cash (現金)" }
+  - { w: "으로", role: "other", gloss: "by, with" }
+  - { w: "할게요", role: "stem", gloss: "I will do (하다 + ㄹ게요)" }
+"영수증 버려 드릴까요?":
+  - { w: "영수증", role: "noun", gloss: "receipt (領收證)" }
+  - { w: "버려", role: "stem", gloss: "throw away (버리다 + 어)" }
+  - { w: "드릴까요", role: "stem", gloss: "shall I, for you (드리다 + ㄹ까요)" }
+"네, 버려 주세요.":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "버려", role: "stem", gloss: "throw away (버리다 + 어)" }
+  - { w: "주", role: "stem", gloss: "give = for me (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"아니요, 주세요.":
+  - { w: "아니요", role: "other", gloss: "no" }
+  - { w: "주", role: "stem", gloss: "give (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"영수증 여기 있습니다.":
+  - { w: "영수증", role: "noun", gloss: "receipt (領收證)" }
+  - { w: "여기", role: "place", gloss: "here" }
+  - { w: "있습니다", role: "stem", gloss: "is (있다 + 습니다, formal)" }
+"만 원 받았습니다.":
+  - { w: "만", role: "noun", gloss: "10,000" }
+  - { w: "원", role: "noun", gloss: "won" }
+  - { w: "받았습니다", role: "stem", gloss: "have received (받다 + 았습니다, formal)" }
+"거스름돈 삼천 원입니다.":
+  - { w: "거스름돈", role: "noun", gloss: "change (money back)" }
+  - { w: "삼천", role: "noun", gloss: "3,000" }
+  - { w: "원", role: "noun", gloss: "won" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
