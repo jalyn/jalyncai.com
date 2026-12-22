@@ -1,0 +1,27 @@
+# "Transport" on the Travel tab (Jalyn asked, 22 Dec 2026: what she hears on public transport). The announcements are
+# written by Claude from memory of the standard Seoul wording, simplified, so they may differ a little from the recordings.
+# `mark` lists the words to catch, in order. Breakdowns are in travel-built.yaml. { group, ko, en, mark?, note? }
+- { group: "On the subway platform", ko: "지금 잠실 방면 열차가 들어오고 있습니다.", en: "A train toward Jamsil is now arriving.", mark: ["잠실 방면"], note: "방면 is 'in the direction of'. The name before it tells you which way this train goes." }
+- { group: "On the subway platform", ko: "한 걸음 물러서 주시기 바랍니다.", en: "Please take one step back.", mark: ["물러서"], note: "-시기 바랍니다 is the announcement 'please': 'we ask that you…'. Almost every request over the speakers ends in it, so the meaning is in the words before it." }
+- { group: "On the subway platform", ko: "안전문이 열립니다.", en: "The platform doors are opening.", mark: ["안전문", "열립"], note: "Also 스크린도어가 열립니다. Closing is 닫힙니다." }
+- { group: "On the subway platform", ko: "출입문 닫습니다.", en: "The train doors are closing.", mark: ["출입문", "닫"], note: "출입문 (出入門) is the train's own doors." }
+- { group: "On the train", ko: "이번 역은 시청, 시청역입니다.", en: "This stop is City Hall.", mark: ["이번 역", "시청"], note: "The name is said twice. 이번 is 'this one coming'; 다음 is 'the next one'." }
+- { group: "On the train", ko: "내리실 문은 오른쪽입니다.", en: "The doors will open on the right.", mark: ["오른쪽"], note: "This is the 문 you keep hearing: 내리실 문, the door you will get off by. The last word is the side, 오른쪽 or 왼쪽, both from Unit 8." }
+- { group: "On the train", ko: "다음 역은 을지로입구입니다.", en: "The next stop is Euljiro 1-ga.", mark: ["다음 역"] }
+- { group: "On the train", ko: "2호선으로 갈아타실 고객께서는 이번 역에서 내리시기 바랍니다.", en: "Passengers transferring to line 2, please get off at this station.", mark: ["2호선", "갈아타"], note: "Catch the line number and 갈아타 (transfer). The rest is 'customers who will…, please get off here'." }
+- { group: "On the train", ko: "이 열차는 김포공항행 급행열차입니다.", en: "This is an express train bound for Gimpo Airport.", mark: ["김포공항행", "급행"], note: "행 (行) on a place name means 'bound for'. 급행 (急行) is express: it skips stations, so listen for it on line 9. The ordinary train is 일반열차." }
+- { group: "On the train", ko: "열차와 승강장 사이가 넓습니다.", en: "There is a wide gap between the train and the platform.", mark: ["사이", "넓"], note: "Usually followed by 발 빠짐에 주의하시기 바랍니다: mind your step." }
+- { group: "On the train", ko: "이번 역은 이 열차의 마지막 역입니다.", en: "This is the last stop of this train.", mark: ["마지막"], note: "Everyone gets off." }
+- { group: "On the train", ko: "두고 내리는 물건이 없는지 확인하시기 바랍니다.", en: "Please check that you are not leaving anything behind.", mark: ["물건", "확인"] }
+- { group: "On the train", ko: "열차 간격 조정으로 잠시 정차하겠습니다.", en: "We will stop briefly to adjust the gap between trains.", mark: ["잠시 정차"], note: "Nothing is wrong: the train is just waiting." }
+- { group: "On the bus", ko: "이번 정류소는 광화문입니다.", en: "This stop is Gwanghwamun.", mark: ["이번 정류소"], note: "정류소 and 정류장 both mean bus stop." }
+- { group: "On the bus", ko: "다음 정류소는 종로1가입니다.", en: "The next stop is Jongno 1-ga.", mark: ["다음 정류소"], note: "Said straight after this stop, so two names come in a row: the first is where you are arriving." }
+- { group: "On the bus", ko: "내리실 때 교통카드를 단말기에 대 주세요.", en: "When you get off, please tap your transit card on the reader.", mark: ["내리실 때", "대"], note: "Tapping out is what makes the transfer discount work." }
+- { group: "On the bus", ko: "손잡이를 꼭 잡아 주세요.", en: "Please hold on to the handle.", mark: ["손잡이"] }
+- { group: "On the bus", ko: "뒤로 들어가 주세요.", en: "Please move toward the back.", mark: ["뒤로"], note: "The driver, when the front is crowded." }
+- { group: "The card reader talks", ko: "승차입니다.", en: "Boarding.", mark: ["승차"], note: "What the reader says when you tap in." }
+- { group: "The card reader talks", ko: "하차입니다.", en: "Getting off.", mark: ["하차"], note: "When you tap out." }
+- { group: "The card reader talks", ko: "환승입니다.", en: "Transfer.", mark: ["환승"], note: "The transfer discount was applied." }
+- { group: "The card reader talks", ko: "잔액이 부족합니다.", en: "Your balance is too low.", mark: ["잔액", "부족"], note: "Top up (충전) at a convenience store or a station machine." }
+- { group: "The card reader talks", ko: "카드를 다시 대 주세요.", en: "Please tap your card again.", mark: ["다시"] }
+- { group: "The card reader talks", ko: "카드를 한 장만 대 주세요.", en: "Please tap only one card.", mark: ["한 장만"], note: "It read two cards in your wallet at once." }
