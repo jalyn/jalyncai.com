@@ -425,7 +425,7 @@
     view = tab;
     if (tab === 'numbers' && DRILL_VIEWS.indexOf(m[1]) >= 0) drillView = m[1];
     if (tab === 'grammar') grammarView = m[1] === 'units' ? 'units' : 'ideas';
-    if (tab === 'travel') travel.view = ['verbs', 'till', 'signs', 'labels', 'endings', 'addr'].indexOf(m[1]) >= 0 ? m[1] : 'phrases';
+    if (tab === 'travel') travel.view = ['verbs', 'till', 'transit', 'signs', 'labels', 'endings', 'addr'].indexOf(m[1]) >= 0 ? m[1] : 'phrases';
   }
   window.addEventListener('hashchange', function () {
     if (session || (location.hash || '') === routeOf()) return;
@@ -2386,13 +2386,53 @@
         }))),
         h('p', { class: 'k-muted', style: 'margin-top:8px' }, 'The hyphen only marks off the suffix; Korean does not write it. Taxi drivers and Naver Map want the Korean, so show the Hangul address, or say the last two pieces and 가 주세요: 송파구 방이동으로 가 주세요.')));
   }
+  // "Catch the stop" on the Transport view: a subway stop announcement is made up from a station and a door side,
+  // played with the text hidden, and Jalyn picks the station and the side.
+  var STOPS = [['시청', 'City Hall'], ['서울역', 'Seoul Station'], ['명동', 'Myeong-dong'], ['홍대입구', 'Hongik Univ.'], ['강남', 'Gangnam'], ['잠실', 'Jamsil'],
+    ['종로3가', 'Jongno 3-ga'], ['동대문', 'Dongdaemun'], ['이태원', 'Itaewon'], ['합정', 'Hapjeong'], ['신촌', 'Sinchon'], ['안국', 'Anguk'], ['경복궁', 'Gyeongbokgung'],
+    ['성수', 'Seongsu'], ['여의도', 'Yeouido'], ['고속터미널', 'Express Bus Terminal'], ['사당', 'Sadang'], ['을지로입구', 'Euljiro 1-ga'], ['건대입구', 'Konkuk Univ.'],
+    ['압구정', 'Apgujeong'], ['혜화', 'Hyehwa'], ['왕십리', 'Wangsimni']];
+  var catchStop = { q: null, st: null, side: null, right: 0, total: 0, last: null };
+  function catchNext() {
+    var c = catchStop, s;
+    do { s = pickOne(STOPS); } while (s === c.last);
+    c.last = s;
+    var side = Math.random() < 0.5 ? '오른쪽' : '왼쪽', name = /역$/.test(s[0]) ? s[0] : s[0] + '역';
+    var others = shuffle(STOPS.filter(function (x) { return x !== s; })).slice(0, 3);
+    c.q = { s: s, side: side, ko: '이번 역은 ' + s[0] + ', ' + name + '입니다. 내리실 문은 ' + side + '입니다.', choices: shuffle(others.concat([s])) };
+    c.st = c.side = null;
+  }
+  function renderCatch() {
+    var c = catchStop;
+    if (!c.q) catchNext();
+    var q = c.q, done = c.st !== null && c.side !== null;
+    function pick(key, val) { if (c[key] !== null) return; c[key] = val; if (c.st !== null && c.side !== null) { c.total++; if (c.st === q.s && c.side === q.side) c.right++; } render(); }
+    function cls(key, val, answer) { return 'k-btn small' + (c[key] === null ? '' : val === answer ? ' primary' : c[key] === val ? ' k-wrong' : ''); }
+    return h('div', { class: 'k-card k-tverb', style: 'margin-bottom:18px' },
+      h('div', { style: 'font-weight:700;font-size:17px' }, 'Catch the stop'),
+      h('div', { class: 'k-muted', style: 'font-size:14px;margin-bottom:8px' }, 'Listen, then pick the station and the side the doors open.'),
+      h('div', { class: 'k-row', style: 'margin-bottom:8px' },
+        h('button', { class: 'k-btn small', onclick: function () { speak(q.ko); } }, '🔊 Play'),
+        h('button', { class: 'k-btn small', onclick: function () { speak(q.ko, 0.55); } }, '🐢 Slowly')),
+      h('div', { class: 'k-row', style: 'margin-bottom:6px' }, q.choices.map(function (s) {
+        return h('button', { class: cls('st', s, q.s), onclick: function () { pick('st', s); } }, s[1]);
+      })),
+      h('div', { class: 'k-row' }, [['왼쪽', 'Left'], ['오른쪽', 'Right']].map(function (s) {
+        return h('button', { class: cls('side', s[0], q.side), onclick: function () { pick('side', s[0]); } }, s[1]);
+      })),
+      done ? [
+        h('div', { class: 'k-tverb-line' }, h('span', { class: 'k-ex-ko', lang: 'ko' }, markText(q.ko, [q.s[0], q.side]))),
+        h('div', { class: 'k-row', style: 'margin-top:8px;justify-content:space-between;align-items:center' },
+          h('span', { class: 'k-muted' }, c.right + ' of ' + c.total + ' right'),
+          h('button', { class: 'k-btn small primary', onclick: function () { catchNext(); speak(catchStop.q.ko); render(); } }, 'Next stop'))] : null);
+  }
   // Breakdowns for the Travel tab's sentences, keyed by the sentence (content/korean/travel-built.yaml).
   function tBuilt(ko) { return (window.KOREAN_TRAVEL_BUILT || {})[ko] || null; }
   function renderTravel() {
-    var t = travel, verbs = t.view === 'verbs', till = t.view === 'till', labels = t.view === 'labels', signs = t.view === 'signs' || labels,
-      list = (verbs ? window.KOREAN_TRAVEL_VERBS : till ? window.KOREAN_TRAVEL_TILL : labels ? window.KOREAN_TRAVEL_LABELS : signs ? window.KOREAN_TRAVEL_SIGNS : window.KOREAN_TRAVEL) || [];
+    var t = travel, verbs = t.view === 'verbs', transit = t.view === 'transit', till = t.view === 'till' || transit, labels = t.view === 'labels', signs = t.view === 'signs' || labels,
+      list = (verbs ? window.KOREAN_TRAVEL_VERBS : transit ? window.KOREAN_TRAVEL_TRANSIT : till ? window.KOREAN_TRAVEL_TILL : labels ? window.KOREAN_TRAVEL_LABELS : signs ? window.KOREAN_TRAVEL_SIGNS : window.KOREAN_TRAVEL) || [];
     function heading(x, i) { return x.group && (!i || list[i - 1].group !== x.group) ? h('h3', { class: 'k-travel-h' }, x.group) : null; }
-    var switcher = h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['till', 'At the till'], ['verbs', 'Verbs you’ll hear'], ['signs', 'Signs'], ['labels', 'Food labels'], ['addr', 'Addresses'], ['endings', '👂 Endings']].map(function (m) {
+    var switcher = h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['till', 'At the till'], ['transit', 'Transport'], ['verbs', 'Verbs you’ll hear'], ['signs', 'Signs'], ['labels', 'Food labels'], ['addr', 'Addresses'], ['endings', '👂 Endings']].map(function (m) {
       return h('button', { class: 'k-btn small' + (t.view === m[0] ? ' primary' : ''), onclick: function () { t.view = m[0]; t.open = {}; render(); } }, m[1]);
     }));
     if (t.view === 'endings') return h('div', null, switcher, renderEndings());
@@ -2400,14 +2440,17 @@
     return h('div', null,
       h('div', { class: 'k-section' },
         switcher,
-        h('h2', null, verbs ? 'Verbs you’ll hear' : till ? 'At the till' : labels ? 'Food labels' : signs ? 'Signs to read' : 'Travel phrases'),
-        h('p', { class: 'k-muted' }, till
+        h('h2', null, verbs ? 'Verbs you’ll hear' : transit ? 'On public transport' : till ? 'At the till' : labels ? 'Food labels' : signs ? 'Signs to read' : 'Travel phrases'),
+        h('p', { class: 'k-muted' }, transit
+          ? 'What the speakers and the card reader say on the subway and the bus, with the words to catch highlighted. Most lines end in -습니다 or -시기 바랍니다 (the formal “please”), so listen to the words before the ending. Written from the standard Seoul wording, simplified; not from the textbook and not part of daily review.'
+          : till
           ? 'What staff ask, and a short answer to give. A noun plus 요 (포장이요, 아이스요) is a complete polite answer; that is outside the book, like everything here. Test me plays the question with the words hidden. Not part of daily review.'
           : labels ? 'The words on a Korean nutrition panel in the order they are printed, then front-of-pack claims, ingredients and allergens, and dates. Before comparing numbers, find what they are for: 총 내용량 (the whole pack), 1회 제공량 (one serving) or 100 g당 (per 100 g). Test me hides the meaning. Not from the textbook and not part of daily review.'
           : signs ? 'Words on kiosks, doors, stations and menus, with the Chinese characters they come from where there are any. Test me hides the meaning. Not in the textbook unless it says so, and not part of daily review.'
           : verbs
           ? 'Everyday verbs in the form you will hear, each with a line it turns up in. Most are not in the textbook; the ones that are say so. Not part of daily review.'
           : 'Phrases for the trip. They are not from the textbook, so each one says what is new in it and which pattern you already know. Not part of daily review.'),
+        transit ? renderCatch() : null,
         h('div', { class: 'k-row', style: 'margin-bottom:10px' }, [[false, t.view === 'phrases' ? 'Phrasebook' : 'List'], [true, 'Test me']].map(function (m) {
           return h('button', { class: 'k-btn small' + (t.hide === m[0] ? ' primary' : ''), onclick: function () { t.hide = m[0]; t.open = {}; render(); } }, m[1]);
         })),
@@ -2415,17 +2458,17 @@
           var shown = !t.hide || t.open[i];
           return [heading(x, i), h('div', { class: 'k-card k-tverb' },
             shown ? [
-              h('div', { class: 'k-muted', style: 'font-size:13px' }, 'They say'),
-              h('div', null, h('span', { class: 'k-ex-ko', lang: 'ko', style: 'font-weight:700' }, x.ko), speakBtn(x.ko, 'k-speak inline')),
+              h('div', { class: 'k-muted', style: 'font-size:13px' }, transit ? 'You hear' : 'They say'),
+              h('div', null, h('span', { class: 'k-ex-ko', lang: 'ko', style: 'font-weight:700' }, markText(x.ko, x.mark || [])), speakBtn(x.ko, 'k-speak inline')),
               h('small', { style: 'display:block' }, x.en),
               x.say ? h('div', { class: 'k-tverb-line' },
                 h('div', { class: 'k-muted', style: 'font-size:13px' }, 'You say'),
                 x.say.map(function (a) { return h('div', { style: 'margin-top:2px' }, h('span', { class: 'k-ex-ko k-new', lang: 'ko' }, a.ko), speakBtn(a.ko, 'k-speak inline'), h('small', { style: 'margin-left:4px' }, a.en)); })) : null,
-              builtToggle([{ label: 'They say', ko: x.ko, parts: tBuilt(x.ko) }].concat((x.say || []).map(function (a) { return { label: 'You say', ko: a.ko, parts: tBuilt(a.ko) }; }))),
+              builtToggle([{ label: transit ? 'You hear' : 'They say', ko: x.ko, parts: tBuilt(x.ko) }].concat((x.say || []).map(function (a) { return { label: 'You say', ko: a.ko, parts: tBuilt(a.ko) }; }))),
               x.note ? h('div', { class: 'k-note', lang: 'ko' }, x.note) : null]
               : h('div', { class: 'k-row', style: 'justify-content:space-between;align-items:center' },
                 h('button', { class: 'k-btn small', onclick: function () { speak(x.ko); } }, '🔊 Hear it'),
-                h('button', { class: 'k-btn small', onclick: function () { t.open[i] = true; render(); } }, 'What did they ask?')))];
+                h('button', { class: 'k-btn small', onclick: function () { t.open[i] = true; render(); } }, transit ? 'What was that?' : 'What did they ask?')))];
         }) : signs ? list.map(function (x, i) {
           var shown = !t.hide || t.open[i];
           return [heading(x, i), h('div', { class: 'k-card k-tverb k-tsign', onclick: t.hide && !shown ? function () { t.open[i] = true; render(); } : null },

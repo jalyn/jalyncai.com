@@ -49,6 +49,12 @@ what staff ask, with short answers to give; "Test me" plays the question with th
 `travel-signs.yaml`, `{ group, ko, en, hanja?, note?, book? }`): words on kiosks, doors, stations and menus, with the
 hanja as a hook (Jalyn reads Chinese); "Test me" hides the meaning.
 
+"Transport" (`#travel/transit`, `travel-transit.yaml`, `{ group, ko, en, mark?, note? }`, drawn by the till renderer; Jalyn asked,
+22 Dec 2026, because all she caught on the subway was 문): subway, bus and card-reader announcements with the words to catch
+in `mark`. Claude wrote them from memory of the standard Seoul wording, simplified, so they may differ from the recordings.
+Above the list, "Catch the stop" (`renderCatch`, `STOPS` in `app.js`) plays a made-up stop announcement and asks for the
+station and the door side. Never review cards.
+
 "Food labels" (`#travel/labels`, `travel-labels.yaml`, the same shape and renderer as Signs; Jalyn asked, 20 Dec 2026, calling it
 very important): the nutrition panel in printed order, front-of-pack claims, ingredients and allergens, dates and storage.
 Chosen by Claude, outside the book, never review cards. It is a reading aid, not allergy or medical advice.
