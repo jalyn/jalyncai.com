@@ -3,8 +3,8 @@
 # `mark` lists the words to catch, in order. Breakdowns are in travel-built.yaml. { group, ko, en, mark?, note? }
 - { group: "On the subway platform", ko: "지금 잠실 방면 열차가 들어오고 있습니다.", en: "A train toward Jamsil is now arriving.", mark: ["잠실 방면"], note: "방면 is 'in the direction of'. The name before it tells you which way this train goes." }
 - { group: "On the subway platform", ko: "한 걸음 물러서 주시기 바랍니다.", en: "Please take one step back.", mark: ["물러서"], note: "-시기 바랍니다 is the announcement 'please': 'we ask that you…'. Almost every request over the speakers ends in it, so the meaning is in the words before it." }
-- { group: "On the subway platform", ko: "안전문이 열립니다.", en: "The platform doors are opening.", mark: ["안전문", "열립"], note: "Also 스크린도어가 열립니다. Closing is 닫힙니다." }
-- { group: "On the subway platform", ko: "출입문 닫습니다.", en: "The train doors are closing.", mark: ["출입문", "닫"], note: "출입문 (出入門) is the train's own doors." }
+- { group: "On the subway platform", ko: "안전문이 열립니다.", en: "The platform doors are opening.", mark: ["안전문", "열립"], note: "Said [열림니다]. Also 스크린도어가 열립니다. Closing is 닫힙니다, said [다침니다]: ㄷ and ㅎ merge into a ㅊ sound." }
+- { group: "On the subway platform", ko: "출입문 닫습니다.", en: "The train doors are closing.", mark: ["출입문", "닫"], note: "Said [다씀니다]. 출입문 (出入門) is the train's own doors. Also heard as 출입문이 닫힙니다 [다침니다], the doors are closing: same meaning." }
 - { group: "On the train", ko: "이번 역은 시청, 시청역입니다.", en: "This stop is City Hall.", mark: ["이번 역", "시청"], note: "The name is said twice. 이번 is 'this one coming'; 다음 is 'the next one'." }
 - { group: "On the train", ko: "내리실 문은 오른쪽입니다.", en: "The doors will open on the right.", mark: ["오른쪽"], note: "This is the 문 you keep hearing: 내리실 문, the door you will get off by. The last word is the side, 오른쪽 or 왼쪽, both from Unit 8." }
 - { group: "On the train", ko: "다음 역은 을지로입구입니다.", en: "The next stop is Euljiro 1-ga.", mark: ["다음 역"] }
