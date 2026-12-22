@@ -327,3 +327,95 @@
   lit: "effort-do-please."
   parts:
     - { w: "수고하세요", role: "other", gloss: "keep up the good work (set phrase)" }
+- group: "Making a reservation"
+  ko: "예약하고 싶어요."
+  en: "I'd like to make a reservation."
+  note: "예약 (reservation, 豫約) is the word to open with. 고 싶어요 is 'want to', an ending from outside the book."
+  lit: "reservation-do want."
+  parts:
+    - { w: "예약", role: "noun", gloss: "reservation (豫約)" }
+    - { w: "하", role: "stem", gloss: "do (하다)" }
+    - { w: "고", role: "linker", gloss: "(joins to 싶어요)" }
+    - { w: "싶", role: "stem", gloss: "want (싶다)" }
+    - { w: "어요", role: "ending", gloss: "polite present" }
+- group: "Making a reservation"
+  ko: "십이월 삼십일 일, 밤 열 시부터 새벽 한 시까지, 세 명이에요."
+  en: "31 December, from 10 at night to 1 in the morning, three people."
+  note: "The date takes Sino-Korean numbers and the hours take native ones, as in Units 6 and 7. 일 comes twice: thirty-one, then day. 새벽 (the small hours) makes it clear the 1 is after midnight. Swap in your own date, times and number."
+  lit: "December thirty-one day, night ten o'clock-from small-hours one o'clock-until, three people-is."
+  parts:
+    - { w: "십이월", role: "time", gloss: "December (12 + 월)" }
+    - { w: "삼십일", role: "noun", gloss: "thirty-one" }
+    - { w: "일", role: "noun", gloss: "day" }
+    - { w: "밤", role: "time", gloss: "night" }
+    - { w: "열", role: "noun", gloss: "ten (native)" }
+    - { w: "시", role: "noun", gloss: "o'clock" }
+    - { w: "부터", role: "other", gloss: "from" }
+    - { w: "새벽", role: "time", gloss: "small hours" }
+    - { w: "한", role: "noun", gloss: "one (하나)" }
+    - { w: "시", role: "noun", gloss: "o'clock" }
+    - { w: "까지", role: "other", gloss: "until" }
+    - { w: "세", role: "noun", gloss: "three (셋)" }
+    - { w: "명", role: "noun", gloss: "people (counter)" }
+    - { w: "이에요", role: "ending", gloss: "it is" }
+- group: "Making a reservation"
+  ko: "예약할 수 있어요?"
+  en: "Can I book that?"
+  note: "ㄹ 수 있어요 is 'can', from outside the book. You can also show the date and time typed on your phone and just say this."
+  lit: "reservation-do way exists?"
+  parts:
+    - { w: "예약", role: "noun", gloss: "reservation (豫約)" }
+    - { w: "할", role: "stem", gloss: "to do (하다 + ㄹ)" }
+    - { w: "수", role: "noun", gloss: "way, means" }
+    - { w: "있", role: "stem", gloss: "exist (있다)" }
+    - { w: "어요", role: "ending", gloss: "polite present" }
+- group: "Making a reservation"
+  ko: "세 시간이요."
+  en: "Three hours."
+  note: "시간 counts hours with native numbers. A noun plus 이요 is a complete polite answer."
+  lit: "three hours [polite]."
+  parts:
+    - { w: "세", role: "noun", gloss: "three (셋)" }
+    - { w: "시간", role: "noun", gloss: "hours" }
+    - { w: "이요", role: "ending", gloss: "polite tag (after a batchim)" }
+- group: "Making a reservation"
+  ko: "한 시간에 얼마예요?"
+  en: "How much is it per hour?"
+  note: "얼마예요 is from Unit 4. 에 after an amount means 'per'."
+  lit: "one hour-per how-much-is?"
+  parts:
+    - { w: "한", role: "noun", gloss: "one (하나)" }
+    - { w: "시간", role: "noun", gloss: "hour" }
+    - { w: "에", role: "other", gloss: "per" }
+    - { w: "얼마", role: "question", gloss: "how much" }
+    - { w: "예요", role: "ending", gloss: "is" }
+- group: "Making a reservation"
+  ko: "한국 번호 없어요."
+  en: "I don't have a Korean number."
+  note: "For when they ask for a phone number. 번호 is the 'number' in 전화번호."
+  lit: "Korea number not-have."
+  parts:
+    - { w: "한국", role: "noun", gloss: "Korea" }
+    - { w: "번호", role: "noun", gloss: "number (番號)" }
+    - { w: "없", role: "stem", gloss: "not have (없다)" }
+    - { w: "어요", role: "ending", gloss: "polite present" }
+- group: "Making a reservation"
+  ko: "그럼 몇 시에 돼요?"
+  en: "Then what time works?"
+  note: "For when your time is refused. 돼요 is 'it works, it is possible'."
+  lit: "then what o'clock-at works?"
+  parts:
+    - { w: "그럼", role: "adverb", gloss: "then, in that case" }
+    - { w: "몇", role: "question", gloss: "what (number)" }
+    - { w: "시", role: "noun", gloss: "o'clock" }
+    - { w: "에", role: "time", gloss: "at" }
+    - { w: "돼요", role: "stem", gloss: "works (되다 + 어요)" }
+- group: "Making a reservation"
+  ko: "써 주세요."
+  en: "Please write it down."
+  note: "Your Unit 9 pattern on 쓰다 (to write). Ask for the booking in writing and take a photo of it."
+  lit: "write-give-please."
+  parts:
+    - { w: "써", role: "stem", gloss: "write (쓰다 + 어)" }
+    - { w: "주", role: "stem", gloss: "give = for me (주다)" }
+    - { w: "세요", role: "ending", gloss: "please" }

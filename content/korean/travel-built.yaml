@@ -1166,3 +1166,64 @@
   - { w: "대", role: "stem", gloss: "hold against (대다 + 어)" }
   - { w: "주", role: "stem", gloss: "give = for us (주다)" }
   - { w: "세요", role: "ending", gloss: "please" }
+# Reservations
+"몇 시간 하실 거예요?":
+  - { w: "몇", role: "question", gloss: "how many" }
+  - { w: "시간", role: "noun", gloss: "hours" }
+  - { w: "하실", role: "stem", gloss: "you will do (하다 + 시 + ㄹ)" }
+  - { w: "거", role: "noun", gloss: "thing" }
+  - { w: "예요", role: "ending", gloss: "is" }
+"성함이 어떻게 되세요?":
+  - { w: "성함", role: "noun", gloss: "name, respectful (姓銜)" }
+  - { w: "이", role: "subject", gloss: "the thing asked about" }
+  - { w: "어떻게", role: "question", gloss: "how" }
+  - { w: "되세요", role: "stem", gloss: "is it (되다 + 세요)" }
+"전화번호가 어떻게 되세요?":
+  - { w: "전화번호", role: "noun", gloss: "phone number (電話番號)" }
+  - { w: "가", role: "subject", gloss: "the thing asked about" }
+  - { w: "어떻게", role: "question", gloss: "how" }
+  - { w: "되세요", role: "stem", gloss: "is it (되다 + 세요)" }
+"예약금 있어요.":
+  - { w: "예약금", role: "noun", gloss: "deposit (豫約金)" }
+  - { w: "있", role: "stem", gloss: "exist (있다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"미리 결제하셔야 돼요.":
+  - { w: "미리", role: "adverb", gloss: "in advance" }
+  - { w: "결제", role: "noun", gloss: "payment (決濟)" }
+  - { w: "하셔야", role: "stem", gloss: "you must do (하다 + 시 + 어야)" }
+  - { w: "돼요", role: "stem", gloss: "it works (되다 + 어요)" }
+"그날은 예약이 다 찼어요.":
+  - { w: "그날", role: "time", gloss: "that day" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "예약", role: "noun", gloss: "reservations (豫約)" }
+  - { w: "이", role: "subject", gloss: "doer" }
+  - { w: "다", role: "adverb", gloss: "all" }
+  - { w: "찼어요", role: "stem", gloss: "have filled up (차다 + 았어요)" }
+"그 시간은 안 돼요.":
+  - { w: "그", role: "other", gloss: "that" }
+  - { w: "시간", role: "noun", gloss: "time" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "안", role: "negation", gloss: "not" }
+  - { w: "돼요", role: "stem", gloss: "works, is OK (되다 + 어요)" }
+"예약됐습니다.":
+  - { w: "예약", role: "noun", gloss: "reservation (豫約)" }
+  - { w: "됐습니다", role: "stem", gloss: "has been done (되다 + 었습니다, formal)" }
+"네. 얼마예요?":
+  - { w: "네", role: "other", gloss: "yes" }
+  - { w: "얼마", role: "question", gloss: "how much" }
+  - { w: "예요", role: "ending", gloss: "is" }
+"세 시간이요.":
+  - { w: "세", role: "noun", gloss: "three (셋)" }
+  - { w: "시간", role: "noun", gloss: "hours" }
+  - { w: "이요", role: "ending", gloss: "polite tag (after a batchim)" }
+"한국 번호 없어요.":
+  - { w: "한국", role: "noun", gloss: "Korea" }
+  - { w: "번호", role: "noun", gloss: "number (番號)" }
+  - { w: "없", role: "stem", gloss: "not have (없다)" }
+  - { w: "어요", role: "ending", gloss: "polite present" }
+"그럼 몇 시에 돼요?":
+  - { w: "그럼", role: "adverb", gloss: "then, in that case" }
+  - { w: "몇", role: "question", gloss: "what (number)" }
+  - { w: "시", role: "noun", gloss: "o'clock" }
+  - { w: "에", role: "time", gloss: "at" }
+  - { w: "돼요", role: "stem", gloss: "works (되다 + 어요)" }
