@@ -38,3 +38,11 @@
 - { group: "Convenience stores and restaurants", ko: "데워 드릴까요?", en: "Shall I heat it up for you?", say: [{ ko: "네, 데워 주세요.", en: "Yes, please heat it." }, { ko: "아니요, 괜찮아요.", en: "No, I'm fine." }] }
 - { group: "Convenience stores and restaurants", ko: "젓가락 필요하세요?", en: "Do you need chopsticks?", say: [{ ko: "네, 주세요.", en: "Yes, please." }] }
 - { group: "Convenience stores and restaurants", ko: "맛있게 드세요.", en: "Enjoy your meal.", say: [{ ko: "감사합니다.", en: "Thank you." }] }
+- { group: "When you make a reservation", ko: "몇 시간 하실 거예요?", en: "How many hours will you be?", say: [{ ko: "세 시간이요.", en: "Three hours." }] }
+- { group: "When you make a reservation", ko: "성함이 어떻게 되세요?", en: "May I have your name?", note: "성함 is the respectful word for 이름, so listen for it instead. Answer with your name and 이에요 or 예요." }
+- { group: "When you make a reservation", ko: "전화번호가 어떻게 되세요?", en: "What is your phone number?", say: [{ ko: "한국 번호 없어요.", en: "I don't have a Korean number." }], note: "Or give the number digit by digit, as in Unit 9." }
+- { group: "When you make a reservation", ko: "예약금 있어요.", en: "There is a deposit.", say: [{ ko: "네. 얼마예요?", en: "OK. How much is it?" }] }
+- { group: "When you make a reservation", ko: "미리 결제하셔야 돼요.", en: "You need to pay in advance.", say: [{ ko: "네. 얼마예요?", en: "OK. How much is it?" }] }
+- { group: "When you make a reservation", ko: "그날은 예약이 다 찼어요.", en: "That day is fully booked.", say: [{ ko: "감사합니다.", en: "Thank you." }] }
+- { group: "When you make a reservation", ko: "그 시간은 안 돼요.", en: "That time is not possible.", say: [{ ko: "그럼 몇 시에 돼요?", en: "Then what time works?" }] }
+- { group: "When you make a reservation", ko: "예약됐습니다.", en: "You are booked.", say: [{ ko: "감사합니다.", en: "Thank you." }], note: "됐습니다 is 'it has been done'." }
