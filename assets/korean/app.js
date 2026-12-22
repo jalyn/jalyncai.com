@@ -2442,7 +2442,7 @@
         switcher,
         h('h2', null, verbs ? 'Verbs you’ll hear' : transit ? 'On public transport' : till ? 'At the till' : labels ? 'Food labels' : signs ? 'Signs to read' : 'Travel phrases'),
         h('p', { class: 'k-muted' }, transit
-          ? 'What the speakers and the card reader say on the subway and the bus, with the words to catch highlighted. Most lines end in -습니다 or -시기 바랍니다 (the formal “please”), so listen to the words before the ending. Written from the standard Seoul wording, simplified; not from the textbook and not part of daily review.'
+          ? 'What the speakers and the card reader say on the subway and the bus, with the words to catch highlighted. Most lines end in -습니다 or -시기 바랍니다 (the formal “please”), so listen to the words before the ending. Every -ㅂ니다 is said -ㅁ니다: 입니다 sounds like 임니다, 바랍니다 like 바람니다. Written from the standard Seoul wording, simplified; not from the textbook and not part of daily review.'
           : till
           ? 'What staff ask, and a short answer to give. A noun plus 요 (포장이요, 아이스요) is a complete polite answer; that is outside the book, like everything here. Test me plays the question with the words hidden. Not part of daily review.'
           : labels ? 'The words on a Korean nutrition panel in the order they are printed, then front-of-pack claims, ingredients and allergens, and dates. Before comparing numbers, find what they are for: 총 내용량 (the whole pack), 1회 제공량 (one serving) or 100 g당 (per 100 g). Test me hides the meaning. Not from the textbook and not part of daily review.'
