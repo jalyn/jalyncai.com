@@ -1007,3 +1007,162 @@
   - { w: "삼천", role: "noun", gloss: "3,000" }
   - { w: "원", role: "noun", gloss: "won" }
   - { w: "입니다", role: "ending", gloss: "is (formal)" }
+# Transport announcements
+"지금 잠실 방면 열차가 들어오고 있습니다.":
+  - { w: "지금", role: "time", gloss: "now" }
+  - { w: "잠실", role: "noun", gloss: "Jamsil" }
+  - { w: "방면", role: "noun", gloss: "direction (方面)" }
+  - { w: "열차", role: "noun", gloss: "train (列車)" }
+  - { w: "가", role: "subject", gloss: "doer" }
+  - { w: "들어오", role: "stem", gloss: "come in (들어오다)" }
+  - { w: "고", role: "linker", gloss: "-ing" }
+  - { w: "있습니다", role: "stem", gloss: "is (있다 + 습니다, formal)" }
+"한 걸음 물러서 주시기 바랍니다.":
+  - { w: "한", role: "noun", gloss: "one" }
+  - { w: "걸음", role: "noun", gloss: "step" }
+  - { w: "물러서", role: "stem", gloss: "step back (물러서다 + 어)" }
+  - { w: "주시기", role: "stem", gloss: "your doing it for us (주다 + 시 + 기)" }
+  - { w: "바랍니다", role: "stem", gloss: "we ask (바라다 + ㅂ니다)" }
+"안전문이 열립니다.":
+  - { w: "안전문", role: "noun", gloss: "safety doors (安全門)" }
+  - { w: "이", role: "subject", gloss: "doer" }
+  - { w: "열립니다", role: "stem", gloss: "are opening (열리다 + ㅂ니다, formal)" }
+"이번 역은 시청, 시청역입니다.":
+  - { w: "이번", role: "other", gloss: "this (coming)" }
+  - { w: "역", role: "noun", gloss: "station (驛)" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "시청", role: "noun", gloss: "City Hall (市廳)" }
+  - { w: "시청역", role: "noun", gloss: "City Hall station" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"내리실 문은 오른쪽입니다.":
+  - { w: "내리실", role: "stem", gloss: "that you will get off by (내리다 + 시 + ㄹ)" }
+  - { w: "문", role: "noun", gloss: "door (門)" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "오른쪽", role: "noun", gloss: "right side" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"다음 역은 을지로입구입니다.":
+  - { w: "다음", role: "other", gloss: "next" }
+  - { w: "역", role: "noun", gloss: "station (驛)" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "을지로입구", role: "noun", gloss: "Euljiro 1-ga" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"2호선으로 갈아타실 고객께서는 이번 역에서 내리시기 바랍니다.":
+  - { w: "2호선", role: "noun", gloss: "line 2 (二號線)" }
+  - { w: "으로", role: "place", gloss: "to, onto" }
+  - { w: "갈아타실", role: "stem", gloss: "who will transfer (갈아타다 + 시 + ㄹ)" }
+  - { w: "고객", role: "noun", gloss: "passengers (顧客)" }
+  - { w: "께서는", role: "topic", gloss: "as for (respectful)" }
+  - { w: "이번", role: "other", gloss: "this (coming)" }
+  - { w: "역", role: "noun", gloss: "station (驛)" }
+  - { w: "에서", role: "place", gloss: "at" }
+  - { w: "내리시기", role: "stem", gloss: "your getting off (내리다 + 시 + 기)" }
+  - { w: "바랍니다", role: "stem", gloss: "we ask (바라다 + ㅂ니다)" }
+"이 열차는 김포공항행 급행열차입니다.":
+  - { w: "이", role: "other", gloss: "this" }
+  - { w: "열차", role: "noun", gloss: "train (列車)" }
+  - { w: "는", role: "topic", gloss: "as for" }
+  - { w: "김포공항", role: "noun", gloss: "Gimpo Airport" }
+  - { w: "행", role: "noun", gloss: "bound for (行)" }
+  - { w: "급행", role: "noun", gloss: "express (急行)" }
+  - { w: "열차", role: "noun", gloss: "train (列車)" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"열차와 승강장 사이가 넓습니다.":
+  - { w: "열차", role: "noun", gloss: "train (列車)" }
+  - { w: "와", role: "other", gloss: "and" }
+  - { w: "승강장", role: "noun", gloss: "platform (乘降場)" }
+  - { w: "사이", role: "noun", gloss: "gap, between" }
+  - { w: "가", role: "subject", gloss: "the thing described" }
+  - { w: "넓", role: "stem", gloss: "be wide (넓다)" }
+  - { w: "습니다", role: "ending", gloss: "formal present" }
+"이번 역은 이 열차의 마지막 역입니다.":
+  - { w: "이번", role: "other", gloss: "this (coming)" }
+  - { w: "역", role: "noun", gloss: "station (驛)" }
+  - { w: "은", role: "topic", gloss: "as for" }
+  - { w: "이", role: "other", gloss: "this" }
+  - { w: "열차", role: "noun", gloss: "train (列車)" }
+  - { w: "의", role: "other", gloss: "of" }
+  - { w: "마지막", role: "noun", gloss: "last" }
+  - { w: "역", role: "noun", gloss: "station (驛)" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"두고 내리는 물건이 없는지 확인하시기 바랍니다.":
+  - { w: "두고", role: "stem", gloss: "leaving behind (두다 + 고)" }
+  - { w: "내리는", role: "stem", gloss: "getting off (내리다 + 는)" }
+  - { w: "물건", role: "noun", gloss: "belongings (物件)" }
+  - { w: "이", role: "subject", gloss: "doer" }
+  - { w: "없는지", role: "stem", gloss: "whether there are none (없다 + 는지)" }
+  - { w: "확인", role: "noun", gloss: "check (確認)" }
+  - { w: "하시기", role: "stem", gloss: "your doing (하다 + 시 + 기)" }
+  - { w: "바랍니다", role: "stem", gloss: "we ask (바라다 + ㅂ니다)" }
+"열차 간격 조정으로 잠시 정차하겠습니다.":
+  - { w: "열차", role: "noun", gloss: "train (列車)" }
+  - { w: "간격", role: "noun", gloss: "interval (間隔)" }
+  - { w: "조정", role: "noun", gloss: "adjustment (調整)" }
+  - { w: "으로", role: "other", gloss: "because of" }
+  - { w: "잠시", role: "time", gloss: "briefly" }
+  - { w: "정차", role: "noun", gloss: "stopping (停車)" }
+  - { w: "하겠습니다", role: "stem", gloss: "will do (하다 + 겠습니다)" }
+"이번 정류소는 광화문입니다.":
+  - { w: "이번", role: "other", gloss: "this (coming)" }
+  - { w: "정류소", role: "noun", gloss: "bus stop (停留所)" }
+  - { w: "는", role: "topic", gloss: "as for" }
+  - { w: "광화문", role: "noun", gloss: "Gwanghwamun" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"다음 정류소는 종로1가입니다.":
+  - { w: "다음", role: "other", gloss: "next" }
+  - { w: "정류소", role: "noun", gloss: "bus stop (停留所)" }
+  - { w: "는", role: "topic", gloss: "as for" }
+  - { w: "종로1가", role: "noun", gloss: "Jongno 1-ga" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"내리실 때 교통카드를 단말기에 대 주세요.":
+  - { w: "내리실", role: "stem", gloss: "you get off (내리다 + 시 + ㄹ)" }
+  - { w: "때", role: "time", gloss: "when" }
+  - { w: "교통카드", role: "noun", gloss: "transit card" }
+  - { w: "를", role: "object", gloss: "acted on" }
+  - { w: "단말기", role: "noun", gloss: "card reader (端末機)" }
+  - { w: "에", role: "place", gloss: "on" }
+  - { w: "대", role: "stem", gloss: "hold against (대다 + 어)" }
+  - { w: "주", role: "stem", gloss: "give = for us (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"손잡이를 꼭 잡아 주세요.":
+  - { w: "손잡이", role: "noun", gloss: "handle" }
+  - { w: "를", role: "object", gloss: "acted on" }
+  - { w: "꼭", role: "adverb", gloss: "be sure to" }
+  - { w: "잡아", role: "stem", gloss: "hold (잡다 + 아)" }
+  - { w: "주", role: "stem", gloss: "give = for us (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"뒤로 들어가 주세요.":
+  - { w: "뒤", role: "noun", gloss: "back" }
+  - { w: "로", role: "place", gloss: "toward" }
+  - { w: "들어가", role: "stem", gloss: "go in (들어가다 + 아)" }
+  - { w: "주", role: "stem", gloss: "give = for us (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"승차입니다.":
+  - { w: "승차", role: "noun", gloss: "boarding (乘車)" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"하차입니다.":
+  - { w: "하차", role: "noun", gloss: "getting off (下車)" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"환승입니다.":
+  - { w: "환승", role: "noun", gloss: "transfer (換乘)" }
+  - { w: "입니다", role: "ending", gloss: "is (formal)" }
+"잔액이 부족합니다.":
+  - { w: "잔액", role: "noun", gloss: "balance (殘額)" }
+  - { w: "이", role: "subject", gloss: "the thing described" }
+  - { w: "부족", role: "noun", gloss: "shortage (不足)" }
+  - { w: "합니다", role: "stem", gloss: "do (하다 + ㅂ니다, formal)" }
+"카드를 다시 대 주세요.":
+  - { w: "카드", role: "noun", gloss: "card" }
+  - { w: "를", role: "object", gloss: "acted on" }
+  - { w: "다시", role: "adverb", gloss: "again" }
+  - { w: "대", role: "stem", gloss: "hold against (대다 + 어)" }
+  - { w: "주", role: "stem", gloss: "give = for us (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
+"카드를 한 장만 대 주세요.":
+  - { w: "카드", role: "noun", gloss: "card" }
+  - { w: "를", role: "object", gloss: "acted on" }
+  - { w: "한", role: "noun", gloss: "one" }
+  - { w: "장", role: "noun", gloss: "(counter for cards)" }
+  - { w: "만", role: "other", gloss: "only" }
+  - { w: "대", role: "stem", gloss: "hold against (대다 + 어)" }
+  - { w: "주", role: "stem", gloss: "give = for us (주다)" }
+  - { w: "세요", role: "ending", gloss: "please" }
