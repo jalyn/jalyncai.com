@@ -425,7 +425,7 @@
     view = tab;
     if (tab === 'numbers' && DRILL_VIEWS.indexOf(m[1]) >= 0) drillView = m[1];
     if (tab === 'grammar') grammarView = m[1] === 'units' ? 'units' : 'ideas';
-    if (tab === 'travel') travel.view = ['verbs', 'till', 'transit', 'signs', 'labels', 'endings', 'addr'].indexOf(m[1]) >= 0 ? m[1] : 'phrases';
+    if (tab === 'travel') travel.view = ['verbs', 'till', 'transit', 'signs', 'labels', 'endings', 'addr', 'drill'].indexOf(m[1]) >= 0 ? m[1] : 'phrases';
   }
   window.addEventListener('hashchange', function () {
     if (session || (location.hash || '') === routeOf()) return;
@@ -2297,6 +2297,74 @@
             builtToggle(E.s.map(function (s) { return { label: s[0], ko: s[0], parts: tBuilt(s[0]) }; })));
         }))));
   }
+  // Travel drill (Jalyn asked, 27 Dec 2026, for a drill of the Travel tab's own): multiple choice over the
+  // phrasebook lists. Misses come back after two others. Never review cards.
+  var TD_SETS = [['all', 'Everything'], ['phrases', 'Phrases'], ['till', 'At the till'], ['transit', 'Transport'], ['verbs', 'Verbs'], ['signs', 'Signs'], ['labels', 'Food labels']];
+  var TD_MODES = [['read', 'Korean → English'], ['ear', '👂 By ear'], ['say', 'English → Korean']];
+  var td = { set: 'all', mode: 'read', q: null, queue: [], since: 0, picked: null, right: 0, total: 0 };
+  function tdPool(set) {
+    var src = { phrases: window.KOREAN_TRAVEL, till: window.KOREAN_TRAVEL_TILL, transit: window.KOREAN_TRAVEL_TRANSIT, verbs: window.KOREAN_TRAVEL_VERBS, signs: window.KOREAN_TRAVEL_SIGNS, labels: window.KOREAN_TRAVEL_LABELS };
+    var out = [], seenKo = {}, seenEn = {};
+    Object.keys(src).forEach(function (k) {
+      if (set !== 'all' && set !== k) return;
+      (src[k] || []).forEach(function (x) {
+        if (!x.ko || !x.en || seenKo[x.ko] || seenEn[x.en]) return;
+        seenKo[x.ko] = seenEn[x.en] = true;
+        out.push({ set: k, ko: x.ko, en: x.en, note: x.note, parts: x.parts, lit: x.lit, hanja: x.hanja, dict: x.dict });
+      });
+    });
+    return out;
+  }
+  function tdNext() {
+    var d = td;
+    if (d.queue.length && d.since >= 2) { d.q = d.queue.shift(); d.since = 0; }
+    else {
+      var pool = tdPool(d.set);
+      // By ear over everything skips the two reading lists: nobody says a sign aloud.
+      if (d.mode === 'ear' && d.set === 'all') pool = pool.filter(function (x) { return x.set !== 'signs' && x.set !== 'labels'; });
+      var prev = d.q && d.q.x.ko, x, n = 0;
+      do { x = pickOne(pool); } while (x.ko === prev && ++n < 6);
+      var wrong = shuffle(pool.filter(function (o) { return o.set === x.set && o.ko !== x.ko; })).slice(0, 3);
+      d.q = { x: x, choices: shuffle([x].concat(wrong)) };
+      d.since++;
+    }
+    d.picked = null;
+    if (d.mode === 'ear') speak(d.q.x.ko);
+  }
+  function renderTravelDrill() {
+    var d = td;
+    if (!d.q) tdNext();
+    var q = d.q, x = q.x, done = d.picked !== null, ok = done && d.picked === x.ko, say = d.mode === 'say', ear = d.mode === 'ear';
+    var reset = function () { d.q = null; d.queue = []; d.right = d.total = 0; render(); };
+    var label = TD_SETS.filter(function (t) { return t[0] === x.set; })[0][1];
+    return h('div', { class: 'k-section' },
+      h('h2', null, 'Travel drill'),
+      h('p', { class: 'k-muted' }, 'Four choices from this tab’s lists. A miss comes back after two others. These are outside your book and not part of daily review.'),
+      h('div', { class: 'k-row', style: 'margin-bottom:8px' }, TD_MODES.map(function (t) {
+        return h('button', { class: 'k-btn small' + (d.mode === t[0] ? ' primary' : ''), onclick: function () { d.mode = t[0]; reset(); } }, t[1]);
+      })),
+      h('div', { class: 'k-row', style: 'margin-bottom:10px' }, TD_SETS.map(function (t) {
+        return h('button', { class: 'k-btn small' + (d.set === t[0] ? ' primary' : ''), onclick: function () { d.set = t[0]; reset(); } }, t[1]);
+      })),
+      h('div', { class: 'k-card k-listen' },
+        h('span', { class: 'k-card-tag' }, label),
+        done || !ear && !say ? speakBtn(x.ko) : null,
+        say && !done ? h('div', { class: 'k-front', style: 'font-size:20px' }, x.en)
+          : ear && !done ? h('div', { class: 'k-front', style: 'font-size:22px' }, h('button', { class: 'k-btn', onclick: function () { speak(x.ko); } }, '🔊 Again'), ' ', h('button', { class: 'k-btn', onclick: function () { speak(x.ko, 0.55); } }, '🐢 Slowly'))
+            : h('div', { class: 'k-front k-read long', lang: 'ko' }, x.ko),
+        done ? h('div', { class: 'k-back' },
+          h('div', { class: 'k-answer', style: 'font-size:18px' }, x.en),
+          ok ? null : h('div', { class: 'k-note k-marker-miss', lang: say ? 'ko' : null }, 'You picked "' + (say ? d.picked : q.choices.filter(function (c) { return c.ko === d.picked; })[0].en) + '".'),
+          x.dict || x.hanja ? h('div', { class: 'k-note' }, x.dict ? 'Dictionary form: ' + x.dict : x.hanja) : null,
+          x.note ? h('div', { class: 'k-note' }, x.note) : null,
+          breakdown(x.ko, x.parts || tBuilt(x.ko), x.lit))
+          : h('div', { class: 'k-hint' }, say ? 'How do you say it?' : 'What does it mean?')),
+      done ? h('button', { class: 'k-btn primary', style: 'display:block;width:100%;margin-top:10px', onclick: function () { tdNext(); render(); } }, 'Next')
+        : h('div', { class: 'k-grades k-marker-choices', style: 'grid-template-columns:1fr' }, q.choices.map(function (c) {
+          return h('button', { class: 'k-grade', lang: say ? 'ko' : null, style: 'font-size:' + (say ? 18 : 15) + 'px;padding:10px 8px', onclick: function () { d.picked = c.ko; d.total++; if (c.ko === x.ko) d.right++; else { d.queue.push(q); d.since = 0; } if (say) speak(x.ko); render(); } }, say ? c.ko : c.en);
+        })),
+      h('div', { class: 'k-row', style: 'margin-top:10px;justify-content:flex-end' }, h('span', { class: 'k-muted' }, d.total ? d.right + ' of ' + d.total + ' right' : '')));
+  }
   // Travel tab (Jalyn asked, 17 Dec 2026, before a month in Seoul): a phrasebook from
   // content/korean/travel.yaml. "Test me" hides the Korean until a phrase is tapped.
   // Addresses (Jalyn asked, 20 Dec 2026, to decode addresses given in English): an address is made up from
@@ -2432,11 +2500,12 @@
     var t = travel, verbs = t.view === 'verbs', transit = t.view === 'transit', till = t.view === 'till' || transit, labels = t.view === 'labels', signs = t.view === 'signs' || labels,
       list = (verbs ? window.KOREAN_TRAVEL_VERBS : transit ? window.KOREAN_TRAVEL_TRANSIT : till ? window.KOREAN_TRAVEL_TILL : labels ? window.KOREAN_TRAVEL_LABELS : signs ? window.KOREAN_TRAVEL_SIGNS : window.KOREAN_TRAVEL) || [];
     function heading(x, i) { return x.group && (!i || list[i - 1].group !== x.group) ? h('h3', { class: 'k-travel-h' }, x.group) : null; }
-    var switcher = h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['till', 'At the till'], ['transit', 'Transport'], ['verbs', 'Verbs you’ll hear'], ['signs', 'Signs'], ['labels', 'Food labels'], ['addr', 'Addresses'], ['endings', '👂 Endings']].map(function (m) {
+    var switcher = h('div', { class: 'k-row', style: 'margin-bottom:14px' }, [['phrases', 'Phrases'], ['till', 'At the till'], ['transit', 'Transport'], ['verbs', 'Verbs you’ll hear'], ['signs', 'Signs'], ['labels', 'Food labels'], ['addr', 'Addresses'], ['endings', '👂 Endings'], ['drill', '🎯 Drill']].map(function (m) {
       return h('button', { class: 'k-btn small' + (t.view === m[0] ? ' primary' : ''), onclick: function () { t.view = m[0]; t.open = {}; render(); } }, m[1]);
     }));
     if (t.view === 'endings') return h('div', null, switcher, renderEndings());
     if (t.view === 'addr') return h('div', null, switcher, renderAddr());
+    if (t.view === 'drill') return h('div', null, switcher, renderTravelDrill());
     return h('div', null,
       h('div', { class: 'k-section' },
         switcher,

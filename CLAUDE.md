@@ -43,6 +43,10 @@ and describing words from `content/korean/travel-verbs.yaml` (`{ group, ko, dict
 `ko` being the 요 form): each with audio, its dictionary form and a line it turns up in. "Test me" hides everything
 but the audio. Claude chose and wrote them; `book: true` marks a word that is in a unit's vocabulary. Never review cards.
 
+"Drill" (`#travel/drill`; Jalyn asked for a drill of the Travel tab's own, 27 Dec 2026; `renderTravelDrill`, `tdPool` in `app.js`) is four-choice
+practice over the Travel lists (phrases, till, transport, verbs, signs, food labels): Korean → English, by ear, or English → Korean, with a set
+filter; a miss returns after two others and wrong choices come from the same list. A new list file must be added to `tdPool`. Never review cards.
+
 Two more Travel views (Jalyn asked, 19 Dec 2026, for what would help over a month there), both written by Claude, outside
 the book and never review cards: "At the till" (`#travel/till`, `travel-till.yaml`, `{ group, ko, en, say?: [{ ko, en }], note? }`):
 what staff ask, with short answers to give; "Test me" plays the question with the words hidden. "Signs" (`#travel/signs`,
